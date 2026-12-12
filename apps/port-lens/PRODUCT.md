@@ -23,3 +23,15 @@ Acceptance: 20 seeded bind/connect failure cases: >=90% correct cause or explici
 Free: Port diagnosis, endpoint snapshot and safe report. Pro hypothesis: Project watchlists and bounded history/diff.
 
 Evidence: [portfolio strategy](../../docs/products/COMPETITIVE_STRATEGY.md). Current source remains a prototype; the above is not a completed feature list.
+
+## V2 product target (supersedes previous generic differentiator; not implemented)
+
+Explain why a specific local bind or connection failed, with evidence and uncertainty, rather than list sockets.
+
+Select bind vs connect, protocol, address/family and port; correlate listeners, wildcard bindings and exclusions; distinguish observed conflict from hypothesis; show safe next checks for IPv6, containers/WSL and stale snapshots; export sanitized case report. Read-only by default, never terminate process, change exclusions/firewall or probe remote hosts.
+
+Benchmark: 30 seeded Windows scenarios, including TCP/UDP, wildcard, IPv6, inaccessible PID, exclusion and no evidence; >=95% supported cases diagnosed correctly or unknown with reason, zero destructive actions and 30% faster median vs TCPView+netstat/netsh.
+
+Free diagnosis and report; $14.99 repeatable project watchlists and bounded local history.
+
+Full research: [Port Doctor](../../docs/products/briefs/20-port-lens.md). No promotion of prototype status until real evidence.

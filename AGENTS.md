@@ -15,3 +15,6 @@ Definition of done: documented acceptance criteria satisfied, tests pass, no reg
 
 ## Competitive product gate
 Before implementing an app, read docs/products/COMPETITIVE_STRATEGY.md and competitive-specs.json; pick the smallest differentiated workflow, not a generic competitor clone. Record incumbent versions, fixtures, reproducible benchmark results and observed user evidence before claiming superiority. Preserve free safety/recovery/accessibility. Do not promote HOLD ideas or start bulk builds without demand evidence. The original 20 idea IDs remain stable; #9/#13 share products #1/#4.
+
+
+Read docs/products/WORKFLOW_SUPERIORITY_V2.md and the linked per-idea brief before starting product work. V2 is authoritative for differentiation; preserve existing app identity. Do not claim a gap based on features already present in incumbents. Build the smallest comparative experiment, not a broad clone. Record measured baseline, negative results and stop conditions. No paid gate for safety, accessibility, export or recovery.

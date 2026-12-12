@@ -17,7 +17,27 @@
       "pro": "Multiple projects, reusable adapters and versioned checkpoints",
       "gate": "12 supported resources, reboot plus monitor unplug: >=11 restored within 60s; every failed item explained; no duplicate launches.",
       "priority": "P1",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 1,
+        "name": "Project Recovery",
+        "audience": "Consultants and developers interrupted by reboot/dock changes",
+        "verifiedBaseline": "PowerToys already captures layouts, supports launch arguments and reports launch status; behavior depends on the target app.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/windows/powertoys/workspaces"
+        ],
+        "job": "Recover a specific project using verified resource identities, not merely window rectangles.",
+        "workflow": "Save supported VS Code workspace/folders, browser URL list and next task; preview missing files/changed paths; reconcile existing windows; resume, verify each resource and retry only failed items. Never capture passwords, unsaved content or entire browser profiles.",
+        "benchmark": "12 seeded resources including a renamed directory, already-open editor and unplugged monitor; compare with a tuned Workspaces configuration. Measure usable project readiness, duplicate windows and explicit unresolved items. Gate: >=90% supported resources ready and 30% less recovery time, zero forced closes.",
+        "commercialHypothesis": "Free: complete one recovery workflow. Pro hypothesis $19.99: versioned checkpoints and multiple project templates.",
+        "searchIntentHypotheses": [
+          "restore Windows workspace after restart",
+          "reopen VS Code project tabs"
+        ],
+        "stopCondition": "Defer if PowerToys plus app-native session restore matches recovery on real tasks.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/01-workspace-restore.md"
     },
     {
       "id": 2,
@@ -34,7 +54,28 @@
       "pro": "Additional workflow widgets and per-monitor profiles",
       "gate": "5 novices configure 4 widgets in <=60s median; idle CPU <0.5% on defined reference PC; no fullscreen overlap.",
       "priority": "P3",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 2,
+        "name": "QuietBar Travel",
+        "audience": "Laptop users who dock and undock daily",
+        "verifiedBaseline": "YASB has interactive first-run setup, per-monitor configuration and fullscreen hiding; visual setup alone is a weak claim.",
+        "sources": [
+          "https://docs.yasb.dev/latest/installation",
+          "https://docs.yasb.dev/latest/configuration"
+        ],
+        "job": "Adaptive glanceable laptop status with an explicit power and distraction budget.",
+        "workflow": "Four default widgets; actionable battery/connection/mic state; no network widgets by default; event-driven updates, sleep when hidden, visual per-context layout, reduced-motion and accessible names. Show which widget consumes resources.",
+        "benchmark": "Compare against configured YASB over 8h battery and AC traces; >=30% lower added CPU time or energy on matched widgets, no missed critical state changes, 5/5 users configure desired layout in <=60s.",
+        "commercialHypothesis": "Free core; $9.99 optional context packs only after demand.",
+        "searchIntentHypotheses": [
+          "lightweight Windows battery status bar",
+          "laptop status bar without scripts"
+        ],
+        "stopCondition": "Hold if no measured resource or usability advantage.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/02-deskbar.md"
     },
     {
       "id": 3,
@@ -50,7 +91,27 @@
       "pro": "Contextual profiles and rules",
       "gate": "Restore >=95% of 100 icons over 20 supported display changes; zero changed file paths; unsupported operations clearly reported.",
       "priority": "P3",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 3,
+        "name": "Desktop Reset",
+        "audience": "Hybrid-office workers using several desks and remote desktops",
+        "verifiedBaseline": "Fences 6 explicitly remembers monitor, resolution and DPI group layouts automatically.",
+        "sources": [
+          "https://forums.stardock.com/514099/question-about-fences-4-now-6-features-and-bug-fixes"
+        ],
+        "job": "Reconstruct desktop shortcuts on a replacement PC or clean shell layout, not just dock transitions.",
+        "workflow": "Read-only inventory and portable logical shortcut mapping with missing-target resolution. Preview restore, user-approved placement, reversible snapshot; never move actual documents or execute shortcut targets. Only supported shell integration.",
+        "benchmark": "Migrate 100 shortcuts between two Windows VMs with changed home directory and 3 display arrangements; report all missing targets, >=95% correct supported links, zero overwritten originals; compare Fences snapshots/export.",
+        "commercialHypothesis": "Free inventory and recovery; $14.99 reusable migration profiles if demand.",
+        "searchIntentHypotheses": [
+          "restore desktop icons new computer",
+          "backup desktop shortcuts"
+        ],
+        "stopCondition": "Hold if Windows Backup/Fences already handles user cases or safe layout APIs unavailable.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/03-desktop-organizer.md"
     },
     {
       "id": 4,
@@ -68,7 +129,28 @@
       "pro": "Fleet/profile export and repeatable diagnostics",
       "gate": "All 20 supported seeded entries attributed correctly; 20 edit/restore cycles recover exact values/types; unsupported entries never modified.",
       "priority": "P3",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 4,
+        "name": "Explorer Doctor",
+        "audience": "IT support and users with slow right-click menus",
+        "verifiedBaseline": "Windows 11 uses packaged IExplorerCommand extensions; modern and legacy entries differ. A current Nilesoft issue reports an OS-update regression; one issue does not prove prevalence.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/integrate-packaged-app-with-file-explorer",
+          "https://github.com/moudey/Shell/issues/858"
+        ],
+        "job": "Diagnose a reproducible Explorer right-click slowdown with reversible evidence, not generic menu styling.",
+        "workflow": "Inventory publisher, entry type and scope; guide user through timed before/after comparisons and individual supported legacy disable/restore; do not execute handler DLLs directly or alter unsupported modern entries. Export redacted support report.",
+        "benchmark": "20 seeded legacy/packaged entries and known slow test handler; identify supported owner and show measured improvement or unknown; exact registry value/type restoration in all supported trials. Compare ShellExView/Nilesoft workflow.",
+        "commercialHypothesis": "Free diagnostics and recovery; $19.99 support profiles/reports after demand.",
+        "searchIntentHypotheses": [
+          "Windows right click menu slow",
+          "find context menu extension"
+        ],
+        "stopCondition": "Hold if unsupported shell controls or incumbent diagnosis performs equally well.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/04-context-menu-manager.md"
     },
     {
       "id": 5,
@@ -86,7 +168,31 @@
       "pro": "Watched folders, advanced conditions, reusable document workflows",
       "gate": "1000-file synthetic corpus with conflicts, junctions and crash injection: zero lost/overwritten files; 100% recoverable committed moves in supported cases; median rule setup <=3 min.",
       "priority": "P0",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 5,
+        "name": "Invoice Inbox",
+        "audience": "Bookkeepers and small businesses with recurring PDF inboxes",
+        "verifiedBaseline": "File Juggler extracts document dates; File Arbor already handles content-based PDF renaming, including OCR according to its vendor guide, and offers history/undo. A free Download Organizer also claims previews, undo and cloud-only handling.",
+        "sources": [
+          "https://www.filejuggler.com/organize-documents-by-their-content/use-dates-in-documents-to-move-and-rename-files/",
+          "https://filearbor.com/blog/rename-pdf-files-based-on-content",
+          "https://filearbor.com/",
+          "https://www.reddit.com/r/windowsapps/comments/1xqygtj/i_made_a_free_open_source_app_that_organizes_your/"
+        ],
+        "job": "Turn an invoice inbox into a reconciled, reviewable monthly handoff, not just sorted folders.",
+        "workflow": "Extract supplier/date/invoice ID/total with page evidence; group exact document duplicates and flag conflicting invoice identities; review only ambiguous items; simulate proposed names; journal approved same-volume moves; generate CSV reconciliation including skipped/unreadable items. Never infer missing values as facts; no automatic deletion or accounting advice.",
+        "benchmark": "Synthetic 300-document corpus, mixed date/currency conventions, scans, duplicate IDs and malformed PDF; >=99% precision among auto-proposed required fields, all ambiguities routed to review, zero lost/overwritten files, crash recovery tested at each journal boundary. Compare optimized File Juggler/File Arbor plus spreadsheet. Gate 30% less end-to-end review time.",
+        "commercialHypothesis": "Free manual review, manifest, undo and local export; test $29.99 for watched inboxes and reusable vendor templates; no paid safety.",
+        "searchIntentHypotheses": [
+          "rename invoice PDFs by invoice number Windows",
+          "organize invoices offline",
+          "invoice document reconciliation"
+        ],
+        "stopCondition": "Kill invoice-specific wedge if five bookkeepers have no repeatable inbox pain or competitors match the handoff.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/05-file-organizer.md"
     },
     {
       "id": 6,
@@ -104,7 +210,29 @@
       "pro": "Saved collections, advanced OCR workflows and indexing profiles",
       "gate": "On labeled 1000-document mixed corpus, recall@10 >=90% for supported queries and p95 warm query <300ms; every OCR hit links to correct page; no outside-root indexing.",
       "priority": "P1",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 6,
+        "name": "Document Finder for Scanned Archives",
+        "audience": "Office staff retrieving evidence from scanned contracts and manuals",
+        "verifiedBaseline": "Everything 1.5 supports content indexing; Kensaku offers local lexical/semantic search with OCR and highlights; Dowse also has local OCR and content previews.",
+        "sources": [
+          "https://voidtools.com/forum/viewtopic.php?t=9793",
+          "https://github.com/yjid/kensaku",
+          "https://lter.space/dowse/en/"
+        ],
+        "job": "Find a clause, serial number or invoice reference with a verifiable page image and clear index coverage.",
+        "workflow": "Selected folders only; search exact IDs with normalization, fuzzy OCR separately, page-level bounding-box highlight, original-file link, duplicate/version grouping, explicit stale/failed pages, export reference with page and file hash. Local OCR on demand and no cloud-placeholder hydration.",
+        "benchmark": "500 scanned PDFs + 100 labeled exact/fuzzy tasks; compare Kensaku/Dowse plus Everything where appropriate. >=95% exact-ID recall@10 and 100% correct page link on retrieved evidence; report failed pages; 30% lower median retrieval time. No claim of exhaustive corpus unless coverage complete.",
+        "commercialHypothesis": "Free scoped search and citation export; $29.99 recurring archive profiles, incremental OCR queues and saved queries.",
+        "searchIntentHypotheses": [
+          "search scanned PDF contents Windows offline",
+          "find serial number in PDF"
+        ],
+        "stopCondition": "Hold if OCR/page evidence and index reliability fail or competitors already meet task.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/06-local-search.md"
     },
     {
       "id": 7,
@@ -122,7 +250,28 @@
       "pro": "Snippet templates and project collections",
       "gate": "100 seeded permitted items retrievable; zero persistence for supported exclusion signals and excluded apps across test matrix; popup p95 <150ms warm.",
       "priority": "P1",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 7,
+        "name": "Private ClipBox",
+        "audience": "Developers and support staff copying credentials and snippets",
+        "verifiedBaseline": "CopyQ already ignores documented secret formats. OmniClip's developer describes app source tracking, sensitive-item locking and auto-clear; those claims need hands-on verification.",
+        "sources": [
+          "https://copyq.readthedocs.io/en/stable/security.html",
+          "https://www.reddit.com/r/Windows11/comments/1v8t8xn/omniclip_v200_a_free_desktop_mobile_clipboard/"
+        ],
+        "job": "A deliberate project snippet workspace that minimizes capture, instead of keeping everything and hoping to detect secrets.",
+        "workflow": "Default manual capture or explicit app allowlist; pause on demand; honor exclusion formats before any persistence; encrypted bounded store, no raw clipboard logs, clear expiry visibility, scoped snippet search and safe plain-text paste. Unknown source fails closed in allowlist mode. No guarantees of detecting all secrets.",
+        "benchmark": "Synthetic 200-item workload, mixed secret signals, unknown source, crash and expiry tests; zero writes for excluded/unknown items under allowlist policy; compare CopyQ configured equivalently; 30% faster retrieval of recurring snippets or lower unwanted retention with equal retrieval.",
+        "commercialHypothesis": "Free private capture, clear and export; $14.99 team-independent reusable snippet templates and project collections.",
+        "searchIntentHypotheses": [
+          "clipboard manager only selected apps",
+          "offline snippet manager Windows"
+        ],
+        "stopCondition": "Stop if allowlist provenance cannot be established reliably or user burden exceeds value.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/07-clipbox.md"
     },
     {
       "id": 8,
@@ -140,7 +289,28 @@
       "pro": "Large library sessions and advanced grouping rules",
       "gate": "Labeled 500-pair corpus: >=95% precision at default near-match threshold; zero automatic deletions; restore 100% of supported quarantined files.",
       "priority": "P1",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 8,
+        "name": "Photo Rescue Import Review",
+        "audience": "Families consolidating phone exports, RAW and edited copies",
+        "verifiedBaseline": "Czkawka has configurable perceptual matching and documents false positives; KeepOne claims side-by-side comparisons, byte verification and undo.",
+        "sources": [
+          "https://github.com/qarmin/czkawka/blob/master/instructions/FAQ.md",
+          "https://www.dhinovatech.com/KeepOne/"
+        ],
+        "job": "Verify a new phone import against the existing archive without silently throwing away distinct originals or edits.",
+        "workflow": "Read-only import audit; classify exact copies, derivatives, burst shots, RAW/JPEG companions and unknowns separately; flag metadata differences and low confidence; propose copy plan for missing originals; quarantine only user-approved duplicates with reversible manifest. No auto-deletion.",
+        "benchmark": "Labeled 500-pair corpus including edits and near-identical faces; 100% byte-verified exact groups, >=95% precision for proposed derivative groups, zero distinct originals marked automatically disposable, restore all supported quarantined items. Compare KeepOne/Czkawka review time.",
+        "commercialHypothesis": "Free audit, exact checks and restore; $19.99 for large reusable import sessions and archive reports.",
+        "searchIntentHypotheses": [
+          "compare phone photo backup with PC",
+          "find missing photos from backup"
+        ],
+        "stopCondition": "Stop if families only want generic duplicate removal or safe provenance unavailable.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/08-duplicate-finder.md"
     },
     {
       "id": 9,
@@ -157,7 +327,27 @@
       "pro": "Reusable checkpoints and project-specific rules",
       "gate": "Switch between 3 projects 10 times with zero lost unsaved documents or duplicate launches; median <=15s to resume supported resources.",
       "priority": "P1",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 9,
+        "name": "Project Handoff (track of #1)",
+        "audience": "Developers switching between client projects",
+        "verifiedBaseline": "PowerToys can reopen configured URLs/files and move existing windows, but restoration varies by app; do not claim universal session capture.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/windows/powertoys/workspaces"
+        ],
+        "job": "Resume a project with a clear next action and verified resources without disturbing other work.",
+        "workflow": "Explicit checkpoint note; distinguish saved resource, open resource and missing resource; switch without closing anything by default; local links and workspace-specific browser URL lists; user-controlled exclusions.",
+        "benchmark": "10 switches across 3 projects with unsaved unrelated documents; zero forced closures, correct notes and resource associations, 30% lower task-resumption time vs tuned Workspaces plus notes.",
+        "commercialHypothesis": "Included in Project Recovery; project templates may be paid.",
+        "searchIntentHypotheses": [
+          "switch between work projects Windows",
+          "resume coding project"
+        ],
+        "stopCondition": "No separate SKU; kill if native notes+workspace workflow matches.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/09-workspace-restore.md"
     },
     {
       "id": 10,
@@ -175,7 +365,28 @@
       "pro": "Domain glossaries, model profiles and custom formatting workflows",
       "gate": "On consented EN/VI/code-switch benchmark, WER at least 15% relatively lower than selected local baseline or demonstrate materially faster correction; p95 final latency <=2s after 10s utterance on stated hardware.",
       "priority": "P1",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 10,
+        "name": "Bilingual Technical Dictation",
+        "audience": "Vietnamese/English engineers and professionals",
+        "verifiedBaseline": "OpenWispr supports offline multilingual models, dictionary hints and clipboard/direct insertion; Handy ecosystem also offers custom-word handling and multiple models.",
+        "sources": [
+          "https://github.com/Kinolog76/OpenWispr",
+          "https://github.com/pupontech/Handy-Dictionary"
+        ],
+        "job": "Dictate a bilingual technical message with correct names, identifiers and punctuation, then correct it faster than typing.",
+        "workflow": "Hardware-qualified local model presets, opt-in session glossary, mixed-language test suite, inline alternatives for uncertain terminology, safe preview/insertion to original target only or copy fallback. Never transmit audio or silently switch to cloud. No always-on listening.",
+        "benchmark": "Consented/synthetic 200 utterances with EN/VI code-switch, names and identifiers; compare current Handy/OpenWispr using equivalent glossary. >=20% fewer terminology errors or 30% less correction time; no wrong-target paste in focus-change tests; report p95 latency and memory by hardware.",
+        "commercialHypothesis": "Free basic offline dictation and correction; $19.99 or $29.99 for domain glossary/profile tools; no paywall on privacy.",
+        "searchIntentHypotheses": [
+          "Vietnamese English mixed voice typing Windows offline",
+          "technical dictation"
+        ],
+        "stopCondition": "Stop if representative speakers prefer typing or existing local tools match.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/10-local-dictation.md"
     },
     {
       "id": 11,
@@ -192,7 +403,28 @@
       "pro": "Recurring schedules and personal patterns",
       "gate": "7-day crossover with 10 volunteers: >=20% fewer self-designated unwanted switches than timer-only control; emergency override succeeds in every test.",
       "priority": "P2",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 11,
+        "name": "Intentional Focus",
+        "audience": "Knowledge workers who habitually switch apps",
+        "verifiedBaseline": "Cold Turkey already offers delays, allowances, breaks and local statistics; its admin-based enforcement serves a different preference.",
+        "sources": [
+          "https://getcoldturkey.com/features/",
+          "https://getcoldturkey.com/support/system-requirements/"
+        ],
+        "job": "Return to a self-chosen next action after an unwanted switch, rather than maximize blocked minutes.",
+        "workflow": "A voluntary 10-second intention checkpoint for user-chosen apps during an explicit session, quick return-to-task link, optional short override, local minimal counts, no content surveillance, no shame or lockout. Emergency access always available.",
+        "benchmark": "7-day counterbalanced pilot with 10 consenting adults vs timer-only and configured incumbent; 20% fewer self-reported unwanted switches, no increase in disrupted necessary work, emergency access always works. No mental-health claims.",
+        "commercialHypothesis": "Free focus loop; $9.99 personal templates only if repeat use.",
+        "searchIntentHypotheses": [
+          "stop switching apps while working Windows",
+          "gentle focus app"
+        ],
+        "stopCondition": "Hold if interruptions themselves increase friction or no repeat usage.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/11-focus-blocker.md"
     },
     {
       "id": 12,
@@ -210,7 +442,28 @@
       "pro": "Reusable subflows and advanced conditions",
       "gate": "20 supported workflows across DPI/window moves: >=95% successful replay; zero actions against wrong target in negative tests; stop within 1s.",
       "priority": "P3",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 12,
+        "name": "Reliable Checklist Macro",
+        "audience": "Office operators repeating a narrow desktop workflow",
+        "verifiedBaseline": "Power Automate desktop already records UIA/MSAA selectors and browser flows; selectors are not a moat.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/power-automate/desktop-flows/ui-elements",
+          "https://learn.microsoft.com/en-us/power-automate/desktop-flows/recording-flow"
+        ],
+        "job": "Run a small approved workflow as an inspectable checklist that fails safely when UI meaning changes.",
+        "workflow": "User starts/stops recording visibly; support explicit target windows and allowed selectors, parameterize known text without storing secret fields, step assertions and preview, fail closed on ambiguity, user confirms consequential actions; no arbitrary unattended actions or hidden keylogging.",
+        "benchmark": "20 benign workflows with DPI, renamed controls, stale target and focus changes; >=95% supported replay, 0 wrong-target side effects, emergency stop <=1s. Compare Power Automate setup and recovery; 30% lower median setup/repair time.",
+        "commercialHypothesis": "Free one checklist, safety and export; $29.99 for reusable parameterized steps and templates.",
+        "searchIntentHypotheses": [
+          "desktop macro stops working when window moves",
+          "simple UI automation Windows"
+        ],
+        "stopCondition": "Defer until narrow workflow beats Power Automate and selectors can be qualified.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/12-macro-recorder.md"
     },
     {
       "id": 13,
@@ -227,7 +480,27 @@
       "pro": "Multiple machine profiles and policy reports",
       "gate": "Import profile on 3 distinct test VMs: no unsupported entry modified; every mismatch reported; rollback restores baseline.",
       "priority": "P3",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 13,
+        "name": "Explorer Support Profiles (track of #4)",
+        "audience": "Independent IT technicians",
+        "verifiedBaseline": "Modern Explorer commands require app identity and registered IExplorerCommand; legacy verbs use different registration.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/integrate-packaged-app-with-file-explorer",
+          "https://learn.microsoft.com/en-us/windows/win32/shell/creating-static-cascading-menus"
+        ],
+        "job": "Repeat a diagnosis across different machines without blindly replaying registry keys.",
+        "workflow": "Portable rules keyed to publisher and supported handler type; compare inventory first, propose only supported per-entry actions; export sanitized before/after evidence and exact rollback. No remote deployment or system-wide policy bypass.",
+        "benchmark": "3 VMs with different app versions and seeded missing handlers; all mismatches shown, zero unsupported modifications, all supported rollback values/types equal baseline.",
+        "commercialHypothesis": "Included in Explorer Doctor; paid support reports only if buyers exist.",
+        "searchIntentHypotheses": [
+          "export Explorer context menu diagnostic report"
+        ],
+        "stopCondition": "No separate SKU; hold until #4 proven.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/13-context-menu-manager.md"
     },
     {
       "id": 14,
@@ -245,7 +518,28 @@
       "pro": "Reusable research collections, batch evidence exports",
       "gate": "100 labeled questions with unanswerable and injection cases: >=90% citation precision, >=90% abstention on unanswerable set; no unintended network or tool execution.",
       "priority": "P2",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 14,
+        "name": "Document Change Evidence",
+        "audience": "Contract/admin teams comparing revised document packs",
+        "verifiedBaseline": "LM Studio already supports local RAG; Open WebUI already opens citations at pages and highlights passages.",
+        "sources": [
+          "https://lmstudio.ai/docs/app/basics/rag",
+          "https://docs.openwebui.com/features/chat-conversations/rag/"
+        ],
+        "job": "Find what changed, which requirement is unsupported, and the precise evidence in both versions.",
+        "workflow": "Version-paired local collections, deterministic text/table diff before optional model summary, claim-to-passage links for both versions, unresolved changes queue, export review table, explicit abstention. Ignore embedded instructions; no autonomous tool calls or legal conclusions.",
+        "benchmark": "100 labeled change/unchanged/unanswerable cases plus injection fixtures; >=95% material change recall and citation precision, zero unsupported claims presented as verified; compare manual diff and Open WebUI with identical model.",
+        "commercialHypothesis": "Free compare and inspect evidence; $29.99 reusable review templates or batch version pairs.",
+        "searchIntentHypotheses": [
+          "compare two PDF contracts changes offline",
+          "compare document versions with citations"
+        ],
+        "stopCondition": "Hold if page extraction cannot support reliable comparisons or users prefer existing diff software.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/14-local-ai-workbench.md"
     },
     {
       "id": 15,
@@ -262,7 +556,29 @@
       "pro": "Per-project environment profiles and reproducible snapshots",
       "gate": "20 seeded resolution cases across supported shells: >=95% correct predicted first match; no secret env values logged; exact user registry value/type restoration after edit.",
       "priority": "P0",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 15,
+        "name": "Command Doctor",
+        "audience": "Developers debugging wrong Python, Node or Git",
+        "verifiedBaseline": "PowerToys already edits/deduplicates PATH and supports profiles. PowerShell Get-Command -All already reveals precedence across aliases/functions/cmdlets/executables.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/windows/powertoys/environment-variables",
+          "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-7.5"
+        ],
+        "job": "Explain and fix a concrete command-resolution problem, not just edit environment variables.",
+        "workflow": "Choose observed shell context; read process/user/system PATH, PATHEXT and ordered executable candidates; support a user-pasted trusted Get-Command -All report for existing PowerShell sessions; distinguish predicted vs observed, identify stale process environment and propose reversible user-scope diff. Never execute candidate binaries or arbitrary user input.",
+        "benchmark": "30 seeded cases across cmd/PowerShell: duplicates, stale session, aliases, app execution alias, quoted path, PATHEXT; >=95% correct supported first-match diagnosis or explicit unknown, no false confident result; compare PowerToys plus native commands.",
+        "commercialHypothesis": "Free diagnose, safe edit/undo and report; $14.99 project-specific reproducible environment snapshots.",
+        "searchIntentHypotheses": [
+          "wrong python version Windows PATH",
+          "why node command resolves wrong",
+          "Get-Command visualizer"
+        ],
+        "stopCondition": "Stop paid scope if developers solve equally quickly with shell tools.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/15-path-lens.md"
     },
     {
       "id": 16,
@@ -279,7 +595,28 @@
       "pro": "Scenario packs and contract regression comparisons",
       "gate": "Replay 100 fixture requests with deterministic output; zero credentials in exported synthetic secret cases; loopback-only binding verified.",
       "priority": "P2",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 16,
+        "name": "API Regression Capsule",
+        "audience": "Developers maintaining third-party API integrations",
+        "verifiedBaseline": "Mockoon already supports proxy forwarding and creates mock routes from requests/responses.",
+        "sources": [
+          "https://mockoon.com/docs/latest/server-configuration/proxy-mode/",
+          "https://mockoon.com/docs/v9.9.0/logging-and-recording/auto-mocking-and-recording/"
+        ],
+        "job": "Convert one approved development response into a portable, deterministic, secret-free regression test and detect contract drift.",
+        "workflow": "Import explicit fixture or local HAR; default deny export of sensitive headers/fields; editable redaction preview, request matcher, schema and invariants, offline replay, diff against a second approved fixture, language-neutral JSON + executable test recipe. Loopback-only; no TLS interception in MVP.",
+        "benchmark": "100 synthetic fixture pairs with optional fields, changed types, pagination and seeded tokens; >=95% material contract change detection, zero seeded secrets in exported sanitized artifacts, deterministic replay; compare Mockoon plus existing test framework.",
+        "commercialHypothesis": "Free import/replay/redaction and export; $29.99 reusable scenario packs and batch contract comparison.",
+        "searchIntentHypotheses": [
+          "turn HAR into API regression test offline",
+          "compare JSON API responses"
+        ],
+        "stopCondition": "Hold if customer-specific test generation outweighs reusable demand.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/16-dev-proxy.md"
     },
     {
       "id": 17,
@@ -297,7 +634,28 @@
       "pro": "Reusable bug-report presets and batch exports",
       "gate": "10 users create redacted 15s bug clip in median <=45s; frame-by-frame synthetic redaction verification; no upload by default.",
       "priority": "P2",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 17,
+        "name": "Bug Report Capsule",
+        "audience": "QA and support staff reporting reproducible application defects",
+        "verifiedBaseline": "ScreenToGif already records, edits and obfuscates frames. Microsoft deprecated Steps Recorder and recommends other recording tools.",
+        "sources": [
+          "https://github.com/NickeManarin/ScreenToGif/wiki/Help-%E2%96%AA-Editor-%E2%9C%8F%EF%B8%8F-%E2%96%AA-Ribbon",
+          "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features"
+        ],
+        "job": "Create a small redacted reproduction bundle that another engineer can act on without a follow-up question.",
+        "workflow": "Explicit window capture, user-confirmed repro steps, selected app/OS version, expected/actual fields, solid-mask redaction rendered into exported frames, no captured keystroke text, offline ZIP with MP4/GIF, Markdown and sanitized metadata; inspect final decoded frames before share.",
+        "benchmark": "10 QA users create same 15s defect bundle; 30% faster than ScreenToGif plus manual ticket template; blinded reviewers reproduce >=8/10 seeded issues; zero seeded sensitive pixels in masked exported regions.",
+        "commercialHypothesis": "Free capture, redaction and bundle; $19.99 reusable ticket templates and export presets.",
+        "searchIntentHypotheses": [
+          "replacement Windows Steps Recorder bug report",
+          "redact screen recording offline"
+        ],
+        "stopCondition": "Stop if recording APIs cannot reliably honor capture boundaries or report quality no better.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/17-screen-clip.md"
     },
     {
       "id": 18,
@@ -314,7 +672,28 @@
       "pro": "Saved delivery profiles and advanced batch pipelines",
       "gate": "200 supported images: >=95% meet feasible constraints, 100% infeasible cases reported, originals byte-identical; compare task time against incumbent.",
       "priority": "P1",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 18,
+        "name": "Marketplace Delivery Converter",
+        "audience": "E-commerce sellers and catalog agencies",
+        "verifiedBaseline": "XnConvert supports over 80 actions, many formats, presets and watch folders; Caesium compresses images. Generic conversion is saturated.",
+        "sources": [
+          "https://www.xnview.com/en/xnconvert/?pp=iaqb",
+          "https://github.com/Lymphatus/caesium-image-compressor"
+        ],
+        "job": "Deliver a verified folder that passes a client or marketplace's exact image requirements, not just convert media.",
+        "workflow": "User-defined/versioned contract: dimensions, aspect, max bytes, format, alpha/background, color profile, filename pattern and metadata policy. Search feasible encodings within quality limits; preflight per image; output separate directory and machine-readable compliance manifest; no claim of marketplace acceptance beyond declared rules.",
+        "benchmark": "200 diverse images, alpha, high entropy, EXIF rotation and impossible constraints; 100% outputs marked pass actually meet contract; >=95% feasible inputs converted; originals byte-identical. Compare XnConvert/Caesium plus verification script for end-to-end time.",
+        "commercialHypothesis": "Free complete single delivery/export; $19.99 reusable client contracts and multi-batch queues.",
+        "searchIntentHypotheses": [
+          "batch images under 500 KB exact size",
+          "ecommerce image requirements checker"
+        ],
+        "stopCondition": "Kill if users only need simple resizing or current preset+script workflow wins.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/18-batch-converter.md"
     },
     {
       "id": 19,
@@ -331,7 +710,27 @@
       "pro": "Optional multi-context profiles only if demand proven",
       "gate": "30 simulated transitions across DST/sleep/fullscreen: no theme change during protected session; correct recovery after session; no location upload.",
       "priority": "HOLD",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 19,
+        "name": "Quiet Theme (hold)",
+        "audience": "Presenters and accessibility-sensitive users",
+        "verifiedBaseline": "PowerToys Light Switch supports fixed/sun schedules and manual override; Auto Dark Mode already postpones changes for specified processes and games.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/windows/powertoys/light-switch",
+          "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/master/.github/README.md"
+        ],
+        "job": "Only plausible narrow job: user-authorized presentation theme consistency with explicit session start/end and accessible restoration.",
+        "workflow": "Do not implement generic scheduler. Prototype a manual presentation guard that snapshots supported theme state, checks contrast preference and restores on user-confirmed end; no overriding high contrast or corporate policy.",
+        "benchmark": "Compare 30 protected-session transitions vs Auto Dark Mode configured process postponement; zero protected transitions, exact supported restoration; require clear observed advantage before build.",
+        "commercialHypothesis": "Free or contribute upstream; no commercial assumption.",
+        "searchIntentHypotheses": [
+          "prevent Windows theme changing during presentation"
+        ],
+        "stopCondition": "HOLD until five presenters show unresolved pain.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/19-theme-schedule.md"
     },
     {
       "id": 20,
@@ -348,7 +747,32 @@
       "pro": "Project watchlists and bounded history/diff",
       "gate": "20 seeded bind/connect failure cases: >=90% correct cause or explicit unknown, zero destructive remediation; median diagnosis <=30s.",
       "priority": "P0",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "v2": {
+        "id": 20,
+        "name": "Port Doctor",
+        "audience": "Local developers using containers, WSL and development servers",
+        "verifiedBaseline": "TCPView shows endpoint ownership and state; Microsoft documents excluded-port bind errors in some Windows Server cases and commands to inspect ranges.",
+        "sources": [
+          "https://learn.microsoft.com/en-us/sysinternals/downloads/tcpview",
+          "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-10013-wsaeacces-is-returned",
+          "https://learn.microsoft.com/en-us/troubleshoot/windows-client/printing/windows-11-rpc-connection-updates-for-print"
+        ],
+        "job": "Explain why a specific local bind or connection failed, with evidence and uncertainty, rather than list sockets.",
+        "workflow": "Select bind vs connect, protocol, address/family and port; correlate listeners, wildcard bindings and exclusions; distinguish observed conflict from hypothesis; show safe next checks for IPv6, containers/WSL and stale snapshots; export sanitized case report. Read-only by default, never terminate process, change exclusions/firewall or probe remote hosts.",
+        "benchmark": "30 seeded Windows scenarios, including TCP/UDP, wildcard, IPv6, inaccessible PID, exclusion and no evidence; >=95% supported cases diagnosed correctly or unknown with reason, zero destructive actions and 30% faster median vs TCPView+netstat/netsh.",
+        "commercialHypothesis": "Free diagnosis and report; $14.99 repeatable project watchlists and bounded local history.",
+        "searchIntentHypotheses": [
+          "Windows port 3000 already in use",
+          "WSAEACCES 10013",
+          "localhost connection refused Windows"
+        ],
+        "stopCondition": "Stop if explanations are frequently wrong or native commands are sufficient.",
+        "evidenceStatus": "desk research; superiority and paid demand unverified"
+      },
+      "brief": "docs/products/briefs/20-port-lens.md"
     }
-  ]
+  ],
+  "revision": 2,
+  "priorityNote": "V2 briefs supersede generic feature wedges. All 20 IDs retained; #9 and #13 remain feature tracks. Existing prototype status unchanged."
 }
