@@ -35,3 +35,7 @@ Benchmark: 30 seeded Windows scenarios, including TCP/UDP, wildcard, IPv6, inacc
 Free diagnosis and report; $14.99 repeatable project watchlists and bounded local history.
 
 Full research: [Port Doctor](../../docs/products/briefs/20-port-lens.md). No promotion of prototype status until real evidence.
+
+
+## Additional functional slice
+Added TCP/UDP loopback/wildcard bind and TCP connect snapshot diagnosis with explicit evidence and unknowns. Not excluded-range inspection, active probes or WSL/firewall diagnosis. Windows/test/benchmark evidence remains pending.

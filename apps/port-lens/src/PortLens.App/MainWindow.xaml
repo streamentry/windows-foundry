@@ -3,14 +3,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Port Lens">
     <Grid Padding="24" RowSpacing="12">
-        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <TextBlock Text="Port Lens" Style="{StaticResource TitleTextBlockStyle}" />
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <TextBlock Text="Port Doctor" Style="{StaticResource TitleTextBlockStyle}" />
         <Grid Grid.Row="1" ColumnSpacing="8">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <TextBox x:Name="Filter" PlaceholderText="Filter by port, PID, address or process" TextChanged="FilterChanged" AutomationProperties.Name="Filter endpoints" />
             <Button x:Name="Refresh" Grid.Column="1" Click="RefreshClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Refresh" /><TextBlock Text="Refresh" /></StackPanel></Button>
         </Grid>
-        <ListView x:Name="Rows" Grid.Row="2" SelectionMode="None" />
-        <TextBlock x:Name="Status" Grid.Row="3" Text="Refresh to view local endpoints." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <Grid Grid.Row="2" ColumnSpacing="8">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <ComboBox x:Name="Mode" Header="Problem" SelectedIndex="0"><ComboBoxItem Content="TCP bind" /><ComboBoxItem Content="TCP connect" /><ComboBoxItem Content="UDP bind" /></ComboBox>
+            <TextBox x:Name="Target" Grid.Column="1" Header="Loopback address" Text="127.0.0.1" />
+            <TextBox x:Name="Port" Grid.Column="2" Header="Port" Text="3000" />
+            <Button x:Name="Diagnose" Grid.Column="3" VerticalAlignment="Bottom" IsEnabled="False" Click="DiagnoseClicked">Diagnose</Button>
+        </Grid>
+        <ListView x:Name="Rows" Grid.Row="3" SelectionMode="None" />
+        <TextBox x:Name="Report" Grid.Row="4" Header="Diagnostic evidence" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+        <TextBlock x:Name="Status" Grid.Row="5" Text="Refresh to view local endpoints." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>

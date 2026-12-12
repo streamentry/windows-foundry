@@ -9,6 +9,8 @@ namespace PortLens.App;
 public sealed partial class MainWindow : Window
 {
     private string[] snapshot = [];
+    private Endpoint[] endpoints = [];
+    private DateTimeOffset? observedAt;
     public MainWindow() => InitializeComponent();
 
     private static string ProcessName(int pid)
@@ -22,7 +24,7 @@ public sealed partial class MainWindow : Window
         { return "Unavailable"; }
     }
 
-    private static async Task<string[]> Capture()
+    private static async Task<(Endpoint[] Endpoints, string[] Lines)> Capture()
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         using var process = new Process
@@ -48,8 +50,8 @@ public sealed partial class MainWindow : Window
             if (process.ExitCode != 0) throw new IOException("netstat failed: " + error);
             var rows = NetstatParser.Parse(output);
             var names = rows.Select(x => x.ProcessId).Distinct().ToDictionary(x => x, ProcessName);
-            return rows.OrderBy(x => x.Port).ThenBy(x => x.ProcessId)
-                .Select(x => $"{x.Protocol}  {x.Local}  →  {x.Remote}  {x.State}  ·  PID {x.ProcessId}  ·  {names[x.ProcessId]}").ToArray();
+            return (rows.ToArray(), rows.OrderBy(x => x.Port).ThenBy(x => x.ProcessId)
+                .Select(x => $"{x.Protocol}  {x.Local}  →  {x.Remote}  {x.State}  ·  PID {x.ProcessId}  ·  {names[x.ProcessId]}").ToArray());
         }
         catch
         {
@@ -61,17 +63,35 @@ public sealed partial class MainWindow : Window
 
     private async void RefreshClicked(object sender, RoutedEventArgs e)
     {
-        Refresh.IsEnabled = false;
+        Refresh.IsEnabled = Diagnose.IsEnabled = false;
+        observedAt = null; endpoints = []; snapshot = []; Rows.ItemsSource = null; Report.Text = "";
         Status.Text = "Reading endpoints...";
         try
         {
-            snapshot = await Task.Run(Capture);
+            var result = await Task.Run(Capture);
+            endpoints = result.Endpoints; snapshot = result.Lines;
+            observedAt = DateTimeOffset.Now;
+            Diagnose.IsEnabled = true;
             ApplyFilter();
         }
         catch (OperationCanceledException) { Status.Text = "Snapshot timed out. Refresh to retry."; }
         catch (Exception ex) when (ex is IOException or Win32Exception or InvalidOperationException or UnauthorizedAccessException)
         { Status.Text = ex.Message; }
         finally { Refresh.IsEnabled = true; }
+    }
+
+    private void DiagnoseClicked(object sender, RoutedEventArgs e)
+    {
+        if (observedAt is null) return;
+        try
+        {
+            if (!int.TryParse(Port.Text, out int port)) throw new ArgumentException("Enter a numeric port.");
+            var result = PortDiagnosis.Analyze(endpoints, Mode.SelectedIndex == 2 ? "UDP" : "TCP", Target.Text.Trim(), port, Mode.SelectedIndex == 1);
+            Report.Text = $"Snapshot: {observedAt:O}\n{result.Summary}\n\n" +
+                string.Join("\n", result.Evidence.Select(x => $"{x.Protocol} {x.Local} {x.State} PID {x.ProcessId}")) +
+                "\n\n" + string.Join("\n", result.Limits);
+        }
+        catch (ArgumentException ex) { Report.Text = ex.Message; }
     }
 
     private void FilterChanged(object sender, TextChangedEventArgs e)

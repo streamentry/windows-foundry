@@ -36,3 +36,7 @@ Benchmark: 30 seeded cases across cmd/PowerShell: duplicates, stale session, ali
 Free diagnose, safe edit/undo and report; $14.99 project-specific reproducible environment snapshots.
 
 Full research: [Command Doctor](../../docs/products/briefs/15-path-lens.md). No promotion of prototype status until real evidence.
+
+
+## Additional functional slice
+Added ordered bare-command candidates from observed process PATH/PATHEXT on fixed local drives, no execution. Not actual shell precedence or reversible edits. Windows/test/benchmark evidence remains pending.
