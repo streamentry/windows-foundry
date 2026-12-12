@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "slug": "reference-counter",
+  "displayName": "Reference Counter",
+  "appId": "WindowsFoundry.ReferenceCounter",
+  "wingetId": "WindowsFoundry.ReferenceCounter",
+  "solution": "ReferenceCounter.slnx",
+  "entryProject": "src/ReferenceCounter.App/ReferenceCounter.App.csproj",
+  "testProjects": ["tests/ReferenceCounter.Tests/ReferenceCounter.Tests.csproj"],
+  "architectures": ["win-x64", "win-arm64"],
+  "packaging": ["velopack"],
+  "nativeCrates": [],
+  "status": "internal"
+}

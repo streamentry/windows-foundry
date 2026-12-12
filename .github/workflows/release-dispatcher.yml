@@ -1,0 +1,44 @@
+name: Release candidate (unsigned)
+on:
+  push:
+    tags: ['*/v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Candidate only: app-slug/vX.Y.Z'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slug: ${{ steps.plan.outputs.slug }}
+      version: ${{ steps.plan.outputs.version }}
+      rids: ${{ steps.plan.outputs.rids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: plan
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          python tools/foundry.py validate
+          python tools/foundry.py release-plan --tag "$TAG" > plan.json
+          python -c 'import json,os; p=json.load(open("plan.json")); f=open(os.environ["GITHUB_OUTPUT"],"a"); print("slug="+p["slug"],"version="+p["version"],"rids="+json.dumps(p["rids"]),sep="\n",file=f)'
+  build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: ${{ fromJSON(needs.plan.outputs.rids) }}
+    uses: ./.github/workflows/_build-winui-app.yml
+    with:
+      slug: ${{ needs.plan.outputs.slug }}
+      version: ${{ needs.plan.outputs.version }}
+      rid: ${{ matrix.rid }}

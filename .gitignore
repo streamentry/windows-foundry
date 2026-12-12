@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/__pycache__/
+*.user
+*.suo
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+artifacts/
+native/target/
+TestResults/
+.DS_Store

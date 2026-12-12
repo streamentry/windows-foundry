@@ -1,0 +1,73 @@
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+source=Path(__file__).resolve().parents[1]/"foundry.py"
+spec=importlib.util.spec_from_file_location("foundry",source)
+f=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(f)
+
+class FoundryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.root=Path(self.temp.name)
+        for name in ("apps","libs","templates"):
+            shutil.copytree(f.ROOT/name,self.root/name,ignore=shutil.ignore_patterns("bin","obj",".vs"))
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_reference_and_generation(self):
+        self.assertEqual(["reference-counter"],list(f.validate(self.root)[0]))
+        f.new_app(self.root,"another-app",'A "quoted" name & Unicode café')
+        self.assertEqual({"reference-counter","another-app"},set(f.validate(self.root)[0]))
+
+    def test_affected_and_root_fanout(self):
+        f.new_app(self.root,"second-app","Second App")
+        self.assertEqual(["second-app"],f.affected(self.root,["apps/second-app/a.cs"]))
+        self.assertEqual(["reference-counter","second-app"],f.affected(self.root,["libs/Foundry.Storage/AppPaths.cs"]))
+        self.assertEqual(["reference-counter","second-app"],f.affected(self.root,["Directory.Packages.props"]))
+        self.assertEqual([],f.affected(self.root,["docs/QUALITY.md"]))
+
+    def test_shard_1000(self):
+        slugs=[f"app-{i}" for i in range(1000)]
+        result=f.shards(slugs)["include"]
+        self.assertLessEqual(len(result),200)
+        self.assertEqual(slugs,[slug for shard in result for slug in shard["apps"]])
+        self.assertEqual([],f.shards([])["include"])
+
+    def test_cross_app_reference_fails(self):
+        f.new_app(self.root,"second-app","Second")
+        p=self.root/"apps/second-app/src/SecondApp.Core/SecondApp.Core.csproj"
+        p.write_text('<Project><ItemGroup><ProjectReference Include="../../../reference-counter/src/ReferenceCounter.Core/ReferenceCounter.Core.csproj" /></ItemGroup></Project>')
+        with self.assertRaises(ValueError):
+            f.validate(self.root)
+
+    def test_missing_reference_fails(self):
+        p=self.root/"apps/reference-counter/src/ReferenceCounter.Core/ReferenceCounter.Core.csproj"
+        p.write_text('<Project><ItemGroup><ProjectReference Include="missing.csproj" /></ItemGroup></Project>')
+        with self.assertRaises(ValueError):
+            f.validate(self.root)
+
+    def test_invalid_slug(self):
+        for slug in ("../escape","CON","con","-bad","bad--name"):
+            with self.assertRaises(ValueError):
+                f.new_app(self.root,slug,"Name")
+
+    def test_duplicate_identity(self):
+        f.new_app(self.root,"second-app","Second")
+        p=self.root/"apps/second-app/app.foundry.json"
+        m=json.loads(p.read_text());m["appId"]="WindowsFoundry.ReferenceCounter";p.write_text(json.dumps(m))
+        with self.assertRaises(ValueError):
+            f.validate(self.root)
+
+    def test_no_root_solution(self):
+        (self.root/"AllApps.sln").touch()
+        with self.assertRaises(ValueError):
+            f.validate(self.root)
+
+if __name__=="__main__":
+    unittest.main()
