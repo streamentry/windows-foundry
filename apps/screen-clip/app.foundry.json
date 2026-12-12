@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "screen-clip",
+  "displayName": "Bug Report Capsule",
+  "appId": "WindowsFoundry.ScreenClip",
+  "wingetId": "WindowsFoundry.ScreenClip",
+  "solution": "ScreenClip.slnx",
+  "entryProject": "src/ScreenClip.App/ScreenClip.App.csproj",
+  "testProjects": [
+    "tests/ScreenClip.Tests/ScreenClip.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

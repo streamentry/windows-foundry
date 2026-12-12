@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "local-search",
+  "displayName": "Document Finder",
+  "appId": "WindowsFoundry.LocalSearch",
+  "wingetId": "WindowsFoundry.LocalSearch",
+  "solution": "LocalSearch.slnx",
+  "entryProject": "src/LocalSearch.App/LocalSearch.App.csproj",
+  "testProjects": [
+    "tests/LocalSearch.Tests/LocalSearch.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

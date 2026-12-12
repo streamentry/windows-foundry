@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/LocalAiWorkbench.App/LocalAiWorkbench.App.csproj" />
+  <Project Path="src/LocalAiWorkbench.Core/LocalAiWorkbench.Core.csproj" />
+  <Project Path="tests/LocalAiWorkbench.Tests/LocalAiWorkbench.Tests.csproj" />
+</Solution>

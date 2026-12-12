@@ -1,0 +1,30 @@
+<Window x:Class="DevProxy.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="API Regression Capsule">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="4">
+            <TextBlock Text="API Regression Capsule" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Compare two JSON samples. Reports omit raw values; field names may still be sensitive." TextWrapping="Wrap" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <TextBox x:Name="Before" Header="Baseline JSON" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
+                <TextBox x:Name="After" Header="New JSON" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="Run" Click="RunClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare responses" /></StackPanel></Button>
+            <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
+        </StackPanel>
+        <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        <TextBlock x:Name="Status" Grid.Row="4" Text="Ready. Nothing has been changed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Window>

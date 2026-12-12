@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "batch-converter",
+  "displayName": "Marketplace Delivery Converter",
+  "appId": "WindowsFoundry.BatchConverter",
+  "wingetId": "WindowsFoundry.BatchConverter",
+  "solution": "BatchConverter.slnx",
+  "entryProject": "src/BatchConverter.App/BatchConverter.App.csproj",
+  "testProjects": [
+    "tests/BatchConverter.Tests/BatchConverter.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

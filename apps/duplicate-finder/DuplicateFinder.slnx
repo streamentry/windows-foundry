@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/DuplicateFinder.App/DuplicateFinder.App.csproj" />
+  <Project Path="src/DuplicateFinder.Core/DuplicateFinder.Core.csproj" />
+  <Project Path="tests/DuplicateFinder.Tests/DuplicateFinder.Tests.csproj" />
+</Solution>

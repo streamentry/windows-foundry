@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "local-ai-workbench",
+  "displayName": "Document Change Evidence",
+  "appId": "WindowsFoundry.LocalAiWorkbench",
+  "wingetId": "WindowsFoundry.LocalAiWorkbench",
+  "solution": "LocalAiWorkbench.slnx",
+  "entryProject": "src/LocalAiWorkbench.App/LocalAiWorkbench.App.csproj",
+  "testProjects": [
+    "tests/LocalAiWorkbench.Tests/LocalAiWorkbench.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

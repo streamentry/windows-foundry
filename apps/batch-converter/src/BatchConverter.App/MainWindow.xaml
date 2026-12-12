@@ -1,0 +1,33 @@
+<Window x:Class="BatchConverter.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Marketplace Delivery Converter">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="4">
+            <TextBlock Text="Marketplace Delivery Converter" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="JPEG only. Fit within your dimensions and size limit; originals are never overwritten." TextWrapping="Wrap" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <TextBox x:Name="Source" Header="Source folder"  />
+                <TextBox x:Name="Destination" Header="Separate output parent folder"  />
+                <TextBox x:Name="Width" Header="Maximum width (px)" Text="1200" />
+                <TextBox x:Name="Height" Header="Maximum height (px)" Text="1200" />
+                <TextBox x:Name="Kilobytes" Header="Maximum size (decimal KB)" Text="500" />
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="Run" Click="RunClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Convert batch" /></StackPanel></Button>
+            <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
+        </StackPanel>
+        <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        <TextBlock x:Name="Status" Grid.Row="4" Text="Only compliant files are written to a new output directory." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Window>
