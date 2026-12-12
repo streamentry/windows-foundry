@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "context-menu-manager",
+  "displayName": "Explorer Doctor",
+  "appId": "WindowsFoundry.ContextMenuManager",
+  "wingetId": "WindowsFoundry.ContextMenuManager",
+  "solution": "ContextMenuManager.slnx",
+  "entryProject": "src/ContextMenuManager.App/ContextMenuManager.App.csproj",
+  "testProjects": [
+    "tests/ContextMenuManager.Tests/ContextMenuManager.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

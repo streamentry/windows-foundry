@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/FocusBlocker.App/FocusBlocker.App.csproj" />
+  <Project Path="src/FocusBlocker.Core/FocusBlocker.Core.csproj" />
+  <Project Path="tests/FocusBlocker.Tests/FocusBlocker.Tests.csproj" />
+</Solution>

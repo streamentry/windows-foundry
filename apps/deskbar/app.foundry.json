@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "deskbar",
+  "displayName": "QuietBar Travel",
+  "appId": "WindowsFoundry.Deskbar",
+  "wingetId": "WindowsFoundry.Deskbar",
+  "solution": "Deskbar.slnx",
+  "entryProject": "src/Deskbar.App/Deskbar.App.csproj",
+  "testProjects": [
+    "tests/Deskbar.Tests/Deskbar.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "focus-blocker",
+  "displayName": "Intentional Focus",
+  "appId": "WindowsFoundry.FocusBlocker",
+  "wingetId": "WindowsFoundry.FocusBlocker",
+  "solution": "FocusBlocker.slnx",
+  "entryProject": "src/FocusBlocker.App/FocusBlocker.App.csproj",
+  "testProjects": [
+    "tests/FocusBlocker.Tests/FocusBlocker.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

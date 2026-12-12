@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "clipbox",
+  "displayName": "Private ClipBox",
+  "appId": "WindowsFoundry.Clipbox",
+  "wingetId": "WindowsFoundry.Clipbox",
+  "solution": "Clipbox.slnx",
+  "entryProject": "src/Clipbox.App/Clipbox.App.csproj",
+  "testProjects": [
+    "tests/Clipbox.Tests/Clipbox.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}
