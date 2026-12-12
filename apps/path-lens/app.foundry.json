@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "path-lens",
+  "displayName": "Path Lens",
+  "appId": "WindowsFoundry.PathLens",
+  "wingetId": "WindowsFoundry.PathLens",
+  "solution": "PathLens.slnx",
+  "entryProject": "src/PathLens.App/PathLens.App.csproj",
+  "testProjects": [
+    "tests/PathLens.Tests/PathLens.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}
