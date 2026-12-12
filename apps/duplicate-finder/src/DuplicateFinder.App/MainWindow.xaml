@@ -1,0 +1,30 @@
+<Window x:Class="DuplicateFinder.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Photo Rescue">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="4">
+            <TextBlock Text="Photo Rescue" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Read-only audit of a new import against an existing archive (top-level files only)." TextWrapping="Wrap" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <TextBox x:Name="Incoming" Header="Incoming photo folder"  />
+                <TextBox x:Name="Archive" Header="Existing archive folder"  />
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="Run" Click="RunClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare imports" /></StackPanel></Button>
+            <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
+        </StackPanel>
+        <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        <TextBlock x:Name="Status" Grid.Row="4" Text="Ready. Nothing has been changed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Window>

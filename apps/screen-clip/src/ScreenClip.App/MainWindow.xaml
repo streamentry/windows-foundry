@@ -1,0 +1,22 @@
+<Window x:Class="ScreenClip.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Bug Report Capsule">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel Spacing="4"><TextBlock Text="Bug Report Capsule" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Write a reproducible report. Omit secrets; capture and redaction are not yet available." TextWrapping="Wrap" /></StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Spacing="8">
+            <TextBox x:Name="ReportTitle" Header="Bug title" MaxLength="200" TextChanged="Edited" />
+            <TextBox x:Name="Steps" Header="Steps to reproduce" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+            <TextBox x:Name="Expected" Header="Expected behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+            <TextBox x:Name="Actual" Header="Actual behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+            <TextBox x:Name="EnvironmentText" Header="Environment (optional, review for sensitive data)" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+        </StackPanel></ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button Click="PreviewClicked">Preview Markdown</Button>
+            <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy reviewed report" /></StackPanel></Button>
+        </StackPanel>
+        <TextBox Grid.Row="3" x:Name="Output" Header="Preview" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="4" x:Name="Status" Text="No automatic data collection." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Window>

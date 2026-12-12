@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/BatchConverter.App/BatchConverter.App.csproj" />
+  <Project Path="src/BatchConverter.Core/BatchConverter.Core.csproj" />
+  <Project Path="tests/BatchConverter.Tests/BatchConverter.Tests.csproj" />
+</Solution>

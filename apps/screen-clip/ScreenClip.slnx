@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/ScreenClip.App/ScreenClip.App.csproj" />
+  <Project Path="src/ScreenClip.Core/ScreenClip.Core.csproj" />
+  <Project Path="tests/ScreenClip.Tests/ScreenClip.Tests.csproj" />
+</Solution>

@@ -102,7 +102,7 @@
       "freeScope": "Filename/text/OCR search for selected folder",
       "paidHypothesis": "Saved collections, advanced OCR workflows and indexing profiles",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P1",
       "workflowV2": "Find a clause, serial number or invoice reference with a verifiable page image and clear index coverage.",
       "brief": "docs/products/briefs/06-local-search.md"
@@ -130,7 +130,7 @@
       "freeScope": "Exact and near-match review, quarantine and restore",
       "paidHypothesis": "Large library sessions and advanced grouping rules",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P1",
       "workflowV2": "Verify a new phone import against the existing archive without silently throwing away distinct originals or edits.",
       "brief": "docs/products/briefs/08-duplicate-finder.md"
@@ -214,7 +214,7 @@
       "freeScope": "One collection, local questions and citations",
       "paidHypothesis": "Reusable research collections, batch evidence exports",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P2",
       "workflowV2": "Find what changed, which requirement is unsupported, and the precise evidence in both versions.",
       "brief": "docs/products/briefs/14-local-ai-workbench.md"
@@ -242,7 +242,7 @@
       "freeScope": "Local mock, explicit capture/import, fixture export",
       "paidHypothesis": "Scenario packs and contract regression comparisons",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P2",
       "workflowV2": "Convert one approved development response into a portable, deterministic, secret-free regression test and detect contract drift.",
       "brief": "docs/products/briefs/16-dev-proxy.md"
@@ -256,7 +256,7 @@
       "freeScope": "Capture, trim, redact and local export",
       "paidHypothesis": "Reusable bug-report presets and batch exports",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P2",
       "workflowV2": "Create a small redacted reproduction bundle that another engineer can act on without a follow-up question.",
       "brief": "docs/products/briefs/17-screen-clip.md"
@@ -270,7 +270,7 @@
       "freeScope": "Local batch resize/convert, target constraints, report",
       "paidHypothesis": "Saved delivery profiles and advanced batch pipelines",
       "risk": "medium",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P1",
       "workflowV2": "Deliver a verified folder that passes a client or marketplace's exact image requirements, not just convert media.",
       "brief": "docs/products/briefs/18-batch-converter.md"

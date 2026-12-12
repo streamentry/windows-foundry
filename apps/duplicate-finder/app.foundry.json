@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "duplicate-finder",
+  "displayName": "Photo Rescue",
+  "appId": "WindowsFoundry.DuplicateFinder",
+  "wingetId": "WindowsFoundry.DuplicateFinder",
+  "solution": "DuplicateFinder.slnx",
+  "entryProject": "src/DuplicateFinder.App/DuplicateFinder.App.csproj",
+  "testProjects": [
+    "tests/DuplicateFinder.Tests/DuplicateFinder.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

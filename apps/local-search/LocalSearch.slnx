@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/LocalSearch.App/LocalSearch.App.csproj" />
+  <Project Path="src/LocalSearch.Core/LocalSearch.Core.csproj" />
+  <Project Path="tests/LocalSearch.Tests/LocalSearch.Tests.csproj" />
+</Solution>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/DevProxy.App/DevProxy.App.csproj" />
+  <Project Path="src/DevProxy.Core/DevProxy.Core.csproj" />
+  <Project Path="tests/DevProxy.Tests/DevProxy.Tests.csproj" />
+</Solution>

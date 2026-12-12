@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "dev-proxy",
+  "displayName": "API Regression Capsule",
+  "appId": "WindowsFoundry.DevProxy",
+  "wingetId": "WindowsFoundry.DevProxy",
+  "solution": "DevProxy.slnx",
+  "entryProject": "src/DevProxy.App/DevProxy.App.csproj",
+  "testProjects": [
+    "tests/DevProxy.Tests/DevProxy.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}
