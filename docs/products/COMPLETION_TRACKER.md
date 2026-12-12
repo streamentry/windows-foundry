@@ -16,7 +16,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype | Local model, microphone, insertion guard, bilingual benchmark |
 | 11 | Intentional Focus | Voluntary timer prototype | Voluntary session/intent checkpoint, emergency override |
 | 12 | Reliable Checklist Macro | Manual checklist and target verification prototype | Explicit recording and supported selectors, fail-stop, emergency stop |
-| 13 | Explorer Support Profiles | Track #4 | Portable safe per-entry profiles and rollback |
+| 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |
 | 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
@@ -28,4 +28,4 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 Current tranche: source only, not production. Update each row only with links to actual evidence; no percentages guessed. Product-specific gates remain in V2 briefs.
 
 
-All 18 distinct directions now have application source (plus one internal reference canary). #9 and #13 are feature tracks, not duplicate executables. This does not mean 20 complete apps or production readiness. #13 portable profiles still pending. #19 stays commercial HOLD. No release or superiority claim.
+All 18 distinct directions now have application source (plus one internal reference canary). #9 and #13 are feature tracks, not duplicate executables. This does not mean 20 complete apps or production readiness. #13 portable read-only profiles are implemented; edits/rollback remain pending. #19 stays commercial HOLD. No release or superiority claim.

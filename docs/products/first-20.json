@@ -147,7 +147,8 @@
       "status": "merged-into-1",
       "priority": "P1",
       "workflowV2": "Resume a project with a clear next action and verified resources without disturbing other work.",
-      "brief": "docs/products/briefs/09-workspace-restore.md"
+      "brief": "docs/products/briefs/09-workspace-restore.md",
+      "featureSlice": "Explicit saved next-action checkpoint and resource inspection"
     },
     {
       "id": 10,
@@ -203,7 +204,8 @@
       "status": "merged-into-4",
       "priority": "P3",
       "workflowV2": "Repeat a diagnosis across different machines without blindly replaying registry keys.",
-      "brief": "docs/products/briefs/13-context-menu-manager.md"
+      "brief": "docs/products/briefs/13-context-menu-manager.md",
+      "featureSlice": "Portable read-only profile generation and comparison; no edits or rollback"
     },
     {
       "id": 14,

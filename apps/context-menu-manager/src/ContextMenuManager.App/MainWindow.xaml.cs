@@ -8,6 +8,7 @@ public sealed partial class MainWindow : Window
 {
     private ShellEntry[] snapshot=[];
     private string[] errors=[];
+    private bool hasSnapshot;
     public MainWindow()=>InitializeComponent();
     private static (ShellEntry[],string[]) Scan()
     {
@@ -54,10 +55,31 @@ public sealed partial class MainWindow : Window
     }
     private async void RefreshClicked(object sender,RoutedEventArgs e)
     {
-        Refresh.IsEnabled=false; Status.Text="Reading selected registry roots..."; Output.Text=""; snapshot=[]; errors=[];
-        try { var result=await Task.Run(Scan); snapshot=result.Item1; errors=result.Item2; Show(); }
+        Refresh.IsEnabled=Generate.IsEnabled=Compare.IsEnabled=false; hasSnapshot=false; Status.Text="Reading selected registry roots..."; Output.Text=""; snapshot=[]; errors=[];
+        try { var result=await Task.Run(Scan); snapshot=result.Item1; errors=result.Item2; hasSnapshot=true; Generate.IsEnabled=Compare.IsEnabled=true; Show(); }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or ArgumentException) { Status.Text=ex.Message; }
         finally { Refresh.IsEnabled=true; }
+    }
+    private void GenerateClicked(object sender,RoutedEventArgs e)
+    {
+        if(!hasSnapshot)return;
+        try
+        {
+            ProfileInput.Text=SupportProfile.Encode(SupportProfile.FromInventory(snapshot));
+            Status.Text="Profile generated from observed registrations. Review names before sharing."+(errors.Length>0?" Inventory has warnings; profile may be incomplete.":"");
+        }
+        catch(ArgumentException ex){Status.Text=ex.Message;}
+    }
+    private void CompareClicked(object sender,RoutedEventArgs e)
+    {
+        if(!hasSnapshot)return;
+        try
+        {
+            var differences=SupportProfile.Compare(SupportProfile.Decode(ProfileInput.Text),SupportProfile.FromInventory(snapshot));
+            Output.Text=differences.Count==0?"No differences within observed supported scope.":string.Join("\n",differences.Select(x=>$"{x.State} | {x.Entry.Scope} | {x.Entry.Class} | {x.Entry.Name} | {x.Entry.Handler}"+(x.PreviousHandler is null?"":" (baseline "+x.PreviousHandler+")")));
+            Status.Text=$"{differences.Count} profile differences. Absence is not proof of deletion; nothing changed."+(errors.Length>0?" Current inventory incomplete or warned.":"");
+        }
+        catch(Exception ex)when(ex is ArgumentException or System.Text.Json.JsonException or InvalidOperationException){Status.Text=ex.Message;}
     }
     private void QueryChanged(object sender,TextChangedEventArgs e)
     { if(Output is not null && Status is not null)Show(); }
