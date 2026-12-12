@@ -7,7 +7,8 @@
         <TextBlock Text="File Organizer" Style="{StaticResource TitleTextBlockStyle}" />
         <TextBox x:Name="Folder" Grid.Row="1" Header="Folder" PlaceholderText="C:\Users\You\Downloads" />
         <CommandBar Grid.Row="2" DefaultLabelPosition="Right" IsOpen="False">
-            <AppBarButton x:Name="Invoices" Icon="Document" Label="Invoices" Click="InvoicesClicked" />
+            <AppBarButton x:Name="Invoices" Icon="Document" Label="Invoice review" Click="InvoicesClicked" />
+            <AppBarButton x:Name="Export" Icon="Save" Label="Export CSV" IsEnabled="False" Click="ExportClicked" />
             <AppBarButton x:Name="Scan" Icon="Find" Label="Preview" Click="ScanClicked" />
             <AppBarButton x:Name="Move" Icon="MoveToFolder" Label="Move" IsEnabled="False" Click="MoveClicked" />
             <AppBarButton x:Name="Recovery" Icon="Undo" Label="Recover last batch" Click="RecoveryClicked" />
