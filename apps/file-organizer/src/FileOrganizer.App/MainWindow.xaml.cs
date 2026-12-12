@@ -7,6 +7,7 @@ namespace FileOrganizer.App;
 public sealed partial class MainWindow : Window
 {
     private MovePlan? plan;
+    private InvoiceBatch? invoiceBatch;
     public MainWindow() => InitializeComponent();
 
     private static MoveJournal Journal() => new(Path.Combine(
@@ -19,12 +20,14 @@ public sealed partial class MainWindow : Window
     private void Busy(bool busy)
     {
         Scan.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = Recovery.IsEnabled = !busy;
+        Export.IsEnabled = !busy && invoiceBatch is not null && invoiceBatch.Documents.Count > 0;
         Move.IsEnabled = !busy && plan is not null && plan.Items.Any(x => !x.Conflict);
     }
 
     private async void ScanClicked(object sender, RoutedEventArgs e)
     {
         plan = null;
+        invoiceBatch = null;
         Results.ItemsSource = null;
         Busy(true);
         Status.Text = "Scanning...";
@@ -45,17 +48,67 @@ public sealed partial class MainWindow : Window
     private async void InvoicesClicked(object sender, RoutedEventArgs e)
     {
         plan = null;
+        invoiceBatch = null;
         Busy(true);
         Results.ItemsSource = null;
-        Status.Text = "Reviewing labeled invoice text...";
+        Status.Text = "Scanning invoice inbox locally...";
         try
         {
             string path = Folder.Text.Trim();
-            var rows = await Task.Run(() => InvoiceIntake.ReviewFolder(path));
-            Results.ItemsSource = rows.Select(x =>
-                $"{x.File} — {(x.RequiresReview ? "Review required" : "Labels parsed; verify against source")}\n" +
-                string.Join("\n", x.Evidence.Select(v => $"  L{v.Line} {v.Field}: {v.Value}").Concat(x.Problems.Select(p => "  ! " + p)))).ToArray();
-            Status.Text = $"{rows.Count} text files; {rows.Count(x => x.RequiresReview)} require review. No files moved. PDF/OCR and export are pending.";
+            var batch = await Task.Run(() => InvoiceReconciliation.Scan(path));
+            invoiceBatch = batch;
+            Results.ItemsSource = batch.Documents.OrderByDescending(x => x.RequiresReview).Select(x =>
+                $"{x.Review.File} — {(x.RequiresReview ? "Review required" : "Parsed; unverified")}\n" +
+                string.Join("\n", x.Review.Evidence.Select(v => $"  L{v.Line} {v.Field}: {v.Value}")
+                    .Concat(x.Issues().Select(p => "  ! " + p))
+                    .Concat(x.Sha256 is { } hash ? new[] { $"  SHA-256: {hash}" } : Array.Empty<string>()))).ToArray();
+            Status.Text = $"{batch.Documents.Count} files · {batch.ReviewCount} review · {batch.DuplicateCount} byte copies · {batch.ConflictCount} identity conflicts. No files moved.";
+        }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
+        finally { Busy(false); }
+    }
+
+    private async void ExportClicked(object sender, RoutedEventArgs e)
+    {
+        var batch = invoiceBatch;
+        if (batch is null) return;
+        Busy(true);
+        try
+        {
+            string current = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Folder.Text.Trim()));
+            if (!string.Equals(current, batch.Root, StringComparison.OrdinalIgnoreCase))
+            {
+                invoiceBatch = null;
+                Status.Text = "Folder changed. Scan invoices again.";
+                return;
+            }
+            var path = new TextBox
+            {
+                Header = "New CSV file path",
+                Text = Path.Combine(batch.Root, $"invoice-reconciliation-{DateTime.UtcNow:yyyyMMdd-HHmmss}.csv")
+            };
+            var confirm = new ContentDialog
+            {
+                XamlRoot = Root.XamlRoot, Title = "Export review snapshot",
+                Content = new StackPanel
+                {
+                    Spacing = 12,
+                    Children =
+                    {
+                        new TextBlock
+                        {
+                            Text = "Includes filenames, proposed invoice fields, line evidence and review reasons. Choose a trusted local destination. Not an approved accounting import.",
+                            TextWrapping = TextWrapping.Wrap
+                        },
+                        path
+                    }
+                },
+                PrimaryButtonText = "Save new CSV", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close
+            };
+            if (await confirm.ShowAsync() != ContentDialogResult.Primary) return;
+            string destination = path.Text.Trim();
+            string saved = await Task.Run(() => ReconciliationCsv.SaveNew(batch, destination));
+            Status.Text = $"Exported {batch.Documents.Count} snapshot rows to {saved}";
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
         finally { Busy(false); }
@@ -65,6 +118,7 @@ public sealed partial class MainWindow : Window
     {
         var snapshot = plan;
         if (snapshot is null) return;
+        invoiceBatch = null;
         Busy(true);
         try
         {
@@ -99,6 +153,7 @@ public sealed partial class MainWindow : Window
     private async void RecoveryClicked(object sender, RoutedEventArgs e)
     {
         plan = null;
+        invoiceBatch = null;
         Busy(true);
         try
         {
