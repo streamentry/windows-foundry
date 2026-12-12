@@ -14,8 +14,10 @@ class FoundryTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()
         self.root=Path(self.temp.name)
-        for name in ("apps","libs","templates"):
+        for name in ("libs","templates"):
             shutil.copytree(f.ROOT/name,self.root/name,ignore=shutil.ignore_patterns("bin","obj",".vs"))
+        (self.root/"apps").mkdir()
+        shutil.copytree(f.ROOT/"apps"/"reference-counter",self.root/"apps"/"reference-counter",ignore=shutil.ignore_patterns("bin","obj",".vs"))
 
     def tearDown(self):
         self.temp.cleanup()

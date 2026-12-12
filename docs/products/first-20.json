@@ -7,19 +7,19 @@
     15,
     20,
     18,
-    7,
-    8,
+    17,
     6,
     10,
+    8,
+    7,
     1,
-    11,
-    17,
     16,
     14,
+    11,
+    12,
     2,
     3,
     4,
-    12,
     19
   ],
   "ideas": [
@@ -33,7 +33,9 @@
       "paidHypothesis": "Multiple projects, reusable adapters and versioned checkpoints",
       "risk": "high",
       "status": "planned",
-      "priority": "P1"
+      "priority": "P1",
+      "workflowV2": "Recover a specific project using verified resource identities, not merely window rectangles.",
+      "brief": "docs/products/briefs/01-workspace-restore.md"
     },
     {
       "id": 2,
@@ -45,7 +47,9 @@
       "paidHypothesis": "Additional workflow widgets and per-monitor profiles",
       "risk": "medium",
       "status": "planned",
-      "priority": "P3"
+      "priority": "P3",
+      "workflowV2": "Adaptive glanceable laptop status with an explicit power and distraction budget.",
+      "brief": "docs/products/briefs/02-deskbar.md"
     },
     {
       "id": 3,
@@ -57,7 +61,9 @@
       "paidHypothesis": "Contextual profiles and rules",
       "risk": "high",
       "status": "planned",
-      "priority": "P3"
+      "priority": "P3",
+      "workflowV2": "Reconstruct desktop shortcuts on a replacement PC or clean shell layout, not just dock transitions.",
+      "brief": "docs/products/briefs/03-desktop-organizer.md"
     },
     {
       "id": 4,
@@ -69,7 +75,9 @@
       "paidHypothesis": "Fleet/profile export and repeatable diagnostics",
       "risk": "high",
       "status": "planned",
-      "priority": "P3"
+      "priority": "P3",
+      "workflowV2": "Diagnose a reproducible Explorer right-click slowdown with reversible evidence, not generic menu styling.",
+      "brief": "docs/products/briefs/04-context-menu-manager.md"
     },
     {
       "id": 5,
@@ -81,7 +89,9 @@
       "paidHypothesis": "Watched folders, advanced conditions, reusable document workflows",
       "risk": "medium",
       "status": "prototype",
-      "priority": "P0"
+      "priority": "P0",
+      "workflowV2": "Turn an invoice inbox into a reconciled, reviewable monthly handoff, not just sorted folders.",
+      "brief": "docs/products/briefs/05-file-organizer.md"
     },
     {
       "id": 6,
@@ -93,7 +103,9 @@
       "paidHypothesis": "Saved collections, advanced OCR workflows and indexing profiles",
       "risk": "high",
       "status": "planned",
-      "priority": "P1"
+      "priority": "P1",
+      "workflowV2": "Find a clause, serial number or invoice reference with a verifiable page image and clear index coverage.",
+      "brief": "docs/products/briefs/06-local-search.md"
     },
     {
       "id": 7,
@@ -105,7 +117,9 @@
       "paidHypothesis": "Snippet templates and project collections",
       "risk": "high",
       "status": "planned",
-      "priority": "P1"
+      "priority": "P1",
+      "workflowV2": "A deliberate project snippet workspace that minimizes capture, instead of keeping everything and hoping to detect secrets.",
+      "brief": "docs/products/briefs/07-clipbox.md"
     },
     {
       "id": 8,
@@ -117,7 +131,9 @@
       "paidHypothesis": "Large library sessions and advanced grouping rules",
       "risk": "high",
       "status": "planned",
-      "priority": "P1"
+      "priority": "P1",
+      "workflowV2": "Verify a new phone import against the existing archive without silently throwing away distinct originals or edits.",
+      "brief": "docs/products/briefs/08-duplicate-finder.md"
     },
     {
       "id": 9,
@@ -129,7 +145,9 @@
       "paidHypothesis": "Reusable checkpoints and project-specific rules",
       "risk": "high",
       "status": "merged-into-1",
-      "priority": "P1"
+      "priority": "P1",
+      "workflowV2": "Resume a project with a clear next action and verified resources without disturbing other work.",
+      "brief": "docs/products/briefs/09-workspace-restore.md"
     },
     {
       "id": 10,
@@ -141,7 +159,9 @@
       "paidHypothesis": "Domain glossaries, model profiles and custom formatting workflows",
       "risk": "high",
       "status": "planned",
-      "priority": "P1"
+      "priority": "P1",
+      "workflowV2": "Dictate a bilingual technical message with correct names, identifiers and punctuation, then correct it faster than typing.",
+      "brief": "docs/products/briefs/10-local-dictation.md"
     },
     {
       "id": 11,
@@ -153,7 +173,9 @@
       "paidHypothesis": "Recurring schedules and personal patterns",
       "risk": "medium",
       "status": "planned",
-      "priority": "P2"
+      "priority": "P2",
+      "workflowV2": "Return to a self-chosen next action after an unwanted switch, rather than maximize blocked minutes.",
+      "brief": "docs/products/briefs/11-focus-blocker.md"
     },
     {
       "id": 12,
@@ -165,7 +187,9 @@
       "paidHypothesis": "Reusable subflows and advanced conditions",
       "risk": "high",
       "status": "planned",
-      "priority": "P3"
+      "priority": "P3",
+      "workflowV2": "Run a small approved workflow as an inspectable checklist that fails safely when UI meaning changes.",
+      "brief": "docs/products/briefs/12-macro-recorder.md"
     },
     {
       "id": 13,
@@ -177,7 +201,9 @@
       "paidHypothesis": "Multiple machine profiles and policy reports",
       "risk": "high",
       "status": "merged-into-4",
-      "priority": "P3"
+      "priority": "P3",
+      "workflowV2": "Repeat a diagnosis across different machines without blindly replaying registry keys.",
+      "brief": "docs/products/briefs/13-context-menu-manager.md"
     },
     {
       "id": 14,
@@ -189,7 +215,9 @@
       "paidHypothesis": "Reusable research collections, batch evidence exports",
       "risk": "high",
       "status": "planned",
-      "priority": "P2"
+      "priority": "P2",
+      "workflowV2": "Find what changed, which requirement is unsupported, and the precise evidence in both versions.",
+      "brief": "docs/products/briefs/14-local-ai-workbench.md"
     },
     {
       "id": 15,
@@ -201,7 +229,9 @@
       "paidHypothesis": "Per-project environment profiles and reproducible snapshots",
       "risk": "low",
       "status": "prototype",
-      "priority": "P0"
+      "priority": "P0",
+      "workflowV2": "Explain and fix a concrete command-resolution problem, not just edit environment variables.",
+      "brief": "docs/products/briefs/15-path-lens.md"
     },
     {
       "id": 16,
@@ -213,7 +243,9 @@
       "paidHypothesis": "Scenario packs and contract regression comparisons",
       "risk": "high",
       "status": "planned",
-      "priority": "P2"
+      "priority": "P2",
+      "workflowV2": "Convert one approved development response into a portable, deterministic, secret-free regression test and detect contract drift.",
+      "brief": "docs/products/briefs/16-dev-proxy.md"
     },
     {
       "id": 17,
@@ -225,7 +257,9 @@
       "paidHypothesis": "Reusable bug-report presets and batch exports",
       "risk": "high",
       "status": "planned",
-      "priority": "P2"
+      "priority": "P2",
+      "workflowV2": "Create a small redacted reproduction bundle that another engineer can act on without a follow-up question.",
+      "brief": "docs/products/briefs/17-screen-clip.md"
     },
     {
       "id": 18,
@@ -237,7 +271,9 @@
       "paidHypothesis": "Saved delivery profiles and advanced batch pipelines",
       "risk": "medium",
       "status": "planned",
-      "priority": "P1"
+      "priority": "P1",
+      "workflowV2": "Deliver a verified folder that passes a client or marketplace's exact image requirements, not just convert media.",
+      "brief": "docs/products/briefs/18-batch-converter.md"
     },
     {
       "id": 19,
@@ -249,7 +285,9 @@
       "paidHypothesis": "Optional multi-context profiles only if demand proven",
       "risk": "medium",
       "status": "planned",
-      "priority": "HOLD"
+      "priority": "HOLD",
+      "workflowV2": "Only plausible narrow job: user-authorized presentation theme consistency with explicit session start/end and accessible restoration.",
+      "brief": "docs/products/briefs/19-theme-schedule.md"
     },
     {
       "id": 20,
@@ -261,8 +299,11 @@
       "paidHypothesis": "Project watchlists and bounded history/diff",
       "risk": "low",
       "status": "prototype",
-      "priority": "P0"
+      "priority": "P0",
+      "workflowV2": "Explain why a specific local bind or connection failed, with evidence and uncertainty, rather than list sockets.",
+      "brief": "docs/products/briefs/20-port-lens.md"
     }
   ],
-  "competitiveSpecs": "docs/products/competitive-specs.json"
+  "competitiveSpecs": "docs/products/competitive-specs.json",
+  "workflowResearch": "docs/products/WORKFLOW_SUPERIORITY_V2.md"
 }

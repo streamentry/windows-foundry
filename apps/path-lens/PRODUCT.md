@@ -24,3 +24,15 @@ Acceptance: 20 seeded resolution cases across supported shells: >=95% correct pr
 Free: Diagnosis, conflict explanation, backup, safe edit and undo. Pro hypothesis: Per-project environment profiles and reproducible snapshots.
 
 Evidence: [portfolio strategy](../../docs/products/COMPETITIVE_STRATEGY.md). Current source remains a prototype; the above is not a completed feature list.
+
+## V2 product target (supersedes previous generic differentiator; not implemented)
+
+Explain and fix a concrete command-resolution problem, not just edit environment variables.
+
+Choose observed shell context; read process/user/system PATH, PATHEXT and ordered executable candidates; support a user-pasted trusted Get-Command -All report for existing PowerShell sessions; distinguish predicted vs observed, identify stale process environment and propose reversible user-scope diff. Never execute candidate binaries or arbitrary user input.
+
+Benchmark: 30 seeded cases across cmd/PowerShell: duplicates, stale session, aliases, app execution alias, quoted path, PATHEXT; >=95% correct supported first-match diagnosis or explicit unknown, no false confident result; compare PowerToys plus native commands.
+
+Free diagnose, safe edit/undo and report; $14.99 project-specific reproducible environment snapshots.
+
+Full research: [Command Doctor](../../docs/products/briefs/15-path-lens.md). No promotion of prototype status until real evidence.
