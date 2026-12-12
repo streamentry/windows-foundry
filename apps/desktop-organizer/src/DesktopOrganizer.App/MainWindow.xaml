@@ -1,0 +1,12 @@
+<Window x:Class="DesktopOrganizer.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Desktop Reset">
+    <Grid x:Name="Root" Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel><TextBlock Text="Desktop Reset" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Back up or restore your own shortcut files without overwriting." TextWrapping="Wrap" /></StackPanel>
+        <StackPanel Grid.Row="1" Spacing="8"><TextBox x:Name="Source" Header="Source folder" /><TextBox x:Name="Destination" Header="Existing destination folder" /></StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="Preview" Click="PreviewClicked">Preview</Button><Button x:Name="Copy" Click="CopyClicked" IsEnabled="False">Copy missing shortcuts</Button></StackPanel>
+        <ListView Grid.Row="3" x:Name="Results" SelectionMode="None" />
+        <TextBlock Grid.Row="4" x:Name="Status" Text="No shortcuts are executed. Use trusted backups only." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Window>

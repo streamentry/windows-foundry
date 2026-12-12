@@ -32,7 +32,7 @@
       "freeScope": "One workspace with full recovery report",
       "paidHypothesis": "Multiple projects, reusable adapters and versioned checkpoints",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P1",
       "workflowV2": "Recover a specific project using verified resource identities, not merely window rectangles.",
       "brief": "docs/products/briefs/01-workspace-restore.md"
@@ -46,7 +46,7 @@
       "freeScope": "Clock, battery, CPU, RAM and visual layout",
       "paidHypothesis": "Additional workflow widgets and per-monitor profiles",
       "risk": "medium",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P3",
       "workflowV2": "Adaptive glanceable laptop status with an explicit power and distraction budget.",
       "brief": "docs/products/briefs/02-deskbar.md"
@@ -60,7 +60,7 @@
       "freeScope": "Manual groups and layout recovery",
       "paidHypothesis": "Contextual profiles and rules",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P3",
       "workflowV2": "Reconstruct desktop shortcuts on a replacement PC or clean shell layout, not just dock transitions.",
       "brief": "docs/products/briefs/03-desktop-organizer.md"
@@ -74,7 +74,7 @@
       "freeScope": "Inventory, safe supported edits and restore",
       "paidHypothesis": "Fleet/profile export and repeatable diagnostics",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P3",
       "workflowV2": "Diagnose a reproducible Explorer right-click slowdown with reversible evidence, not generic menu styling.",
       "brief": "docs/products/briefs/04-context-menu-manager.md"
@@ -116,7 +116,7 @@
       "freeScope": "Search, pins, exclusions, delete all and retention",
       "paidHypothesis": "Snippet templates and project collections",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P1",
       "workflowV2": "A deliberate project snippet workspace that minimizes capture, instead of keeping everything and hoping to detect secrets.",
       "brief": "docs/products/briefs/07-clipbox.md"
@@ -172,7 +172,7 @@
       "freeScope": "Focus timer, interruption prompt, override",
       "paidHypothesis": "Recurring schedules and personal patterns",
       "risk": "medium",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P2",
       "workflowV2": "Return to a self-chosen next action after an unwanted switch, rather than maximize blocked minutes.",
       "brief": "docs/products/briefs/11-focus-blocker.md"

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "workspace-restore",
+  "displayName": "Project Recovery",
+  "appId": "WindowsFoundry.WorkspaceRestore",
+  "wingetId": "WindowsFoundry.WorkspaceRestore",
+  "solution": "WorkspaceRestore.slnx",
+  "entryProject": "src/WorkspaceRestore.App/WorkspaceRestore.App.csproj",
+  "testProjects": [
+    "tests/WorkspaceRestore.Tests/WorkspaceRestore.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

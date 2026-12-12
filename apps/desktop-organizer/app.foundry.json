@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "desktop-organizer",
+  "displayName": "Desktop Reset",
+  "appId": "WindowsFoundry.DesktopOrganizer",
+  "wingetId": "WindowsFoundry.DesktopOrganizer",
+  "solution": "DesktopOrganizer.slnx",
+  "entryProject": "src/DesktopOrganizer.App/DesktopOrganizer.App.csproj",
+  "testProjects": [
+    "tests/DesktopOrganizer.Tests/DesktopOrganizer.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

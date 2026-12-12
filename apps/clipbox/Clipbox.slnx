@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Clipbox.App/Clipbox.App.csproj" />
+  <Project Path="src/Clipbox.Core/Clipbox.Core.csproj" />
+  <Project Path="tests/Clipbox.Tests/Clipbox.Tests.csproj" />
+</Solution>
