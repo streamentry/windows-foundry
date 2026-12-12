@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup Condition="'$(FoundryApplication)' == 'true'">
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <PublishAot Condition="'$(FoundryNativePublish)' == 'true'">true</PublishAot>
+    <SelfContained Condition="'$(FoundryNativePublish)' == 'true'">true</SelfContained>
+  </PropertyGroup>
+  <Target Name="FoundryValidatePublish" BeforeTargets="PrepareForBuild" Condition="'$(FoundryApplication)' == 'true' and '$(FoundryNativePublish)' == 'true'">
+    <Error Condition="'$(RuntimeIdentifier)' != 'win-x64' and '$(RuntimeIdentifier)' != 'win-arm64'" Text="Foundry Native AOT requires an explicit supported Windows RID." />
+    <Error Condition="'$(Configuration)' != 'Release'" Text="Native AOT candidates must use Release configuration." />
+  </Target>
+</Project>

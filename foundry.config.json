@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "maxShards": 200,
+  "maxParallel": 12,
+  "namespace": "WindowsFoundry",
+  "release": {
+    "productionEnabled": false,
+    "signing": "Azure Artifact Signing",
+    "channelBaseUrl": null
+  }
+}

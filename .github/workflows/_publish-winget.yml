@@ -1,0 +1,12 @@
+name: WinGet publication gate (disabled)
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "WinGet publication requires signed immutable installer and verification. See docs/RELEASE.md." >&2
+          exit 1

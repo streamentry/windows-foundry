@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/ReferenceCounter.App/ReferenceCounter.App.csproj" />
+  <Project Path="src/ReferenceCounter.Core/ReferenceCounter.Core.csproj" />
+  <Project Path="tests/ReferenceCounter.Tests/ReferenceCounter.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+</Solution>

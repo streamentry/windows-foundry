@@ -1,0 +1,46 @@
+name: Build Windows AOT candidate
+on:
+  workflow_call:
+    inputs:
+      slug:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+      rid:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Validate, test, publish
+        shell: pwsh
+        env:
+          SLUG: ${{ inputs.slug }}
+          RID: ${{ inputs.rid }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          python tools/foundry.py check $env:SLUG
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/foundry.py publish $env:SLUG --rid $env:RID --version $env:VERSION
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-${{ inputs.slug }}-${{ inputs.version }}-${{ inputs.rid }}
+          path: artifacts/${{ inputs.slug }}/${{ inputs.version }}/${{ inputs.rid }}/
+          if-no-files-found: error
+          retention-days: 14

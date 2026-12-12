@@ -1,0 +1,12 @@
+name: Production signing gate (disabled)
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Production signing/packaging is not qualified. See docs/RELEASE.md." >&2
+          exit 1

@@ -1,0 +1,1 @@
+The executable window template is instantiated by tools/foundry.py new. Tray and Rust hybrid templates must be added only after validating native lifecycle, single-instance behavior and FFI packaging. Do not pretend that an empty template is supported.

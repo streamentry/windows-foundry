@@ -1,0 +1,282 @@
+"""Cross-platform, dependency-free foundry control plane."""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
+ID = re.compile(r"WindowsFoundry\.[A-Za-z][A-Za-z0-9]*")
+KEYS = {"schemaVersion","slug","displayName","appId","wingetId","solution","entryProject","testProjects","architectures","packaging","nativeCrates","status"}
+IGNORED = {"bin","obj",".vs",".idea","target","__pycache__"}
+ROOT_POLICY = {"README.md","AGENTS.md","LICENSE",".gitignore",".gitattributes",".editorconfig"}
+RIDS = {"win-x64","win-arm64"}
+WINDOWS_RESERVED = {"con","prn","aux","nul", *("com"+str(i) for i in range(1,10)), *("lpt"+str(i) for i in range(1,10))}
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def slug_ok(slug):
+    return isinstance(slug,str) and len(slug)<=64 and SLUG.fullmatch(slug) and slug not in WINDOWS_RESERVED
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def inside(root, path):
+    require(not path.is_symlink(), f"Symlink not allowed: {path}")
+    resolved = path.resolve()
+    require(resolved.is_relative_to(root.resolve()), f"Path escapes boundary: {path}")
+    return resolved
+
+def relative_file(base, value, suffix):
+    require(isinstance(value,str) and "\\" not in value and ":" not in value, f"Invalid path: {value}")
+    p = Path(value)
+    require(not p.is_absolute() and ".." not in p.parts and p.suffix==suffix, f"Invalid path: {value}")
+    result = inside(base, base/p)
+    require(result.is_file(), f"Missing file: {result}")
+    return result
+
+def unique_list(value, allowed=None, nonempty=False):
+    require(isinstance(value,list) and all(isinstance(x,str) for x in value), "Expected string array")
+    require(len(set(value))==len(value) and (not nonempty or value), "Duplicate or empty array")
+    require(allowed is None or set(value)<=allowed, f"Unsupported values: {value}")
+
+def manifests(root=ROOT):
+    result = {}
+    identities = set()
+    for folder in sorted((root/"apps").iterdir()):
+        if not folder.is_dir():
+            continue
+        require(not folder.is_symlink() and slug_ok(folder.name), f"Invalid app folder: {folder}")
+        m = read_json(folder/"app.foundry.json")
+        require(set(m)==KEYS and type(m["schemaVersion"]) is int and m["schemaVersion"]==1 and m["slug"]==folder.name, f"Invalid manifest: {folder}")
+        require(isinstance(m["displayName"],str) and m["displayName"].strip(), "Missing display name")
+        require(m["status"] in {"internal","prototype","beta","ready","retired"}, "Invalid status")
+        for key in ("appId","wingetId"):
+            require(isinstance(m[key],str) and ID.fullmatch(m[key]), f"Invalid {key}")
+            identity = (key,m[key].casefold())
+            require(identity not in identities, f"Duplicate {key}: {m[key]}")
+            identities.add(identity)
+        unique_list(m["architectures"],RIDS,True)
+        unique_list(m["packaging"],{"velopack","msix"})
+        unique_list(m["testProjects"],nonempty=True)
+        unique_list(m["nativeCrates"])
+        for crate in m["nativeCrates"]:
+            require(slug_ok(crate) and (root/"native"/crate/"Cargo.toml").is_file(), f"Invalid native crate: {crate}")
+        relative_file(folder,m["solution"],".slnx")
+        relative_file(folder,m["entryProject"],".csproj")
+        for test in m["testProjects"]:
+            relative_file(folder,test,".csproj")
+        require((folder/"PRODUCT.md").is_file(), f"Missing PRODUCT.md: {folder}")
+        result[folder.name]=m
+    return result
+
+def project_paths(root):
+    for top in ("apps","libs"):
+        for directory, dirs, files in os.walk(root/top):
+            dirs[:] = sorted(d for d in dirs if d not in IGNORED and not d.startswith("."))
+            for f in sorted(files):
+                p=Path(directory)/f
+                if f.endswith(".csproj"):
+                    yield inside(root,p)
+                elif f in {"Directory.Build.props","Directory.Build.targets","Directory.Packages.props"}:
+                    raise ValueError(f"Nested root policy not allowed: {p}")
+
+def scope(root,path):
+    parts=path.relative_to(root).parts
+    require(len(parts)>=3 and parts[0] in {"apps","libs"}, f"Project outside app/library: {path}")
+    return parts[0],parts[1]
+
+def graph(root=ROOT):
+    root=root.resolve()
+    projects=set(project_paths(root))
+    edges={}
+    names=set()
+    for p in sorted(projects):
+        require(p.stem.casefold() not in names, f"Duplicate project name: {p.stem}")
+        names.add(p.stem.casefold())
+        document=ET.parse(p)
+        refs=set()
+        for node in document.iter():
+            tag=node.tag.split("}")[-1]
+            if tag=="PackageReference":
+                require(not {"Version","VersionOverride"} & set(node.attrib) and all(c.tag.split("}")[-1] not in {"Version","VersionOverride"} for c in node),f"Package version outside root: {p}")
+            if tag in {"Import","Choose"}:
+                raise ValueError(f"Unsupported dynamic graph construct: {p}")
+            if tag!="ProjectReference":
+                continue
+            value=node.get("Include","")
+            require(value and not any(x in value for x in ("$","@","%","*","?",";",":")) and "Update" not in node.attrib and "Remove" not in node.attrib, f"Nonliteral reference: {p}")
+            target=inside(root,p.parent/value.replace("\\","/"))
+            require(target in projects, f"Missing project reference: {p} -> {target}")
+            a,b=scope(root,p),scope(root,target)
+            require(b[0]=="libs" or a==b, f"Cross-app dependency: {p} -> {target}")
+            refs.add(target)
+        edges[p]=refs
+    return edges
+
+def closure(edges, seeds):
+    seen=set()
+    active=set()
+    def visit(p):
+        require(p not in active, f"Project reference cycle at {p}")
+        if p in seen:
+            return
+        active.add(p)
+        for q in edges[p]:
+            visit(q)
+        active.remove(p)
+        seen.add(p)
+    for seed in seeds:
+        visit(seed)
+    return seen
+
+def validate(root=ROOT):
+    root=root.resolve()
+    require(not list(root.glob("*.sln")) and not list(root.glob("*.slnx")), "No root solution")
+    apps=manifests(root)
+    edges=graph(root)
+    closure(edges,edges)
+    owners={}
+    for slug,m in apps.items():
+        base=root/"apps"/slug
+        own={p for p in edges if scope(root,p)==("apps",slug)}
+        seeds={relative_file(base,m["entryProject"],".csproj"),*(relative_file(base,t,".csproj") for t in m["testProjects"])}
+        deps=closure(edges,seeds)
+        require(own<=deps, f"Unlisted project in {slug}")
+        solution=relative_file(base,m["solution"],".slnx")
+        listed=set()
+        for node in ET.parse(solution).iter("Project"):
+            value=node.get("Path","")
+            require(value and not any(x in value for x in ("$","*","?",":")), f"Invalid solution project: {solution}")
+            listed.add(inside(root,solution.parent/value.replace("\\","/")))
+        require(listed==deps, f"Solution must contain exactly the app dependency closure: {solution}")
+        owners[slug]={scope(root,p) for p in deps if scope(root,p)[0]=="libs"}
+    return apps,owners
+
+def affected(root, paths):
+    apps, owners=validate(root)
+    selected=set()
+    for raw in paths:
+        p=Path(raw.replace("\\","/"))
+        parts=p.parts
+        if not parts:
+            continue
+        if parts[0]=="apps" and len(parts)>=2:
+            if parts[1] in apps:
+                selected.add(parts[1])
+        elif parts[0]=="libs" and len(parts)>=2:
+            selected.update(slug for slug,deps in owners.items() if ("libs",parts[1]) in deps)
+        elif parts[0]=="native":
+            selected.update(slug for slug,m in apps.items() if m["nativeCrates"])
+        elif parts[0]=="docs" or str(p) in ROOT_POLICY:
+            continue
+        else:
+            selected.update(apps)
+    return sorted(selected)
+
+def shards(slugs,max_shards=200):
+    require(1<=max_shards<=200,"Shard limit must be 1..200")
+    size=max(1,math.ceil(len(slugs)/max_shards))
+    return {"include":[{"id":i//size+1,"apps":slugs[i:i+size]} for i in range(0,len(slugs),size)]}
+
+def run(*args, cwd=ROOT):
+    print("+",subprocess.list2cmdline([str(x) for x in args]),flush=True)
+    subprocess.run([str(x) for x in args],cwd=cwd,check=True)
+
+def new_app(root,slug,name):
+    require(slug_ok(slug),"Invalid slug")
+    require(isinstance(name,str) and name.strip() and len(name)<=100 and not any(ord(c)<32 for c in name),"Invalid display name")
+    pascal="".join(x.capitalize() for x in slug.split("-"))
+    require(ID.fullmatch("WindowsFoundry."+pascal),"Invalid namespace")
+    dest=root/"apps"/slug
+    require(not dest.exists(),"App already exists")
+    for m in manifests(root).values():
+        require(m["appId"].casefold()!=("WindowsFoundry."+pascal).casefold(),"App ID collision")
+    template=root/"templates"/"foundry-window-app"
+    import html
+    values={"__SLUG__":slug,"__NAME_JSON__":json.dumps(name,ensure_ascii=False),"__NAME_CSHARP__":json.dumps(name,ensure_ascii=False),"__NAME_XML__":html.escape(name,quote=True),"__PASCAL__":pascal}
+    try:
+        dest.mkdir()
+        for source in sorted(template.rglob("*.tpl")):
+            path=source.relative_to(template).as_posix().removesuffix(".tpl").replace("__PASCAL__",pascal)
+            out=dest/path
+            out.parent.mkdir(parents=True,exist_ok=True)
+            text=source.read_text(encoding="utf-8")
+            for key,value in values.items():
+                text=text.replace(key,value)
+            out.write_text(text,encoding="utf-8")
+        validate(root)
+    except Exception:
+        shutil.rmtree(dest)
+        raise
+    return dest
+
+def check(root,slug):
+    apps,_=validate(root)
+    m=apps[slug]
+    folder=root/"apps"/slug
+    run("dotnet","build",folder/m["entryProject"],"-c","Release","-p:Platform=x64",cwd=root)
+    for test in m["testProjects"]:
+        run("dotnet","test",folder/test,"-c","Release","--logger","trx",cwd=root)
+
+def publish(root,slug,rid,version):
+    apps,_=validate(root)
+    m=apps[slug]
+    require(rid in m["architectures"] and VERSION.fullmatch(version),"Invalid architecture or version")
+    require(m["status"]!="retired","Retired app cannot publish")
+    require(not m["nativeCrates"],"Native DLL integration not qualified yet")
+    out=root/"artifacts"/slug/version/rid
+    require(not out.exists(),f"Refusing to overwrite: {out}")
+    run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),"-p:FoundryNativePublish=true","-p:PublishAot=true","-p:Version="+version,"--self-contained","true","-o",out,cwd=root)
+    require(any(out.glob("*.exe")), "Publish output missing executable")
+
+def main():
+    parser=argparse.ArgumentParser()
+    sub=parser.add_subparsers(dest="command",required=True)
+    sub.add_parser("validate")
+    n=sub.add_parser("new"); n.add_argument("slug"); n.add_argument("--name",required=True)
+    a=sub.add_parser("affected"); a.add_argument("--base"); a.add_argument("--head",default="HEAD"); a.add_argument("--all",action="store_true"); a.add_argument("--matrix",action="store_true")
+    c=sub.add_parser("check"); c.add_argument("slugs",nargs="+")
+    p=sub.add_parser("publish"); p.add_argument("slug"); p.add_argument("--rid",required=True); p.add_argument("--version",required=True)
+    r=sub.add_parser("release-plan"); r.add_argument("--tag",required=True)
+    args=parser.parse_args()
+    if args.command=="validate":
+        apps,_=validate(); print(f"Validated {len(apps)} apps")
+    elif args.command=="new":
+        print(new_app(ROOT,args.slug,args.name))
+    elif args.command=="affected":
+        if args.all:
+            selected=sorted(validate()[0])
+        else:
+            require(args.base and not args.base.startswith("-") and not args.head.startswith("-"),"Safe --base and --head required")
+            raw=subprocess.check_output(["git","diff","--name-only","--no-renames","-z",args.base,args.head,"--"],cwd=ROOT)
+            selected=affected(ROOT,raw.decode("utf-8").split("\0"))
+        print(json.dumps(shards(selected,read_json(ROOT/"foundry.config.json")["maxShards"]) if args.matrix else selected,separators=(",",":")))
+    elif args.command=="check":
+        for slug in args.slugs:
+            check(ROOT,slug)
+    elif args.command=="publish":
+        publish(ROOT,args.slug,args.rid,args.version)
+    else:
+        match=re.fullmatch(r"([a-z][a-z0-9-]*)/v("+VERSION.pattern+r")",args.tag)
+        require(match,"Expected <slug>/vX.Y.Z")
+        slug,version=match.groups()
+        m=validate()[0][slug]
+        require(m["status"]!="retired","Retired app")
+        print(json.dumps({"slug":slug,"version":version,"rids":m["architectures"]},separators=(",",":")))
+
+if __name__=="__main__":
+    try:
+        main()
+    except (ValueError,KeyError,OSError,ET.ParseError,subprocess.CalledProcessError) as exc:
+        print(f"foundry: {exc}",file=sys.stderr)
+        sys.exit(1)
