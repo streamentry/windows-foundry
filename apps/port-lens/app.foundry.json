@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "port-lens",
+  "displayName": "Port Lens",
+  "appId": "WindowsFoundry.PortLens",
+  "wingetId": "WindowsFoundry.PortLens",
+  "solution": "PortLens.slnx",
+  "entryProject": "src/PortLens.App/PortLens.App.csproj",
+  "testProjects": [
+    "tests/PortLens.Tests/PortLens.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

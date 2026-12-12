@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/FileOrganizer.App/FileOrganizer.App.csproj" />
+  <Project Path="src/FileOrganizer.Core/FileOrganizer.Core.csproj" />
+  <Project Path="tests/FileOrganizer.Tests/FileOrganizer.Tests.csproj" />
+</Solution>

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "file-organizer",
+  "displayName": "File Organizer",
+  "appId": "WindowsFoundry.FileOrganizer",
+  "wingetId": "WindowsFoundry.FileOrganizer",
+  "solution": "FileOrganizer.slnx",
+  "entryProject": "src/FileOrganizer.App/FileOrganizer.App.csproj",
+  "testProjects": [
+    "tests/FileOrganizer.Tests/FileOrganizer.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}
