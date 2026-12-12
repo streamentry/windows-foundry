@@ -9,10 +9,10 @@ public sealed partial class MainWindow : Window
 {
     private ResourceState[] rows = [];
     public MainWindow() => InitializeComponent();
-    private Checkpoint Current() => ProjectCheckpoint.Create(ProjectName.Text, NextAction.Text, Resources.Text.Replace("\r\n","\n",StringComparison.Ordinal).Split('\n'));
+    private Checkpoint ReadCheckpoint() => ProjectCheckpoint.Create(ProjectName.Text, NextAction.Text, Resources.Text.Replace("\r\n","\n",StringComparison.Ordinal).Split('\n'));
     private void SaveClicked(object sender, RoutedEventArgs e)
     {
-        try { ProjectCheckpoint.SaveNew(CheckpointFile.Text.Trim(), Current()); Status.Text = "New checkpoint saved. Existing files were not overwritten."; }
+        try { ProjectCheckpoint.SaveNew(CheckpointFile.Text.Trim(), ReadCheckpoint()); Status.Text = "New checkpoint saved. Existing files were not overwritten."; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         { Status.Text = ex.Message; }
     }
@@ -33,7 +33,7 @@ public sealed partial class MainWindow : Window
         button.IsEnabled = false; Open.IsEnabled = false; rows = []; Results.ItemsSource = null;
         try
         {
-            var c = Current();
+            var c = ReadCheckpoint();
             rows = await Task.Run(() => c.Resources.Select(ProjectCheckpoint.Inspect).ToArray());
             Results.ItemsSource = rows.Select(x => $"{x.State} | {x.Kind} | {x.Resource}").ToArray();
             Status.Text = $"{rows.Length} resources reviewed. Links are not probed; nothing was opened.";
