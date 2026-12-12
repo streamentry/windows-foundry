@@ -32,11 +32,11 @@ public sealed partial class MainWindow : Window
     private void QueryChanged(object sender,TextChangedEventArgs e)
     {if(Rows is not null&&Preview is not null&&Copy is not null)Refresh();}
     private void Selected(object sender,SelectionChangedEventArgs e){if(Preview is not null&&Copy is not null)ShowSelected();}
-    private Snippet? Current()=>Rows.SelectedIndex>=0&&Rows.SelectedIndex<rows.Length?shelf.Get(rows[Rows.SelectedIndex].Id,DateTimeOffset.UtcNow):null;
-    private void ShowSelected(){var s=Current();Preview.Text=s?.Body??"";Copy.IsEnabled=s is not null;}
+    private Snippet? SelectedSnippet()=>Rows.SelectedIndex>=0&&Rows.SelectedIndex<rows.Length?shelf.Get(rows[Rows.SelectedIndex].Id,DateTimeOffset.UtcNow):null;
+    private void ShowSelected(){var s=SelectedSnippet();Preview.Text=s?.Body??"";Copy.IsEnabled=s is not null;}
     private void CopyClicked(object sender,RoutedEventArgs e)
     {
-        var s=Current();if(s is null){Refresh();return;}
+        var s=SelectedSnippet();if(s is null){Refresh();return;}
         try
         {
             var data=new DataPackage();data.SetText(s.Body);
