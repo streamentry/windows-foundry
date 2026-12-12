@@ -4,32 +4,32 @@ All 20 founder-submitted ideas are recorded. #9 is a feature direction of #1, an
 
 | # | Product | Slug | Free wedge | Potential paid value | State |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Context Manager | workspace-restore | Save and reopen apps and folders | Multiple named layouts, resilient restoration and browser adapters | planned |
-| 2 | Customizable status bar | deskbar | CPU, RAM and clock bar | Custom widgets, layouts and monitors | planned |
-| 3 | Desktop Organizer | desktop-organizer | Manual groups and layout save | Rules, profiles and multi-monitor layouts | planned |
-| 4 | Context Menu Manager | context-menu-manager | Read-only inventory of supported entries | Supported reversible changes and backups | planned |
-| 5 | Rules-based File Organizer | file-organizer | Manual extension rules and previewed moves | Custom rules, scheduled folders, history and undo | prototype |
-| 6 | Smart Local Search | local-search | Filename and text index | Local OCR and tags | planned |
-| 7 | Rich Clipboard Manager | clipbox | Explicitly enabled text history | Images, favorites and formatting | planned |
-| 8 | AI Duplicate Finder | duplicate-finder | Exact hash duplicates and review | Local visual similarity and safe review | planned |
-| 9 | Context Switcher | workspace-restore | Same base as #1 | Project notes and browser workspace restoration | merged-into-1 |
-| 10 | System-wide Dictation | local-dictation | Push-to-talk offline transcription | Model switching, custom vocabulary and shortcuts | planned |
-| 11 | Focus Blocker | focus-blocker | Voluntary focus timer and reminders | Schedules and explicit app restrictions with escape hatch | planned |
-| 12 | Macro Recorder | macro-recorder | Local user-initiated macro recording and replay | Editing, schedules, reusable steps | planned |
-| 13 | Advanced Context Menu Customizer | context-menu-manager | Same inventory as #4 | Advanced supported reversible operations | merged-into-4 |
-| 14 | Local AI Prompt Wrapper | local-ai-workbench | Connect to local Ollama endpoint | Local document retrieval, citations and presets | planned |
-| 15 | Environment Variable Manager | path-lens | Read-only user/system PATH, duplicate preview and copy | Backups, reversible user-scoped edit and profiles | prototype |
-| 16 | Local Dev Proxy | dev-proxy | Explicit local HTTP mock endpoints | Rules and test fixtures; opt-in TLS only | planned |
-| 17 | Lightweight Screen Recorder | screen-clip | Explicit region capture | GIF, presets, annotation and export profiles | planned |
-| 18 | Batch Converter | batch-converter | Image resize and format conversion | Presets, batch queues and video adapters | planned |
-| 19 | Auto Theme Switcher | theme-schedule | Local time schedule and manual override | Sunrise/sunset and profile rules | planned |
-| 20 | Local Port Monitor | port-lens | TCP/UDP snapshot with PID and process filtering | History, changes and export | prototype |
+| 1 | Context Manager | workspace-restore | One workspace with full recovery report | Multiple projects, reusable adapters and versioned checkpoints | planned |
+| 2 | Customizable status bar | deskbar | Clock, battery, CPU, RAM and visual layout | Additional workflow widgets and per-monitor profiles | planned |
+| 3 | Desktop Organizer | desktop-organizer | Manual groups and layout recovery | Contextual profiles and rules | planned |
+| 4 | Context Menu Manager | context-menu-manager | Inventory, safe supported edits and restore | Fleet/profile export and repeatable diagnostics | planned |
+| 5 | Rules-based File Organizer | file-organizer | Manual preview, rules, safe moves, undo and history | Watched folders, advanced conditions, reusable document workflows | prototype |
+| 6 | Smart Local Search | local-search | Filename/text/OCR search for selected folder | Saved collections, advanced OCR workflows and indexing profiles | planned |
+| 7 | Rich Clipboard Manager | clipbox | Search, pins, exclusions, delete all and retention | Snippet templates and project collections | planned |
+| 8 | AI Duplicate Finder | duplicate-finder | Exact and near-match review, quarantine and restore | Large library sessions and advanced grouping rules | planned |
+| 9 | Context Switcher | workspace-restore | Two named workspaces and safe switch | Reusable checkpoints and project-specific rules | merged-into-1 |
+| 10 | System-wide Dictation | local-dictation | Offline dictation, correction and safe insertion | Domain glossaries, model profiles and custom formatting workflows | planned |
+| 11 | Focus Blocker | focus-blocker | Focus timer, interruption prompt, override | Recurring schedules and personal patterns | planned |
+| 12 | Macro Recorder | macro-recorder | Record, edit and replay one workflow safely | Reusable subflows and advanced conditions | planned |
+| 13 | Advanced Context Menu Customizer | context-menu-manager | Profile preview and rollback | Multiple machine profiles and policy reports | merged-into-4 |
+| 14 | Local AI Prompt Wrapper | local-ai-workbench | One collection, local questions and citations | Reusable research collections, batch evidence exports | planned |
+| 15 | Environment Variable Manager | path-lens | Diagnosis, conflict explanation, backup, safe edit and undo | Per-project environment profiles and reproducible snapshots | prototype |
+| 16 | Local Dev Proxy | dev-proxy | Local mock, explicit capture/import, fixture export | Scenario packs and contract regression comparisons | planned |
+| 17 | Lightweight Screen Recorder | screen-clip | Capture, trim, redact and local export | Reusable bug-report presets and batch exports | planned |
+| 18 | Batch Converter | batch-converter | Local batch resize/convert, target constraints, report | Saved delivery profiles and advanced batch pipelines | planned |
+| 19 | Auto Theme Switcher | theme-schedule | Schedule, overrides and presentation suppression | Optional multi-context profiles only if demand proven | planned |
+| 20 | Local Port Monitor | port-lens | Port diagnosis, endpoint snapshot and safe report | Project watchlists and bounded history/diff | prototype |
 
-## First wave
+## Current competitive direction
 
-Start #5 File Organizer, #15 Path Lens, #20 Port Lens in parallel: deterministic logic, useful immediately, low infrastructure, no kernel driver, no external account, no payment integration. #5 is the commercial hypothesis; #15 and #20 are complementary power-user utilities and exercise the factory. Scope #15 deliberately excludes registry writes until backup/restore and broadcast behavior are tested. #20 deliberately excludes process termination and network interception. #5 never overwrites, never deletes, never scans recursively; explicitly confirm moves and report per-file outcome. Its initial rules are fixed, not a full Hazel equivalent.
+See [competitive strategy](COMPETITIVE_STRATEGY.md) and [machine-readable specs](competitive-specs.json) for incumbent baselines, differentiation hypotheses and falsifiable acceptance tests for all 20 ideas. These supersede the initial generic scope below; the original prototype status is unchanged.
 
-The first wave is prototype source code, not shipping builds. Before expanding, get the reference foundation and each prototype green on Windows, run the full quality gates, then validate demand with real users. Next candidates #7 clipboard (privacy boundaries first), #18 image conversion, #8 duplicate finder (review, never automatic deletion).
+First improve #5, #15 and #20. Next test demand for #18, #7, #8, #6, #10 and #1. #19 is held until differentiated demand is demonstrated. No competitor superiority is claimed before benchmark.
 
 ## Freemium contract
 
