@@ -12,3 +12,6 @@ Read app metadata, PRODUCT.md, docs/ARCHITECTURE.md and docs/QUALITY.md before m
 - For shared changes, review affected apps and keep old APIs compatible; isolate risky migrations by module/version. Prefer an additive change over a forced migration.
 
 Definition of done: documented acceptance criteria satisfied, tests pass, no regressions, reviewable diff, evidence linked, no unreviewed side effects.
+
+## Competitive product gate
+Before implementing an app, read docs/products/COMPETITIVE_STRATEGY.md and competitive-specs.json; pick the smallest differentiated workflow, not a generic competitor clone. Record incumbent versions, fixtures, reproducible benchmark results and observed user evidence before claiming superiority. Preserve free safety/recovery/accessibility. Do not promote HOLD ideas or start bulk builds without demand evidence. The original 20 idea IDs remain stable; #9/#13 share products #1/#4.

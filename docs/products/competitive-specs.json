@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "specs": [
+    {
+      "id": 1,
+      "slug": "workspace-restore",
+      "positioning": "Project Resume",
+      "competitors": "PowerToys Workspaces; DisplayFusion",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/powertoys/workspaces",
+        "https://www.displayfusion.com/Features/"
+      ],
+      "job": "Recover a project after reboot or monitor change, not just launch windows.",
+      "wedge": "Preview missing resources; restore supported folders, apps and browser sessions via explicit adapters; monitor-relative layout; per-item retry and honest partial results.",
+      "free": "One workspace with full recovery report",
+      "pro": "Multiple projects, reusable adapters and versioned checkpoints",
+      "gate": "12 supported resources, reboot plus monitor unplug: >=11 restored within 60s; every failed item explained; no duplicate launches.",
+      "priority": "P1",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 2,
+      "slug": "deskbar",
+      "positioning": "QuietBar",
+      "competitors": "YASB; Zebar",
+      "sources": [
+        "https://github.com/amnweb/yasb",
+        "https://github.com/glzr-io/zebar"
+      ],
+      "job": "A useful status bar in 30 seconds without YAML or a scripting runtime.",
+      "wedge": "Native visual editor; battery-aware sampling; per-monitor fullscreen suppression; keyboard accessible widgets; import/export declarative config.",
+      "free": "Clock, battery, CPU, RAM and visual layout",
+      "pro": "Additional workflow widgets and per-monitor profiles",
+      "gate": "5 novices configure 4 widgets in <=60s median; idle CPU <0.5% on defined reference PC; no fullscreen overlap.",
+      "priority": "P3",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 3,
+      "slug": "desktop-organizer",
+      "positioning": "Desktop Reset",
+      "competitors": "Stardock Fences",
+      "sources": [
+        "https://www.stardock.com/products/fences/"
+      ],
+      "job": "Recover a familiar desktop layout after dock/undock and organize without moving files.",
+      "wedge": "Preview logical groups and monitor-specific snapshots; recovery report; reversible layout operations; supported shell boundaries; no Explorer injection.",
+      "free": "Manual groups and layout recovery",
+      "pro": "Contextual profiles and rules",
+      "gate": "Restore >=95% of 100 icons over 20 supported display changes; zero changed file paths; unsupported operations clearly reported.",
+      "priority": "P3",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 4,
+      "slug": "context-menu-manager",
+      "positioning": "Shell Lens",
+      "competitors": "Nilesoft Shell; ShellMenuView; ShellExView",
+      "sources": [
+        "https://nilesoft.org/",
+        "https://www.nirsoft.net/utils/shell_menu_view.html",
+        "https://www.nirsoft.net/utils/shexview.html"
+      ],
+      "job": "Diagnose which installed app owns an Explorer menu entry and safely undo supported changes.",
+      "wedge": "Separate legacy verbs, handlers and modern packaged extensions; show provenance, scope and support status; dry-run registry diff and backup; no unsupported modern menu claims.",
+      "free": "Inventory, safe supported edits and restore",
+      "pro": "Fleet/profile export and repeatable diagnostics",
+      "gate": "All 20 supported seeded entries attributed correctly; 20 edit/restore cycles recover exact values/types; unsupported entries never modified.",
+      "priority": "P3",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 5,
+      "slug": "file-organizer",
+      "positioning": "File Organizer",
+      "competitors": "File Juggler; DropIt; File Arbor",
+      "sources": [
+        "https://www.filejuggler.com/",
+        "https://www.dropitproject.com/",
+        "https://filearbor.com/"
+      ],
+      "job": "Turn a messy recurring document inbox into a predictable workflow without fear of losing files.",
+      "wedge": "Visual rules with sample matching; staged dry run with reasons and collisions; crash-recoverable write-ahead journal; reversible move; wait for stable downloads; optional local PDF text rules; explain every action.",
+      "free": "Manual preview, rules, safe moves, undo and history",
+      "pro": "Watched folders, advanced conditions, reusable document workflows",
+      "gate": "1000-file synthetic corpus with conflicts, junctions and crash injection: zero lost/overwritten files; 100% recoverable committed moves in supported cases; median rule setup <=3 min.",
+      "priority": "P0",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 6,
+      "slug": "local-search",
+      "positioning": "Evidence Search",
+      "competitors": "Everything; Agent Ransack; Recoll",
+      "sources": [
+        "https://www.voidtools.com/",
+        "https://www.mythicsoft.com/agentransack/",
+        "https://www.recoll.org/"
+      ],
+      "job": "Find the exact page or paragraph inside private scanned documents.",
+      "wedge": "User-selected roots; incremental lexical index and OCR; page preview and highlighted matches; index freshness and failed-file reporting; optional local semantic rerank only after lexical baseline.",
+      "free": "Filename/text/OCR search for selected folder",
+      "pro": "Saved collections, advanced OCR workflows and indexing profiles",
+      "gate": "On labeled 1000-document mixed corpus, recall@10 >=90% for supported queries and p95 warm query <300ms; every OCR hit links to correct page; no outside-root indexing.",
+      "priority": "P1",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 7,
+      "slug": "clipbox",
+      "positioning": "Private ClipBox",
+      "competitors": "Ditto; CopyQ; Windows clipboard history",
+      "sources": [
+        "https://ditto-cp.sourceforge.io/",
+        "https://copyq.readthedocs.io/en/latest/",
+        "https://support.microsoft.com/windows"
+      ],
+      "job": "Retrieve work snippets without building an accidental password archive.",
+      "wedge": "Opt-in capture; honor clipboard exclusion formats; exclude selected apps and private sessions; bounded retention; encrypted local storage; format-aware search; instant plain-text paste; no claims of perfect secret detection.",
+      "free": "Search, pins, exclusions, delete all and retention",
+      "pro": "Snippet templates and project collections",
+      "gate": "100 seeded permitted items retrievable; zero persistence for supported exclusion signals and excluded apps across test matrix; popup p95 <150ms warm.",
+      "priority": "P1",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 8,
+      "slug": "duplicate-finder",
+      "positioning": "Photo Rescue",
+      "competitors": "Czkawka; dupeGuru; Duplicate Cleaner",
+      "sources": [
+        "https://github.com/qarmin/czkawka",
+        "https://dupeguru.voltaicideas.net/",
+        "https://www.digitalvolcano.co.uk/duplicatecleaner.html"
+      ],
+      "job": "Review family photo duplicates without accidentally discarding originals or memories.",
+      "wedge": "Separate exact hash and near matches; compare metadata, resolution, edits, burst groups; explain keep suggestion; quarantine with manifest and restore; never auto-delete near matches.",
+      "free": "Exact and near-match review, quarantine and restore",
+      "pro": "Large library sessions and advanced grouping rules",
+      "gate": "Labeled 500-pair corpus: >=95% precision at default near-match threshold; zero automatic deletions; restore 100% of supported quarantined files.",
+      "priority": "P1",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 9,
+      "slug": "workspace-restore",
+      "positioning": "Project Switch (feature of #1)",
+      "competitors": "PowerToys Workspaces; browser tab groups",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/powertoys/workspaces",
+        "https://support.google.com/chrome/"
+      ],
+      "job": "Switch projects without losing the next action or reopening unrelated work.",
+      "wedge": "Named workspace state, explicit next-action note, supported browser profile/tab groups via opt-in adapter, preview before closing anything; never close unsaved apps automatically.",
+      "free": "Two named workspaces and safe switch",
+      "pro": "Reusable checkpoints and project-specific rules",
+      "gate": "Switch between 3 projects 10 times with zero lost unsaved documents or duplicate launches; median <=15s to resume supported resources.",
+      "priority": "P1",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 10,
+      "slug": "local-dictation",
+      "positioning": "Private Dictation",
+      "competitors": "Handy; Wispr Flow; Windows voice typing",
+      "sources": [
+        "https://github.com/cjpais/Handy",
+        "https://www.wisprflow.ai/",
+        "https://support.microsoft.com/windows"
+      ],
+      "job": "Accurate private dictation into work apps, particularly mixed Vietnamese/English technical speech.",
+      "wedge": "Push-to-talk, visible mic indicator, local model choice by hardware, custom glossary, preview correction, safe insertion with fallback copy; optional local punctuation; no silent cloud fallback.",
+      "free": "Offline dictation, correction and safe insertion",
+      "pro": "Domain glossaries, model profiles and custom formatting workflows",
+      "gate": "On consented EN/VI/code-switch benchmark, WER at least 15% relatively lower than selected local baseline or demonstrate materially faster correction; p95 final latency <=2s after 10s utterance on stated hardware.",
+      "priority": "P1",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 11,
+      "slug": "focus-blocker",
+      "positioning": "Intentional Focus",
+      "competitors": "Cold Turkey; Freedom",
+      "sources": [
+        "https://getcoldturkey.com/features/",
+        "https://freedom.to/"
+      ],
+      "job": "Interrupt habitual app switching without coercive lockouts or brittle system changes.",
+      "wedge": "User-chosen intention, short delay before excluded apps, local schedule, transparent override and emergency access; distinguish self-report from observed behavior.",
+      "free": "Focus timer, interruption prompt, override",
+      "pro": "Recurring schedules and personal patterns",
+      "gate": "7-day crossover with 10 volunteers: >=20% fewer self-designated unwanted switches than timer-only control; emergency override succeeds in every test.",
+      "priority": "P2",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 12,
+      "slug": "macro-recorder",
+      "positioning": "Reliable Macro",
+      "competitors": "AutoHotkey; Pulover; Jitbit",
+      "sources": [
+        "https://www.autohotkey.com/",
+        "https://www.macrocreator.com/",
+        "https://www.jitbit.com/macro-recorder/"
+      ],
+      "job": "Repeat a desktop workflow robustly after layout changes instead of replaying coordinates blindly.",
+      "wedge": "Explicit recording indicator; UI Automation selectors and bounded waits; dry run, step editor, fail-stop on mismatch, emergency stop; redact sensitive fields, no background keylogging.",
+      "free": "Record, edit and replay one workflow safely",
+      "pro": "Reusable subflows and advanced conditions",
+      "gate": "20 supported workflows across DPI/window moves: >=95% successful replay; zero actions against wrong target in negative tests; stop within 1s.",
+      "priority": "P3",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 13,
+      "slug": "context-menu-manager",
+      "positioning": "Shell Lens Advanced (feature of #4)",
+      "competitors": "Nilesoft Shell; ShellExView",
+      "sources": [
+        "https://nilesoft.org/",
+        "https://www.nirsoft.net/utils/shexview.html"
+      ],
+      "job": "Make a repeatable, reviewable cleanup profile for supported shell entries.",
+      "wedge": "Export portable intent not machine-specific raw paths; compare/apply supported changes individually; rollback exact registry value/type; signed or reviewed recipe provenance.",
+      "free": "Profile preview and rollback",
+      "pro": "Multiple machine profiles and policy reports",
+      "gate": "Import profile on 3 distinct test VMs: no unsupported entry modified; every mismatch reported; rollback restores baseline.",
+      "priority": "P3",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 14,
+      "slug": "local-ai-workbench",
+      "positioning": "Private Document Desk",
+      "competitors": "LM Studio; Open WebUI; Jan",
+      "sources": [
+        "https://lmstudio.ai/",
+        "https://docs.openwebui.com/",
+        "https://jan.ai/"
+      ],
+      "job": "Answer a question about private documents with verifiable page-level evidence, not another generic chat GUI.",
+      "wedge": "Local retrieval, page-level citations, source highlighting, unsupported-answer abstention, document versioning and model resource budget; treat document text as untrusted.",
+      "free": "One collection, local questions and citations",
+      "pro": "Reusable research collections, batch evidence exports",
+      "gate": "100 labeled questions with unanswerable and injection cases: >=90% citation precision, >=90% abstention on unanswerable set; no unintended network or tool execution.",
+      "priority": "P2",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 15,
+      "slug": "path-lens",
+      "positioning": "PATH Doctor",
+      "competitors": "PowerToys Environment Variables; Rapid Environment Editor",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/powertoys/environment-variables",
+        "https://www.rapidee.com/en/about"
+      ],
+      "job": "Explain why the wrong python, node or executable runs in a specific shell.",
+      "wedge": "Simulate effective PATH order by shell and scope, show competing executables and unresolved variables, compare actual shell resolution, preview reversible user-only fixes; preserve raw types and order.",
+      "free": "Diagnosis, conflict explanation, backup, safe edit and undo",
+      "pro": "Per-project environment profiles and reproducible snapshots",
+      "gate": "20 seeded resolution cases across supported shells: >=95% correct predicted first match; no secret env values logged; exact user registry value/type restoration after edit.",
+      "priority": "P0",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 16,
+      "slug": "dev-proxy",
+      "positioning": "API Fixture Studio",
+      "competitors": "HTTP Toolkit; Mockoon",
+      "sources": [
+        "https://httptoolkit.com/",
+        "https://mockoon.com/"
+      ],
+      "job": "Turn an explicitly captured development API example into a reproducible offline test fixture.",
+      "wedge": "Loopback-only by default; redact credentials; deterministic responses, latency/error scenarios, export versionable fixtures and contract tests; TLS interception excluded from first release.",
+      "free": "Local mock, explicit capture/import, fixture export",
+      "pro": "Scenario packs and contract regression comparisons",
+      "gate": "Replay 100 fixture requests with deterministic output; zero credentials in exported synthetic secret cases; loopback-only binding verified.",
+      "priority": "P2",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 17,
+      "slug": "screen-clip",
+      "positioning": "Private Bug Clip",
+      "competitors": "ShareX; ScreenToGif; Snipping Tool",
+      "sources": [
+        "https://getsharex.com/",
+        "https://www.screentogif.com/",
+        "https://support.microsoft.com/windows"
+      ],
+      "job": "Create a share-ready bug report clip without accidentally leaking notifications or private windows.",
+      "wedge": "Explicit window/region selection; visible recording state; local crop, redaction and annotation before export; optional keyboard/click overlay without recording text; size estimate.",
+      "free": "Capture, trim, redact and local export",
+      "pro": "Reusable bug-report presets and batch exports",
+      "gate": "10 users create redacted 15s bug clip in median <=45s; frame-by-frame synthetic redaction verification; no upload by default.",
+      "priority": "P2",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 18,
+      "slug": "batch-converter",
+      "positioning": "Delivery Converter",
+      "competitors": "XnConvert; PowerToys Image Resizer",
+      "sources": [
+        "https://www.xnview.com/en/xnconvert/",
+        "https://learn.microsoft.com/en-us/windows/powertoys/image-resizer"
+      ],
+      "job": "Produce a folder of images that meets a marketplace/client size and dimension contract on first try.",
+      "wedge": "Target bytes and dimensions with quality floor; preview metadata removal and color handling; deterministic names; preserve originals; per-file failure report and reusable delivery manifest.",
+      "free": "Local batch resize/convert, target constraints, report",
+      "pro": "Saved delivery profiles and advanced batch pipelines",
+      "gate": "200 supported images: >=95% meet feasible constraints, 100% infeasible cases reported, originals byte-identical; compare task time against incumbent.",
+      "priority": "P1",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 19,
+      "slug": "theme-schedule",
+      "positioning": "Quiet Theme",
+      "competitors": "Auto Dark Mode; PowerToys Light Switch",
+      "sources": [
+        "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
+        "https://learn.microsoft.com/en-us/windows/powertoys/"
+      ],
+      "job": "Avoid disruptive theme changes during presentations and focus sessions.",
+      "wedge": "Time-based schedule, explicit override, respect fullscreen and accessibility, resume after session, log reason, local sunrise calculation with user-entered location.",
+      "free": "Schedule, overrides and presentation suppression",
+      "pro": "Optional multi-context profiles only if demand proven",
+      "gate": "30 simulated transitions across DST/sleep/fullscreen: no theme change during protected session; correct recovery after session; no location upload.",
+      "priority": "HOLD",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    },
+    {
+      "id": 20,
+      "slug": "port-lens",
+      "positioning": "Port Doctor",
+      "competitors": "Sysinternals TCPView; netstat; Resource Monitor",
+      "sources": [
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/tcpview",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat"
+      ],
+      "job": "Explain why localhost:PORT cannot bind or connect, not just list sockets.",
+      "wedge": "On-demand diagnostic decision tree: bound listener, process identity, IPv4/IPv6 mismatch, excluded ranges where available, privilege/visibility uncertainty; copy redacted evidence and next safe steps; no automatic process kill.",
+      "free": "Port diagnosis, endpoint snapshot and safe report",
+      "pro": "Project watchlists and bounded history/diff",
+      "gate": "20 seeded bind/connect failure cases: >=90% correct cause or explicit unknown, zero destructive remediation; median diagnosis <=30s.",
+      "priority": "P0",
+      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run"
+    }
+  ]
+}
