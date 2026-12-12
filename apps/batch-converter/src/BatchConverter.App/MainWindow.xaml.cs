@@ -20,7 +20,7 @@ public sealed partial class MainWindow : Window
     {
         token.ThrowIfCancellationRequested();
         var info = new FileInfo(source);
-        if ((info.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System)) != 0 || info.Length > 40_000_000)
+        if ((info.Attributes & (System.IO.FileAttributes.ReparsePoint | System.IO.FileAttributes.Hidden | System.IO.FileAttributes.System)) != 0 || info.Length > 40_000_000)
             return "Skipped: linked, hidden, system or oversized file.";
         var file = await StorageFile.GetFileFromPathAsync(source);
         using var input = await file.OpenReadAsync();
