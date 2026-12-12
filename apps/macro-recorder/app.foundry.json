@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "macro-recorder",
+  "displayName": "Reliable Checklist Macro",
+  "appId": "WindowsFoundry.MacroRecorder",
+  "wingetId": "WindowsFoundry.MacroRecorder",
+  "solution": "MacroRecorder.slnx",
+  "entryProject": "src/MacroRecorder.App/MacroRecorder.App.csproj",
+  "testProjects": [
+    "tests/MacroRecorder.Tests/MacroRecorder.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

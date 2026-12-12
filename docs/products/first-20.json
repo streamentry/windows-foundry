@@ -158,7 +158,7 @@
       "freeScope": "Offline dictation, correction and safe insertion",
       "paidHypothesis": "Domain glossaries, model profiles and custom formatting workflows",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P1",
       "workflowV2": "Dictate a bilingual technical message with correct names, identifiers and punctuation, then correct it faster than typing.",
       "brief": "docs/products/briefs/10-local-dictation.md"
@@ -186,7 +186,7 @@
       "freeScope": "Record, edit and replay one workflow safely",
       "paidHypothesis": "Reusable subflows and advanced conditions",
       "risk": "high",
-      "status": "planned",
+      "status": "prototype",
       "priority": "P3",
       "workflowV2": "Run a small approved workflow as an inspectable checklist that fails safely when UI meaning changes.",
       "brief": "docs/products/briefs/12-macro-recorder.md"
@@ -284,7 +284,7 @@
       "freeScope": "Schedule, overrides and presentation suppression",
       "paidHypothesis": "Optional multi-context profiles only if demand proven",
       "risk": "medium",
-      "status": "planned",
+      "status": "prototype",
       "priority": "HOLD",
       "workflowV2": "Only plausible narrow job: user-authorized presentation theme consistency with explicit session start/end and accessible restoration.",
       "brief": "docs/products/briefs/19-theme-schedule.md"
@@ -305,5 +305,8 @@
     }
   ],
   "competitiveSpecs": "docs/products/competitive-specs.json",
-  "workflowResearch": "docs/products/WORKFLOW_SUPERIORITY_V2.md"
+  "workflowResearch": "docs/products/WORKFLOW_SUPERIORITY_V2.md",
+  "commercialHoldIds": [
+    19
+  ]
 }

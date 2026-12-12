@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "theme-schedule",
+  "displayName": "Quiet Theme",
+  "appId": "WindowsFoundry.ThemeSchedule",
+  "wingetId": "WindowsFoundry.ThemeSchedule",
+  "solution": "ThemeSchedule.slnx",
+  "entryProject": "src/ThemeSchedule.App/ThemeSchedule.App.csproj",
+  "testProjects": [
+    "tests/ThemeSchedule.Tests/ThemeSchedule.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

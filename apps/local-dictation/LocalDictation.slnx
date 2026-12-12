@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/LocalDictation.App/LocalDictation.App.csproj" />
+  <Project Path="src/LocalDictation.Core/LocalDictation.Core.csproj" />
+  <Project Path="tests/LocalDictation.Tests/LocalDictation.Tests.csproj" />
+</Solution>
