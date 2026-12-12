@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "slug": "local-dictation",
+  "displayName": "Bilingual Dictation",
+  "appId": "WindowsFoundry.LocalDictation",
+  "wingetId": "WindowsFoundry.LocalDictation",
+  "solution": "LocalDictation.slnx",
+  "entryProject": "src/LocalDictation.App/LocalDictation.App.csproj",
+  "testProjects": [
+    "tests/LocalDictation.Tests/LocalDictation.Tests.csproj"
+  ],
+  "architectures": [
+    "win-x64",
+    "win-arm64"
+  ],
+  "packaging": [
+    "velopack"
+  ],
+  "nativeCrates": [],
+  "status": "prototype"
+}

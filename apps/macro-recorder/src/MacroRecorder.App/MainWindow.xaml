@@ -1,0 +1,13 @@
+<Window x:Class="MacroRecorder.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Reliable Checklist Macro">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel Spacing="4"><TextBlock Text="Reliable Checklist Macro" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Manual workflow steps with explicit foreground-window verification. No automatic input." TextWrapping="Wrap" /></StackPanel>
+        <StackPanel Grid.Row="1" Spacing="8"><Button x:Name="Capture" Click="CaptureClicked">Capture target in 3 seconds</Button><TextBlock x:Name="Target" Text="No target captured" TextWrapping="Wrap" /><TextBox x:Name="Instruction" Header="Manual action to verify" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" /></StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="Add" Click="AddClicked" IsEnabled="False">Add step</Button><Button x:Name="Reset" Click="ResetClicked">Restart</Button><Button x:Name="Clear" Click="ClearClicked">Clear steps</Button></StackPanel>
+        <ListView x:Name="Rows" Grid.Row="3" SelectionMode="None" />
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="8"><Button x:Name="Verify" Click="VerifyClicked" IsEnabled="False">Verify next target in 3s</Button><Button x:Name="Complete" Click="CompleteClicked" IsEnabled="False">Mark step done</Button></StackPanel>
+        <TextBlock x:Name="Status" Grid.Row="5" Text="You perform all actions yourself. Nothing is injected or replayed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Window>

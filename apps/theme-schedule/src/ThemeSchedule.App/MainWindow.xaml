@@ -1,0 +1,11 @@
+<Window x:Class="ThemeSchedule.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Quiet Theme">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel Spacing="4"><TextBlock Text="Quiet Theme" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Observe presentation theme consistency. No settings are changed." TextWrapping="Wrap" /></StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8"><Button x:Name="Start" Click="StartClicked">Start guard</Button><Button x:Name="End" Click="EndClicked" IsEnabled="False">End guard</Button><Button Click="SettingsClicked">Open color settings</Button></StackPanel>
+        <TextBox Grid.Row="2" x:Name="Output" Header="Session observations" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="3" x:Name="Status" Text="Experimental read-only guard. Automatic prevention and restore are not available." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+</Window>

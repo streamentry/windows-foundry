@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/MacroRecorder.App/MacroRecorder.App.csproj" />
+  <Project Path="src/MacroRecorder.Core/MacroRecorder.Core.csproj" />
+  <Project Path="tests/MacroRecorder.Tests/MacroRecorder.Tests.csproj" />
+</Solution>
