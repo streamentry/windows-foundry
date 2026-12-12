@@ -13,7 +13,7 @@ public sealed partial class MainWindow : Window
     {
         plan = null;
         Results.ItemsSource = null;
-        Scan.IsEnabled = Move.IsEnabled = Folder.IsEnabled = false;
+        Scan.IsEnabled = Move.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = false;
         Status.Text = "Scanning...";
         try
         {
@@ -28,14 +28,34 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         { Status.Text = ex.Message; }
-        finally { Scan.IsEnabled = Folder.IsEnabled = true; }
+        finally { Scan.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = true; }
+    }
+
+    private async void InvoicesClicked(object sender, RoutedEventArgs e)
+    {
+        plan = null;
+        Scan.IsEnabled = Move.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = false;
+        Results.ItemsSource = null;
+        Status.Text = "Reviewing explicitly labeled UTF-8 invoice text...";
+        try
+        {
+            string path = Folder.Text.Trim();
+            var rows = await Task.Run(() => InvoiceIntake.ReviewFolder(path));
+            Results.ItemsSource = rows.Select(x =>
+                $"{x.File} — {(x.RequiresReview ? "Review required" : "Labels parsed; verify against source")}\n" +
+                string.Join("\n", x.Evidence.Select(v => $"  L{v.Line} {v.Field}: {v.Value}").Concat(x.Problems.Select(p => "  ! " + p)))).ToArray();
+            Status.Text = $"{rows.Count} text files; {rows.Count(x => x.RequiresReview)} require review. No files moved. PDF/OCR and reconciliation export are not yet implemented.";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        { Status.Text = ex.Message; }
+        finally { Scan.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = true; }
     }
 
     private async void MoveClicked(object sender, RoutedEventArgs e)
     {
         var snapshot = plan;
         if (snapshot is null) return;
-        Scan.IsEnabled = Move.IsEnabled = Folder.IsEnabled = false;
+        Scan.IsEnabled = Move.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = false;
         try
         {
             string current = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Folder.Text.Trim()));
@@ -57,7 +77,7 @@ public sealed partial class MainWindow : Window
         { Status.Text = ex.Message; }
         finally
         {
-            Scan.IsEnabled = Folder.IsEnabled = true;
+            Scan.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = true;
             if (!Move.IsEnabled) plan = null;
         }
     }

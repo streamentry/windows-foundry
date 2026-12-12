@@ -3,8 +3,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Path Lens">
     <Grid Padding="24" RowSpacing="12">
-        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <TextBlock Text="Path Lens" Style="{StaticResource TitleTextBlockStyle}" />
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <TextBlock Text="Command Doctor" Style="{StaticResource TitleTextBlockStyle}" />
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
             <Button Click="RefreshClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Refresh" /><TextBlock Text="Refresh" /></StackPanel></Button>
             <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy user proposal" /></StackPanel></Button>
@@ -12,6 +12,12 @@
         <TextBox x:Name="UserPath" Grid.Row="2" Header="User PATH — reviewed proposal" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
         <TextBlock x:Name="Summary" Grid.Row="3" Text="Refresh to inspect PATH." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
         <TextBox x:Name="MachinePath" Grid.Row="4" Header="System PATH — read only" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
-        <TextBlock x:Name="Status" Grid.Row="5" Text="No environment variables are changed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <Grid Grid.Row="5" ColumnSpacing="8">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBox x:Name="Command" Header="Command name (process PATH candidates only)" PlaceholderText="python" MaxLength="128" />
+            <Button x:Name="Diagnose" Grid.Column="1" VerticalAlignment="Bottom" Click="DiagnoseClicked">Find candidates</Button>
+        </Grid>
+        <TextBox x:Name="CommandReport" Grid.Row="6" Header="Observed process PATH candidates" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+        <TextBlock x:Name="Status" Grid.Row="7" Text="No environment variables are changed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>
