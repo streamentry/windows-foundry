@@ -16,14 +16,16 @@ public static class Organizer
         [".mp4"]="Video", [".mov"]="Video", [".mkv"]="Video", [".webm"]="Video",
         [".mp3"]="Audio", [".wav"]="Audio", [".flac"]="Audio", [".m4a"]="Audio"
     };
-    private const FileAttributes Excluded = FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System;
-    private static readonly StringComparison PathComparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+    internal const FileAttributes Excluded = FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System;
+    internal static readonly StringComparison PathComparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 
-    private static string ValidRoot(string input)
+    internal static string ValidRoot(string input)
     {
         if (string.IsNullOrWhiteSpace(input) || !Path.IsPathFullyQualified(input))
             throw new ArgumentException("Enter a complete folder path.");
         var info = new DirectoryInfo(Path.TrimEndingDirectorySeparator(Path.GetFullPath(input)));
+        if (OperatingSystem.IsWindows() && (input.StartsWith(@"\\", StringComparison.Ordinal) || new DriveInfo(info.Root.FullName).DriveType != DriveType.Fixed))
+            throw new ArgumentException("Choose a local fixed-drive folder.");
         if (!info.Exists || info.Parent is null)
             throw new ArgumentException("Choose an existing folder, not a drive root.");
         for (DirectoryInfo? current = info; current is not null; current = current.Parent)
@@ -32,8 +34,8 @@ public static class Organizer
         return info.FullName;
     }
 
-    private static string? Category(string source) => Categories.GetValueOrDefault(Path.GetExtension(source));
-    private static bool UnsafeDirectory(string path)
+    internal static string? Category(string source) => Categories.GetValueOrDefault(Path.GetExtension(source));
+    internal static bool UnsafeDirectory(string path)
     {
         try
         {
@@ -61,37 +63,4 @@ public static class Organizer
         return new(root, items.AsReadOnly());
     }
 
-    public static IReadOnlyList<MoveResult> Apply(MovePlan plan)
-    {
-        string root = ValidRoot(plan.Root);
-        var results = new List<MoveResult>();
-        foreach (var item in plan.Items)
-        {
-            string name = Path.GetFileName(item.Source);
-            try
-            {
-                if (item.Conflict) throw new IOException("Conflict in preview; skipped.");
-                string? category = Category(name);
-                if (category is null || !string.Equals(Path.GetFullPath(item.Source), Path.Combine(root, name), PathComparison))
-                    throw new IOException("Source outside selected folder.");
-                var source = new FileInfo(item.Source);
-                if (!source.Exists || (source.Attributes & Excluded) != 0 ||
-                    source.Length != item.Length || source.LastWriteTimeUtc != item.LastWriteUtc)
-                    throw new IOException("Source changed after preview.");
-                string dir = Path.Combine(root, category);
-                string destination = Path.Combine(dir, name);
-                if (!string.Equals(destination, item.Destination, PathComparison) || UnsafeDirectory(dir))
-                    throw new IOException("Unsafe destination.");
-                Directory.CreateDirectory(dir);
-                if (UnsafeDirectory(dir)) throw new IOException("Unsafe destination.");
-                File.Move(source.FullName, destination, overwrite: false);
-                results.Add(new(name, true, category));
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
-            {
-                results.Add(new(name, false, ex.Message));
-            }
-        }
-        return results.AsReadOnly();
-    }
 }
