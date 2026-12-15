@@ -2,6 +2,15 @@
 
 Mission: build genuinely useful, accessible, trustworthy Windows utilities with sustainable maintenance. Shipping 1,000 apps is a capacity goal, not a reason to publish clones.
 
+## Key criterion: much better than the market
+Every app must be much better at its core job than the best free and paid alternatives. This decides what to build, continue and release; parity, a nicer look or a longer feature list is not enough.
+- Name the core job and the strongest incumbents in PRODUCT.md before building, and state what will make the app much better for the user.
+- Minimum bar, measured on the same tasks and machine: at least 30% lower median task time, or a verified important outcome the incumbents cannot achieve with reasonable effort. The app-specific gate in its brief must also pass, with no critical safety regression. Follow the superiority contract in docs/products/WORKFLOW_SUPERIORITY_V2.md.
+- Outside the core job, do not be clearly worse than incumbents in reliability, speed, accessibility or ease of use; record any accepted trade-off in PRODUCT.md.
+- Put effort into the largest measured gap first. Re-run the comparison before each release and when an incumbent ships a relevant major change.
+- If the bar is not met, keep the app a prototype and improve, narrow, pivot or retire it. Do not release it. Until it is measured, call the advantage a hypothesis.
+
+## Working rules
 Read app metadata, PRODUCT.md, docs/ARCHITECTURE.md and docs/QUALITY.md before modifying an app.
 - Work in one app boundary at a time unless a platform change is explicitly required. Create independent branches and small PRs. Use the generator; do not copy random older apps.
 - Root package pins and build policy are the only source of truth. Never make a global solution, cross-app reference, unreviewed global dependency, runtime code generation in AOT code, or automatic network upload of user data.
