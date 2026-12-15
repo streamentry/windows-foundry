@@ -120,8 +120,57 @@ Not done or not verified:
 - Rotated, skewed or noisy phone scans.
 - Non-English OCR languages.
 - Multi-column table totals.
-- A one-click confirm UI for pre-filled values; journaled renaming.
 - Timed comparison with File Juggler or File Arbor plus a spreadsheet: not installed, and needs owner approval to download.
 - Observation of five bookkeepers.
 
 Status remains prototype.
+
+## Invoice Inbox: confirm, file and hand off (2026-12-15)
+
+What it does: after "Invoice review", each file opens in a confirm form next to the list. The form shows supplier, invoice ID, date (YYYY-MM-DD), currency and total, pre-filled from the document's evidence, with the source rows and review reasons underneath.
+- **Confirm and next** (Enter) validates the values and opens the next unconfirmed invoice. An invalid value is named and focused.
+- **Skip (do not file)** leaves a file, or withdraws its confirmation.
+- Pre-fill tidies a candidate total such as "-45.00 EUR" to "-45.00" and fills an empty currency from it. A grouped "1.190,00" or two different totals are left for the user. Nothing is filed until the user confirms it.
+- **File confirmed** shows every rename before anything happens. Each confirmed file becomes `Filed\YYYY-MM\YYYY-MM-DD Supplier InvoiceID.ext` (characters that are invalid in file names are replaced). The move goes through the existing write-ahead journal:
+  - an intent is recorded before each move;
+  - files are hash-checked;
+  - nothing is overwritten;
+  - **Recover last batch** restores the original names.
+
+  The journal's new optional rename target is additive: journals written before it still read as category moves. A tampered target outside `Filed\YYYY-MM\` is refused (test).
+- Held back, with the reason shown:
+  - invalid values;
+  - a file that changed after it was read (SHA-256);
+  - a name already filed;
+  - two confirmed files that would get the same name apart from the extension, usually the same invoice twice (for example a PDF and its scan).
+- **Export handoff CSV**: one row per file of the batch, as FILED, CONFIRMED_NOT_FILED or NOT_CONFIRMED. Each row has the confirmed values, whether they were confirmed as read or edited, the filed name, SHA-256, and why it was not filed or confirmed. It is written as a new file. Formulas are neutralised, but plain negative totals stay numeric.
+
+### Evidence
+- Core tests 67/67:
+  - validation (dates, ISO currency, signed decimal totals);
+  - safe names;
+  - filing through the journal and undo;
+  - hold-backs (same invoice twice, changed file, taken name, invalid date);
+  - a tampered journal target that is never followed;
+  - pre-fill tidying that never invents values;
+  - handoff rows, formula neutralisation and negative totals.
+- `foundry check file-organizer`: 0 warnings; WindowsTests 19/19 (OCR suite unchanged).
+- **UI Automation drive of the release x64 build.** Synthetic 5-file inbox: 3 PDFs, a PNG scan of one of them, and a .txt.
+  - Accessibility: 0 unnamed interactive controls.
+  - Pre-fill: **21 of 25 fields correct**. The 4 corrections were 3 unlabeled suppliers, which are never guessed, and 1 currency.
+  - **72 keystrokes to confirm all five, versus 267 to type every value** (field lengths plus Tab and Enter). This is a keystroke count on one small synthetic inbox, not a timed user study.
+  - Filing: 3 filed; the PDF/scan pair was held back as the same invoice. After skipping the scan, the PDF was filed in a second batch.
+  - The handoff listed all 5 files with correct statuses.
+  - Recover last batch restored the second batch's file. The first batch stays filed, because only the latest batch is offered for recovery.
+- **Negative results from the drive** (all fixed, with tests):
+  - The held-back count was doubled ("4" for 2 files).
+  - A file filed in a later batch repeated the earlier batch's conflict note in the handoff.
+  - A credit note's total was written as `'-45.00`, which a spreadsheet reads as text.
+
+### Not done or not verified
+- The Enter-key accelerator was not exercised: the drive's window was not in the foreground, so the button was invoked instead.
+- Supplier memory: a supplier confirmed once is not yet suggested for the next document from the same sender.
+- Recovery of anything older than the latest batch.
+- Real invoices.
+- A timed comparison with File Juggler or File Arbor plus a spreadsheet.
+- Bookkeeper observation.

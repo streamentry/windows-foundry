@@ -7,8 +7,30 @@ namespace FileOrganizer.App;
 
 public sealed partial class MainWindow : Window
 {
+    private sealed class DocRow(InvoiceDocument document)
+    {
+        public InvoiceDocument Document { get; } = document;
+        public ConfirmedInvoice? Confirmed { get; set; }
+        public string? Filed { get; set; }
+        public string File => Document.Review.File;
+        public bool CanConfirm => Document.Sha256 is not null && Filed is null;
+        public override string ToString()
+        {
+            string state = Filed is not null ? "Filed as " + Filed
+                : Confirmed is not null ? $"Confirmed: {Confirmed.Date} · {Confirmed.Supplier} · {Confirmed.InvoiceId} · {Confirmed.Currency} {Confirmed.Total}"
+                : !CanConfirm ? "Cannot be filed: " + string.Join(" ", Document.Issues().Take(1))
+                : Document.RequiresReview ? "To confirm: " + string.Join(" ", Document.Issues().Take(2)) : "To confirm";
+            return $"{File} — {state}";
+        }
+    }
+
+    private static readonly string[] FieldNames = ["Supplier", "Invoice ID", "Date", "Currency", "Total"];
     private MovePlan? plan;
     private InvoiceBatch? invoiceBatch;
+    private List<DocRow> rows = [];
+    private DocRow? current;
+    private IReadOnlyList<MoveResult> filedResults = [];
+    private IReadOnlyDictionary<string, string> filingProblems = new Dictionary<string, string>();
     public MainWindow() => InitializeComponent();
 
     private static MoveJournal Journal() => new(Path.Combine(
@@ -18,17 +40,38 @@ public sealed partial class MainWindow : Window
     private static bool ExpectedFailure(Exception ex) =>
         ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException;
 
+    private TextBox[] Boxes => [SupplierBox, IdBox, DateBox, CurrencyBox, TotalBox];
+
     private void Busy(bool busy)
     {
         Scan.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = Recovery.IsEnabled = !busy;
         Export.IsEnabled = !busy && invoiceBatch is not null && invoiceBatch.Documents.Count > 0;
         Move.IsEnabled = !busy && plan is not null && plan.Items.Any(x => !x.Conflict);
+        FileInvoices.IsEnabled = !busy && invoiceBatch is not null && rows.Any(r => r.Confirmed is not null && r.Filed is null);
+        Handoff.IsEnabled = !busy && invoiceBatch is not null && rows.Any(r => r.Confirmed is not null);
+        ConfirmButton.IsEnabled = SkipButton.IsEnabled = !busy && current is not null && current.CanConfirm;
+    }
+
+    private void ShowInvoiceMode(bool on)
+    {
+        ConfirmPanel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        ConfirmColumn.Width = on ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        Results.SelectionMode = on ? ListViewSelectionMode.Single : ListViewSelectionMode.None;
+        if (!on) { rows = []; current = null; }
+    }
+
+    private void RefreshRows(DocRow? select)
+    {
+        Results.ItemsSource = null;
+        Results.ItemsSource = rows;
+        if (select is not null) Results.SelectedItem = select;
     }
 
     private async void ScanClicked(object sender, RoutedEventArgs e)
     {
         plan = null;
         invoiceBatch = null;
+        ShowInvoiceMode(false);
         Results.ItemsSource = null;
         Busy(true);
         Status.Text = "Scanning...";
@@ -50,6 +93,9 @@ public sealed partial class MainWindow : Window
     {
         plan = null;
         invoiceBatch = null;
+        ShowInvoiceMode(false);
+        filedResults = [];
+        filingProblems = new Dictionary<string, string>();
         Busy(true);
         Results.ItemsSource = null;
         Status.Text = "Scanning invoice inbox locally...";
@@ -74,14 +120,146 @@ public sealed partial class MainWindow : Window
             var clock = System.Diagnostics.Stopwatch.StartNew();
             var batch = await Task.Run(() => InvoiceReconciliation.Scan(path, reader));
             invoiceBatch = batch;
-            Results.ItemsSource = batch.Documents.OrderByDescending(x => x.RequiresReview).Select(x =>
-                $"{x.Review.File} — {(x.RequiresReview ? "Review required" : "Parsed; unverified")}\n" +
-                string.Join("\n", x.Review.Evidence.Select(v => $"  {(v.Page > 0 ? $"p{v.Page} " : "")}L{v.Line} {v.Field}: {v.Value}" + (v.Source is { } s ? $"   ⟵ \"{s}\"" : ""))
-                    .Concat(x.Issues().Select(p => "  ! " + p))
-                    .Concat(x.Sha256 is { } hash ? new[] { $"  SHA-256: {hash}" } : Array.Empty<string>()))).ToArray();
+            rows = batch.Documents.OrderBy(d => d.Sha256 is null).ThenBy(d => d.Review.File, StringComparer.CurrentCultureIgnoreCase).Select(d => new DocRow(d)).ToList();
+            ShowInvoiceMode(true);
+            RefreshRows(rows.FirstOrDefault(r => r.CanConfirm));
             int same = batch.Documents.Count(x => x.SameInvoiceOtherFile);
-            Status.Text = $"{batch.Documents.Count} files · {batch.ReviewCount} review · {batch.DuplicateCount} byte copies · {same} same invoice in another file · {batch.ConflictCount} identity conflicts · {clock.Elapsed.TotalSeconds:F1} s. " +
-                (ocr ? "PDF and image text read locally and pre-filled for you to confirm; nothing uploaded. No files moved." : "No Windows OCR language installed: PDFs and images are fingerprinted only. No files moved.");
+            Status.Text = $"{batch.Documents.Count} files · {rows.Count(r => r.CanConfirm)} to confirm · {batch.DuplicateCount} byte copies · {same} same invoice in another file · {batch.ConflictCount} identity conflicts · {clock.Elapsed.TotalSeconds:F1} s. " +
+                (ocr ? "Values were read locally and pre-filled; confirm each with Enter. Nothing uploaded, no files moved." : "No Windows OCR language installed: PDFs and images are fingerprinted only; enter values by hand. No files moved.");
+        }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
+        finally { Busy(false); }
+    }
+
+    private static string? Prefilled(InvoiceDocument doc, string field) => InvoiceFiling.Prefill(doc.Review, field);
+
+    private void ResultsSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        current = Results.SelectedItem as DocRow;
+        if (current is null) { ConfirmTitle.Text = ""; SourceText.Text = ""; Busy(false); return; }
+        var doc = current.Document;
+        ConfirmTitle.Text = current.File;
+        var c = current.Confirmed;
+        string?[] values = c is not null ? [c.Supplier, c.InvoiceId, c.Date, c.Currency, c.Total] : FieldNames.Select(f => Prefilled(doc, f)).ToArray();
+        for (int i = 0; i < Boxes.Length; i++) Boxes[i].Text = values[i] ?? "";
+        SourceText.Text = string.Join("\n", doc.Review.Evidence.Select(v => $"{(v.Page > 0 ? $"Page {v.Page}, " : "")}row {v.Line} — {v.Field.Replace(" (candidate)", "", StringComparison.Ordinal)}: {v.Value}" + (v.Source is { } s && s != v.Value ? $"  (source: \"{s}\")" : ""))
+            .Concat(doc.Issues().Select(p => "• " + p)));
+        Busy(false);
+        if (current.CanConfirm) Boxes.FirstOrDefault(b => b.Text.Length == 0)?.Focus(FocusState.Programmatic);
+    }
+
+    private void ConfirmClicked(object sender, RoutedEventArgs e)
+    {
+        var row = current;
+        if (row is null || !row.CanConfirm) return;
+        string[] values = Boxes.Select(b => b.Text.Trim()).ToArray();
+        var problems = InvoiceFiling.Validate(values[0], values[1], values[2], values[3], values[4]);
+        if (problems.Count > 0)
+        {
+            Status.Text = "Not confirmed: " + string.Join(" ", problems);
+            int bad = Array.FindIndex(FieldNames, f => problems[0].StartsWith(f + ":", StringComparison.Ordinal));
+            Boxes[Math.Max(0, bad)].Focus(FocusState.Programmatic);
+            return;
+        }
+        bool edited = FieldNames.Select(f => Prefilled(row.Document, f) ?? "").Where((p, i) => p != values[i]).Any();
+        row.Confirmed = new(row.File, row.Document.Sha256!, values[0], values[1], values[2], values[3], values[4], edited);
+        var next = rows.Skip(rows.IndexOf(row) + 1).Concat(rows).FirstOrDefault(r => r.CanConfirm && r.Confirmed is null);
+        RefreshRows(next ?? row);
+        int done = rows.Count(r => r.Confirmed is not null), open = rows.Count(r => r.CanConfirm && r.Confirmed is null);
+        Status.Text = $"Confirmed {row.File}{(edited ? " (with your corrections)" : "")}. {done} confirmed, {open} left to confirm." + (open == 0 ? " Use File confirmed to rename them into Filed." : "");
+        Busy(false);
+    }
+
+    private void SkipClicked(object sender, RoutedEventArgs e)
+    {
+        var row = current;
+        if (row is null || !row.CanConfirm) return;
+        bool withdrawn = row.Confirmed is not null;
+        row.Confirmed = null;
+        var next = rows.Skip(rows.IndexOf(row) + 1).Concat(rows).FirstOrDefault(r => r != row && r.CanConfirm && r.Confirmed is null);
+        RefreshRows(next ?? row);
+        Status.Text = withdrawn ? $"{row.File} will not be filed; it stays where it is." : $"Skipped {row.File}; it stays where it is.";
+        Busy(false);
+    }
+
+    private bool SameFolder(string root)
+    {
+        string now = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Folder.Text.Trim()));
+        return string.Equals(now, root, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private async void FileInvoicesClicked(object sender, RoutedEventArgs e)
+    {
+        var batch = invoiceBatch;
+        if (batch is null) return;
+        var toFile = rows.Where(r => r.Confirmed is not null && r.Filed is null).Select(r => r.Confirmed!).ToArray();
+        if (toFile.Length == 0) return;
+        Busy(true);
+        try
+        {
+            if (!SameFolder(batch.Root)) { Status.Text = "Folder changed. Run Invoice review again."; return; }
+            var filing = await Task.Run(() => InvoiceFiling.Plan(batch.Root, toFile));
+            var ready = filing.Moves.Items.Where(i => !i.Conflict).ToArray();
+            var lines = ready.Take(8).Select(i => $"{Path.GetFileName(i.Source)} → {Path.GetRelativePath(batch.Root, i.Destination)}")
+                .Concat(filing.Problems.Take(8).Select(p => $"Held back: {p.Key} — {p.Value}"));
+            var confirm = new ContentDialog
+            {
+                XamlRoot = Root.XamlRoot, Title = $"File {ready.Length} confirmed invoice{(ready.Length == 1 ? "" : "s")}?",
+                Content = new ScrollViewer
+                {
+                    MaxHeight = 360,
+                    Content = new TextBlock
+                    {
+                        TextWrapping = TextWrapping.Wrap,
+                        Text = $"Each file is renamed to its date, supplier and invoice ID inside {InvoiceFiling.Folder}\\YYYY-MM in this folder. Nothing is overwritten, and Recover last batch restores the original names.\n\n" + string.Join("\n", lines)
+                    }
+                },
+                PrimaryButtonText = "File", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close
+            };
+            if (ready.Length == 0) { Status.Text = "Nothing can be filed: " + string.Join(" ", filing.Problems.Select(p => $"{p.Key}: {p.Value}")); filingProblems = filing.Problems; return; }
+            if (await confirm.ShowAsync() != ContentDialogResult.Primary) return;
+            Status.Text = "Recording recovery information and filing…";
+            var results = await Task.Run(() => Journal().Apply(filing.Moves));
+            foreach (var r in results.Where(r => r.Moved))
+                if (rows.FirstOrDefault(x => x.File == r.File) is { } row) row.Filed = r.Message;
+            filedResults = filedResults.Concat(results).ToArray();
+            filingProblems = filing.Problems;
+            RefreshRows(current);
+            int moved = results.Count(r => r.Moved);
+            Status.Text = $"Filed {moved} invoice{(moved == 1 ? "" : "s")}; {toFile.Length - moved} held back. Recover last batch undoes this. Export handoff CSV lists every file.";
+        }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message + " Review the last batch before continuing."; }
+        finally { Busy(false); }
+    }
+
+    private async Task<string?> AskForCsv(string title, string body, string suggested)
+    {
+        var path = new TextBox { Header = "New CSV file path", Text = suggested };
+        var confirm = new ContentDialog
+        {
+            XamlRoot = Root.XamlRoot, Title = title,
+            Content = new StackPanel { Spacing = 12, Children = { new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap }, path } },
+            PrimaryButtonText = "Save new CSV", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close
+        };
+        return await confirm.ShowAsync() == ContentDialogResult.Primary ? path.Text.Trim() : null;
+    }
+
+    private async void HandoffClicked(object sender, RoutedEventArgs e)
+    {
+        var batch = invoiceBatch;
+        if (batch is null) return;
+        Busy(true);
+        try
+        {
+            var confirmed = rows.Where(r => r.Confirmed is not null).Select(r => r.Confirmed!).ToArray();
+            string? destination = await AskForCsv("Export handoff CSV",
+                "One row per file: confirmed values, original and filed names, SHA-256, and why any file was not confirmed or filed. For review; not an approved accounting import.",
+                Path.Combine(batch.Root, $"invoice-handoff-{DateTime.Now:yyyy-MM-dd-HHmmss}.csv"));
+            if (destination is null) return;
+            var results = filedResults;
+            var problems = filingProblems;
+            string saved = await Task.Run(() => InvoiceFiling.SaveHandoff(batch, confirmed, results, problems, destination));
+            Status.Text = $"Saved handoff for {batch.Documents.Count} files ({confirmed.Length} confirmed, {rows.Count(r => r.Filed is not null)} filed) to {saved}";
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
         finally { Busy(false); }
@@ -94,38 +272,16 @@ public sealed partial class MainWindow : Window
         Busy(true);
         try
         {
-            string current = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Folder.Text.Trim()));
-            if (!string.Equals(current, batch.Root, StringComparison.OrdinalIgnoreCase))
+            if (!SameFolder(batch.Root))
             {
                 invoiceBatch = null;
                 Status.Text = "Folder changed. Scan invoices again.";
                 return;
             }
-            var path = new TextBox
-            {
-                Header = "New CSV file path",
-                Text = Path.Combine(batch.Root, $"invoice-reconciliation-{DateTime.UtcNow:yyyyMMdd-HHmmss}.csv")
-            };
-            var confirm = new ContentDialog
-            {
-                XamlRoot = Root.XamlRoot, Title = "Export review snapshot",
-                Content = new StackPanel
-                {
-                    Spacing = 12,
-                    Children =
-                    {
-                        new TextBlock
-                        {
-                            Text = "Includes filenames, proposed invoice fields, line evidence and review reasons. Choose a trusted local destination. Not an approved accounting import.",
-                            TextWrapping = TextWrapping.Wrap
-                        },
-                        path
-                    }
-                },
-                PrimaryButtonText = "Save new CSV", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close
-            };
-            if (await confirm.ShowAsync() != ContentDialogResult.Primary) return;
-            string destination = path.Text.Trim();
+            string? destination = await AskForCsv("Export review snapshot",
+                "Includes filenames, proposed invoice fields, line evidence and review reasons. Choose a trusted local destination. Not an approved accounting import.",
+                Path.Combine(batch.Root, $"invoice-reconciliation-{DateTime.UtcNow:yyyyMMdd-HHmmss}.csv"));
+            if (destination is null) return;
             string saved = await Task.Run(() => ReconciliationCsv.SaveNew(batch, destination));
             Status.Text = $"Exported {batch.Documents.Count} snapshot rows to {saved}";
         }
@@ -141,9 +297,7 @@ public sealed partial class MainWindow : Window
         Busy(true);
         try
         {
-            string current = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Folder.Text.Trim()));
-            if (!string.Equals(current, snapshot.Root, StringComparison.OrdinalIgnoreCase))
-            { plan = null; Status.Text = "Folder changed. Preview again."; return; }
+            if (!SameFolder(snapshot.Root)) { plan = null; Status.Text = "Folder changed. Preview again."; return; }
             var confirm = new ContentDialog
             {
                 XamlRoot = Root.XamlRoot, Title = "Move files?",
@@ -173,6 +327,7 @@ public sealed partial class MainWindow : Window
     {
         plan = null;
         invoiceBatch = null;
+        ShowInvoiceMode(false);
         Busy(true);
         try
         {

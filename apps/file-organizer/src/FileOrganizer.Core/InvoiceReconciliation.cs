@@ -161,9 +161,12 @@ public static class ReconciliationCsv
     // Every value is quoted; dangerous leading characters (including those after
     // whitespace/control/format characters) are neutralized for common spreadsheets.
     // CSV is for review, not an approved accounting import.
-    private static string Cell(string? value)
+    internal static string Cell(string? value)
     {
         string text = value ?? "";
+        // A plain signed decimal such as -45.00 is a number to a spreadsheet, not a formula; keep it importable.
+        if (text.Length is > 0 and < 40 && text[0] == '-' && text.Skip(1).All(c => char.IsAsciiDigit(c) || c == '.') && text.Count(c => c == '.') <= 1 && char.IsAsciiDigit(text[^1]))
+            return "\"" + text + "\"";
         int first = 0;
         while (first < text.Length && (char.IsWhiteSpace(text[first]) || char.IsControl(text[first]) ||
                char.GetUnicodeCategory(text[first]) == UnicodeCategory.Format)) first++;
@@ -199,7 +202,9 @@ public static class ReconciliationCsv
 
     // Only invoked after explicit user approval. Write a new file via a temporary
     // sibling; never overwrite an existing report, never alter any source invoice.
-    public static string SaveNew(InvoiceBatch batch, string destination)
+    public static string SaveNew(InvoiceBatch batch, string destination) => SaveNewCsv(destination, writer => Write(batch, writer));
+
+    internal static string SaveNewCsv(string destination, Action<TextWriter> write)
     {
         if (!Path.IsPathFullyQualified(destination) ||
             !Path.GetExtension(destination).Equals(".csv", StringComparison.OrdinalIgnoreCase))
@@ -219,7 +224,7 @@ public static class ReconciliationCsv
             {
                 created = true;
                 using (var writer = new StreamWriter(stream, new UTF8Encoding(true), 4096, leaveOpen: true))
-                    Write(batch, writer);
+                    write(writer);
                 stream.Flush(flushToDisk: true);
             }
             Organizer.ValidRoot(folder);
