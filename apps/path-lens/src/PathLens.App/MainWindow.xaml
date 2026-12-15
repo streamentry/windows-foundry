@@ -6,8 +6,8 @@
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <TextBlock Text="Command Doctor" Style="{StaticResource TitleTextBlockStyle}" />
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-            <Button Click="RefreshClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Refresh" /><TextBlock Text="Refresh" /></StackPanel></Button>
-            <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy user proposal" /></StackPanel></Button>
+            <Button Click="RefreshClicked" AutomationProperties.Name="Refresh"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Refresh" /><TextBlock Text="Refresh" /></StackPanel></Button>
+            <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False" AutomationProperties.Name="Copy user proposal"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy user proposal" /></StackPanel></Button>
         </StackPanel>
         <TextBox x:Name="UserPath" Grid.Row="2" Header="User PATH — reviewed proposal" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
         <TextBlock x:Name="Summary" Grid.Row="3" Text="Refresh to inspect PATH." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
