@@ -39,7 +39,7 @@ Matches must start and end on a token boundary. IDs one character apart, such as
 
 | | Tuning set (seed 7, 100 lookups) | Held-out set (seed 11, 91 lookups, scored once) |
 |---|---|---|
-| Everything 1.4.1.1032, `content:` scoped to the right file | **0 / 100** (EVERYTHING_RESULT) | not run: it reads no text from image-only pages |
+| Everything 1.4.1.1032, `content:` scoped to the right file | **0 / 100**. Also 0 / 100 as typed and 0 / 100 folder-wide; 300 searches in 318 s, every one applied and read | not run: it reads no text from image-only pages |
 | Document Finder, first version (exact + same ID only) | 83 / 100 | — |
 | Document Finder, after adding the measured Ø and `()` zero folds | **93 / 100** | **84 / 91 (92%)** |
 | Wrong document or page ranked first | 0 | 0 |
