@@ -22,12 +22,15 @@ public sealed partial class MainWindow : Window
         var info = new FileInfo(source);
         if ((info.Attributes & (System.IO.FileAttributes.ReparsePoint | System.IO.FileAttributes.Hidden | System.IO.FileAttributes.System)) != 0 || info.Length > 40_000_000)
             return "Skipped: linked, hidden, system or oversized file.";
+        byte[] original = await File.ReadAllBytesAsync(source, token);
+        if (JpegCheck.Problem(original) is { } problem)
+            return problem.StartsWith("not a JPEG", StringComparison.Ordinal) ? $"Skipped: {problem}." : $"FAIL — {problem}. No output written.";
         var file = await StorageFile.GetFileFromPathAsync(source);
         using var input = await file.OpenReadAsync();
         var decoder = await BitmapDecoder.CreateAsync(input);
-        if (decoder.DecoderInformation.CodecId != BitmapDecoder.JpegDecoderId ||
-            (ulong)decoder.PixelWidth * decoder.PixelHeight > 30_000_000)
-            return "Skipped: not JPEG or image exceeds 30 megapixels.";
+        if (decoder.DecoderInformation.CodecId != BitmapDecoder.JpegDecoderId) return "Skipped: not a JPEG file (its contents are another format).";
+        if ((ulong)decoder.PixelWidth * decoder.PixelHeight > 30_000_000)
+            return $"Skipped: {decoder.PixelWidth}×{decoder.PixelHeight} is over the 30-megapixel limit.";
         using var bitmap = await decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore,
             new BitmapTransform(), ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb);
         var size = contract.Fit((uint)bitmap.PixelWidth, (uint)bitmap.PixelHeight);
@@ -71,7 +74,23 @@ public sealed partial class MainWindow : Window
             }
             return $"PASS — {verify.OrientedPixelWidth}×{verify.OrientedPixelHeight}, {bytes.Length:N0} bytes, quality {quality:F2}";
         }
-        return "FAIL — size limit not met at supported quality floor; no output written.";
+        // Say what would work instead of only "too big": the largest smaller size that fits at the quality floor.
+        foreach (double factor in new[] { .9, .8, .7, .6, .5, .4, .3 })
+        {
+            token.ThrowIfCancellationRequested();
+            var smaller = DeliveryContract.Scale(size, factor);
+            using var trial = new InMemoryRandomAccessStream();
+            var floor = new BitmapPropertySet { { "ImageQuality", new BitmapTypedValue(.45f, Windows.Foundation.PropertyType.Single) } };
+            var probe = await BitmapEncoder.CreateAsync(BitmapEncoder.JpegEncoderId, trial, floor);
+            probe.SetSoftwareBitmap(bitmap);
+            probe.BitmapTransform.ScaledWidth = smaller.Width;
+            probe.BitmapTransform.ScaledHeight = smaller.Height;
+            probe.BitmapTransform.InterpolationMode = BitmapInterpolationMode.Fant;
+            await probe.FlushAsync();
+            if (trial.Size <= (ulong)contract.MaxBytes)
+                return $"FAIL — over {contract.MaxBytes / 1000:N0} KB even at quality 0.45 at {size.Width}×{size.Height}; it would fit at about {smaller.Width}×{smaller.Height}. No output written.";
+        }
+        return $"FAIL — over {contract.MaxBytes / 1000:N0} KB even at quality 0.45, down to 30% of {size.Width}×{size.Height}. No output written.";
     }
 
     private async void RunClicked(object sender, RoutedEventArgs e)

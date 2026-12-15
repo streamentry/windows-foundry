@@ -12,10 +12,40 @@ public sealed record DeliveryContract(int MaxWidth, int MaxHeight, long MaxBytes
         Validate();
         if (width == 0 || height == 0) throw new ArgumentException("Invalid image dimensions.");
         double ratio = Math.Min(1, Math.Min((double)MaxWidth / width, (double)MaxHeight / height));
-        return ((uint)Math.Max(1, Math.Min(MaxWidth, Math.Floor(width * ratio))),
-            (uint)Math.Max(1, Math.Min(MaxHeight, Math.Floor(height * ratio))));
+        // Round to nearest (not down): the bound side stays exact, the free side keeps the aspect ratio within 0.5 px.
+        return ((uint)Math.Max(1, Math.Min(MaxWidth, Math.Round(width * ratio))),
+            (uint)Math.Max(1, Math.Min(MaxHeight, Math.Round(height * ratio))));
     }
+
+    /// <summary>A smaller size with the same aspect ratio, for suggesting what would fit when the byte limit cannot be met.</summary>
+    public static (uint Width, uint Height) Scale((uint Width, uint Height) size, double factor) =>
+        ((uint)Math.Max(1, Math.Round(size.Width * factor)), (uint)Math.Max(1, Math.Round(size.Height * factor)));
     public bool Pass(uint width, uint height, ulong bytes) => width > 0 && height > 0 && width <= MaxWidth && height <= MaxHeight && bytes > 0 && bytes <= (ulong)MaxBytes;
+}
+
+/// <summary>
+/// Structural checks on JPEG bytes. Measured (2026-12-16): Windows imaging decodes a truncated JPEG without an
+/// error and fills the missing rows, so a damaged photo would otherwise be delivered as compliant.
+/// </summary>
+public static class JpegCheck
+{
+    /// <summary>Null when the file looks like a complete JPEG; otherwise the reason it must not be delivered.</summary>
+    public static string? Problem(ReadOnlySpan<byte> data)
+    {
+        if (data.Length < 4 || data[0] != 0xFF || data[1] != 0xD8) return "not a JPEG file (its contents are another format)";
+        // Entropy-coded data stuffs 0xFF as FF 00, so FF DA / FF D9 here are real markers.
+        int scan = IndexOfMarker(data, 0xDA, 2);
+        if (scan < 0) return "JPEG has no image data";
+        if (IndexOfMarker(data, 0xD9, scan + 2) < 0) return "JPEG data ends early: the file is damaged or incomplete";
+        return null;
+    }
+
+    private static int IndexOfMarker(ReadOnlySpan<byte> data, byte marker, int from)
+    {
+        for (int i = from; i + 1 < data.Length; i++)
+            if (data[i] == 0xFF && data[i + 1] == marker) return i;
+        return -1;
+    }
 }
 
 public static class DeliveryPaths

@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 Marketplace Delivery Converter: measured its delivery gate through the real UI on 2x200 synthetic files with an independent GDI+ verifier. Found that truncated JPEGs were delivered as PASS (Windows imaging fills missing rows): now rejected. Now 0 non-compliant PASS outputs, 240/240 feasible converted, EXIF upright 60/60, originals unchanged; size-limit failures say what would fit. XnConvert/Caesium not compared. foundry check: 6 tests.

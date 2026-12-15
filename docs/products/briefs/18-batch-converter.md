@@ -1,6 +1,6 @@
 # 18. Marketplace Delivery Converter
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: batch-converter.
+State: JPEG delivery slice; own gate measured through the real UI on 400 synthetic files (0 non-compliant PASS outputs, 240/240 feasible converted, originals byte-identical; apps/batch-converter/PRODUCT.md, 2026-12-16). XnConvert/Caesium not compared.
 
 ## Target customer
 E-commerce sellers and catalog agencies

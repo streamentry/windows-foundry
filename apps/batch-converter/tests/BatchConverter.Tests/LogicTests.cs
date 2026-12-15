@@ -23,5 +23,26 @@ public class LogicTests
         Assert.False(c.Pass(0, 600, 1));
     }
     [Fact]
+    public void FreeSideIsRoundedToKeepTheAspectRatio()
+    {
+        // measured case: 2162x3785 delivered as 913x1600 when rounded down; 914 is within 0.5 px of 913.9
+        Assert.Equal((914u, 1600u), new DeliveryContract(1600, 1600, 300_000).Fit(2162, 3785));
+        Assert.Equal((1600u, 1600u), new DeliveryContract(1600, 1600, 300_000).Fit(4000, 4000));
+    }
+
+    [Fact]
+    public void TruncatedJpegIsNeverDeliverable()
+    {
+        byte[] whole = [0xFF, 0xD8, 0xFF, 0xDA, 0x00, 0x08, 0x12, 0xFF, 0x00, 0x34, 0xFF, 0xD9];
+        Assert.Null(JpegCheck.Problem(whole));
+        Assert.Contains("ends early", JpegCheck.Problem(whole.AsSpan(0, 9)));
+        Assert.Contains("not a JPEG", JpegCheck.Problem([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A]));
+        Assert.Contains("no image data", JpegCheck.Problem([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10]));
+    }
+
+    [Fact]
+    public void ScaleKeepsAspect() => Assert.Equal((1120u, 840u), DeliveryContract.Scale((1600u, 1200u), 0.7));
+
+    [Fact]
     public void RejectsInvalidContract() => Assert.Throws<ArgumentException>(() => new DeliveryContract(0, 500, 1000).Validate());
 }
