@@ -31,3 +31,9 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+## Product — Photo Rescue (#8)
+- [x] Recursive read-only import review with exact (byte-verified), edited-copy, burst, RAW-partner and unknown classes; uncertain items copied by default.
+- [x] Verified non-overwriting copy plan with manifest; synthetic labelled benchmark (2 seeds) and UIA drive.
+- [ ] Real phone export corpus (HEIC, Live Photos, video), 500 labelled pairs, KeepOne/Czkawka review-time comparison (needs owner approval to install).
+- [ ] Persistent archive index for large libraries; quarantine/restore of user-approved duplicates; AOT, installer, signing.
