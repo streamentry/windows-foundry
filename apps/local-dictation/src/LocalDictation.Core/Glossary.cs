@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace LocalDictation.Core;
 
@@ -32,8 +33,76 @@ public sealed record GlossaryResult(string Text, IReadOnlyList<TermChange> Appli
 /// Single words and sound-alike spans are offered as suggestions, never applied silently, because a single word such
 /// as "sentry" or "Jason" is often meant literally.
 /// </summary>
-public sealed class Glossary
+public sealed partial class Glossary
 {
+    /// <summary>First line of a saved glossary; Save only overwrites files that start with it.</summary>
+    public const string FileHeader = "# Bilingual Dictation glossary";
+
+    [GeneratedRegex(@"^(?<term>[^=]+?)\s*<-\s*(?<heard>.+?)\s*\(confirmed\s+(?<n>\d{1,4})\)$", RegexOptions.CultureInvariant)]
+    private static partial Regex LearnedLine();
+
+    /// <summary>Plain text that <see cref="Parse"/> reads back, learned corrections included.</summary>
+    public string Serialize()
+    {
+        var sb = new StringBuilder(FileHeader).Append("\r\n# One term per line: Term = how it is said; another way\r\n# Learned: Term <- what the recogniser wrote (confirmed N)\r\n");
+        foreach (var e in entries)
+            sb.Append(e.Term).Append(e.Spoken.Count > 0 ? " = " + string.Join("; ", e.Spoken) : "").Append("\r\n");
+        foreach (var e in entries)
+            foreach (var l in e.Learned)
+                sb.Append(e.Term).Append(" <- ").Append(l.Key).Append(" (confirmed ").Append(l.Value.ToString(CultureInfo.InvariantCulture)).Append(")\r\n");
+        return sb.ToString();
+    }
+
+    /// <summary>Adds what <paramref name="other"/> learned for terms this glossary has, keeping the higher confirmation count.</summary>
+    public void KeepLearned(Glossary other)
+    {
+        foreach (var o in other.entries)
+        {
+            var mine = entries.FirstOrDefault(e => e.Term == o.Term);
+            if (mine is null) continue;
+            foreach (var l in o.Learned)
+            {
+                var same = mine.Learned.Keys.FirstOrDefault(k => Key(k) == Key(l.Key));
+                if (same is null) mine.Learned[l.Key] = l.Value;
+                else mine.Learned[same] = Math.Max(mine.Learned[same], l.Value);
+            }
+        }
+    }
+
+    public static Glossary Load(string path)
+    {
+        var info = new FileInfo(CheckPath(path));
+        if (!info.Exists) throw new FileNotFoundException("No glossary file at " + info.FullName);
+        if (info.Length > 1_000_000) throw new IOException("The glossary file is larger than 1 MB.");
+        return Parse(File.ReadAllText(info.FullName, new UTF8Encoding(false, true)));
+    }
+
+    /// <summary>Writes the glossary to a .txt file through a temporary file. An existing file is replaced only if it is a saved glossary.</summary>
+    public string Save(string path)
+    {
+        string full = CheckPath(path);
+        if (File.Exists(full))
+        {
+            using var reader = new StreamReader(full, Encoding.UTF8);
+            if (reader.ReadLine()?.TrimStart('\uFEFF') != FileHeader)
+                throw new IOException("That file is not a saved glossary; choose another name so it is not overwritten.");
+        }
+        string temp = full + ".tmp-" + Guid.NewGuid().ToString("N")[..8];
+        File.WriteAllText(temp, Serialize(), new UTF8Encoding(false));
+        try { File.Move(temp, full, overwrite: true); }
+        catch { File.Delete(temp); throw; }
+        return full;
+    }
+
+    private static string CheckPath(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path.Trim()) || path.Trim().StartsWith(@"\\", StringComparison.Ordinal))
+            throw new ArgumentException("Enter a full local path ending in .txt.");
+        string full = Path.GetFullPath(path.Trim());
+        if (!Path.GetExtension(full).Equals(".txt", StringComparison.OrdinalIgnoreCase)) throw new ArgumentException("Glossary files end in .txt.");
+        return full;
+    }
+
     public const int MaxSpan = 4;
     /// <summary>Largest normalised phonetic distance (edit distance / longer key) for a suggestion. Chosen on the
     /// development voice: 0.15 had no wrong automatic change; 0.20 and above did once accepted suggestions were learned.</summary>
@@ -54,6 +123,19 @@ public sealed class Glossary
         {
             string line = raw.Trim();
             if (line.Length == 0 || line.StartsWith('#')) continue;
+            if (LearnedLine().Match(line) is { Success: true } learnedMatch)
+            {
+                string learnedTerm = learnedMatch.Groups["term"].Value.Trim(), heard = learnedMatch.Groups["heard"].Value.Trim();
+                int times = int.Parse(learnedMatch.Groups["n"].Value, CultureInfo.InvariantCulture);
+                if (learnedTerm.Length == 0 || learnedTerm.Length > 80 || heard.Length == 0 || times is < 1 or > 1000)
+                    throw new ArgumentException($"Glossary line \"{line}\" is not a valid learned correction.");
+                var owner = glossary.entries.FirstOrDefault(e => e.Term == learnedTerm) ?? glossary.Add(learnedTerm, []);
+                string key = Key(heard);
+                if (key.Length < 4 || key == Key(learnedTerm)) continue; // same rule as Learn
+                var existingForm = owner.Learned.Keys.FirstOrDefault(k => Key(k) == key);
+                owner.Learned[existingForm ?? heard] = Math.Max(times, existingForm is null ? 0 : owner.Learned[existingForm]);
+                continue;
+            }
             int eq = line.IndexOf('=');
             string term = (eq < 0 ? line : line[..eq]).Trim();
             if (term.Length == 0 || term.Length > 80) throw new ArgumentException($"Glossary line \"{line}\" needs a term before '='.");

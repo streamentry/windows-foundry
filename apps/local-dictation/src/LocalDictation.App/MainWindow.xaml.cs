@@ -28,10 +28,7 @@ public sealed partial class MainWindow : Window
         Glossary parsed;
         try { parsed = Glossary.Parse(GlossaryBox.Text); }
         catch (ArgumentException ex) { Status.Text = ex.Message; return false; }
-        foreach (var old in glossary.Entries)
-            if (parsed.Entries.Any(e => e.Term == old.Term))
-                foreach (var learned in old.Learned)
-                    for (int k = 0; k < learned.Value; k++) parsed.Learn(learned.Key, old.Term);
+        parsed.KeepLearned(glossary); // the box may list learned corrections too; counts are not doubled
         glossary = parsed;
         glossarySource = GlossaryBox.Text;
         TermPicker.ItemsSource = glossary.Entries.Select(e => e.Term).ToList();
@@ -39,6 +36,45 @@ public sealed partial class MainWindow : Window
     }
 
     private void GlossaryChanged(object sender, TextChangedEventArgs e) => Suggestions.Items.Clear();
+
+    private static string Count(int n, string noun) => n == 1 ? $"1 {noun}" : $"{n} {noun}s";
+
+    private void ShowGlossaryText()
+    {
+        GlossaryBox.Text = glossary.Serialize();
+        glossarySource = GlossaryBox.Text;
+    }
+
+    private async void OpenGlossaryClicked(object sender, RoutedEventArgs e)
+    {
+        string path = GlossaryPath.Text;
+        try
+        {
+            var loaded = await Task.Run(() => Glossary.Load(path));
+            loaded.KeepLearned(glossary);
+            glossary = loaded;
+            ShowGlossaryText();
+            TermPicker.ItemsSource = glossary.Entries.Select(x => x.Term).ToList();
+            int learned = glossary.Entries.Sum(x => x.Learned.Count);
+            Status.Text = $"Opened {Count(glossary.Entries.Count, "term")} and {Count(learned, "learned correction")}.";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or System.Text.DecoderFallbackException)
+        { Status.Text = ex is System.Text.DecoderFallbackException ? "The glossary file is not UTF-8 text." : ex.Message; }
+    }
+
+    private async void SaveGlossaryClicked(object sender, RoutedEventArgs e)
+    {
+        if (!LoadGlossary()) return;
+        string path = GlossaryPath.Text;
+        var toSave = glossary;
+        try
+        {
+            string saved = await Task.Run(() => toSave.Save(path));
+            ShowGlossaryText();
+            Status.Text = $"Saved {Count(toSave.Entries.Count, "term")} and {Count(toSave.Entries.Sum(x => x.Learned.Count), "learned correction")} to {saved}.";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) { Status.Text = ex.Message; }
+    }
 
     private void OutputChanged(object sender, TextChangedEventArgs e)
     {

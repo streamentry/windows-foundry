@@ -36,4 +36,5 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 - [x] Session glossary: automatic only for exact multi-word spoken forms, suggestions for single words and sound-alikes, corrections learned and automatic after two confirmations; benchmark on Windows recogniser output with a held-out voice.
 - [ ] Whisper and Vietnamese/code-switch corpus (consented or synthetic speakers); the held-out English result misses the 20% error gate (6%).
 - [ ] Compare with Handy/OpenWispr using the same glossary (needs owner approval to install); measure correction time with users.
-- [ ] Saved glossaries, microphone with consent, target-safe insertion with focus-change tests.
+- [x] Saved glossaries (plain .txt, learned corrections kept, never overwrites other files).
+- [ ] Microphone with consent, target-safe insertion with focus-change tests.

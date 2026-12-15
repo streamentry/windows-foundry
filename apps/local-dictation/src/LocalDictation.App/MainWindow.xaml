@@ -11,6 +11,12 @@
             <ComboBox x:Name="Language" Header="Language" SelectedIndex="0"><ComboBoxItem Content="Auto-detect" /><ComboBoxItem Content="English" /><ComboBoxItem Content="Vietnamese" /></ComboBox>
             <TextBox x:Name="GlossaryBox" Header="Session glossary: one term per line, optionally &quot;Term = how it is said&quot;" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" MaxLength="20000"
                      PlaceholderText="kubectl = cube control" TextChanged="GlossaryChanged" />
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBox x:Name="GlossaryPath" Header="Glossary file (.txt, saved on this PC)" />
+                <Button x:Name="OpenGlossary" Grid.Column="1" VerticalAlignment="Bottom" Click="OpenGlossaryClicked">Open</Button>
+                <Button x:Name="SaveGlossary" Grid.Column="2" VerticalAlignment="Bottom" Click="SaveGlossaryClicked">Save with learned corrections</Button>
+            </Grid>
             <TextBox x:Name="Prompt" Header="Vocabulary hint (optional; empty uses the glossary terms)" MaxLength="500" />
             <CheckBox x:Name="Trusted" Content="I trust this executable and model; it may run with my permissions." />
         </StackPanel></ScrollViewer>

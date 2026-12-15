@@ -112,5 +112,54 @@ public sealed class GlossaryTests
         Assert.Equal(["kubectl", "JSON"], Glossary.Parse(text).Entries.Select(e => e.Term));
 
     [Fact]
+    public void SavedGlossaryKeepsLearnedCorrectionsAndTheirCounts()
+    {
+        string dir = Directory.CreateTempSubdirectory("glossary-test-").FullName;
+        try
+        {
+            var g = Make();
+            g.Learn("Cuba Arnaz", "kubectl");
+            g.Learn("post gruss que EL", "PostgreSQL");
+            g.Learn("post gruss que EL", "PostgreSQL");
+            string path = g.Save(Path.Combine(dir, "team.txt"));
+            var loaded = Glossary.Load(path);
+            Assert.Equal(g.Serialize(), loaded.Serialize());
+            Assert.Equal("we use PostgreSQL", loaded.Apply("we use post gruss que EL").Text); // confirmed twice: automatic
+            Assert.Empty(loaded.Apply("open Cuba Arnaz").Applied);                         // once: still a suggestion
+            loaded.Learn("Cuba Arnaz", "kubectl");
+            path = loaded.Save(path);                                                       // replaces its own file
+            Assert.Equal(2, Glossary.Load(path).Entries.Single(e => e.Term == "kubectl").Learned["Cuba Arnaz"]);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [Fact]
+    public void SaveNeverOverwritesOtherFilesAndNeedsTxt()
+    {
+        string dir = Directory.CreateTempSubdirectory("glossary-test-").FullName;
+        try
+        {
+            string notes = Path.Combine(dir, "notes.txt");
+            File.WriteAllText(notes, "my notes");
+            Assert.Throws<IOException>(() => Make().Save(notes));
+            Assert.Equal("my notes", File.ReadAllText(notes));
+            Assert.Throws<ArgumentException>(() => Make().Save(Path.Combine(dir, "team.csv")));
+            Assert.Throws<ArgumentException>(() => Make().Save("team.txt"));
+            Assert.Single(Directory.GetFiles(dir)); // no temporary files left
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [Fact]
+    public void KeepLearnedTakesTheHigherCountWithoutDoubling()
+    {
+        var a = Make(); a.Learn("Cuba Arnaz", "kubectl"); a.Learn("Cuba Arnaz", "kubectl");
+        var b = Glossary.Parse(a.Serialize());
+        b.KeepLearned(a);
+        Assert.Equal(2, b.Entries.Single(e => e.Term == "kubectl").Learned["Cuba Arnaz"]);
+        Assert.Throws<ArgumentException>(() => Glossary.Parse("kubectl <- x (confirmed 0)"));
+    }
+
+    [Fact]
     public void ParseRejectsLinesWithoutTerm() => Assert.Throws<ArgumentException>(() => Glossary.Parse("= cube control"));
 }
