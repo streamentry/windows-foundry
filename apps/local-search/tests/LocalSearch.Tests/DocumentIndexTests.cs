@@ -12,6 +12,12 @@ public sealed class IdMatcherTests
     [InlineData("Contract: CTR/79/Ø7Ø acceptance", "CTR/79/070", MatchKind.PossibleMisread)]
     [InlineData("Purchase order: PO-7788()8 parts", "PO-778808", MatchKind.PossibleMisread)]
     [InlineData("Invoice reference: INV-2O26-OO81", "INV-2026-0081", MatchKind.PossibleMisread)]
+    // Measured Windows OCR readings (2026-12-16): 8 read as S, a separator read as a stroke, I read as [.
+    [InlineData("Invoice reference: INV-2026-S555 period", "INV-2026-8555", MatchKind.PossibleMisread)]
+    [InlineData("Serial number: SN 9.NTZ-VS9A must", "SN 9NTZ-V89A", MatchKind.PossibleMisread)]
+    [InlineData("Contract: CTR140/802 to applies", "CTR/40/802", MatchKind.PossibleMisread)]
+    [InlineData("Contract: CTR/40,t802 to applies", "CTR/40/802", MatchKind.PossibleMisread)]
+    [InlineData("Invoice reference: [NV-2026-1756 be", "INV-2026-1756", MatchKind.PossibleMisread)]
     public void MatchesHowScannedIdsAreActuallyRead(string line, string query, MatchKind kind) =>
         Assert.Equal(kind, IdMatcher.Find(line, query)?.Kind);
 
@@ -20,7 +26,19 @@ public sealed class IdMatcherTests
     [InlineData("Ref INV-2026-00812", "INV-2026-0081")]     // longer ID containing the query
     [InlineData("Ref XINV-2026-0081", "INV-2026-0081")]
     [InlineData("PO-778806", "PO-778808")]
+    [InlineData("Ref INV-2026-5555", "INV-2026-8555")]      // a printed 5 is never an 8; only the letter S may be
+    [InlineData("Contract: CTR/40/1802", "CTR/40/802")]     // a 1 after a real separator is a digit: longer ID
+    [InlineData("Contract: CTR/40/8O2X", "CTR/40/802")]
     public void NeverMatchesNearMissOrLongerIds(string line, string query) => Assert.Null(IdMatcher.Find(line, query));
+
+    [Fact]
+    public void OneOffReadingReportsWhereItDiffers()
+    {
+        Assert.Equal(3, IdMatcher.FindNear("Ref INV-6026-8741 includes", "INV-2026-8741")?.Offset); // I,N,V,[2]
+        Assert.Null(IdMatcher.FindNear("Ref INV-6026-8745 includes", "INV-2026-8741")); // two off
+        Assert.Null(IdMatcher.FindNear("Ref CTR/40/81", "CTR/40/80"));                  // 7 characters: too short to combine
+        Assert.Equal(7, IdMatcher.FindNear("Ref PO-469005", "PO-469000")?.Offset);       // 8 characters: may be combined
+    }
 
     [Fact]
     public void ShortKeysAreNotFoldedForMisreads() => Assert.Null(IdMatcher.Find("Room B1", "81"));
@@ -77,6 +95,27 @@ public sealed class DocumentIndexTests : IDisposable
         Assert.Equal(2, coverage.Files);
         Assert.Equal(4, coverage.Pages);
         Assert.True(coverage.Complete);
+    }
+
+    [Fact]
+    public void PiecesTogetherAnIdFromReadingsDamagedInDifferentPlaces()
+    {
+        // Measured on one OCR page: no reading is clean, but each is wrong somewhere else.
+        Write("a.pdf", "Ref INV-6026-8741 includes\nInvoice reference: INV-2026-8745 service");
+        var index = DocumentIndex.For(root);
+        index.Update(FakeScans);
+        var hit = Assert.Single(index.Search("INV-2026-8741").Hits);
+        Assert.Equal((MatchKind.PageConsensus, 1, 1), (hit.Kind, hit.Page, hit.Line));
+    }
+
+    [Fact]
+    public void ANearMissIdWrongInTheSamePlaceEveryTimeIsNotPiecedTogether()
+    {
+        // A different invoice, INV-2026-8745, read twice (once damaged): it differs from the query at the same place.
+        Write("a.pdf", "Ref INV-2026-8745 includes\nInvoice reference: INV-2O26-8745 service");
+        var index = DocumentIndex.For(root);
+        index.Update(FakeScans);
+        Assert.Empty(index.Search("INV-2026-8741").Hits);
     }
 
     [Fact]

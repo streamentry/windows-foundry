@@ -94,12 +94,34 @@ public sealed class DocumentIndex
     {
         if (string.IsNullOrWhiteSpace(query) || query.Length > 256) throw new ArgumentException("Enter a search term of 1–256 characters.");
         var hits = new List<PageHit>();
+        bool consensus = IdMatcher.Key(query).Length >= IdMatcher.MinConsensusKey;
         foreach (var file in files.Values)
+        {
+            // Per page: readings one character off the ID. Kept only for pages with no direct match.
+            var near = new Dictionary<int, List<(PageLine Line, NearReading Reading)>>();
+            var matchedPages = new HashSet<int>();
             foreach (var line in file.Lines)
             {
                 token.ThrowIfCancellationRequested();
-                if (IdMatcher.Find(line.Text, query) is { } m) hits.Add(new(file.RelativePath, line.Page, line.Line, Excerpt(line.Text, m), m.Kind));
+                if (IdMatcher.Find(line.Text, query) is { } m)
+                {
+                    hits.Add(new(file.RelativePath, line.Page, line.Line, Excerpt(line.Text, m), m.Kind));
+                    matchedPages.Add(line.Page);
+                }
+                else if (consensus && IdMatcher.FindNear(line.Text, query) is { } n)
+                {
+                    if (!near.TryGetValue(line.Page, out var list)) near[line.Page] = list = [];
+                    list.Add((line, n));
+                }
             }
+            foreach (var (page, readings) in near)
+            {
+                // Two or more readings, wrong in different places, together confirm every character.
+                if (matchedPages.Contains(page) || readings.Select(r => r.Reading.Offset).Distinct().Count() < 2) continue;
+                var (first, reading) = readings[0];
+                hits.Add(new(file.RelativePath, page, first.Line, Excerpt(first.Text, new IdMatch(MatchKind.PageConsensus, reading.Start, reading.Length)), MatchKind.PageConsensus));
+            }
+        }
         var ordered = hits.OrderBy(h => h.Kind).ThenBy(h => h.File, StringComparer.OrdinalIgnoreCase).ThenBy(h => h.Page).ThenBy(h => h.Line).ToList();
         bool truncated = ordered.Count > MaxHits;
         return new(ordered.Take(MaxHits).ToArray(), truncated);

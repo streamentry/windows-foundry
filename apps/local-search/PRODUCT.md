@@ -1,6 +1,6 @@
 # Document Finder
 
-Status: prototype; no signed installer or release approval. One synthetic incumbent benchmark (Everything 1.4.1.1032) is recorded below. It has not been compared with OCR-capable incumbents (Kensaku, Dowse) and has no real-user evidence.
+Status: prototype; no signed installer or release approval. One synthetic incumbent benchmark (Everything 1.4.1.1032) is recorded below; exact-ID recall on fresh held-out seeds is 98.9% (v4). It has not been compared with OCR-capable incumbents (Kensaku, Dowse) and has no real-user evidence.
 
 ## Implemented slice
 Finds an ID or phrase in **scanned PDFs, images and text files** under a selected folder and its subfolders. Each match shows the file, page and line.
@@ -56,7 +56,7 @@ The second pass follows a finding from Invoice Inbox: single-pass OCR misreads m
 
 **Negative results and limits**
 - **11 of 195 held-out IDs are still missed (5.6%).** Remaining OCR failure modes seen: a split prefix (`IN V`), `(NV` for `INV`, `S` read for 8, and `j` read for `/`. These were not added to the misread tier, to avoid tuning to the fixture. Folding S to 8 would also merge many real IDs.
-- The brief's target is ≥95% exact-ID recall@10. **That target is not met** (94.4% pooled held out).
+- The brief's target is ≥95% exact-ID recall@10. It was **not met** by v3 (94.4% pooled held out). v4 below meets it on fresh seeds.
 - The first search is slow: about 1 s per page with two single-threaded OCR passes. The brief's "30% lower median retrieval time" has not been compared with an OCR-capable incumbent.
 - "Line" means the OCR line on the page, not a printed line number. There is no page image or bounding-box highlight yet.
 - The fixture is synthetic, rendered from clean fonts. Real scans (photocopies, stamps, handwriting) are untested.
@@ -67,6 +67,39 @@ The second pass follows a finding from Invoice Inbox: single-pass OCR misreads m
 - The near-miss `CTR/44/540` returned "No matches."
 - 0 unnamed buttons or text boxes. The "Find evidence" button now has an explicit accessible name.
 
+## v4: damaged-ID rules and page consensus (2026-12-16)
+All 11 v3 held-out misses were inspected. That means seeds 11 and 13 now count as **tuning data**, and v4 was scored on two **new seeds, 17 and 19**, generated after the rules were frozen. Each miss was an ID that no single OCR reading spelled correctly. Three general rules were added; each keeps a precision guard.
+
+| Rule | Measured example | Guard |
+|---|---|---|
+| The **letter** S may stand for 5 or 8 | `INV-2026-S555` for INV-2026-8555; `SN SHXY-594F` | A printed digit 5 never matches 8 (`INV-2026-5555` is not INV-2026-8555), so real IDs are not merged. |
+| A separator read as a stroke | `CTR140/802`, `CTR/40,t802`, `CTRf26/416`; `[NV` for `INV` | A 1 after a real separator stays a digit: `CTR/40/1802` never matches CTR/40/802. |
+| **Page consensus** (new lowest tier, "Pieced together from damaged readings, check the page") | Page with `INV-6026-8741` and `INV-2026-8745`, searched for INV-2026-8741 | At least two readings on the same page, each one character off **at different places**, and IDs of 8+ characters. A different document's ID differs at the same place in every reading, so it is never pieced together. |
+
+| Exact-ID recall@10 | v3 (previous) | **v4** |
+|---|---|---|
+| Fresh seed 17 (91 lookups) | 88 | **90** |
+| Fresh seed 19 (99 lookups) | 97 | **98** |
+| **Fresh pooled** | 185 / 190 (97.4%) | **188 / 190 (98.9%)** |
+| Tuning seeds 7 / 11 / 13 | 96 / 86 / 98 | 100 / 91 / 103 |
+| Wrong document or page ranked first | 0 | 0 |
+| Near-miss queries (one non-confusable character changed) with any fuzzy hit, fresh seeds | 0 | 0 |
+| Median query time (index reused) | 2.6–2.9 ms | 5.7–6.9 ms |
+
+- **Target met.** The brief's ≥95% target is met on the fresh seeds, with 0 wrong first results.
+- **Honest comparison.** The previous engine also did better on these seeds (97.4%) than on seeds 11 and 13 (94.4%). Part of the old shortfall was seed variance; v4's measured gain is 3 IDs out of 190.
+- **Still missed.**
+  - `PO-469000`, read as `po-469eee` / `PO-469005` (the zeros read as `e`, and the readings agree on the wrong character);
+  - `CTR/20/642` and `SN DH46-ZEYD` on the fresh seeds.
+- **Near-miss checks.** The near-miss check found fuzzy hits only for IDs that the fixture really prints as decoys.
+- **Still not done.** No OCR-capable incumbent (Kensaku, Dowse) has been compared, and real scans are untested.
+
+**App drive (UI Automation).**
+- Fresh seed 17: the cold index of 91 pages took 162 s; the first two lookups found the right page in 0.2 s each; the near-miss `INV-2026-5502` returned "No matches".
+- Seed 11: `INV-2026-8741` returned `Pieced together from damaged readings, check the page | Scan 033.pdf · page 2 · line 19 | Ref IN V-6026-8741…`; the near-miss `CTR/44/540` still returned "No matches".
+- 0 unnamed buttons or text boxes.
+
+`foundry check local-search`: 0 warnings, 35/35 Core and 2/2 Windows tests. The 11 new tests use the measured readings above, including the near-miss and longer-ID guards.
 ## Evidence and release gate
 See [V2 product brief](../../docs/products/briefs/06-local-search.md). Still needed before promotion:
 - page images with highlights and an original-file link;

@@ -28,7 +28,8 @@ public sealed partial class MainWindow : Window
     {
         MatchKind.Exact => "Exact",
         MatchKind.SameId => "Same ID",
-        _ => "Possible OCR misread, check the page",
+        MatchKind.PossibleMisread => "Possible OCR misread, check the page",
+        _ => "Pieced together from damaged readings, check the page",
     };
 
     private async void RunClicked(object sender, RoutedEventArgs e)
@@ -63,8 +64,8 @@ public sealed partial class MainWindow : Window
                 hits.Select(h => $"{Label(h.Kind)} | {h.File} · page {h.Page} · line {h.Line} | {h.Text}")
                     .Concat(coverage.Failed.Select(f => "Not searchable: " + f))
                     .Concat(coverage.Skipped.Select(s => "Skipped: " + s)));
-            int exact = hits.Count(h => h.Kind == MatchKind.Exact), same = hits.Count(h => h.Kind == MatchKind.SameId), misread = hits.Count(h => h.Kind == MatchKind.PossibleMisread);
-            string found = hits.Count == 0 ? "No matches." : $"{hits.Count} matches: {exact} exact, {same} same ID, {misread} possible OCR misreads.";
+            int exact = hits.Count(h => h.Kind == MatchKind.Exact), same = hits.Count(h => h.Kind == MatchKind.SameId), misread = hits.Count(h => h.Kind == MatchKind.PossibleMisread), pieced = hits.Count(h => h.Kind == MatchKind.PageConsensus);
+            string found = hits.Count == 0 ? "No matches." : $"{hits.Count} matches: {exact} exact, {same} same ID, {misread} possible OCR misreads{(pieced > 0 ? $", {pieced} pieced together from damaged readings" : "")}.";
             string ocr = scans is null ? " Windows OCR is not available, so PDFs and images were not read." : "";
             Status.Text = $"{found} Searched {coverage.Files} documents, {coverage.Pages} pages ({coverage.Read} read now, {coverage.Reused} unchanged); {coverage.Failed.Count} not searchable, {coverage.Skipped.Count} skipped.{ocr}"
                 + (result.Truncated ? $" Only the first {DocumentIndex.MaxHits} matches are shown." : "") + " Nothing was changed.";

@@ -9,7 +9,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
 | 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |
-| 6 | Document Finder | Prototype; scanned-PDF OCR search with page/line, incremental index; synthetic benchmark vs Everything 1.4 recorded (94.4% pooled held-out recall with two OCR passes, target 95% not met) | Page image highlight, remaining OCR misreads, Kensaku/Dowse comparison, 500-scan corpus |
+| 6 | Document Finder | Prototype; scanned-PDF OCR search with page/line, incremental index; synthetic benchmark vs Everything 1.4 recorded (v4: 98.9% exact-ID recall on fresh held-out seeds, 0 wrong first results; Everything 0%) | Page image highlight, Kensaku/Dowse comparison, 500-scan corpus |
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
 | 8 | Photo Rescue | Prototype | Byte verification, derivative metadata, recursive import and quarantine/restore |
 | 9 | Project Handoff | Track #1 | Next-action notes, safe switching |

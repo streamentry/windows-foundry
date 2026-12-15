@@ -1,6 +1,6 @@
 # 6. Document Finder for Scanned Archives
 
-State: scanned-PDF search slice implemented (local Windows OCR, page/line hits, incremental index); synthetic benchmark against Everything 1.4.1.1032 in apps/local-search/PRODUCT.md (2026-12-15). Held-out exact-ID recall 94.4% (two OCR passes, 195 lookups), below the 95% target; OCR-capable incumbents not yet compared. Reviewed 2026-12-12. Original product identity: local-search.
+State: scanned-PDF search slice implemented (local Windows OCR, page/line hits, incremental index); synthetic benchmark against Everything 1.4.1.1032 in apps/local-search/PRODUCT.md (2026-12-15). Exact-ID recall 98.9% on fresh held-out seeds (v4, 190 lookups, 2026-12-16), meeting the 95% target; OCR-capable incumbents not yet compared. Reviewed 2026-12-12. Original product identity: local-search.
 
 ## Target customer
 Office staff retrieving evidence from scanned contracts and manuals
