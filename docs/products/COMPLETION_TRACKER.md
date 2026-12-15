@@ -21,7 +21,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
 | 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
-| 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |
+| 18 | Marketplace Delivery Converter | Prototype: contract, Pad/Fit, alpha, metadata strip, on-disk verification, manifest; 0 non-compliant PASS outputs over 400 synthetic conversions ([PRODUCT](../../apps/batch-converter/PRODUCT.md)) | XnConvert/Caesium timed comparison, real catalog images, PNG/WebP output, Narrator, AOT/installer |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
 | 20 | Port Doctor | Prototype | Bind/connect decision tree and verified unknowns |
 

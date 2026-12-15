@@ -31,3 +31,5 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad/Fit, minimum side, transparency background, independent on-disk JPEG verification and manifest. Measured on 200 synthetic images × 2 contracts: 0 non-compliant PASS outputs, 100% of feasible inputs converted. Next: XnConvert and Caesium timed comparison (needs owner approval to install), PNG/WebP output, real catalog images, Narrator pass, AOT publish.
