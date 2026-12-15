@@ -29,3 +29,7 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-15 portfolio baseline (Windows 11 Pro 26200 x64, .NET SDK 10.0.405): `foundry.py check` passes for all 19 apps; 112 tests pass, with 0 build warnings. This is unit-level evidence only; no app has a timed competitor comparison yet.
+
+2026-12-15 Port Doctor: typed bind/connect verdicts, excluded-range correlation, IPv4/IPv6 `localhost` mismatch and HTTP.sys hints. Real-socket ground-truth tests disproved two of my own seeded expectations (specific-beside-wildcard binds and `[::]`-only rows), and the rules were corrected to measured Winsock behavior. A UI Automation run found and fixed an unnamed Refresh button. Details and limits are in apps/port-lens/PRODUCT.md. Still prototype: no timed user trials yet.

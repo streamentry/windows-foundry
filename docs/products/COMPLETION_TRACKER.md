@@ -23,7 +23,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
 | 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
-| 20 | Port Doctor | Prototype | Bind/connect decision tree and verified unknowns |
+| 20 | Port Doctor | Bind/connect verdicts with excluded ranges; 30/30 seeded fixture; real-socket ground truth on Windows 11 x64 (apps/port-lens/PRODUCT.md) | Timed comparison vs TCPView+netstat/netsh with real developers, WSL/container forwarding, Narrator/DPI/ARM64, installer |
 
 Current tranche: source only, not production. Update each row only with links to actual evidence; no percentages guessed. Product-specific gates remain in V2 briefs.
 
