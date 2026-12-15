@@ -31,3 +31,12 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+## Microsoft Store release path
+- [x] Inventory the 19 app projects: 18 prototype products, one internal canary, no MSIX manifests, Store identities or app artwork.
+- [ ] Reserve the first qualified product in Partner Center and record its assigned package identity; no reservation or account identity values have been provided for this task.
+- [ ] Implement a separate MSIX Store adapter and prove x64/ARM64 package creation, installation, update and data migration on Windows.
+- [ ] Finish the first product's product, accessibility, privacy, security, artwork and listing gates; `file-organizer` remains a prototype.
+- [ ] Submit the canary, pass certification, verify its public listing and Store-managed update, then proceed one product at a time.
+
+Do not bulk-submit prototypes. `theme-schedule` remains commercial HOLD and `reference-counter` remains internal unless their documented gates and status are explicitly changed.
