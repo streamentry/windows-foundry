@@ -101,6 +101,35 @@ public class InvoiceTextExtractorTests(ITestOutputHelper output)
         Assert.Equal("EUR", InvoiceTextExtractor.Extract("d", [new TextRow(1, 1, "Total 941.11 EUR")], fromOcr: true).ValueOf("Currency"));
     }
 
+    /// <summary>From the CI runner's OCR build: "A81-3813" → "ABI-3813" and "Litware Consulting" → "Li tware Consul ting" in both passes.</summary>
+    [Fact]
+    public void OcrIdsAndSupplierNamesAreCandidatesNeverProposals()
+    {
+        TextRow[] rows = [new(1, 1, "Supplier: Li tware Consul ting"), new(1, 2, "Invoice No: ABI-3813"), new(1, 3, "Date: 2026-03-14"), new(1, 4, "Total: 120.50 EUR")];
+        var ocr = InvoiceTextExtractor.Agree(InvoiceTextExtractor.Extract("s", rows, fromOcr: true), InvoiceTextExtractor.Extract("s", rows, fromOcr: true));
+        Assert.Null(ocr.ValueOf("Supplier"));
+        Assert.Null(ocr.ValueOf("Invoice ID"));
+        Assert.Equal("ABI-3813", ocr.CandidateOf("Invoice ID"));
+        Assert.Equal("120.50", ocr.ValueOf("Total"));
+        Assert.Equal("2026-03-14", ocr.ValueOf("Date"));
+        var text = InvoiceTextExtractor.Extract("s", rows);
+        Assert.Equal("ABI-3813", text.ValueOf("Invoice ID"));
+    }
+
+    [Fact]
+    public void PrefillNeverAcceptsOcrValuesButKeepsThemAsSingleCandidates()
+    {
+        TextRow[] rows = [new(1, 1, "Invoice No: A-77"), new(1, 2, "Date: 2026-03-14"), new(1, 3, "Total: 50.00 EUR"), new(1, 4, "Total: 50.00 EUR")];
+        var agreed = InvoiceTextExtractor.Agree(InvoiceTextExtractor.Extract("p", rows, fromOcr: true), InvoiceTextExtractor.Extract("p", rows, fromOcr: true));
+        Assert.Equal("50.00", agreed.ValueOf("Total"));
+        var shown = InvoiceTextExtractor.Prefill(agreed);
+        foreach (string f in InvoiceCorpus.Fields) Assert.Null(shown.ValueOf(f));
+        Assert.Equal("50.00", shown.CandidateOf("Total"));
+        Assert.Equal("2026-03-14", shown.CandidateOf("Date"));
+        Assert.Contains(shown.Problems, p => p == "Total: '50.00' pre-filled from OCR (both passes agree); confirm.");
+        Assert.Equal(agreed.Evidence.Count, shown.Evidence.Count);
+    }
+
     [Fact]
     public void OcrDroppedHashStillFindsInvoiceNumberButNotTitles()
     {

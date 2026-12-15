@@ -66,9 +66,10 @@ public sealed partial class MainWindow : Window
                 queue.TryEnqueue(() => Status.Text = $"Reading document {n} locally with Windows OCR (two passes)…");
                 var (first, second) = DocumentText.ReadTwice(file, token);
                 string name = Path.GetFileName(file);
-                return InvoiceTextExtractor.Agree(
+                // OCR values are pre-filled for confirmation, never accepted automatically.
+                return InvoiceTextExtractor.Prefill(InvoiceTextExtractor.Agree(
                     InvoiceTextExtractor.Extract(name, first, convention, fromOcr: true),
-                    InvoiceTextExtractor.Extract(name, second, convention, fromOcr: true));
+                    InvoiceTextExtractor.Extract(name, second, convention, fromOcr: true)));
             };
             var clock = System.Diagnostics.Stopwatch.StartNew();
             var batch = await Task.Run(() => InvoiceReconciliation.Scan(path, reader));
@@ -80,7 +81,7 @@ public sealed partial class MainWindow : Window
                     .Concat(x.Sha256 is { } hash ? new[] { $"  SHA-256: {hash}" } : Array.Empty<string>()))).ToArray();
             int same = batch.Documents.Count(x => x.SameInvoiceOtherFile);
             Status.Text = $"{batch.Documents.Count} files · {batch.ReviewCount} review · {batch.DuplicateCount} byte copies · {same} same invoice in another file · {batch.ConflictCount} identity conflicts · {clock.Elapsed.TotalSeconds:F1} s. " +
-                (ocr ? "PDF and image text read locally; nothing uploaded. No files moved." : "No Windows OCR language installed: PDFs and images are fingerprinted only. No files moved.");
+                (ocr ? "PDF and image text read locally and pre-filled for you to confirm; nothing uploaded. No files moved." : "No Windows OCR language installed: PDFs and images are fingerprinted only. No files moved.");
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
         finally { Busy(false); }

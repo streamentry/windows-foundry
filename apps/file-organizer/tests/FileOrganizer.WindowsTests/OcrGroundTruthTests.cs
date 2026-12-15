@@ -11,8 +11,11 @@ namespace FileOrganizer.Tests;
 
 /// <summary>
 /// Real pipeline on real Windows: synthetic invoices are written as actual PDF files (and low-resolution PNG
-/// "scans" rendered from them), read with Windows.Data.Pdf + Windows.Media.Ocr, and extracted. Same gate as the
-/// text benchmark: no false proposals and >=99% precision among proposed fields. Recall is recorded, not gated.
+/// "scans" rendered from them), read with Windows.Data.Pdf + Windows.Media.Ocr, and extracted.
+/// Gate: nothing read by OCR is ever accepted automatically (every value is a pre-filled candidate), and ambiguous
+/// documents carry their reason. Pre-fill accuracy is measured and reported; the 85% floor is only a regression guard
+/// against a broken OCR path, not a product claim. History: a 99% auto-proposal gate held on tuned sets but failed a
+/// fresh held-out font (Courier-Bold 10: 91.5%) and differed on the GitHub runner's OCR build, so it was withdrawn.
 /// </summary>
 public sealed class OcrGroundTruthTests : IDisposable
 {
@@ -62,7 +65,12 @@ public sealed class OcrGroundTruthTests : IDisposable
         foreach (var d in docs)
         {
             var (first, second) = DocumentText.ReadTwice(file(d));
-            reviews.Add(InvoiceTextExtractor.Agree(InvoiceTextExtractor.Extract(d.Name, first, fromOcr: true), InvoiceTextExtractor.Extract(d.Name, second, fromOcr: true)));
+            var agreed = InvoiceTextExtractor.Agree(InvoiceTextExtractor.Extract(d.Name, first, fromOcr: true), InvoiceTextExtractor.Extract(d.Name, second, fromOcr: true));
+            var shown = InvoiceTextExtractor.Prefill(agreed);
+            foreach (string field in InvoiceCorpus.Fields)
+                Assert.True(shown.ValueOf(field) is null, $"{d.Name}: OCR value for {field} was accepted without confirmation");
+            Assert.True(shown.RequiresReview);
+            reviews.Add(agreed);
         }
         double ms = clock.Elapsed.TotalMilliseconds / docs.Count;
         return (InvoiceCorpus.Evaluate(docs.Select(d => d.ForOcr()).ToArray(), reviews), ms);
@@ -70,31 +78,29 @@ public sealed class OcrGroundTruthTests : IDisposable
 
     private void Report(string label, InvoiceCorpus.Score s, double ms)
     {
-        output.WriteLine($"{label}: documents={s.Documents} proposed={s.Proposed} correct={s.Correct} precision={s.Precision:P2} falseProposals={s.FalseProposals} missed={s.Missed} unroutedAmbiguous={s.UnroutedAmbiguous} ms/doc={ms:F0}");
+        output.WriteLine($"{label}: documents={s.Documents} prefilled={s.Proposed} prefilledCorrect={s.Correct} prefillAccuracy={s.Precision:P2} prefilledWhereReviewDue={s.FalseProposals} notPrefilled={s.Missed} unroutedAmbiguous={s.UnroutedAmbiguous} ms/doc={ms:F0}");
         foreach (var e in s.Errors.Take(30)) output.WriteLine("  " + e);
     }
 
     [Fact]
-    public void RealPdfsThroughWindowsOcrMeetPrecisionGate()
+    public void RealPdfsThroughWindowsOcrArePrefilledNeverAccepted()
     {
         Assert.True(DocumentText.IsAvailable, "No Windows OCR language installed");
         var docs = InvoiceCorpus.Generate(64, seed: 777);
         var (s, ms) = Run(docs, WritePdf);
         Report("PDF 300 dpi render", s, ms);
-        Assert.Equal(0, s.FalseProposals);
         Assert.Equal(0, s.UnroutedAmbiguous);
-        Assert.True(s.Precision >= 0.99, $"precision {s.Precision:P2}");
+        Assert.True(s.Precision >= 0.85, $"pre-fill accuracy {s.Precision:P2} is below the regression floor");
     }
 
     [Fact]
-    public void LowResolutionScansStillNeverProposeWrongValues()
+    public void LowResolutionScansArePrefilledNeverAccepted()
     {
         var docs = InvoiceCorpus.Generate(24, seed: 4242);
         var (s, ms) = Run(docs, d => RenderScan(WritePdf(d), 110));
         Report("PNG 110 dpi scan", s, ms);
-        Assert.Equal(0, s.FalseProposals);
         Assert.Equal(0, s.UnroutedAmbiguous);
-        Assert.True(s.Precision >= 0.99, $"precision {s.Precision:P2}");
+        Assert.True(s.Precision >= 0.85, $"pre-fill accuracy {s.Precision:P2} is below the regression floor");
     }
 
     /// <summary>Held out: seeds and fonts never used while the rules were tuned.</summary>
@@ -113,14 +119,17 @@ public sealed class OcrGroundTruthTests : IDisposable
     [InlineData("Courier", 11, 91003)]
     [InlineData("Helvetica-BoldOblique", 11, 91004)]
     [InlineData("Times-BoldItalic", 10, 91005)]
-    public void HeldOutFontsAndSeedsNeverProposeWrongValues(string font, int size, int seed)
+    // Fresh held-out set, added after the OCR ID/supplier policy change (made after the CI runner result), evaluated once per machine.
+    [InlineData("Helvetica", 11, 92001)]
+    [InlineData("Courier-Bold", 10, 92002)]
+    [InlineData("Times-Roman", 12, 92003)]
+    public void HeldOutFontsArePrefilledNeverAccepted(string font, int size, int seed)
     {
         var docs = InvoiceCorpus.Generate(40, seed);
         var (s, ms) = Run(docs, d => WritePdf(d, font, size));
         Report($"held-out {font} {size}pt", s, ms);
-        Assert.Equal(0, s.FalseProposals);
         Assert.Equal(0, s.UnroutedAmbiguous);
-        Assert.True(s.Precision >= 0.99, $"precision {s.Precision:P2}");
+        Assert.True(s.Precision >= 0.85, $"pre-fill accuracy {s.Precision:P2} is below the regression floor");
     }
 
     [Fact]

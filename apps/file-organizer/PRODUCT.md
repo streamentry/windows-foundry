@@ -64,54 +64,63 @@ Added read-only labeled UTF-8 invoice review, explicit line evidence, ambiguity/
 
 What it does: "Invoice review" now reads PDFs (up to 5 pages) and scanned images (PNG, JPEG, TIFF, BMP) locally. It uses only built-in Windows components: `Windows.Data.Pdf` renders each page and `Windows.Media.Ocr` recognises it. No third-party parser is used and nothing is uploaded. Recognised labels (invoice number/#, invoice date/date of issue, total/amount due/grand total, currency, supplier/vendor/seller) yield Invoice ID, Date (ISO), Currency and Total, with page, row and the source row text as evidence.
 
-Precision-first rules. Each sends the field to review instead of guessing:
+**Nothing read by OCR is accepted automatically.** Each PDF or scan is read in two OCR passes (300 and 200 dpi). Values that both passes agree on, and that no rule objects to, are **pre-filled** for the user to confirm, shown with the source row. Text files (`.txt`) can still be proposed directly.
+
+Precision rules that route a field to review rather than pre-fill it:
 - Numeric dates where both parts are 12 or less (03/04/2026), unless the user picks Day first or Month first.
 - "1,234" when the currency may have three decimals or is unknown.
 - A bare "$" or "¥".
-- Two different totals (for example total and amount due after a partial payment).
-- Negative amounts, and any document that says "credit note", "credit memo" or "refund".
+- Two different totals.
+- Negative amounts, and credit or refund documents.
 - Suppliers without a label.
 - OCR-specific, each measured:
-  - a currency taken only from a symbol (Windows OCR read £ as E or €);
-  - a split number ("$1 ,040.83");
-  - a total without decimals in a currency with minor units (OCR dropped ",81");
-  - a leading zero ("£930.01" read as "030.01");
-  - an ID followed by a fragment ("A1 6-7375");
-  - a subtotal plus tax that does not equal the total.
-- Every PDF or image is read in **two OCR passes** (300 and 200 dpi). A field is proposed only if both passes read the identical value.
+  - a currency taken only from a symbol;
+  - a split number;
+  - a total without decimals;
+  - a leading zero;
+  - a split ID;
+  - a subtotal plus tax that does not equal the total;
+  - passes that disagree.
+- OCR invoice IDs and supplier names have no structure that can be validated, so they are always shown as "confirm".
 
-New in the reconciliation:
-- It flags the same invoice ID, date and total arriving as different files (for example the emailed PDF and a scan of it).
-- A result is discarded if the file's timestamp changes during reading. Content writes are blocked while the scan holds its read handle.
-- The CSV evidence now includes page and source text, and adds a `same_invoice_other_file` column.
+Reconciliation:
+- It flags the same invoice ID, date and total arriving as different files (for example a PDF and a scan of it), using pre-filled candidates.
+- A result is discarded if the file changes while it is read.
+- The CSV evidence includes page and source text, and adds a `same_invoice_other_file` column.
 
-Evidence (Windows 11 Pro 26200 x64, Windows.Media.Ocr en-US):
-- **Text-level synthetic corpus:** 300 documents across 8 layouts (US/UK/EU conventions, due/order dates, subtotals, VAT, ambiguous dates and amounts, credit notes, yen). 1,158 proposed fields, all correct; 0 false proposals; every ambiguous document routed to review. These cases are self-authored.
-- **Real pipeline:** synthetic invoices written as real PDF files, plus 110 dpi PNG renders, read with the two-pass OCR. Across 15 font/size/seed sets: 1,871 fields proposed, 1,869 correct (99.89%), 0 false proposals, 0 unrouted ambiguous documents.
-- **Final held-out set**, added after the last rule change and evaluated once: Helvetica 12, Times 9, Courier 11, Helvetica-BoldOblique 11 and Times-BoldItalic 10, 40 documents each. 100% precision in every set.
-- **Recall (fields proposed out of fields that should be):** about 65–92% depending on font. Courier is lowest. Missed fields go to review; they are not guessed.
-- **Speed:** about 0.86–1.25 s per one-page PDF for two passes; about 0.13–0.22 s per small PNG.
+### Evidence (Windows 11 Pro 26200 x64, Windows.Media.Ocr en-US)
+- **Text-level synthetic corpus:** 300 documents across 8 layouts. 1,158/1,158 proposed fields correct, 0 false proposals, every ambiguous document routed. These cases are self-authored.
+- **Real OCR pipeline:** synthetic invoices written as real PDF files, plus 110 dpi PNG renders. 18 font/size/seed sets on this PC.
+  - Of the structurally validated fields (date, currency, total) that both passes agreed on, **1,304 of 1,310 pre-filled values were correct (99.54%)**.
+  - 6 were wrong. One total was misread ("£1,907.57" → "21907.57", Helvetica-Oblique 10). On the fresh held-out Courier-Bold 10 set, 5 totals were pre-filled where the truth is "review": OCR lost the rows that the credit-note or conflicting-total rules depend on.
+  - With pre-fill these 6 are values the user corrects, not silent errors.
+- The test gate asserts that **no OCR value is ever accepted** and that ambiguous documents carry their reason. A per-set pre-fill accuracy floor of 85% only guards against a broken OCR path.
+- **Speed:** about 0.8–1.2 s per one-page PDF for two passes on this PC; about 0.3–0.4 s on the GitHub runner.
 
-Negative results, kept as regression tests:
-- A credit note's minus sign was stripped by label parsing, so the total was proposed as positive.
+### Negative results (kept as regression tests or recorded)
+- A credit note's minus sign was stripped by label parsing.
 - Windows OCR turned "$1,040.83" into "$1 ,040.83", read as 1.00.
-- Held-out fonts broke the first "100%" result: Times read "INV-" as "NV-", and Courier read "£930.01" as "030.01". The Helvetica-only score had been overfit.
-- Two wrong values remain in earlier held-out sets: Helvetica-Oblique read "£1,907.57" as "21907.57" (that document has no subtotal row to cross-check), and Courier-Oblique misread one ID.
-- The gate is ≥99% per set, and every set passes it. It is not a guarantee: every proposal is still shown as "Parsed; unverified" with its source row.
+- The first single-font "100%" was overfit: held-out Times and Courier exposed `NV-` IDs and `030.01` totals.
+- **The ≥99% auto-proposal gate was withdrawn.**
+  - It held on every set on this PC.
+  - The GitHub Windows Server runner's OCR build read `A81-3813` as `ABI-3813` and "Litware Consulting" as "Li tware Consul ting" in both passes.
+  - After a policy change made in response, a fresh held-out font scored 91.5%.
+  - Two-pass agreement on one engine does not catch systematic misreads, so OCR values became confirmations.
+- The cost is recall: scans now always need a confirmation step. That step is not yet timed with users.
 
 App drive (UIA, release x64 build, synthetic five-file inbox: 3 PDFs, 1 PNG scan of one of them, 1 .txt), 2 s end to end:
 - 0 unnamed interactive controls.
-- The credit note, the unlabeled supplier and the ambiguous `03/04/2026` go to review. Choosing "Day first" resolves that date to 2026-04-03.
-- OCR read "1.190,00" as "1.190,OO". It surfaced as a review candidate and was never proposed.
-- The PDF and its scan were flagged "same invoice in another file" once the flag also used single-pass candidates. The first app run missed this because only one OCR pass read the scan's ID; that is now a regression test.
+- The credit note, the unlabeled supplier and the ambiguous `03/04/2026` go to review. "Day first" resolves that date.
+- OCR read "1.190,00" as "1.190,OO"; it stayed a candidate.
+- The PDF and its scan are flagged "same invoice in another file". The first run missed this because only one pass read the scan's ID; now covered by a regression test.
+- This drive ran before the pre-fill change.
 
 Not done or not verified:
-- Real supplier invoices (only synthetic fixtures so far).
+- Real supplier invoices.
 - Rotated, skewed or noisy phone scans.
 - Non-English OCR languages.
-- Multi-column table totals that OCR splits across rows.
-- Supplier names without labels.
-- Per-item approval and journaled renaming.
+- Multi-column table totals.
+- A one-click confirm UI for pre-filled values; journaled renaming.
 - Timed comparison with File Juggler or File Arbor plus a spreadsheet: not installed, and needs owner approval to download.
 - Observation of five bookkeepers.
 

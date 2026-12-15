@@ -187,6 +187,11 @@ public static partial class InvoiceTextExtractor
             else if (values.Count > 1) problems.Add($"{field}: {values.Count} different values ({string.Join(", ", values)}); confirm which applies.");
             else if (values.Count == 0 && !(field == "Currency" && currencyFromDollar))
                 problems.Add(field == "Supplier" ? "Supplier: not labeled in the document; enter it during review." : $"{field}: not found with a recognised label.");
+            // Measured on the GitHub Windows Server runner's OCR build: "A81-3813" read as "ABI-3813" and "Litware Consulting"
+            // as "Li tware Consul ting", identically in both passes. Dates, totals and currencies can be validated from their
+            // structure (calendar, decimals, subtotal + tax, ISO list); IDs and names cannot, so from OCR they are only candidates.
+            else if (fromOcr && field is "Supplier" or "Invoice ID")
+                problems.Add($"{field}: '{values[0]}' was read by OCR and cannot be checked from its structure; confirm.");
         }
         // Only a single, problem-free value is proposed; everything else stays evidence for review.
         var proposed = evidence.Where(e => !problems.Any(p => p.StartsWith(e.Field + ":", StringComparison.Ordinal))).ToList();
@@ -221,6 +226,21 @@ public static partial class InvoiceTextExtractor
         }
         problems.AddRange(first.Problems.Concat(second.Problems).Where(p => !fields.Any(f => p.StartsWith(f + ":", StringComparison.Ordinal))).Distinct());
         return new(first.File, evidence.AsReadOnly(), problems.Distinct().ToArray());
+    }
+
+    /// <summary>
+    /// Turns every value of an OCR review into a pre-filled candidate that the user confirms; nothing read by OCR is
+    /// accepted automatically. Measured reason: on a fresh held-out font (Courier-Bold 10) OCR dropped rows that the
+    /// credit-note and conflicting-total rules depend on, and 5 of 59 agreed values were wrong (91.5%); the GitHub
+    /// runner's OCR build misread IDs and names that this PC read correctly.
+    /// </summary>
+    public static InvoiceReview Prefill(InvoiceReview ocr)
+    {
+        var accepted = ocr.Evidence.Where(e => !e.Field.EndsWith(" (candidate)", StringComparison.Ordinal)).ToList();
+        var problems = ocr.Problems.Concat(accepted.Select(e => e.Field).Distinct()
+            .Select(f => $"{f}: '{ocr.ValueOf(f)}' pre-filled from OCR (both passes agree); confirm.")).ToArray();
+        var evidence = ocr.Evidence.Select(e => accepted.Contains(e) ? e with { Field = e.Field + " (candidate)" } : e).ToArray();
+        return new(ocr.File, evidence, problems);
     }
 
     [GeneratedRegex(@"\bcredit\s*(?:note|memo)\b|\brefund\b|\bgutschrift\b|\bavoir\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
