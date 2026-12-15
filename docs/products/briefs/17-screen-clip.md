@@ -1,6 +1,6 @@
 # 17. Bug Report Capsule
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: screen-clip.
+State: prototype slice (2026-12-15). One-window capture with Windows.Graphics.Capture, masks, and a verified PNG+Markdown ZIP are implemented. Boundary test: 0 occluder pixels on a covered GDI window. Redaction benchmark: 0 leaked seeded pixels in 100 frames. PrintWindow was measured unreliable and dropped. GPU-window ground truth, recording/trim, the incumbent benchmark and the user study are pending; see apps/screen-clip/PRODUCT.md. Reviewed 2026-12-12. Original product identity: screen-clip.
 
 ## Target customer
 QA and support staff reporting reproducible application defects

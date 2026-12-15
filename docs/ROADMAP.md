@@ -31,3 +31,11 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+
+## Product — Bug Report Capsule (#17)
+- [x] Chosen-window capture that excludes covering windows (GDI occlusion test), minimized/closed refusal, blank-frame refusal.
+- [x] Masks burnt into exported pixels; bundle verified after write; privacy-term block for text; 100-frame seeded leak benchmark (0 leaks).
+- [ ] Ground-truth capture test for GPU-rendered windows (WinUI/DirectX); Windows 10, elevated and mixed-DPI behaviour.
+- [ ] Recording (MP4/GIF) and trim; ticket templates.
+- [ ] ScreenToGif + manual template baseline on the same 15 s defect; 10-user timing study; blinded reproduction ≥8/10.

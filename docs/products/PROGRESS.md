@@ -29,3 +29,6 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+
+2026-12-15 #17 Bug Report Capsule: replaced text-only composer with explicit one-window capture (Windows.Graphics.Capture), solid masks (drag or typed), and a ZIP of report.md, metadata.json and masked PNG steps that is verified after writing (entry set, chunk whitelist, decoded pixels = reviewed frame, zero unmasked pixels under masks, no user/computer name or profile path in text). Negative result: PrintWindow returned white (WPF) and black-quadrant (GDI after DPI switch) frames and was dropped. Evidence: covered GDI window captured with 0 occluder pixels; 100-frame seeded benchmark 0 leaks; WIC decode equality; UIA drive of the built app. Pending: GPU ground truth, recording/trim, ScreenToGif comparison (needs install approval), QA study. Remains prototype.
