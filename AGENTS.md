@@ -19,6 +19,12 @@ Read app metadata, PRODUCT.md, docs/ARCHITECTURE.md and docs/QUALITY.md before m
 - Machine or AI translation is acceptable as a draft; label it unreviewed in PRODUCT.md. Count a locale as supported only when both its UI and its store text are complete and checked.
 - This is a target, not a claim about current apps. Add localization one app at a time; put shared tooling or template changes in their own PR.
 
+## Sub-agent model selection (token budget)
+- Delegate simple, well-scoped coding tasks to a lightweight sub-agent (Claude Code: Haiku, `model: haiku`; Codex: Luna) to save tokens. Examples: single-file edits, renames, boilerplate from the generator, adding a straightforward test, fixing lint/format errors, updating PRODUCT.md/ROADMAP.md entries, and read-only searches.
+- Keep the main (larger) model for architecture and shared/platform changes, cross-app reviews, security or AOT concerns, competitive/product decisions, release gating and debugging non-obvious failures.
+- Give the sub-agent a precise brief: target files, the app boundary, acceptance criteria and the checks to run. The main agent reviews the diff and check results before accepting; a sub-agent's report is not evidence on its own.
+- If a lightweight sub-agent fails twice or the task proves ambiguous, escalate to the larger model instead of retrying.
+
 Definition of done: documented acceptance criteria satisfied, tests pass, no regressions, reviewable diff, evidence linked, no unreviewed side effects.
 
 ## Competitive product gate
