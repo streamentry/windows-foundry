@@ -11,7 +11,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |
 | 6 | Document Finder | Prototype | PDF/OCR page evidence, coverage, indexing and benchmarks |
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
-| 8 | Photo Rescue | Prototype | Byte verification, derivative metadata, recursive import and quarantine/restore |
+| 8 | Photo Rescue | Prototype; exact-copy benchmark vs Czkawka CLI 12.0.2 recorded (synthetic) | Byte verification, derivative/re-saved copy grouping, perceptual comparison, quarantine/restore |
 | 9 | Project Handoff | Track #1 | Next-action notes, safe switching |
 | 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype | Local model, microphone, insertion guard, bilingual benchmark |
 | 11 | Intentional Focus | Voluntary timer prototype | Voluntary session/intent checkpoint, emergency override |

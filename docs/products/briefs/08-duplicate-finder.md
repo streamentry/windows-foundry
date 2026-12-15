@@ -1,6 +1,6 @@
 # 8. Photo Rescue Import Review
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: duplicate-finder.
+State: exact-copy import audit implemented; synthetic exact-copy benchmark against Czkawka CLI 12.0.2 recorded in apps/duplicate-finder/PRODUCT.md (2026-12-15). Derivative grouping, quarantine and the 500-pair labelled corpus are not done. Reviewed 2026-12-12. Original product identity: duplicate-finder.
 
 ## Target customer
 Families consolidating phone exports, RAW and edited copies
