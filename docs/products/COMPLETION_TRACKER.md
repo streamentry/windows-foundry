@@ -18,7 +18,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 12 | Reliable Checklist Macro | Manual checklist and target verification prototype | Explicit recording and supported selectors, fail-stop, emergency stop |
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |
-| 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
+| 15 | Command Doctor | Prototype; measured cmd/PowerShell 5.1 resolution (88 real-shell cases: 88 correct vs where.exe 56), stale-terminal and Store-alias diagnosis, copy-only user PATH fix | PowerShell 7, PowerToys comparison, timed user tasks, write with undo |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
 | 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
 | 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |

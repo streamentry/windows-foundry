@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 Command Doctor: cmd and Windows PowerShell 5.1 command resolution with reasons, measured with marker programs in real shells. 88 cases (44 held out): 88/88 correct; where.exe 56/88; Get-Command 44/44 PowerShell cases (it is the session). Stale-terminal, Store App Execution Alias and system-before-user PATH explanations; copy-only user PATH fix. Diagnosed this PC's real stale python case. PowerToys and PowerShell 7 not compared. foundry check: 37 tests. UIA drive recorded.

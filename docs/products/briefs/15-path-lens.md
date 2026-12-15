@@ -1,6 +1,6 @@
 # 15. Command Doctor
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: path-lens.
+State: cmd and Windows PowerShell 5.1 resolution implemented and measured on 88 real-shell cases (44 held out: 44/44 vs where.exe 29/44; apps/path-lens/PRODUCT.md, 2026-12-16). PowerToys and PowerShell 7 not compared. Reviewed 2026-12-12. Original product identity: path-lens.
 
 ## Target customer
 Developers debugging wrong Python, Node or Git

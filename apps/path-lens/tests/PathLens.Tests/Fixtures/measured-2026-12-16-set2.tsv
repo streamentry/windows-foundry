@@ -1,0 +1,45 @@
+﻿id	shell	command	runs	where_first	getcommand_first	path	cwd	pathext
+builtin-echo	cmd	echo	builtin	{ROOT}\builtin-echo\A\echo.exe	-	{ROOT}\builtin-echo\A	{ROOT}\builtin-echo	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+builtin-echo	powershell	echo	not-a-file	{ROOT}\builtin-echo\A\echo.exe	Alias:Write-Output	{ROOT}\builtin-echo\A	{ROOT}\builtin-echo	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+builtin-copy	cmd	copy	builtin	{ROOT}\builtin-copy\A\copy.exe	-	{ROOT}\builtin-copy\A	{ROOT}\builtin-copy	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+builtin-copy	powershell	copy	not-a-file	{ROOT}\builtin-copy\A\copy.exe	Alias:Copy-Item	{ROOT}\builtin-copy\A	{ROOT}\builtin-copy	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+builtin-cls	cmd	cls	builtin	{ROOT}\builtin-cls\A\cls.exe	-	{ROOT}\builtin-cls\A	{ROOT}\builtin-cls	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+builtin-cls	powershell	cls	not-a-file	{ROOT}\builtin-cls\A\cls.exe	Alias:Clear-Host	{ROOT}\builtin-cls\A	{ROOT}\builtin-cls	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-cat	cmd	cat	{ROOT}\alias-cat\A\cat.exe	{ROOT}\alias-cat\A\cat.exe	-	{ROOT}\alias-cat\A	{ROOT}\alias-cat	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-cat	powershell	cat	not-a-file	{ROOT}\alias-cat\A\cat.exe	Alias:Get-Content	{ROOT}\alias-cat\A	{ROOT}\alias-cat	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-ls	cmd	ls	{ROOT}\alias-ls\A\ls.exe	{ROOT}\alias-ls\A\ls.exe	-	{ROOT}\alias-ls\A	{ROOT}\alias-ls	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-ls	powershell	ls	not-a-file	{ROOT}\alias-ls\A\ls.exe	Alias:Get-ChildItem	{ROOT}\alias-ls\A	{ROOT}\alias-ls	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-diff	cmd	diff	{ROOT}\alias-diff\A\diff.exe	{ROOT}\alias-diff\A\diff.exe	-	{ROOT}\alias-diff\A	{ROOT}\alias-diff	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-diff	powershell	diff	not-a-file	{ROOT}\alias-diff\A\diff.exe	Alias:Compare-Object	{ROOT}\alias-diff\A	{ROOT}\alias-diff	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-curl	cmd	curl	{ROOT}\alias-curl\A\curl.exe	{ROOT}\alias-curl\A\curl.exe	-	{ROOT}\alias-curl\A	{ROOT}\alias-curl	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+alias-curl	powershell	curl	not-a-file	{ROOT}\alias-curl\A\curl.exe	Alias:Invoke-WebRequest	{ROOT}\alias-curl\A	{ROOT}\alias-curl	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+function-help	cmd	help	{ROOT}\function-help\A\help.exe	{ROOT}\function-help\A\help.exe	-	{ROOT}\function-help\A	{ROOT}\function-help	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+function-help	powershell	help	not-found	{ROOT}\function-help\A\help.exe	Function:	{ROOT}\function-help\A	{ROOT}\function-help	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+bat-vs-cmd	cmd	tool	{ROOT}\bat-vs-cmd\A\tool.bat	{ROOT}\bat-vs-cmd\A\tool.bat	-	{ROOT}\bat-vs-cmd\A	{ROOT}\bat-vs-cmd	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+bat-vs-cmd	powershell	tool	{ROOT}\bat-vs-cmd\A\tool.bat	{ROOT}\bat-vs-cmd\A\tool.bat	Application:{ROOT}\bat-vs-cmd\A\tool.bat	{ROOT}\bat-vs-cmd\A	{ROOT}\bat-vs-cmd	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+com-vs-exe	cmd	tool	{ROOT}\com-vs-exe\B\tool.cmd	{ROOT}\com-vs-exe\B\tool.cmd	-	{ROOT}\com-vs-exe\B;{ROOT}\com-vs-exe\A	{ROOT}\com-vs-exe	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+com-vs-exe	powershell	tool	{ROOT}\com-vs-exe\B\tool.cmd	{ROOT}\com-vs-exe\B\tool.cmd	Application:{ROOT}\com-vs-exe\B\tool.cmd	{ROOT}\com-vs-exe\B;{ROOT}\com-vs-exe\A	{ROOT}\com-vs-exe	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+explicit-exe	cmd	tool.exe	{ROOT}\explicit-exe\B\tool.exe	{ROOT}\explicit-exe\B\tool.exe	-	{ROOT}\explicit-exe\A;{ROOT}\explicit-exe\B	{ROOT}\explicit-exe	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+explicit-exe	powershell	tool.exe	{ROOT}\explicit-exe\B\tool.exe	{ROOT}\explicit-exe\B\tool.exe	Application:{ROOT}\explicit-exe\B\tool.exe	{ROOT}\explicit-exe\A;{ROOT}\explicit-exe\B	{ROOT}\explicit-exe	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+upper-command	cmd	TOOL	{ROOT}\upper-command\B\tool.exe	{ROOT}\upper-command\B\tool.exe	-	{ROOT}\upper-command\B;{ROOT}\upper-command\A	{ROOT}\upper-command	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+upper-command	powershell	TOOL	{ROOT}\upper-command\B\tool.exe	{ROOT}\upper-command\B\tool.exe	Application:{ROOT}\upper-command\B\tool.exe	{ROOT}\upper-command\B;{ROOT}\upper-command\A	{ROOT}\upper-command	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+trailing-sep	cmd	tool	{ROOT}\trailing-sep\A\tool.exe	{ROOT}\trailing-sep\A\tool.exe	-	{ROOT}\trailing-sep\A\;{ROOT}\trailing-sep\B	{ROOT}\trailing-sep	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+trailing-sep	powershell	tool	{ROOT}\trailing-sep\A\tool.exe	{ROOT}\trailing-sep\A\tool.exe	Application:{ROOT}\trailing-sep\A\tool.exe	{ROOT}\trailing-sep\A\;{ROOT}\trailing-sep\B	{ROOT}\trailing-sep	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+trailing-space	cmd	tool	{ROOT}\trailing-space\B\tool.exe	{ROOT}\trailing-space\A\tool.exe	-	{ROOT}\trailing-space\A ;{ROOT}\trailing-space\B	{ROOT}\trailing-space	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+trailing-space	powershell	tool	{ROOT}\trailing-space\B\tool.exe	{ROOT}\trailing-space\A\tool.exe	Application:{ROOT}\trailing-space\B\tool.exe	{ROOT}\trailing-space\A ;{ROOT}\trailing-space\B	{ROOT}\trailing-space	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+dotdot-entry	cmd	tool	{ROOT}\dotdot-entry\up\tool.exe	{ROOT}\dotdot-entry\up\tool.exe	-	..\up;{ROOT}\dotdot-entry\B	{ROOT}\dotdot-entry\W	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+dotdot-entry	powershell	tool	{ROOT}\dotdot-entry\up\tool.exe	{ROOT}\dotdot-entry\up\tool.exe	Application:{ROOT}\dotdot-entry\up\tool.exe	..\up;{ROOT}\dotdot-entry\B	{ROOT}\dotdot-entry\W	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+cwd-ps1	cmd	tool	{ROOT}\cwd-ps1\A\tool.cmd	{ROOT}\cwd-ps1\A\tool.cmd	-	{ROOT}\cwd-ps1\A	{ROOT}\cwd-ps1\W	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+cwd-ps1	powershell	tool	{ROOT}\cwd-ps1\A\tool.cmd	{ROOT}\cwd-ps1\A\tool.cmd	Application:{ROOT}\cwd-ps1\A\tool.cmd	{ROOT}\cwd-ps1\A	{ROOT}\cwd-ps1\W	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+cwd-cmd-vs-exe	cmd	tool	{ROOT}\cwd-cmd-vs-exe\W\tool.cmd	{ROOT}\cwd-cmd-vs-exe\W\tool.cmd	-	{ROOT}\cwd-cmd-vs-exe\A	{ROOT}\cwd-cmd-vs-exe\W	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+cwd-cmd-vs-exe	powershell	tool	{ROOT}\cwd-cmd-vs-exe\A\tool.exe	{ROOT}\cwd-cmd-vs-exe\W\tool.cmd	Application:{ROOT}\cwd-cmd-vs-exe\A\tool.exe	{ROOT}\cwd-cmd-vs-exe\A	{ROOT}\cwd-cmd-vs-exe\W	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+ps1-later-dir	cmd	tool	{ROOT}\ps1-later-dir\A\tool.exe	{ROOT}\ps1-later-dir\A\tool.exe	-	{ROOT}\ps1-later-dir\A;{ROOT}\ps1-later-dir\B	{ROOT}\ps1-later-dir	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+ps1-later-dir	powershell	tool	{ROOT}\ps1-later-dir\A\tool.exe	{ROOT}\ps1-later-dir\A\tool.exe	Application:{ROOT}\ps1-later-dir\A\tool.exe	{ROOT}\ps1-later-dir\A;{ROOT}\ps1-later-dir\B	{ROOT}\ps1-later-dir	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+same-folder-twice	cmd	tool	{ROOT}\same-folder-twice\B\tool.exe	{ROOT}\same-folder-twice\B\tool.exe	-	{ROOT}\same-folder-twice\B;{ROOT}\same-folder-twice\A;{ROOT}\same-folder-twice\B	{ROOT}\same-folder-twice	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+same-folder-twice	powershell	tool	{ROOT}\same-folder-twice\B\tool.exe	{ROOT}\same-folder-twice\B\tool.exe	Application:{ROOT}\same-folder-twice\B\tool.exe	{ROOT}\same-folder-twice\B;{ROOT}\same-folder-twice\A;{ROOT}\same-folder-twice\B	{ROOT}\same-folder-twice	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+pathext-no-exe	cmd	tool	{ROOT}\pathext-no-exe\B\tool.cmd	{ROOT}\pathext-no-exe\B\tool.cmd	-	{ROOT}\pathext-no-exe\A;{ROOT}\pathext-no-exe\B	{ROOT}\pathext-no-exe	.CMD;.BAT
+pathext-no-exe	powershell	tool	{ROOT}\pathext-no-exe\B\tool.cmd	{ROOT}\pathext-no-exe\B\tool.cmd	Application:{ROOT}\pathext-no-exe\B\tool.cmd	{ROOT}\pathext-no-exe\A;{ROOT}\pathext-no-exe\B	{ROOT}\pathext-no-exe	.CMD;.BAT
+quoted-ps-skip	cmd	tool	{ROOT}\quoted-ps-skip\Q q\tool.cmd	none	-	"{ROOT}\quoted-ps-skip\Q q"	{ROOT}\quoted-ps-skip	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+quoted-ps-skip	powershell	tool	not-found	none	none	"{ROOT}\quoted-ps-skip\Q q"	{ROOT}\quoted-ps-skip	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+nothing	cmd	tool	not-found	none	-	{ROOT}\nothing\A	{ROOT}\nothing	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+nothing	powershell	tool	not-found	none	none	{ROOT}\nothing\A	{ROOT}\nothing	.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
