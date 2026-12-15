@@ -31,3 +31,10 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+
+## Product — Document Finder (#6)
+- [x] Scanned PDF/TIFF/image ID search with page boxes, exact and OCR-tolerant tiers, citation CSV with hashes, per-page coverage, cloud-only skip, OCR cache keyed by content hash.
+- [x] Synthetic benchmark with held-out seed (97/100 recall@10, 0 near-miss hits).
+- [ ] Kensaku/Dowse/Everything on the same corpus; 500 real scanned PDFs with 100 labelled tasks; median retrieval time.
+- [ ] Phrase (non-ID) search over OCR text; version grouping; background/incremental OCR queue; visual check of the highlight.

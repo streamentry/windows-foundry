@@ -29,3 +29,6 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+
+2026-12-15 #6 Document Finder: added scanned-document ID search (PDF, multi-page TIFF, PNG/JPEG) using Windows OCR word boxes, with exact and labelled OCR-tolerant tiers, page highlight, citation CSV with SHA-256 and coverage gaps, cloud-only files skipped without download, and an OCR cache keyed by content hash. Synthetic 40-document, 100-task benchmark: first run 94/100 (below the 95% gate); after OCR-slip rules 99/100 on the development seed and 97/100 on a held-out seed; 0 hits on 50 near-miss IDs. UIA drive of the built app passed; on-screen highlight not visually verified (PC locked). Incumbent comparison and real corpus pending. Remains prototype.
