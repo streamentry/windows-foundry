@@ -12,16 +12,16 @@
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
             <TextBlock Text="Document Finder" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Search exact text locally and see the line evidence. PDF and OCR are not yet supported." TextWrapping="Wrap" />
+            <TextBlock Text="Find an ID or phrase in scanned PDFs, images and text files, with the page and line for each match. Documents are read on this PC with Windows OCR; nothing is uploaded." TextWrapping="Wrap" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="8">
-                <TextBox x:Name="Folder" Header="Folder containing text files"  />
-                <TextBox x:Name="Query" Header="Search term" MaxLength="256" />
+                <TextBox x:Name="Folder" Header="Folder to search (subfolders included)"  />
+                <TextBox x:Name="Query" Header="ID or phrase, for example an invoice or serial number" MaxLength="256" />
             </StackPanel>
         </ScrollViewer>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-            <Button x:Name="Run" Click="RunClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Find evidence" /></StackPanel></Button>
+            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Find evidence"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Find evidence" /></StackPanel></Button>
             <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
         </StackPanel>
         <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />

@@ -1,6 +1,6 @@
 # 6. Document Finder for Scanned Archives
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: local-search.
+State: scanned-PDF search slice implemented (local Windows OCR, page/line hits, incremental index); synthetic benchmark against Everything 1.4.1.1032 in apps/local-search/PRODUCT.md (2026-12-15). Held-out exact-ID recall 92%, below the 95% target; OCR-capable incumbents not yet compared. Reviewed 2026-12-12. Original product identity: local-search.
 
 ## Target customer
 Office staff retrieving evidence from scanned contracts and manuals
