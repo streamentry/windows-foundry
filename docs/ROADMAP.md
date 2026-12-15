@@ -31,3 +31,11 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+
+## Product P0 - Command Doctor (#15, path-lens)
+- [x] Resolution prediction for new Command Prompt and Windows PowerShell 5.1 sessions; rules measured and re-verified with real shells (19/19 runs match).
+- [x] Stale-window comparison from pasted where.exe / Get-Command -All output; explicit Unknown; system-vs-user scope explanation; one copy-only reordered user Path; never promotes an app execution alias.
+- [ ] PowerShell 7 rules (measure on a machine that has it before offering it).
+- [ ] Apply and undo the user PATH edit with exact REG_EXPAND_SZ value and type restore, plus a WM_SETTINGCHANGE broadcast; verify on Windows.
+- [ ] Timed comparison with five developers vs PowerToys Environment Variables and Get-Command; stop paid scope if shell tools are equally fast.
