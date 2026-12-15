@@ -13,7 +13,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
 | 8 | Photo Rescue | Prototype | Byte verification, derivative metadata, recursive import and quarantine/restore |
 | 9 | Project Handoff | Track #1 | Next-action notes, safe switching |
-| 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype | Local model, microphone, insertion guard, bilingual benchmark |
+| 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype; session glossary with safe auto-fix, suggestions and learned corrections (held-out: 37% fewer retyped corrections, 6% fewer term errors, 0 wrong auto-fixes) | Local model, microphone, insertion guard, Vietnamese/whisper benchmark, incumbent comparison |
 | 11 | Intentional Focus | Voluntary timer prototype | Voluntary session/intent checkpoint, emergency override |
 | 12 | Reliable Checklist Macro | Manual checklist and target verification prototype | Explicit recording and supported selectors, fail-stop, emergency stop |
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |

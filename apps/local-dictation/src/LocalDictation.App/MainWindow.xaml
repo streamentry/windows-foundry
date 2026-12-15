@@ -3,17 +3,41 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Bilingual Dictation">
     <Grid Padding="24" RowSpacing="12">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="2*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <StackPanel Spacing="4"><TextBlock Text="Bilingual Dictation" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Transcribe an audio file using your trusted local whisper.cpp installation." TextWrapping="Wrap" /></StackPanel>
+        <StackPanel Spacing="4"><TextBlock Text="Bilingual Dictation" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Transcribe an audio file using your trusted local whisper.cpp installation, then fix names and terms from your glossary." TextWrapping="Wrap" /></StackPanel>
         <ScrollViewer Grid.Row="1"><StackPanel Spacing="8">
             <TextBox x:Name="Engine" Header="Verified local whisper-cli.exe path" />
             <TextBox x:Name="Model" Header="Local multilingual .bin model" />
             <TextBox x:Name="Audio" Header="Local .wav audio path" />
             <ComboBox x:Name="Language" Header="Language" SelectedIndex="0"><ComboBoxItem Content="Auto-detect" /><ComboBoxItem Content="English" /><ComboBoxItem Content="Vietnamese" /></ComboBox>
-            <TextBox x:Name="Prompt" Header="Vocabulary hint (optional)" MaxLength="500" />
+            <TextBox x:Name="GlossaryBox" Header="Session glossary: one term per line, optionally &quot;Term = how it is said&quot;" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" MaxLength="20000"
+                     PlaceholderText="kubectl = cube control" TextChanged="GlossaryChanged" />
+            <TextBox x:Name="Prompt" Header="Vocabulary hint (optional; empty uses the glossary terms)" MaxLength="500" />
             <CheckBox x:Name="Trusted" Content="I trust this executable and model; it may run with my permissions." />
         </StackPanel></ScrollViewer>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="Run" Click="RunClicked">Transcribe</Button><Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button></StackPanel>
-        <TextBox x:Name="Output" Grid.Row="3" Header="Review transcript" AcceptsReturn="True" TextWrapping="Wrap" />
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="Run" Click="RunClicked">Transcribe</Button>
+            <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
+            <Button x:Name="CheckTerms" Click="CheckTermsClicked">Check terms</Button>
+            <Button x:Name="UndoAuto" Click="UndoAutoClicked" IsEnabled="False">Undo automatic fixes</Button>
+        </StackPanel>
+        <Grid Grid.Row="3" ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="*" MinWidth="240" /></Grid.ColumnDefinitions>
+            <TextBox x:Name="Output" Header="Review transcript" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="OutputChanged" />
+            <Grid Grid.Column="1" RowSpacing="8">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <TextBlock x:Name="SuggestionsLabel" Text="Term suggestions" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <ListView x:Name="Suggestions" Grid.Row="1" SelectionMode="Single" AutomationProperties.Name="Term suggestions" DoubleTapped="SuggestionDoubleTapped" />
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="AcceptSuggestion" Click="AcceptClicked">Accept
+                        <Button.KeyboardAccelerators><KeyboardAccelerator Key="Enter" Modifiers="Control" /></Button.KeyboardAccelerators></Button>
+                    <Button x:Name="DismissSuggestion" Click="DismissClicked">Dismiss</Button>
+                </StackPanel>
+                <StackPanel Grid.Row="3" Spacing="8">
+                    <ComboBox x:Name="TermPicker" Header="Replace the selected words with" MinWidth="200" />
+                    <Button x:Name="CorrectSelection" Click="CorrectClicked">Correct selection and remember</Button>
+                </StackPanel>
+            </Grid>
+        </Grid>
         <TextBlock x:Name="Status" Grid.Row="4" Text="No microphone, downloads or cloud fallback. Review every transcription." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>

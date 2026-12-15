@@ -31,3 +31,9 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+## Product P1 - Bilingual Dictation glossary
+- [x] Session glossary: automatic only for exact multi-word spoken forms, suggestions for single words and sound-alikes, corrections learned and automatic after two confirmations; benchmark on Windows recogniser output with a held-out voice.
+- [ ] Whisper and Vietnamese/code-switch corpus (consented or synthetic speakers); the held-out English result misses the 20% error gate (6%).
+- [ ] Compare with Handy/OpenWispr using the same glossary (needs owner approval to install); measure correction time with users.
+- [ ] Saved glossaries, microphone with consent, target-safe insertion with focus-change tests.

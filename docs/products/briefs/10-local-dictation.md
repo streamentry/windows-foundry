@@ -1,6 +1,6 @@
 # 10. Bilingual Technical Dictation
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: local-dictation.
+State: session glossary with term review implemented (2026-12-15) and benchmarked on Windows desktop recogniser output (English TTS voices only): held-out voice 6% fewer term errors before user action (gate not met), 37% fewer retyped corrections, 0 wrong automatic changes. No whisper, Vietnamese, real-speaker or incumbent result yet. See apps/local-dictation/PRODUCT.md. Reviewed 2026-12-12. Original product identity: local-dictation.
 
 ## Target customer
 Vietnamese/English engineers and professionals
