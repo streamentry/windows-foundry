@@ -1,10 +1,9 @@
 """MSIX distribution adapter (account-independent part).
 
 Two flavors:
-- ``test``: a local sideload identity that can never be uploaded to the Store. Its publisher carries the
-  Windows "unsigned package" OID so the package can be installed with ``Add-AppxPackage -AllowUnsigned``
-  for packaging, install, update and uninstall tests. Placeholder artwork is generated and is never
-  customer-facing.
+- ``test``: a local sideload identity that can never be uploaded to the Store. Its publisher matches the
+  local test certificate (tools/msix-test-cert.ps1), which signs it for install, update and uninstall tests.
+  Placeholder artwork is generated and is never customer-facing.
 - ``store``: requires the identity assigned by Partner Center (apps/<slug>/store/identity.json) and original
   artwork (apps/<slug>/store/assets). It fails closed when either is missing; identity values are never
   derived from ``appId``. Microsoft signs Store packages after certification, so nothing is signed here.
@@ -17,7 +16,9 @@ import struct
 import zlib
 
 UNSIGNED_OID = "OID.2.25.311729368913984317654407730594956997722=1"
-TEST_PUBLISHER = "CN=Windows Foundry Local Test, " + UNSIGNED_OID
+# Must equal the subject of the local test certificate created by tools/msix-test-cert.ps1. Windows rejects
+# unsigned packages with Executable activations (0x80073D2B), so test packages are signed with that certificate.
+TEST_PUBLISHER = "CN=Windows Foundry Local Test"
 TEST_PUBLISHER_DISPLAY = "Windows Foundry (local test)"
 FLAVORS = {"test", "store"}
 STORE_STATUSES = {"beta", "ready"}
@@ -73,7 +74,8 @@ def store_identity(app_folder, manifest):
     _require(isinstance(data, dict) and set(data) == IDENTITY_KEYS and all(isinstance(v, str) for v in data.values()),
              f"{path} must contain exactly {sorted(IDENTITY_KEYS)} as strings")
     _require(IDENTITY_NAME.fullmatch(data["identityName"]), "Invalid identityName")
-    _require(PUBLISHER.fullmatch(data["publisher"]) and UNSIGNED_OID not in data["publisher"], "Invalid publisher")
+    _require(PUBLISHER.fullmatch(data["publisher"]) and UNSIGNED_OID not in data["publisher"]
+             and data["publisher"] != TEST_PUBLISHER, "Invalid publisher")
     _require(data["publisherDisplayName"].strip(), "Invalid publisherDisplayName")
     _require(STORE_PRODUCT_ID.fullmatch(data["storeProductId"]), "Invalid storeProductId")
     return {**data, "displayName": manifest["displayName"]}

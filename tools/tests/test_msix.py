@@ -38,13 +38,13 @@ class MsixTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=bad):
                 x.package_version(bad)
 
-    def test_test_flavor_renders_unsigned_sideload_identity_and_assets(self):
+    def test_test_flavor_renders_local_test_identity_and_assets(self):
         stage_dir = self.root / "stage"
         identity = x.stage(self.root, self.manifest, "test", "0.1.0", stage_dir)
         doc = self.read(stage_dir)
         node = doc.find("m:Identity", NS)
         self.assertEqual("WindowsFoundry.LocalTest.SampleApp", node.get("Name"))
-        self.assertIn(x.UNSIGNED_OID, node.get("Publisher"))
+        self.assertEqual("CN=Windows Foundry Local Test", node.get("Publisher"))
         self.assertEqual("0.1.0.0", node.get("Version"))
         self.assertEqual('Sample & "Quoted" café (local test)', doc.find("m:Properties/m:DisplayName", NS).text)
         self.assertEqual(identity["identityName"], node.get("Name"))
@@ -82,7 +82,7 @@ class MsixTests(unittest.TestCase):
     def test_store_identity_rejects_malformed_or_test_values(self):
         (self.app / "store").mkdir()
         ready = {**self.manifest, "status": "beta"}
-        for patch in ({"publisher": x.TEST_PUBLISHER}, {"storeProductId": "ABC"}, {"identityName": "bad name"},
+        for patch in ({"publisher": x.TEST_PUBLISHER}, {"publisher": "CN=X, " + x.UNSIGNED_OID}, {"storeProductId": "ABC"}, {"identityName": "bad name"},
                       {"extra": "x"}):
             (self.app / "store" / "identity.json").write_text(json.dumps({**SYNTHETIC_IDENTITY, **patch}), encoding="utf-8")
             with self.assertRaises(ValueError, msg=patch):
