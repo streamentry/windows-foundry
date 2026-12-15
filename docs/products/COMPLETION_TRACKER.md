@@ -8,7 +8,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 2 | QuietBar Travel | Local status window prototype | Event-driven widgets, visual config, resource benchmarks |
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
-| 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |
+| 5 | Invoice Inbox | Prototype: local PDF/scan OCR extraction, 1,869/1,871 proposed fields correct on synthetic PDFs, 0 false proposals ([PRODUCT](../../apps/file-organizer/PRODUCT.md)) | Real invoices and phone scans, per-item approval, journaled naming, installed crash/undo tests, bookkeeper timing vs incumbents |
 | 6 | Document Finder | Prototype | PDF/OCR page evidence, coverage, indexing and benchmarks |
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
 | 8 | Photo Rescue | Prototype | Byte verification, derivative metadata, recursive import and quarantine/restore |

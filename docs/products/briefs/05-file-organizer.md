@@ -1,6 +1,6 @@
 # 5. Invoice Inbox
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: file-organizer.
+State: local PDF/scan extraction slice implemented and measured on synthetic fixtures 2026-12-15 (see apps/file-organizer/PRODUCT.md); real-invoice and incumbent benchmarks not done. Reviewed 2026-12-12. Original product identity: file-organizer.
 
 ## Target customer
 Bookkeepers and small businesses with recurring PDF inboxes

@@ -5,7 +5,15 @@
     <Grid x:Name="Root" Padding="24" RowSpacing="12">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <TextBlock Text="File Organizer" Style="{StaticResource TitleTextBlockStyle}" />
-        <TextBox x:Name="Folder" Grid.Row="1" Header="Folder" PlaceholderText="C:\Users\You\Downloads" />
+        <Grid Grid.Row="1" ColumnSpacing="8">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBox x:Name="Folder" Header="Folder" PlaceholderText="C:\Users\You\Downloads" />
+            <ComboBox x:Name="DateOrder" Grid.Column="1" Header="Numeric dates like 03/04/2026" SelectedIndex="0" MinWidth="220">
+                <ComboBoxItem Content="Ask me (review)" />
+                <ComboBoxItem Content="Day first (03 April)" />
+                <ComboBoxItem Content="Month first (March 4)" />
+            </ComboBox>
+        </Grid>
         <CommandBar Grid.Row="2" DefaultLabelPosition="Right" IsOpen="False">
             <AppBarButton x:Name="Invoices" Icon="Document" Label="Invoice review" Click="InvoicesClicked" />
             <AppBarButton x:Name="Export" Icon="Save" Label="Export CSV" IsEnabled="False" Click="ExportClicked" />

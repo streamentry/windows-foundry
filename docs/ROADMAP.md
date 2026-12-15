@@ -31,3 +31,5 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+Invoice Inbox OCR slice (2026-12-15): local PDF/scan reading (Windows.Data.Pdf + Windows.Media.Ocr, two-pass agreement) with page/row evidence, precision rules, and a same-invoice-other-file flag. Measured: 99.89% precision over 1,871 OCR-proposed fields, 0 false proposals. Next: real anonymised supplier invoices, skewed phone scans, per-item approval, journaled invoice naming, then a timed comparison against File Juggler/File Arbor plus spreadsheet with five bookkeepers.

@@ -131,5 +131,68 @@ public sealed class InvoiceReconciliationTests : IDisposable
         Assert.Throws<OperationCanceledException>(() => InvoiceReconciliation.Scan(root, cancellation.Token));
     }
 
+    private static InvoiceReview Fake(string path, CancellationToken _) =>
+        InvoiceTextExtractor.Extract(Path.GetFileName(path), [new TextRow(1, 1, "Invoice No: A-77"), new TextRow(1, 2, "Date: 2026-03-14"), new TextRow(1, 3, "Total: 50.00 EUR")]);
+
+    [Fact]
+    public void DocumentReaderRunsOnlyForPdfAndImagesAndFlagsSameInvoiceInDifferentFiles()
+    {
+        File.WriteAllBytes(Path.Combine(root, "mail.pdf"), [1, 2, 3]);
+        File.WriteAllBytes(Path.Combine(root, "scan.png"), [4, 5, 6]);
+        Add("note.txt", Valid);
+        var called = new List<string>();
+        var batch = InvoiceReconciliation.Scan(root, (p, t) => { called.Add(Path.GetFileName(p)); return Fake(p, t); });
+        Assert.Equal(["mail.pdf", "scan.png"], called.Order());
+        var pdf = batch.Documents.Single(d => d.Review.File == "mail.pdf");
+        Assert.True(pdf.SameInvoiceOtherFile);
+        Assert.True(batch.Documents.Single(d => d.Review.File == "scan.png").SameInvoiceOtherFile);
+        Assert.False(batch.Documents.Single(d => d.Review.File == "note.txt").SameInvoiceOtherFile);
+        Assert.Equal("A-77", pdf.Review.ValueOf("Invoice ID"));
+        Assert.Contains(pdf.Issues(), i => i.StartsWith("Same invoice ID, date and total", StringComparison.Ordinal));
+    }
+
+    /// <summary>From the real app run: on the scan only one OCR pass read the ID, which hid the duplicate.</summary>
+    [Fact]
+    public void SameInvoiceFlagUsesUnconfirmedCandidateWhenOnlyOnePassReadTheId()
+    {
+        File.WriteAllBytes(Path.Combine(root, "mail.pdf"), [1]);
+        File.WriteAllBytes(Path.Combine(root, "scan.png"), [2]);
+        var batch = InvoiceReconciliation.Scan(root, (p, t) =>
+        {
+            var both = Fake(p, t);
+            if (!p.EndsWith(".png", StringComparison.Ordinal)) return both;
+            var onePass = InvoiceTextExtractor.Extract(Path.GetFileName(p), [new TextRow(1, 2, "Date: 2026-03-14"), new TextRow(1, 3, "Total: 50.00 EUR")]);
+            return InvoiceTextExtractor.Agree(both, onePass);
+        });
+        var scan = batch.Documents.Single(d => d.Review.File == "scan.png");
+        Assert.Null(scan.Review.ValueOf("Invoice ID"));
+        Assert.True(scan.SameInvoiceOtherFile);
+        Assert.True(batch.Documents.Single(d => d.Review.File == "mail.pdf").SameInvoiceOtherFile);
+    }
+
+    [Fact]
+    public void ReaderResultIsDiscardedWhenFileChangesDuringRead()
+    {
+        string pdf = Path.Combine(root, "a.pdf");
+        File.WriteAllBytes(pdf, [1, 2, 3]);
+        // Content writes are blocked while the scan holds its read handle (FileShare.Read); a metadata change is not.
+        var blocked = InvoiceReconciliation.Scan(root, (p, t) => { File.AppendAllText(p, "x"); return Fake(p, t); });
+        Assert.Contains(blocked.Documents.Single().Issues(), i => i.Contains("unreadable", StringComparison.Ordinal));
+        Assert.Equal(3, new FileInfo(pdf).Length);
+        var batch = InvoiceReconciliation.Scan(root, (p, t) => { File.SetLastWriteTimeUtc(p, DateTime.UtcNow.AddMinutes(-5)); return Fake(p, t); });
+        var doc = Assert.Single(batch.Documents);
+        Assert.Null(doc.Review.ValueOf("Total"));
+        Assert.Contains(doc.Issues(), i => i.Contains("changed while its text was read", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void UnreadableDocumentBecomesReviewRowWithFingerprint()
+    {
+        File.WriteAllBytes(Path.Combine(root, "locked.pdf"), [9]);
+        var doc = Assert.Single(InvoiceReconciliation.Scan(root, (_, _) => throw new IOException("Password-protected PDF.")).Documents);
+        Assert.NotNull(doc.Sha256);
+        Assert.Contains(doc.Issues(), i => i.Contains("Password-protected", StringComparison.Ordinal));
+    }
+
     public void Dispose() => Directory.Delete(root, recursive: true);
 }
