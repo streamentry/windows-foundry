@@ -135,7 +135,7 @@ What it does: after "Invoice review", each file opens in a confirm form next to 
   - an intent is recorded before each move;
   - files are hash-checked;
   - nothing is overwritten;
-  - **Recover last batch** restores the original names.
+  - **Undo batches** restores the original names. Repeating it steps back through earlier batches, newest first (up to 50); an older batch cannot be undone while a newer one still has files to restore. Each file is restored only if its SHA-256 still matches and its original path is free; nothing is overwritten.
 
   The journal's new optional rename target is additive: journals written before it still read as category moves. A tampered target outside `Filed\YYYY-MM\` is refused (test).
 - Held back, with the reason shown:
@@ -161,7 +161,7 @@ What it does: after "Invoice review", each file opens in a confirm form next to 
   - **72 keystrokes to confirm all five, versus 267 to type every value** (field lengths plus Tab and Enter). This is a keystroke count on one small synthetic inbox, not a timed user study.
   - Filing: 3 filed; the PDF/scan pair was held back as the same invoice. After skipping the scan, the PDF was filed in a second batch.
   - The handoff listed all 5 files with correct statuses.
-  - Recover last batch restored the second batch's file. The first batch stays filed, because only the latest batch is offered for recovery.
+  - Undo batches restored the second batch's file; undoing again restored the three files of the first batch; a third press reported nothing left to restore. (Before this change only the latest batch could be undone.)
 - **Negative results from the drive** (all fixed, with tests):
   - The held-back count was doubled ("4" for 2 files).
   - A file filed in a later batch repeated the earlier batch's conflict note in the handoff.

@@ -1,4 +1,4 @@
-using FileOrganizer.Core;
+﻿using FileOrganizer.Core;
 using FileOrganizer.Windows;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -211,7 +211,7 @@ public sealed partial class MainWindow : Window
                     Content = new TextBlock
                     {
                         TextWrapping = TextWrapping.Wrap,
-                        Text = $"Each file is renamed to its date, supplier and invoice ID inside {InvoiceFiling.Folder}\\YYYY-MM in this folder. Nothing is overwritten, and Recover last batch restores the original names.\n\n" + string.Join("\n", lines)
+                        Text = $"Each file is renamed to its date, supplier and invoice ID inside {InvoiceFiling.Folder}\\YYYY-MM in this folder. Nothing is overwritten, and Undo batches restores the original names, newest batch first.\n\n" + string.Join("\n", lines)
                     }
                 },
                 PrimaryButtonText = "File", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close
@@ -226,7 +226,7 @@ public sealed partial class MainWindow : Window
             filingProblems = filing.Problems;
             RefreshRows(current);
             int moved = results.Count(r => r.Moved);
-            Status.Text = $"Filed {moved} invoice{(moved == 1 ? "" : "s")}; {toFile.Length - moved} held back. Recover last batch undoes this. Export handoff CSV lists every file.";
+            Status.Text = $"Filed {moved} invoice{(moved == 1 ? "" : "s")}; {toFile.Length - moved} held back. Undo batches undoes this. Export handoff CSV lists every file.";
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message + " Review the last batch before continuing."; }
         finally { Busy(false); }
@@ -309,7 +309,7 @@ public sealed partial class MainWindow : Window
             Status.Text = "Recording recovery information and moving files...";
             var outcomes = await Task.Run(() => Journal().Apply(snapshot));
             Results.ItemsSource = outcomes.Select(x => $"{x.File} — {(x.Moved ? "Moved to " : "Skipped: ")}{x.Message}").ToArray();
-            Status.Text = $"{outcomes.Count(x => x.Moved)} moved; {outcomes.Count(x => !x.Moved)} skipped. Recover last batch to inspect or undo.";
+            Status.Text = $"{outcomes.Count(x => x.Moved)} moved; {outcomes.Count(x => !x.Moved)} skipped. Undo batches to inspect or undo.";
         }
         catch (Exception ex) when (ExpectedFailure(ex))
         { plan = null; Status.Text = ex.Message + " Review the last batch before continuing."; }
@@ -332,20 +332,20 @@ public sealed partial class MainWindow : Window
         try
         {
             string path = Folder.Text.Trim();
-            var report = await Task.Run(() => Journal().InspectLatest(path));
+            var report = await Task.Run(() => Journal().InspectRecoverable(path));
             if (report is null)
             { Results.ItemsSource = null; Status.Text = "No recorded batch for this folder."; return; }
             ShowRecovery(report);
             if (report.CanRestore == 0 && report.Finished) return;
             var confirm = new ContentDialog
             {
-                XamlRoot = Root.XamlRoot, Title = "Recover last batch?",
-                Content = $"Restore {report.CanRestore} unchanged files to their original paths. {report.NeedsReview} ambiguous files will be left untouched. Existing files are never overwritten.",
+                XamlRoot = Root.XamlRoot, Title = report.Finished ? "Undo this batch?" : "Recover interrupted batch?",
+                Content = $"Restore {report.CanRestore} unchanged files to their original paths. {report.NeedsReview} ambiguous files will be left untouched. Existing files are never overwritten. Undo again afterwards to step back to the batch before it.",
                 PrimaryButtonText = "Recover", CloseButtonText = "Cancel", DefaultButton = ContentDialogButton.Close
             };
             if (await confirm.ShowAsync() != ContentDialogResult.Primary) return;
             Status.Text = "Recovering verified files...";
-            var recovered = await Task.Run(() => Journal().UndoLatest(path, report.Id));
+            var recovered = await Task.Run(() => Journal().UndoBatch(path, report.Id));
             ShowRecovery(recovered);
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }

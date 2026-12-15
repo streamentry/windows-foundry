@@ -21,7 +21,7 @@
             <AppBarButton x:Name="Export" Icon="Save" Label="Export CSV" IsEnabled="False" Click="ExportClicked" />
             <AppBarButton x:Name="Scan" Icon="Find" Label="Preview" Click="ScanClicked" />
             <AppBarButton x:Name="Move" Icon="MoveToFolder" Label="Move" IsEnabled="False" Click="MoveClicked" />
-            <AppBarButton x:Name="Recovery" Icon="Undo" Label="Recover last batch" Click="RecoveryClicked" />
+            <AppBarButton x:Name="Recovery" Icon="Undo" Label="Undo batches" Click="RecoveryClicked" />
         </CommandBar>
         <Grid Grid.Row="3" ColumnSpacing="16">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="ConfirmColumn" Width="0" /></Grid.ColumnDefinitions>

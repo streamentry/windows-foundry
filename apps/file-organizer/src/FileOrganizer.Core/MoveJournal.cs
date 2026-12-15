@@ -260,6 +260,54 @@ public sealed class MoveJournal
         return batch is null ? null : Review(root, batch, ReadIntents(batch));
     }
 
+    /// <summary>How many earlier batches recovery looks through; older history stays on disk but is not offered.</summary>
+    public const int RecoverableHistory = 50;
+
+    private static string[] Batches(string store)
+    {
+        _ = Latest(store); // validates every batch folder name
+        return Directory.EnumerateDirectories(store).OrderByDescending(p => p, StringComparer.Ordinal).ToArray();
+    }
+
+    /// <summary>
+    /// The batch that recovery should offer next: an interrupted latest batch first; otherwise the newest finished batch
+    /// that still has files to restore, so repeated recovery steps back one batch at a time (newest first).
+    /// Returns the latest batch when nothing is left to restore, and null when nothing was ever recorded.
+    /// </summary>
+    public RecoveryBatch? InspectRecoverable(string folder)
+    {
+        string root = Organizer.ValidRoot(folder);
+        string store = Store(root);
+        using var gate = Lock(store);
+        var batches = Batches(store);
+        if (batches.Length == 0) return null;
+        if (!Finished(batches[0])) return Review(root, batches[0], ReadIntents(batches[0]));
+        foreach (string batch in batches.Take(RecoverableHistory))
+        {
+            var review = Review(root, batch, ReadIntents(batch));
+            if (review.CanRestore > 0) return review;
+        }
+        return Review(root, batches[0], ReadIntents(batches[0]));
+    }
+
+    /// <summary>
+    /// Undoes one batch. An older batch is undone only when every newer batch is finished and has nothing left to
+    /// restore, so batches are always undone newest first. Same per-file rules as <see cref="UndoLatest"/>.
+    /// </summary>
+    public RecoveryBatch UndoBatch(string folder, string approvedBatchId)
+    {
+        string root = Organizer.ValidRoot(folder);
+        string store = Store(root);
+        using var gate = Lock(store);
+        var batches = Batches(store);
+        int at = Array.FindIndex(batches, b => string.Equals(Path.GetFileName(b), approvedBatchId, StringComparison.Ordinal));
+        if (at < 0 || at >= RecoverableHistory) throw new IOException("Journal changed. Inspect recovery again.");
+        foreach (string newer in batches.Take(at))
+            if (!Finished(newer) || Review(root, newer, ReadIntents(newer)).CanRestore > 0)
+                throw new IOException("A newer batch still has files to restore. Undo batches newest first.");
+        return Restore(root, batches[at]);
+    }
+
     public RecoveryBatch UndoLatest(string folder, string approvedBatchId)
     {
         string root = Organizer.ValidRoot(folder);
@@ -268,6 +316,11 @@ public sealed class MoveJournal
         string batch = Latest(store) ?? throw new IOException("No batch to recover.");
         if (!string.Equals(Path.GetFileName(batch), approvedBatchId, StringComparison.Ordinal))
             throw new IOException("Journal changed. Inspect the latest batch again.");
+        return Restore(root, batch);
+    }
+
+    private RecoveryBatch Restore(string root, string batch)
+    {
         var intents = ReadIntents(batch);
         // No auto-delete, no overwrite. Reverse order; a repeated undo is idempotent
         // for unchanged paths. Changed, ambiguous or missing data stays untouched.
