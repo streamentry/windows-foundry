@@ -147,9 +147,11 @@ public class RealSocketGroundTruthTests(ITestOutputHelper output)
     public void ExcludedRangeIsReservedAndBindReally10013WhenThisMachineHasOne()
     {
         var rows = Netstat();
-        var range = Reservations().FirstOrDefault(r => r.Family == AddressFamily.InterNetwork);
-        if (range is null) { output.WriteLine("No IPv4 TCP excluded range on this machine; scenario skipped."); return; }
-        int port = Enumerable.Range(range.Start, range.End - range.Start + 1).First(p => !rows.Any(r => r.Port == p));
+        var ranges = Reservations().Where(r => r.Family == AddressFamily.InterNetwork).ToArray();
+        output.WriteLine($"IPv4 TCP excluded ranges: {(ranges.Length == 0 ? "none" : string.Join(", ", ranges.Select(r => r.ToString())))}");
+        // A range's ports can be in use by the service that reserved them; pick a port no socket currently uses.
+        int port = ranges.SelectMany(r => Enumerable.Range(r.Start, r.End - r.Start + 1)).FirstOrDefault(p => !rows.Any(r => r.Port == p));
+        if (port == 0) { output.WriteLine("No free port inside an IPv4 TCP excluded range on this machine; scenario skipped."); return; }
         Assert.Equal(Verdict.Reserved, Diagnose("127.0.0.1", port, false).Verdict);
         Assert.Equal(SocketError.AccessDenied, TryBind(IPAddress.Loopback, port));
     }
