@@ -1,7 +1,7 @@
 ﻿param([string]$Exe, [string]$In, [string]$OutParent, [string]$Truth, [int]$MaxW = 1600, [int]$MaxH = 1600, [int]$MaxKB = 300)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
-$env:DOTNET_ROOT = 'C:\Users\vieth\.dotnet'
+# Set DOTNET_ROOT beforehand if the app needs a user-local .NET runtime.
 $U = [Windows.Automation.AutomationElement]; $T = [Windows.Automation.TreeScope]
 function ById($id) { for ($i = 0; $i -lt 25; $i++) { $e = $win.FindFirst($T::Descendants, [Windows.Automation.PropertyCondition]::new($U::AutomationIdProperty, $id)); if ($e) { return $e }; Start-Sleep -Milliseconds 200 }; throw "no $id" }
 function Set-Val($id, $v) { (ById $id).GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($v) }
