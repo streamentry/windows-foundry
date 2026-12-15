@@ -1,0 +1,75 @@
+name: MSIX package
+# Builds Native AOT MSIX packages per architecture. The test flavor uses a local sideload identity and is never
+# uploadable. The store flavor fails closed unless the app has status beta/ready, 'msix' packaging, a Partner Center
+# identity and original artwork. Nothing is signed or submitted here; Microsoft signs Store packages after certification.
+on:
+  pull_request:
+    paths:
+      - tools/foundry.py
+      - tools/foundry_msix.py
+      - templates/msix/**
+      - Directory.Build.targets
+      - .github/workflows/msix-package.yml
+  workflow_dispatch:
+    inputs:
+      slug:
+        type: string
+        required: true
+        default: reference-counter
+      version:
+        type: string
+        required: true
+        default: 0.1.0
+      flavor:
+        type: choice
+        options: [test, store]
+        default: test
+permissions:
+  contents: read
+concurrency:
+  group: msix-${{ github.ref }}-${{ inputs.slug || 'reference-counter' }}
+  cancel-in-progress: true
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [win-x64, win-arm64]
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      SLUG: ${{ inputs.slug || 'reference-counter' }}
+      VERSION: ${{ inputs.version || '0.1.0' }}
+      FLAVOR: ${{ inputs.flavor || 'test' }}
+      RID: ${{ matrix.rid }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Validate, test, package
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tools/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/foundry.py check $env:SLUG
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/foundry.py msix $env:SLUG --rid $env:RID --version $env:VERSION --flavor $env:FLAVOR
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem artifacts -Recurse -Include *.msix,*.msixupload | ForEach-Object {
+            "{0}  {1}  {2}" -f (Get-FileHash $_ -Algorithm SHA256).Hash, $_.Length, $_.Name
+          } | Tee-Object -FilePath artifacts/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: msix-${{ env.FLAVOR }}-${{ env.SLUG }}-${{ env.VERSION }}-${{ matrix.rid }}
+          path: |
+            artifacts/**/package/**/*.msix
+            artifacts/**/package/**/*.msixupload
+            artifacts/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14

@@ -25,6 +25,21 @@ Store submission is a separate distribution adapter. Do not submit Velopack arti
 - The WinUI entry projects set `WindowsPackageType=None`. There are no Partner Center product IDs or Store package identities in the repository.
 - `file-organizer` is the first product candidate to qualify, not a release-ready app. Its product and recovery evidence remains incomplete. `theme-schedule` is on commercial HOLD; `reference-counter` is an internal canary. Neither is eligible for a public listing while those statuses remain in force.
 
+### MSIX adapter (account-independent)
+
+`python tools/foundry.py msix <slug> --rid <rid> --version X.Y.Z --flavor test|store [--jit]` renders `templates/msix/Package.appxmanifest.tpl` and logo assets into `artifacts/<slug>/<version>/msix-<flavor>/<rid>/stage`, then runs single-project MSIX packaging through `Directory.Build.targets` (inert unless `FoundryMsixStage` is set). Packages are never signed by the tool.
+
+- `test` flavor: identity `WindowsFoundry.LocalTest.<Pascal>`, publisher `CN=Windows Foundry Local Test, OID.2.25.311729368913984317654407730594956997722=1`, generated grey placeholder logos and `SideloadOnly` mode. This identity is not uploadable to the Store. `--jit` (test only) skips Native AOT where the MSVC linker is absent.
+- `store` flavor: requires app status `beta`/`ready`, `msix` in the manifest packaging list, `apps/<slug>/store/identity.json` (`identityName`, `publisher`, `publisherDisplayName`, `storeProductId`, copied from Partner Center) and original PNGs in `apps/<slug>/store/assets` at the sizes listed in `tools/foundry_msix.py`. Native AOT and `StoreUpload` mode are enforced. Any missing input fails closed.
+- `.github/workflows/msix-package.yml` builds Native AOT packages for win-x64 and win-arm64 on `windows-2025` and uploads them with SHA-256 sums (14-day retention, not distribution).
+
+Evidence 2026-12-15 (developer PC, Windows 11 Pro 26200, x64, .NET SDK 10.0.405):
+- `foundry.py validate` passes for 19 apps. Tool unit tests: 14 pass, including 5 new MSIX tests.
+- `foundry.py check reference-counter` built with 0 warnings and passed 8/8 tests.
+- The `--flavor test` x64 Native AOT build FAILED locally: "Platform linker not found" (no Visual Studio C++ tools on this PC). AOT packaging is delegated to the CI workflow; no AOT MSIX evidence exists yet.
+- The `--flavor test --jit` x64 build produced `ReferenceCounter.App_0.1.0.0_x64.msix` (96,466,099 bytes, SHA-256 `2E5245AAFA4F6E47E2E6239A6B0293559DE581F3D0E0714E019E1C1EC76881EA`). The build warned that `mspdbcmf.exe` is missing, so no symbols package was produced.
+- `Add-AppxPackage -AllowUnsigned` FAILED with 0x80073D2B: an unsigned package cannot include Executable activations. The unsigned-OID publisher is therefore insufficient for install tests. Next: sign test packages with a locally trusted test certificate (requires the owner to trust it in LocalMachine\TrustedPeople) or use Developer Mode loose registration. No install, launch, update or uninstall evidence yet.
+
 ### Qualification sequence
 
 1. Reserve each product name in Partner Center. Record the package identity `Name`, `Publisher` and `PublisherDisplayName` from that account, plus the Store product ID, in non-secret app metadata. Never guess these values from `appId` or a GitHub owner name. Keep API credentials in protected CI settings, not in Git.

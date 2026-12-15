@@ -35,7 +35,9 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 ## Microsoft Store release path
 - [x] Inventory the 19 app projects: 18 prototype products, one internal canary, no MSIX manifests, Store identities or app artwork.
 - [ ] Reserve the first qualified product in Partner Center and record its assigned package identity; no reservation or account identity values have been provided for this task.
-- [ ] Implement a separate MSIX Store adapter and prove x64/ARM64 package creation, installation, update and data migration on Windows.
+- [x] Implement a separate, fail-closed MSIX adapter (`foundry.py msix`, test/store flavors) with unit tests. A local x64 JIT test package builds (see RELEASE.md evidence).
+- [ ] Prove Native AOT MSIX creation for x64 and ARM64 in CI (`msix-package.yml`); the local AOT build failed for lack of the MSVC linker.
+- [ ] Prove install, launch, update over N-1, data handling and uninstall. An unsigned install is rejected (0x80073D2B), so a trusted local test certificate or Developer Mode is needed first.
 - [ ] Finish the first product's product, accessibility, privacy, security, artwork and listing gates; `file-organizer` remains a prototype.
 - [ ] Submit the canary, pass certification, verify its public listing and Store-managed update, then proceed one product at a time.
 
