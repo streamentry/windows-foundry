@@ -2,7 +2,11 @@ using System.Security.Cryptography;
 
 namespace DuplicateFinder.Core;
 
-public sealed record AuditRow(string Incoming, string State, string? Match);
+public sealed record AuditRow(string Incoming, string State, string? Match)
+{
+    /// <summary>Visual distance to <see cref="Match"/> for an edited-copy hint; null for exact matches.</summary>
+    public double? Distance { get; init; }
+}
 
 public sealed record AuditResult(IReadOnlyList<AuditRow> Rows, IReadOnlyList<string> Errors, int ArchiveHashed)
 {
@@ -10,6 +14,10 @@ public sealed record AuditResult(IReadOnlyList<AuditRow> Rows, IReadOnlyList<str
     public int ArchiveScanned { get; init; }
     /// <summary>Archive folders read, including the archive folder itself.</summary>
     public int ArchiveFolders { get; init; }
+    /// <summary>Archive photos compared visually (0 when no visual check ran).</summary>
+    public int ArchiveCompared { get; init; }
+    /// <summary>Photos that could not be decoded for the visual check (videos are not compared).</summary>
+    public int VisualSkipped { get; init; }
 }
 
 public static class ImportAudit
@@ -19,6 +27,13 @@ public static class ImportAudit
     public const string Matched = "Exact hash match";
     public const string Missing = "No match in scanned archive";
     public const string Skipped = "Unreadable / skipped";
+    public const string Similar = "Looks like an edited copy (check)";
+    /// <summary>
+    /// Frozen before held-out scoring (2026-12-16): edited copies measured at most 0.194, the nearest
+    /// different photo at 0.485 on the tuning fixture. See PRODUCT.md.
+    /// </summary>
+    public const double SimilarThreshold = 0.30;
+    private static readonly HashSet<string> Videos = new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".mov" };
 
     private static readonly HashSet<string> Extensions = new(StringComparer.OrdinalIgnoreCase)
     { ".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".gif", ".tif", ".tiff", ".dng", ".cr2", ".nef", ".arw", ".mp4", ".mov" };
@@ -114,7 +129,15 @@ public static class ImportAudit
     /// byte-identical (SHA-256) copy exists anywhere under <paramref name="archivePath"/>. Only archive
     /// files whose size equals an incoming file's size are hashed, since no other file can match.
     /// </summary>
-    public static AuditResult Compare(string incomingPath, string archivePath, CancellationToken token = default)
+    public static AuditResult Compare(string incomingPath, string archivePath, CancellationToken token = default) =>
+        Compare(incomingPath, archivePath, null, token);
+
+    /// <summary>
+    /// As <see cref="Compare(string, string, CancellationToken)"/>; when <paramref name="sign"/> is given, incoming
+    /// photos without an exact copy are also compared visually with every archive photo, and the closest one within
+    /// <see cref="SimilarThreshold"/> is reported as <see cref="Similar"/>. This is a hint to check, never proof.
+    /// </summary>
+    public static AuditResult Compare(string incomingPath, string archivePath, Func<string, CancellationToken, VisualSignature>? sign, CancellationToken token = default)
     {
         string incoming = Folder(incomingPath), archive = Folder(archivePath);
         if (Contains(incoming, archive) || Contains(archive, incoming)) throw new ArgumentException("Choose separate non-overlapping folders.");
@@ -160,6 +183,34 @@ public static class ImportAudit
             else if (known.TryGetValue(key, out string? match)) rows.Add(new(name, Matched, match));
             else rows.Add(new(name, Missing, null));
         }
-        return new(rows.AsReadOnly(), errors.AsReadOnly(), archiveHashed) { ArchiveScanned = archiveFiles.Length, ArchiveFolders = archiveFolders };
+        int compared = 0, visualSkipped = 0;
+        var unmatched = rows.Select((r, i) => (r, i)).Where(x => x.r.State == Missing && !Videos.Contains(Path.GetExtension(x.r.Incoming))).ToList();
+        if (sign is not null && unmatched.Count > 0)
+        {
+            var archiveSigs = new List<(string Name, VisualSignature Sig)>();
+            foreach (string file in archiveFiles)
+            {
+                token.ThrowIfCancellationRequested();
+                if (Videos.Contains(Path.GetExtension(file))) continue;
+                try { archiveSigs.Add((Relative(archive, file), sign(file, token))); compared++; }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) { visualSkipped++; }
+            }
+            foreach (var (row, index) in unmatched)
+            {
+                token.ThrowIfCancellationRequested();
+                VisualSignature mine;
+                try { mine = sign(Path.Combine(incoming, row.Incoming), token); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) { visualSkipped++; continue; }
+                (string Name, double D) best = (string.Empty, double.MaxValue);
+                foreach (var (name, sig) in archiveSigs)
+                {
+                    double d = VisualSignature.Distance(mine, sig);
+                    if (d < best.D) best = (name, d);
+                }
+                if (best.D <= SimilarThreshold) rows[index] = new(row.Incoming, Similar, best.Name) { Distance = best.D };
+            }
+        }
+        return new(rows.AsReadOnly(), errors.AsReadOnly(), archiveHashed)
+        { ArchiveScanned = archiveFiles.Length, ArchiveFolders = archiveFolders, ArchiveCompared = compared, VisualSkipped = visualSkipped };
     }
 }
