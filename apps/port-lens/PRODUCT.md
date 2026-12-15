@@ -1,6 +1,6 @@
 # Port Lens
 
-Status: prototype; no signed installer or release approval.
+Status: prototype; no signed installer or release approval. Measured bind/connect verdicts on 80 live Windows cases are recorded below. TCPView has not been compared, and there is no real-user evidence.
 
 Display a snapshot of Windows TCP and UDP endpoints with PID and best-effort process name; filter by port, address or process.
 
@@ -39,3 +39,50 @@ Full research: [Port Doctor](../../docs/products/briefs/20-port-lens.md). No pro
 
 ## Additional functional slice
 Added TCP/UDP loopback/wildcard bind and TCP connect snapshot diagnosis with explicit evidence and unknowns. Not excluded-range inspection, active probes or WSL/firewall diagnosis. Windows/test/benchmark evidence remains pending.
+
+## Measured verdicts (2026-12-15)
+Diagnose now gives one **verdict with its cause**, naming the process (PID and name) and the Windows error code to expect:
+
+| Situation | Verdict |
+|---|---|
+| Bind, port inside an excluded range | **Reserved**: access denied (10013) even though nothing listens. Ranges are read from `netsh interface ipv4/ipv6 show excludedportrange` with fixed arguments, read-only. |
+| Bind, the same address is already bound | **In use** (10048), naming the program that holds it. |
+| Bind, wildcard against specific address, or a dual-stack listener | **Depends on socket options**: the bind succeeds unless a program asks for exclusive use; then 10013 or 10048. Netstat cannot show that option. |
+| Bind, nothing overlapping | **Nothing observed**: should succeed, not proven. |
+| Connect, same-family listener | **Listener found** (named). |
+| Connect, listener only on the other family (IPv4/IPv6) | **Refused**, with the fix: use the other loopback, or listen on both. |
+| Connect, no listener | **Refused** (10061). |
+
+When the excluded ranges cannot be read, this is stated as a limit instead of being assumed away. The existing `Analyze` call is kept.
+
+**How the rules were measured.** Each scenario was staged with real sockets on Windows 11 Pro 26200 (i5-13420H). A separate holder process bound the socket, `netstat -ano` was snapshotted, and then a real bind was attempted (default and exclusive) or a real connect (5 s timeout).
+- Scenarios: none, 127.0.0.1, 0.0.0.0, 0.0.0.0 exclusive, ::1, :: v6-only, :: dual-stack, 127.0.0.1 + ::1, and UDP on 127.0.0.1 and 0.0.0.0.
+- 8 probes each: 80 cases.
+- Raw results are in `tests/PortLens.Tests/Fixtures/measured-2026-12-15.tsv`; the harness source is next to them.
+
+Findings that the old engine got wrong or left unstated:
+- A default socket **can** bind 127.0.0.1:P while another program holds 0.0.0.0:P, and the reverse.
+- If the holder used exclusive use, the same bind fails with **AccessDenied (10013)**, the same error as an excluded range.
+- A dual-stack `[::]` listener shows as both `0.0.0.0` and `[::]` rows of one process and accepts both families.
+- A v6-only `[::]` or `::1` listener refuses 127.0.0.1.
+
+| 80 live cases | Correct definite verdict | Explicit unknown with reason | Wrong |
+|---|---|---|---|
+| Previous engine | 9 | 71 | 0 |
+| **Measured verdicts** | **67** | **13** | **0** |
+
+All 13 unknowns are binds whose outcome depends on exclusive-use options of the other program that netstat cannot show. In 6 of them the measured default and exclusive attempts gave different results.
+
+**Incumbent comparison.** Built-in `netstat -ano` lists the same rows but never states a cause or an expected error code. It does not show excluded ranges, which needed a separate `netsh` command. Sysinternals TCPView was **not installed or compared**, and no timing comparison with people was run. The brief's "30% faster than TCPView + netstat/netsh" is therefore unverified.
+
+**Not verified live:** excluded ranges. This PC has none, and adding one needs administrator rights, so it was not done. Range handling is covered by parser tests on `netsh` output.
+
+**App drive (UI Automation).** A holder process listened on 127.0.0.1:47600. Refresh read 104 endpoints. The verdicts were:
+- bind 127.0.0.1: in use, naming PID and process, 10048;
+- bind 0.0.0.0: depends on options;
+- connect ::1: refused, family mismatch, with the fix "connect to 127.0.0.1";
+- connect 127.0.0.1: listener found.
+
+0 unnamed buttons, text boxes or combo boxes.
+
+`foundry check port-lens`: 0 warnings, 28/28 tests (13 new verdict and parser tests built from the measured cases). The mojibake "1â€“65535" in an error message is fixed.

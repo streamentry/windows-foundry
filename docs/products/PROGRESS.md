@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-15 Port Doctor: replaced hedged summaries with verdicts measured on 80 live socket cases (holder process, real bind/connect): in use (10048), reserved by excluded range (10013, via netsh), depends on exclusive-use options, family mismatch, refused (10061), listener found. 67 correct, 13 explicit unknown, 0 wrong (previous engine: 9 / 71 / 0). netstat alone states no cause and no exclusions. TCPView not compared; excluded ranges not verified live (needs admin). foundry check port-lens: 0 warnings, 28 tests. UIA drive recorded.

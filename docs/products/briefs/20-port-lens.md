@@ -1,6 +1,6 @@
 # 20. Port Doctor
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: port-lens.
+State: bind/connect verdicts implemented and measured on 80 live Windows cases (67 correct, 13 explicit unknown, 0 wrong; apps/port-lens/PRODUCT.md, 2026-12-15). TCPView and timing comparison not done. Reviewed 2026-12-12. Original product identity: port-lens.
 
 ## Target customer
 Local developers using containers, WSL and development servers

@@ -1,0 +1,130 @@
+using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
+using PortLens.Core;
+
+// hold <spec>...  : a separate process that owns the sockets of a scenario.  spec = tcp|udp,addr,port[,dual|excl]
+if (args.Length > 0 && args[0] == "hold")
+{
+    var keep = new List<Socket>();
+    foreach (string spec in args.Skip(1))
+    {
+        var p = spec.Split(',');
+        var ip = IPAddress.Parse(p[1]);
+        bool tcp = p[0] == "tcp";
+        var s = new Socket(ip.AddressFamily, tcp ? SocketType.Stream : SocketType.Dgram, tcp ? ProtocolType.Tcp : ProtocolType.Udp);
+        if (ip.AddressFamily == AddressFamily.InterNetworkV6) s.DualMode = p.Length > 3 && p[3] == "dual";
+        if (p.Length > 3 && p[3] == "excl") s.ExclusiveAddressUse = true;
+        s.Bind(new IPEndPoint(ip, int.Parse(p[2])));
+        if (tcp) s.Listen();
+        keep.Add(s);
+    }
+    Console.WriteLine("ready");
+    if (Console.ReadLine() is null) Thread.Sleep(Timeout.Infinite); // no stdin: hold until stopped
+    return;
+}
+
+string self = Environment.ProcessPath!;
+var scenarios = new (string Name, string[] Specs)[]
+{
+    ("nothing", []),
+    ("tcp 127.0.0.1", ["tcp,127.0.0.1,P"]),
+    ("tcp 0.0.0.0", ["tcp,0.0.0.0,P"]),
+    ("tcp 0.0.0.0 exclusive", ["tcp,0.0.0.0,P,excl"]),
+    ("tcp ::1", ["tcp,::1,P"]),
+    ("tcp :: v6only", ["tcp,::,P"]),
+    ("tcp :: dual-stack", ["tcp,::,P,dual"]),
+    ("tcp 127.0.0.1 + ::1", ["tcp,127.0.0.1,P", "tcp,::1,P"]),
+    ("udp 127.0.0.1", ["udp,127.0.0.1,P"]),
+    ("udp 0.0.0.0", ["udp,0.0.0.0,P"]),
+};
+var probes = new (string Kind, string Proto, string Addr)[]
+{
+    ("bind", "TCP", "127.0.0.1"), ("bind", "TCP", "0.0.0.0"), ("bind", "TCP", "::1"), ("bind", "TCP", "::"),
+    ("connect", "TCP", "127.0.0.1"), ("connect", "TCP", "::1"),
+    ("bind", "UDP", "127.0.0.1"), ("bind", "UDP", "0.0.0.0"),
+};
+
+string Attempt(string kind, string proto, string addr, int port, bool exclusive)
+{
+    var ip = IPAddress.Parse(addr);
+    bool tcp = proto == "TCP";
+    using var s = new Socket(ip.AddressFamily, tcp ? SocketType.Stream : SocketType.Dgram, tcp ? ProtocolType.Tcp : ProtocolType.Udp);
+    try
+    {
+        if (kind == "bind")
+        {
+            if (exclusive) s.ExclusiveAddressUse = true;
+            s.Bind(new IPEndPoint(ip, port));
+            return "ok";
+        }
+        var task = s.ConnectAsync(new IPEndPoint(ip, port));
+        return task.Wait(5000) ? "ok" : "timeout";
+    }
+    catch (SocketException ex) { return ex.SocketErrorCode.ToString(); }
+    catch (AggregateException ex) when (ex.InnerException is SocketException se) { return se.SocketErrorCode.ToString(); }
+}
+
+string Netstat()
+{
+    var psi = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "netstat.exe"), "-ano") { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+    using var p = Process.Start(psi)!;
+    string o = p.StandardOutput.ReadToEnd();
+    p.WaitForExit();
+    return o;
+}
+
+int basePort = int.Parse(args.Length > 0 ? args[0] : "47100");
+var lines = new List<string> { "scenario\tprobe\tactual(default)\tactual(exclusive)\tverdict\tscore\toldScore" };
+string Netsh(string fam, string proto)
+{
+    var psi = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "netsh.exe"), $"interface {fam} show excludedportrange protocol={proto}") { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+    using var p = Process.Start(psi)!; string o = p.StandardOutput.ReadToEnd(); p.WaitForExit(); return o;
+}
+var excluded = new List<ExcludedRange>();
+foreach (var (fam, af) in new[] { ("ipv4", System.Net.Sockets.AddressFamily.InterNetwork), ("ipv6", System.Net.Sockets.AddressFamily.InterNetworkV6) })
+    foreach (var proto in new[] { "tcp", "udp" }) excluded.AddRange(ExcludedRangeParser.Parse(Netsh(fam, proto), proto.ToUpperInvariant(), af));
+Console.Error.WriteLine($"excluded ranges on this PC: {excluded.Count}");
+for (int i = 0; i < scenarios.Length; i++)
+{
+    int port = basePort + i;
+    var (name, specs) = scenarios[i];
+    Process? holder = null;
+    if (specs.Length > 0)
+    {
+        var psi = new ProcessStartInfo(self, "hold " + string.Join(' ', specs.Select(s => s.Replace("P", port.ToString())))) { RedirectStandardOutput = true, RedirectStandardInput = true, UseShellExecute = false, CreateNoWindow = true };
+        holder = Process.Start(psi)!;
+        if (holder.StandardOutput.ReadLine() != "ready") throw new InvalidOperationException("holder failed: " + name);
+    }
+    try
+    {
+        var rows = NetstatParser.Parse(Netstat()).Where(r => r.Port == port).ToArray();
+        string netRows = string.Join(" ; ", rows.Select(r => $"{r.Protocol} {r.Local} {r.State} pid{(r.ProcessId == holder?.Id ? "=holder" : r.ProcessId.ToString())}"));
+        foreach (var (kind, proto, addr) in probes)
+        {
+            if (kind == "connect" && proto == "UDP") continue;
+            var d = PortDiagnosis.Analyze(rows, proto, addr, port, kind == "connect", excluded, null);
+            string a1 = Attempt(kind, proto, addr, port, false);
+            string a2 = kind == "bind" ? Attempt(kind, proto, addr, port, true) : "-";
+            string predicted = d.Verdict switch
+            {
+                Verdict.NothingObserved or Verdict.ListenerFound => "ok",
+                Verdict.InUse => "AddressAlreadyInUse",
+                Verdict.Reserved => "AccessDenied",
+                Verdict.AddressFamilyMismatch or Verdict.NothingListening => "ConnectionRefused",
+                _ => "depends",
+            };
+            string score = predicted == "depends" ? (a1 != a2 && a2 != "-" || a1 != "ok" ? "unknown-justified" : "unknown-hedge") : predicted == a1 ? "correct" : "WRONG";
+            // The previous engine only ever made one definite claim: a listener for connect.
+            string old = PortDiagnosis.Analyze(rows, proto, addr, port, kind == "connect").Summary;
+            string oldScore = old.Contains("listener was observed") ? (a1 == "ok" ? "correct" : "WRONG") : "unknown";
+            lines.Add($"{name}\t{kind} {proto} {addr}\t{a1}\t{a2}\t{d.Verdict}\t{score}\t{oldScore}");
+        }
+    }
+    finally
+    {
+        if (holder is not null) { holder.StandardInput.WriteLine(); holder.WaitForExit(3000); if (!holder.HasExited) holder.Kill(); }
+    }
+}
+File.WriteAllLines(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "groundtruth.tsv"), lines);
+foreach (var l in lines) Console.WriteLine(l);

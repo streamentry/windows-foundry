@@ -11,6 +11,8 @@ public sealed partial class MainWindow : Window
     private string[] snapshot = [];
     private Endpoint[] endpoints = [];
     private DateTimeOffset? observedAt;
+    private IReadOnlyList<ExcludedRange>? excluded;
+    private Dictionary<int, string> names = [];
     public MainWindow() => InitializeComponent();
 
     private static string ProcessName(int pid)
@@ -24,15 +26,16 @@ public sealed partial class MainWindow : Window
         { return "Unavailable"; }
     }
 
-    private static async Task<(Endpoint[] Endpoints, string[] Lines)> Capture()
+    /// <summary>Runs a built-in Windows tool from the system directory with fixed arguments; no shell, no elevation.</summary>
+    private static async Task<string> RunSystemTool(string exe, string arguments)
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         using var process = new Process
         {
             StartInfo = new ProcessStartInfo
             {
-                FileName = Path.Combine(Environment.SystemDirectory, "netstat.exe"),
-                Arguments = "-ano",
+                FileName = Path.Combine(Environment.SystemDirectory, exe),
+                Arguments = arguments,
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,
@@ -47,11 +50,8 @@ public sealed partial class MainWindow : Window
             await process.WaitForExitAsync(timeout.Token);
             string output = await stdout;
             string error = await stderr;
-            if (process.ExitCode != 0) throw new IOException("netstat failed: " + error);
-            var rows = NetstatParser.Parse(output);
-            var names = rows.Select(x => x.ProcessId).Distinct().ToDictionary(x => x, ProcessName);
-            return (rows.ToArray(), rows.OrderBy(x => x.Port).ThenBy(x => x.ProcessId)
-                .Select(x => $"{x.Protocol}  {x.Local}  →  {x.Remote}  {x.State}  ·  PID {x.ProcessId}  ·  {names[x.ProcessId]}").ToArray());
+            if (process.ExitCode != 0) throw new IOException(exe + " failed: " + error);
+            return output;
         }
         catch
         {
@@ -59,6 +59,24 @@ public sealed partial class MainWindow : Window
             catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) { }
             throw;
         }
+    }
+
+    private static async Task<(Endpoint[] Endpoints, string[] Lines, Dictionary<int, string> Names, IReadOnlyList<ExcludedRange>? Excluded)> Capture()
+    {
+        var rows = NetstatParser.Parse(await RunSystemTool("netstat.exe", "-ano"));
+        var names = rows.Select(x => x.ProcessId).Distinct().ToDictionary(x => x, ProcessName);
+        // Excluded port ranges explain "access denied" binds that netstat cannot show. If they cannot be read,
+        // the diagnosis says so instead of assuming none.
+        List<ExcludedRange>? excluded = [];
+        try
+        {
+            foreach (var (family, af) in new[] { ("ipv4", System.Net.Sockets.AddressFamily.InterNetwork), ("ipv6", System.Net.Sockets.AddressFamily.InterNetworkV6) })
+                foreach (string protocol in new[] { "tcp", "udp" })
+                    excluded.AddRange(ExcludedRangeParser.Parse(await RunSystemTool("netsh.exe", $"interface {family} show excludedportrange protocol={protocol}"), protocol.ToUpperInvariant(), af));
+        }
+        catch (Exception ex) when (ex is IOException or Win32Exception or OperationCanceledException) { excluded = null; }
+        return (rows.ToArray(), rows.OrderBy(x => x.Port).ThenBy(x => x.ProcessId)
+            .Select(x => $"{x.Protocol}  {x.Local}  →  {x.Remote}  {x.State}  ·  PID {x.ProcessId}  ·  {names[x.ProcessId]}").ToArray(), names, excluded);
     }
 
     private async void RefreshClicked(object sender, RoutedEventArgs e)
@@ -69,7 +87,7 @@ public sealed partial class MainWindow : Window
         try
         {
             var result = await Task.Run(Capture);
-            endpoints = result.Endpoints; snapshot = result.Lines;
+            endpoints = result.Endpoints; snapshot = result.Lines; names = result.Names; excluded = result.Excluded;
             observedAt = DateTimeOffset.Now;
             Diagnose.IsEnabled = true;
             ApplyFilter();
@@ -86,8 +104,8 @@ public sealed partial class MainWindow : Window
         try
         {
             if (!int.TryParse(Port.Text, out int port)) throw new ArgumentException("Enter a numeric port.");
-            var result = PortDiagnosis.Analyze(endpoints, Mode.SelectedIndex == 2 ? "UDP" : "TCP", Target.Text.Trim(), port, Mode.SelectedIndex == 1);
-            Report.Text = $"Snapshot: {observedAt:O}\n{result.Summary}\n\n" +
+            var result = PortDiagnosis.Analyze(endpoints, Mode.SelectedIndex == 2 ? "UDP" : "TCP", Target.Text.Trim(), port, Mode.SelectedIndex == 1, excluded, names);
+            Report.Text = $"{result.Summary}\n\nSnapshot: {observedAt:O}\n" +
                 string.Join("\n", result.Evidence.Select(x => $"{x.Protocol} {x.Local} {x.State} PID {x.ProcessId}")) +
                 "\n\n" + string.Join("\n", result.Limits);
         }
