@@ -36,8 +36,9 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 - [x] Inventory the 19 app projects: 18 prototype products, one internal canary, no MSIX manifests, Store identities or app artwork.
 - [ ] Reserve the first qualified product in Partner Center and record its assigned package identity; no reservation or account identity values have been provided for this task.
 - [x] Implement a separate, fail-closed MSIX adapter (`foundry.py msix`, test/store flavors) with unit tests. A local x64 JIT test package builds (see RELEASE.md evidence).
-- [ ] Prove Native AOT MSIX creation for x64 and ARM64 in CI (`msix-package.yml`); the local AOT build failed for lack of the MSVC linker.
-- [ ] Prove install, launch, update over N-1, data handling and uninstall. An unsigned install is rejected (0x80073D2B), so a trusted local test certificate or Developer Mode is needed first.
+- [x] Prove Native AOT MSIX creation for x64 and ARM64 in CI: run 49441175932 passed. The local AOT build failed for lack of the MSVC linker.
+- [x] Prove install, launch, N-1 update and uninstall of a signed x64 JIT test package locally (`msix-smoke.ps1` PASS, 2026-12-15).
+- [ ] Install-test the AOT packages (x64) and any package on real ARM64 hardware; add data-migration checks for apps that store data.
 - [ ] Finish the first product's product, accessibility, privacy, security, artwork and listing gates; `file-organizer` remains a prototype.
 - [ ] Submit the canary, pass certification, verify its public listing and Store-managed update, then proceed one product at a time.
 
