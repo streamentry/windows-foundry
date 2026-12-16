@@ -1,6 +1,6 @@
 # Marketplace Delivery Converter
 
-Status: prototype; no signed installer, release approval or competitive benchmark. Its own delivery gate is measured below on 400 synthetic files; XnConvert and Caesium have not been compared.
+Status: prototype; no signed installer, release approval or competitive benchmark. Its own delivery gate is measured below on 412 synthetic files, head to head with Caesium CLT 1.5.0; XnConvert has not been compared.
 
 ## Implemented slice
 Batch JPEG delivery: enter source folder, separate output parent, maximum width/height and max KB. Read top-level JPEGs only; preserve aspect ratio, never upscale, use fresh encoder, iterate quality candidates from 0.95 down to 0.45, verify actual output bytes and dimensions, write only compliant outputs to a new unique directory without overwrite. Report every failure. Cancellation stops further writes, previously completed files remain. No promise about perceived image quality, marketplace-specific policy, exact canvas size, alpha, other formats, or metadata stripping until verified on Windows. Orientation is delegated to Windows imaging and must be qualified against fixtures.
@@ -43,6 +43,29 @@ The brief's gate says: every output marked PASS meets the contract, at least 95%
 **Negative results and limits.**
 - All 30 noise images fail at 1600 px / 300 KB, which is correct for this contract.
 - The fixture is synthetic. Not covered: CMYK, progressive, ICC profiles, camera trailers after the end marker, and real marketplace contracts (minimum sizes, exact canvas).
-- XnConvert and Caesium were not installed or compared, so no speed or quality claim against them is made.
+- XnConvert and Caesium were not compared in this first pass; Caesium is compared in the next section.
 
 `foundry check batch-converter`: 0 warnings, 6/6 tests (3 new: rounding, truncated/non-JPEG detection, scaling).
+## Head to head with Caesium (2026-12-16)
+Caesium CLT 1.5.0 (winget `SaeraSoft.CaesiumCLT`) ran on the same files with the same contract: `--max-size 300000 --long-edge 1600 --no-upscale`. Its `--format jpeg` option makes it fail every JPEG with no reason given, so it was left out. The same independent GDI+ checks were applied to every file each tool wrote, plus a new 12-image set of 34–50 MP photos (half EXIF-rotated): `make-delivery-fixture.ps1 -Large`, `verify-folder.ps1`.
+
+| Per 200-file set (seed 7 / fresh seed 11) | **This app** | Caesium CLT 1.5.0 |
+|---|---|---|
+| Files delivered that break the contract or are damaged | **0 / 0** | 65 / 64 |
+| • EXIF-rotated photos delivered sideways | **0 / 0** | 30 / 29 (orientation tag stripped, pixels not rotated) |
+| • Truncated JPEGs delivered as fine | **0 / 0** | 15 / 15 |
+| • PNGs named `.jpg` written as PNG with a `.jpg` name | **0** (skipped, says why) | 20 / 20 |
+| Photos, rotated and small images delivered correctly | **120 / 120 both** | 90 / 91 |
+| 34–50 MP photos delivered correctly (12-image set) | **12 / 12** | 6 / 12 (rotated ones sideways) |
+| High-entropy (noise) images under 300 KB | 4 / 30 (marked low quality; the other 26 fail with a size that fits) | **30 / 30** |
+| JPEG quality reached on ordinary photos | ≈95 | **≈99** |
+| Time, 200 files | **12.4–13.2 s** (through the UI) | 39–45 s |
+| Says what went wrong | per file | reported **[Success]** for all 200 |
+
+**Changes made to close Caesium's leads.**
+- **Large photos.** Photos over 30 MP (up to 120 MP) are now scaled while decoding, so memory stays bounded, instead of being skipped. If the decoded size isn't exactly what was asked for, the file fails rather than being written.
+- **Lower quality.** Quality now continues below 0.45, down to 0.25. A PASS below 0.45 is flagged "low quality: check it before you upload".
+
+**Where Caesium is still better.** Its encoder fits more quality into each byte: about quality 99 on photos where this app reaches 95, and 30/30 noise images where this app manages 4/30 at the same estimated quality of about 25. Closing that gap needs a different JPEG encoder than Windows imaging, and the platform's package policy doesn't allow adding one. This is an accepted trade-off: every file this app delivers is correct, and it says what would fit when one can't be made to.
+
+`foundry check batch-converter`: 0 warnings, 7/7 tests. XnConvert 1.118 is installed but **not yet compared**.

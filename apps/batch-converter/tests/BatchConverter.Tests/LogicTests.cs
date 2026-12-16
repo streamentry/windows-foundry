@@ -41,6 +41,17 @@ public class LogicTests
     }
 
     [Fact]
+    public void QualityStepsGoFromBestToWorstAndFlagTheLowOnes()
+    {
+        var steps = DeliveryContract.QualitySteps;
+        Assert.Equal(.95f, steps[0]);
+        for (int i = 1; i < steps.Length; i++) Assert.True(steps[i] < steps[i - 1]);
+        Assert.False(DeliveryContract.IsLowQuality(.45f));
+        Assert.True(DeliveryContract.IsLowQuality(.40f));
+        Assert.True(DeliveryContract.IsLowQuality(steps[^1]));
+    }
+
+    [Fact]
     public void ScaleKeepsAspect() => Assert.Equal((1120u, 840u), DeliveryContract.Scale((1600u, 1200u), 0.7));
 
     [Fact]

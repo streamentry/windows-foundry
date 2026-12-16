@@ -29,21 +29,38 @@ public sealed partial class MainWindow : Window
         using var input = await file.OpenReadAsync();
         var decoder = await BitmapDecoder.CreateAsync(input);
         if (decoder.DecoderInformation.CodecId != BitmapDecoder.JpegDecoderId) return "Skipped: not a JPEG file (its contents are another format).";
-        if ((ulong)decoder.PixelWidth * decoder.PixelHeight > 30_000_000)
-            return $"Skipped: {decoder.PixelWidth}×{decoder.PixelHeight} is over the 30-megapixel limit.";
+        ulong pixels = (ulong)decoder.PixelWidth * decoder.PixelHeight;
+        if (pixels > DeliveryContract.MaxSourcePixels)
+            return $"Skipped: {decoder.PixelWidth}×{decoder.PixelHeight} is over the {DeliveryContract.MaxSourcePixels / 1_000_000}-megapixel limit.";
+        var size = contract.Fit(decoder.OrientedPixelWidth, decoder.OrientedPixelHeight);
+        // Large photos are scaled while decoding so memory stays bounded. The decode transform works on stored pixels,
+        // before EXIF rotation, so a 90°-rotated photo gets its width and height swapped here; the result is checked below.
+        var decodeTransform = new BitmapTransform();
+        bool scaledOnDecode = pixels > DeliveryContract.FullDecodePixels;
+        if (scaledOnDecode)
+        {
+            bool swapped = decoder.OrientedPixelWidth != decoder.PixelWidth;
+            decodeTransform.ScaledWidth = swapped ? size.Height : size.Width;
+            decodeTransform.ScaledHeight = swapped ? size.Width : size.Height;
+            decodeTransform.InterpolationMode = BitmapInterpolationMode.Fant;
+        }
         using var bitmap = await decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore,
-            new BitmapTransform(), ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb);
-        var size = contract.Fit((uint)bitmap.PixelWidth, (uint)bitmap.PixelHeight);
-        foreach (float quality in new[] { .95f, .90f, .85f, .80f, .75f, .70f, .65f, .60f, .55f, .50f, .45f })
+            decodeTransform, ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb);
+        if (scaledOnDecode && ((uint)bitmap.PixelWidth != size.Width || (uint)bitmap.PixelHeight != size.Height))
+            return $"FAIL — large photo decoded as {bitmap.PixelWidth}×{bitmap.PixelHeight}, expected {size.Width}×{size.Height}. No output written.";
+        foreach (float quality in DeliveryContract.QualitySteps)
         {
             token.ThrowIfCancellationRequested();
             using var memory = new InMemoryRandomAccessStream();
             var settings = new BitmapPropertySet { { "ImageQuality", new BitmapTypedValue(quality, Windows.Foundation.PropertyType.Single) } };
             var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.JpegEncoderId, memory, settings);
             encoder.SetSoftwareBitmap(bitmap);
-            encoder.BitmapTransform.ScaledWidth = size.Width;
-            encoder.BitmapTransform.ScaledHeight = size.Height;
-            encoder.BitmapTransform.InterpolationMode = BitmapInterpolationMode.Fant;
+            if (!scaledOnDecode)
+            {
+                encoder.BitmapTransform.ScaledWidth = size.Width;
+                encoder.BitmapTransform.ScaledHeight = size.Height;
+                encoder.BitmapTransform.InterpolationMode = BitmapInterpolationMode.Fant;
+            }
             await encoder.FlushAsync();
             token.ThrowIfCancellationRequested();
             if (memory.Size > (ulong)contract.MaxBytes) continue;
@@ -72,7 +89,10 @@ public sealed partial class MainWindow : Window
                 if (created) try { File.Delete(target); } catch (IOException) { } catch (UnauthorizedAccessException) { }
                 throw;
             }
-            return $"PASS — {verify.OrientedPixelWidth}×{verify.OrientedPixelHeight}, {bytes.Length:N0} bytes, quality {quality:F2}";
+            string pass = $"PASS — {verify.OrientedPixelWidth}×{verify.OrientedPixelHeight}, {bytes.Length:N0} bytes, quality {quality:F2}";
+            return DeliveryContract.IsLowQuality(quality)
+                ? pass + " (low quality: check it before you upload)"
+                : pass;
         }
         // Say what would work instead of only "too big": the largest smaller size that fits at the quality floor.
         foreach (double factor in new[] { .9, .8, .7, .6, .5, .4, .3 })
@@ -80,7 +100,7 @@ public sealed partial class MainWindow : Window
             token.ThrowIfCancellationRequested();
             var smaller = DeliveryContract.Scale(size, factor);
             using var trial = new InMemoryRandomAccessStream();
-            var floor = new BitmapPropertySet { { "ImageQuality", new BitmapTypedValue(.45f, Windows.Foundation.PropertyType.Single) } };
+            var floor = new BitmapPropertySet { { "ImageQuality", new BitmapTypedValue(DeliveryContract.QualitySteps[^1], Windows.Foundation.PropertyType.Single) } };
             var probe = await BitmapEncoder.CreateAsync(BitmapEncoder.JpegEncoderId, trial, floor);
             probe.SetSoftwareBitmap(bitmap);
             probe.BitmapTransform.ScaledWidth = smaller.Width;
@@ -88,9 +108,9 @@ public sealed partial class MainWindow : Window
             probe.BitmapTransform.InterpolationMode = BitmapInterpolationMode.Fant;
             await probe.FlushAsync();
             if (trial.Size <= (ulong)contract.MaxBytes)
-                return $"FAIL — over {contract.MaxBytes / 1000:N0} KB even at quality 0.45 at {size.Width}×{size.Height}; it would fit at about {smaller.Width}×{smaller.Height}. No output written.";
+                return $"FAIL — over {contract.MaxBytes / 1000:N0} KB even at quality {DeliveryContract.QualitySteps[^1]:F2} at {size.Width}×{size.Height}; it would fit at about {smaller.Width}×{smaller.Height}. No output written.";
         }
-        return $"FAIL — over {contract.MaxBytes / 1000:N0} KB even at quality 0.45, down to 30% of {size.Width}×{size.Height}. No output written.";
+        return $"FAIL — over {contract.MaxBytes / 1000:N0} KB even at quality {DeliveryContract.QualitySteps[^1]:F2}, down to 30% of {size.Width}×{size.Height}. No output written.";
     }
 
     private async void RunClicked(object sender, RoutedEventArgs e)

@@ -2,6 +2,16 @@ namespace BatchConverter.Core;
 
 public sealed record DeliveryContract(int MaxWidth, int MaxHeight, long MaxBytes)
 {
+    /// <summary>Photos up to this size are decoded in full; larger ones are scaled while decoding.</summary>
+    public const ulong FullDecodePixels = 30_000_000;
+    /// <summary>Largest source accepted (scaled on decode, so memory stays bounded).</summary>
+    public const ulong MaxSourcePixels = 120_000_000;
+    /// <summary>JPEG quality tried from best to worst; the first output that meets the contract is kept.</summary>
+    public static readonly float[] QualitySteps = [.95f, .90f, .85f, .80f, .75f, .70f, .65f, .60f, .55f, .50f, .45f, .40f, .35f, .30f, .25f];
+    /// <summary>Below this quality the output meets the contract but is flagged for a visual check.</summary>
+    public const float LowQualityBelow = .45f;
+    public static bool IsLowQuality(float quality) => quality < LowQualityBelow - 0.001f;
+
     public void Validate()
     {
         if (MaxWidth is < 1 or > 12000 || MaxHeight is < 1 or > 12000 || MaxBytes is < 1024 or > 50_000_000)

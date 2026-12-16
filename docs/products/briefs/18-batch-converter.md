@@ -1,6 +1,6 @@
 # 18. Marketplace Delivery Converter
 
-State: JPEG delivery slice; own gate measured through the real UI on 400 synthetic files (0 non-compliant PASS outputs, 240/240 feasible converted, originals byte-identical; apps/batch-converter/PRODUCT.md, 2026-12-16). XnConvert/Caesium not compared.
+State: JPEG delivery slice measured head to head with Caesium CLT 1.5.0 on 412 synthetic files through the real UI (0 vs 135 wrong deliveries; Caesium better on bytes per quality; apps/batch-converter/PRODUCT.md, 2026-12-16). XnConvert not compared.
 
 ## Target customer
 E-commerce sellers and catalog agencies
