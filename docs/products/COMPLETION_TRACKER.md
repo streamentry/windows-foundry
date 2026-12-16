@@ -5,7 +5,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | Idea | Product | Current source slice | Remaining before V2 candidate |
 | --- | --- | --- | --- |
 | 1 | Project Recovery | Explicit checkpoint prototype | Explicit recovery/verification adapters, layout, checkpoint, failure reporting |
-| 2 | QuietBar Travel | Local status window prototype | Event-driven widgets, visual config, resource benchmarks |
+| 2 | QuietBar Travel | Event-driven status window (minute clock, power/network events, sampling only while visible, static bars); own CPU cost 112 ms/min visible and 25 minimized vs 1,547/1,166 for the previous build | YASB comparison (MSI, needs admin), 8 h battery/AC traces, mic state, appbar, per-monitor layout, user setup timing |
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
 | 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |

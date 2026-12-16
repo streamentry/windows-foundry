@@ -1,12 +1,39 @@
 # QuietBar Travel
 
-Status: prototype; no production release or measured competitive advantage.
+Status: prototype; no production release. Event-driven updates are implemented and its own CPU cost is measured below against the previous build; YASB has not been run.
 
 ## Implemented slice
-A native window showing local clock, battery charge/power status, physical memory load and CPU utilization calculated from successive Windows GetSystemTimes snapshots. User may pause polling; no network or background telemetry. Polls every 2 seconds while enabled; no taskbar injection, scripts, system setting changes or external dependency.
+A native window showing local clock, battery charge/power status, connection state, physical memory load and CPU utilization calculated from successive Windows GetSystemTimes snapshots. User may pause updates; no network traffic or background telemetry. Updates are event-driven (see below); no taskbar injection, scripts, system setting changes or external dependency.
 
 ## Pending
-Compact always-on-top/appbar behavior, per-monitor/fullscreen handling, event-driven battery updates, accessible visual customization, multi-processor-group qualification, resource/energy benchmark. CPU display is a sampled estimate for the processor group covered by the API, not an all-machine guarantee.
+Compact always-on-top/appbar behavior, per-monitor/fullscreen handling, microphone-in-use state, accessible visual customization, multi-processor-group qualification, resource/energy benchmark. CPU display is a sampled estimate for the processor group covered by the API, not an all-machine guarantee.
 
 ## Evidence gate
 See [V2 brief](../../docs/products/briefs/02-deskbar.md). Unit-test source is not execution evidence. Qualify actual Windows build, launch, accessibility, both architecture AOT publishes, installer/signing, localization, original assets and comparative task results before promotion. No account, backend, telemetry or payment gate.
+
+## Event-driven updates and measured cost (2026-12-16)
+**What changed:**
+- **Clock:** shows minutes and wakes once, at the start of the next minute.
+- **Battery, energy saver and connection:** update on Windows events (`PowerManager`, `NetworkInformation`), not by polling.
+- **CPU and memory:** sampled only while the window is visible and not minimized: every 3 s, 5 s on battery, 15 s in energy saver.
+- **Budget line:** shows each widget's update count and the bar's own CPU time.
+- **Bars:** CPU and memory bars are static shapes. The value is in the text beside them, so screen readers lose nothing.
+
+**Measured** with `tests/Deskbar.Tests/Fixtures/measure-cpu.ps1`: the previous build and this one run side by side on the same PC (Windows 11, AC power, no battery), with 30 s warm-up, then 5 min visible and 5 min minimized. The figures are process CPU time.
+
+| Build | Visible (ms of CPU per minute) | Minimized | 
+|---|---|---|
+| Previous (2 s polling, seconds clock, ProgressBar) | 1,547 (first run: 2,112) | 1,166 (first run: 431) |
+| This build | **112** | **25** |
+| Reduction | **93 %** | **98 %** |
+
+**What the measurement found:**
+- **The progress bars were the cost.** Making updates event-driven alone cut visible cost by only 28 % (2,112 → 1,528 ms/min). Splitting the cost showed the clock costs 16 ms/min, while CPU and memory updates cost 1,516 ms/min, and 141 ms/min without updating the two WinUI `ProgressBar`s. Each value change animates, so the animated bars were about 90 % of the bar's cost. They are now static.
+- **Accessible names hid content.** The clock and budget text had fixed names ("Time"), which hid their content from screen readers. They were removed. UIA check: 0 unnamed buttons, bars or text.
+
+**Limits:**
+- **YASB not compared.** YASB 2.0.9 (the brief's incumbent) ships as an MSI that likely needs an administrator prompt, so it has not been run. The brief's gate (≥30 % lower CPU or energy than configured YASB over 8 h battery and AC traces) is **not** shown. This table compares against our own previous build only.
+- **Short runs, no energy data.** The previous build's numbers varied between runs; these are 5-minute runs on AC, not 8-hour traces or energy readings.
+- **Not yet built:** microphone state, appbar/always-on-top behaviour, and per-monitor layouts.
+- No timed setup tasks with users. New strings are not localized.
+

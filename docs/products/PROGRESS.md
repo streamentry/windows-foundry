@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 QuietBar Travel: event-driven updates (minute clock, PowerManager and NetworkInformation events, CPU/memory only while visible, slower on battery/energy saver), connection widget, per-widget budget line. Measured side by side for 5 min each: 112 ms CPU/min visible and 25 minimized vs 1,547 and 1,166 for the previous build. Splitting the cost showed animated WinUI ProgressBars were ~90 % of it; replaced with static bars. YASB not run (MSI needs admin).

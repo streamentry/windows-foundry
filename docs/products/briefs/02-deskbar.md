@@ -1,6 +1,6 @@
 # 2. QuietBar Travel
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: deskbar.
+State: event-driven slice implemented; own CPU time 93 % (visible) and 98 % (minimized) lower than the previous build in 5-minute runs (apps/deskbar/PRODUCT.md, 2026-12-16). YASB not run; gate not shown. Reviewed 2026-12-12. Original product identity: deskbar.
 
 ## Target customer
 Laptop users who dock and undock daily
