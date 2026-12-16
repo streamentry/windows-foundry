@@ -52,6 +52,15 @@ public class LogicTests
     }
 
     [Fact]
+    public void TransparencyIsAnyPixelBelowFullAlpha()
+    {
+        Assert.False(PixelCheck.HasTransparency([10, 20, 30, 255, 1, 2, 3, 255]));
+        Assert.True(PixelCheck.HasTransparency([10, 20, 30, 255, 1, 2, 3, 254]));
+        Assert.True(PixelCheck.HasTransparency([0, 0, 0, 0]));
+        Assert.Throws<ArgumentException>(() => PixelCheck.HasTransparency([1, 2, 3]));
+    }
+
+    [Fact]
     public void ScaleKeepsAspect() => Assert.Equal((1120u, 840u), DeliveryContract.Scale((1600u, 1200u), 0.7));
 
     [Fact]

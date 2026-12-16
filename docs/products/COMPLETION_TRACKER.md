@@ -21,7 +21,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
 | 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
-| 18 | Marketplace Delivery Converter | Prototype; vs Caesium CLT 1.5.0 on 412 synthetic files: 0 vs 65+64+6 wrong deliveries, 252/252 vs 187 correct on photos/rotated/large, 3x faster; Caesium wins on bytes per quality (noise 30/30 vs 4/30) | XnConvert comparison, exact canvas/alpha/ICC, manifest, real contracts |
+| 18 | Marketplace Delivery Converter | Prototype; vs Caesium CLT 1.5.0 and NConvert 7.315 (XnConvert engine) on 422 synthetic files: 0 wrong deliveries vs 129-135 (Caesium) and 30 (NConvert loop: damaged JPEGs; transparent PNGs turned black); NConvert equals it on deliverable images and its preset is ~25% faster | Exact canvas/alpha background choice/ICC, manifest, real contracts, timed user tasks |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
 | 20 | Port Doctor | Prototype | Bind/connect decision tree and verified unknowns |
 

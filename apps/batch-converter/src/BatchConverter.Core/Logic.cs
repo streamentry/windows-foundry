@@ -58,6 +58,19 @@ public static class JpegCheck
     }
 }
 
+/// <summary>Pixel checks on decoded BGRA8 data.</summary>
+public static class PixelCheck
+{
+    /// <summary>True when any pixel is not fully opaque (alpha below 255).</summary>
+    public static bool HasTransparency(ReadOnlySpan<byte> bgra)
+    {
+        if (bgra.Length % 4 != 0) throw new ArgumentException("BGRA data must be whole pixels.");
+        for (int i = 3; i < bgra.Length; i += 4)
+            if (bgra[i] != 255) return true;
+        return false;
+    }
+}
+
 public static class DeliveryPaths
 {
     public static string LocalFolder(string path)

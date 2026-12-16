@@ -1,6 +1,6 @@
 # 18. Marketplace Delivery Converter
 
-State: JPEG delivery slice measured head to head with Caesium CLT 1.5.0 on 412 synthetic files through the real UI (0 vs 135 wrong deliveries; Caesium better on bytes per quality; apps/batch-converter/PRODUCT.md, 2026-12-16). XnConvert not compared.
+State: JPEG/PNG delivery slice measured head to head with Caesium CLT 1.5.0 and NConvert 7.315 (XnConvert's engine) through the real UI: 0 wrong deliveries; NConvert matches it on deliverable images but delivers damaged JPEGs and blackens transparency (apps/batch-converter/PRODUCT.md, 2026-12-16). No timed user tasks.
 
 ## Target customer
 E-commerce sellers and catalog agencies

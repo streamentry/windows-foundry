@@ -1,6 +1,6 @@
 # Marketplace Delivery Converter
 
-Status: prototype; no signed installer, release approval or competitive benchmark. Its own delivery gate is measured below on 412 synthetic files, head to head with Caesium CLT 1.5.0; XnConvert has not been compared.
+Status: prototype; no signed installer, release approval or competitive benchmark. Its own delivery gate is measured below on 412 synthetic files, head to head with Caesium CLT 1.5.0 and NConvert 7.315 (the command-line engine of XnConvert).
 
 ## Implemented slice
 Batch JPEG delivery: enter source folder, separate output parent, maximum width/height and max KB. Read top-level JPEGs only; preserve aspect ratio, never upscale, use fresh encoder, iterate quality candidates from 0.95 down to 0.45, verify actual output bytes and dimensions, write only compliant outputs to a new unique directory without overwrite. Report every failure. Cancellation stops further writes, previously completed files remain. No promise about perceived image quality, marketplace-specific policy, exact canvas size, alpha, other formats, or metadata stripping until verified on Windows. Orientation is delegated to Windows imaging and must be qualified against fixtures.
@@ -68,4 +68,38 @@ Caesium CLT 1.5.0 (winget `SaeraSoft.CaesiumCLT`) ran on the same files with the
 
 **Where Caesium is still better.** Its encoder fits more quality into each byte: about quality 99 on photos where this app reaches 95, and 30/30 noise images where this app manages 4/30 at the same estimated quality of about 25. Closing that gap needs a different JPEG encoder than Windows imaging, and the platform's package policy doesn't allow adding one. This is an accepted trade-off: every file this app delivers is correct, and it says what would fit when one can't be made to.
 
-`foundry check batch-converter`: 0 warnings, 7/7 tests. XnConvert 1.118 is installed but **not yet compared**.
+`foundry check batch-converter`: 0 warnings, 7/7 tests. XnConvert itself has no command-line mode; its engine is compared below as NConvert.
+## Head to head with NConvert, XnConvert's engine (2026-12-16)
+XnConvert 1.118 can only be driven through its window. Its maker ships the same engine as **NConvert 7.315**, a command-line tool (`NConvert-win64.zip` from download.xnview.com, 9.9 MB, signed by Pierre-Emmanuel Gougelet; free for non-commercial use). Settings used:
+
+`-out jpeg -ratio -rtype lanczos -rflag decr -resize longest 1600`
+
+NConvert has no file-size limit for JPEG, so two setups were scored (`Fixtures/run-nconvert.ps1`):
+- **Preset:** one pass at quality 85.
+- **Loop:** a script retrying quality 95 → 25 until the file is 300 KB or less, deleting the output if none fits. This is NConvert at its best.
+
+`-jpegtrans exif` was tried first and dropped: it is lossless-only, so it skips the resize, crops to a block boundary and keeps the rotation tag. Without it, NConvert keeps the EXIF orientation tag, so viewers still show photos upright. My first two runs were mis-configured (an output-name pattern and that flag) and were discarded.
+
+This change also makes the app deliver **PNG contents** (for example a PNG saved as `.jpg`) as a real JPEG. PNGs with any transparent pixel are skipped with "choose a background colour first", never silently flattened.
+
+| Per 200-file set (seed 7 / fresh seed 11) | **This app** | NConvert loop | NConvert preset (q85) |
+|---|---|---|---|
+| Files delivered that break the contract or are damaged | **0 / 0** | 15 / 15 (every truncated JPEG; it prints "Corrupt JPEG data" but exits with success) | 45 / 45 (also 30 noise images over 300 KB) |
+| Photos, rotated and small images correct | 120 / 120 both | 120 / 120 both | 120 / 120 both |
+| PNGs named `.jpg` delivered as real JPEG | 20 / 20 both | 20 / 20 both | 20 / 20 both |
+| Photos over 30 MP (15 per set, plus the 12-image large set) | all correct | all correct | all correct |
+| Noise images under 300 KB | 4 / 30 | 4 / 30 | 0 / 30 (all over the limit) |
+| Time, 200 files | 13.5–15.8 s (through the UI) | 43–46 s | **10.6–11.5 s** |
+
+**Transparency (10 PNGs named `.jpg`, 5 with transparent backgrounds).** NConvert turned every transparent background **black** (RGB 0,0,0) in both setups. This app converted the 5 opaque ones and skipped the 5 transparent ones with the reason.
+
+**Honest summary.** NConvert matches this app on every image that can be delivered, and its one-pass preset is a little faster. The app's advantages:
+- it never delivers a damaged photo (NConvert: 15 per set);
+- it never turns a transparent background black;
+- it meets the byte limit without a user-written script, saying what would fit when nothing does.
+
+NConvert's advantages:
+- it is a single fast command-line tool;
+- its preset is about 25% faster.
+
+`foundry check batch-converter`: 0 warnings, 8/8 tests.

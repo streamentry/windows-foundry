@@ -23,12 +23,14 @@ public sealed partial class MainWindow : Window
         if ((info.Attributes & (System.IO.FileAttributes.ReparsePoint | System.IO.FileAttributes.Hidden | System.IO.FileAttributes.System)) != 0 || info.Length > 40_000_000)
             return "Skipped: linked, hidden, system or oversized file.";
         byte[] original = await File.ReadAllBytesAsync(source, token);
-        if (JpegCheck.Problem(original) is { } problem)
-            return problem.StartsWith("not a JPEG", StringComparison.Ordinal) ? $"Skipped: {problem}." : $"FAIL — {problem}. No output written.";
+        bool jpegBytes = original.Length > 1 && original[0] == 0xFF && original[1] == 0xD8;
+        if (jpegBytes && JpegCheck.Problem(original) is { } problem) return $"FAIL — {problem}. No output written.";
         var file = await StorageFile.GetFileFromPathAsync(source);
         using var input = await file.OpenReadAsync();
         var decoder = await BitmapDecoder.CreateAsync(input);
-        if (decoder.DecoderInformation.CodecId != BitmapDecoder.JpegDecoderId) return "Skipped: not a JPEG file (its contents are another format).";
+        bool png = decoder.DecoderInformation.CodecId == BitmapDecoder.PngDecoderId;
+        if (decoder.DecoderInformation.CodecId != BitmapDecoder.JpegDecoderId && !png)
+            return "Skipped: not a JPEG or PNG image.";
         ulong pixels = (ulong)decoder.PixelWidth * decoder.PixelHeight;
         if (pixels > DeliveryContract.MaxSourcePixels)
             return $"Skipped: {decoder.PixelWidth}×{decoder.PixelHeight} is over the {DeliveryContract.MaxSourcePixels / 1_000_000}-megapixel limit.";
@@ -44,8 +46,20 @@ public sealed partial class MainWindow : Window
             decodeTransform.ScaledHeight = swapped ? size.Width : size.Height;
             decodeTransform.InterpolationMode = BitmapInterpolationMode.Fant;
         }
-        using var bitmap = await decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore,
+        // PNG contents (often saved with a .jpg name) are delivered as a real JPEG, unless they use transparency:
+        // JPEG has none, and choosing a background colour is the user's decision.
+        using var decoded = await decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, png ? BitmapAlphaMode.Straight : BitmapAlphaMode.Ignore,
             decodeTransform, ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb);
+        if (png)
+        {
+            var pixelBuffer = new Windows.Storage.Streams.Buffer(checked((uint)(decoded.PixelWidth * decoded.PixelHeight * 4)));
+            decoded.CopyToBuffer(pixelBuffer);
+            byte[] pixelBytes = new byte[pixelBuffer.Length];
+            using (var pixelReader = DataReader.FromBuffer(pixelBuffer)) pixelReader.ReadBytes(pixelBytes);
+            if (PixelCheck.HasTransparency(pixelBytes))
+                return "Skipped: PNG with transparency; JPEG cannot keep it, so choose a background colour first. No output written.";
+        }
+        using var bitmap = png ? SoftwareBitmap.Convert(decoded, BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore) : SoftwareBitmap.Copy(decoded);
         if (scaledOnDecode && ((uint)bitmap.PixelWidth != size.Width || (uint)bitmap.PixelHeight != size.Height))
             return $"FAIL — large photo decoded as {bitmap.PixelWidth}×{bitmap.PixelHeight}, expected {size.Width}×{size.Height}. No output written.";
         foreach (float quality in DeliveryContract.QualitySteps)
@@ -90,6 +104,7 @@ public sealed partial class MainWindow : Window
                 throw;
             }
             string pass = $"PASS — {verify.OrientedPixelWidth}×{verify.OrientedPixelHeight}, {bytes.Length:N0} bytes, quality {quality:F2}";
+            if (png) pass += " (PNG contents, delivered as a real JPEG)";
             return DeliveryContract.IsLowQuality(quality)
                 ? pass + " (low quality: check it before you upload)"
                 : pass;
