@@ -21,12 +21,13 @@ try {
     $out = Get-Val 'Output'
     if ($out -notmatch '^Material changes: (\d+)\.') { throw "case $($l.id): $out | $((ById 'Status').Current.Name)" }
     $n = [int]$Matches[1]
-    $heads = @($out -split "`r?`n" | Where-Object { $_ -match '^(CHANGED|REMOVED|ADDED) ' })
+    $heads = @($out -split "`r`n|`r|`n" | Where-Object { $_ -match '^(CHANGED|REMOVED|ADDED) ' })
+    if ($env:WF_ONLY -and $l.id -notin ($env:WF_ONLY -split ',')) { continue }
     if ($l.material -eq '1') {
       $items += $heads.Count
       $hit = @($heads | Where-Object { $_.Contains('"' + $l.title + '"') })
       if ($hit.Count -gt 0) { $found++; $extra += $heads.Count - 1 } elseif ($n -gt 0) { $flaggedOnly++; $notes += "$($l.id) $($l.kind)/$($l.noise): flagged but cited $($heads -join ' | ')" } else { $missed++; $notes += "$($l.id) $($l.kind)/$($l.noise): missed" }
-    } else { if ($n -gt 0) { $fp++; $notes += "$($l.id) $($l.kind): false alarm $($heads -join ' | ')" } else { $tn++ } }
+    } else { if ($n -gt 0) { $fp++; $notes += "$($l.id) $($l.kind): false alarm`n$out" } else { $tn++ } }
   }
   "APP: material found and cited at the edited clause $found/50 (flagged elsewhere $flaggedOnly, missed $missed); other material findings in those cases: $extra; false alarms $fp/50; $([math]::Round($w.Elapsed.TotalSeconds,1)) s for 100 cases"
   $notes | ForEach-Object { "  $_" }

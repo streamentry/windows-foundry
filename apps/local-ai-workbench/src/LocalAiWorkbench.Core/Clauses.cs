@@ -33,6 +33,20 @@ public static partial class ClauseDiff
         .Replace('‘', '\'').Replace('’', '\'').Replace('“', '"').Replace('”', '"')
         .Replace('–', '-').Replace('—', '-').Replace(' ', ' ');
 
+    private static int Top(Match m) => int.TryParse(new string(m.Groups["n"].Value.TakeWhile(char.IsDigit).ToArray()), out int n) ? n : -1;
+
+    /// <summary>
+    /// A re-wrapped sentence can start a line with "Section 9 survives…". A heading starts with a capital letter (or is
+    /// bare) and never goes back in numbering, so such lines stay part of their clause.
+    /// </summary>
+    private static bool IsHeading(Match m, int lastTop)
+    {
+        string rest = m.Groups["rest"].Value.TrimStart();
+        if (rest.Length > 0 && char.IsLower(rest[0])) return false;
+        int top = Top(m);
+        return lastTop < 0 || top >= lastTop;
+    }
+
     /// <summary>Splits text into clauses at numbered headings, or at blank lines when there are none.</summary>
     public static IReadOnlyList<Clause> Split(string text)
     {
@@ -40,6 +54,7 @@ public static partial class ClauseDiff
         string[] lines = Normalize(text).Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n').Split('\n');
         bool numbered = lines.Any(l => Heading().IsMatch(l));
         var clauses = new List<Clause>();
+        int lastTop = -1;
         var body = new StringBuilder(); string label = "Start"; string title = ""; int start = 1; int paragraph = 0;
         void Flush()
         {
@@ -57,10 +72,11 @@ public static partial class ClauseDiff
         {
             string line = lines[i];
             var m = numbered ? Heading().Match(line) : Match.Empty;
+            if (m.Success && !IsHeading(m, lastTop)) m = Match.Empty;
             if (m.Success)
             {
                 Flush();
-                label = "§" + m.Groups["n"].Value; start = i + 1;
+                label = "§" + m.Groups["n"].Value; start = i + 1; lastTop = Top(m);
                 string rest = m.Groups["rest"].Value.Trim();
                 title = rest.Length > 60 ? rest[..60] + "…" : rest;
                 body.Append(rest).Append('\n');

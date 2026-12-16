@@ -5,7 +5,7 @@ namespace LocalAiWorkbench.Tests;
 
 public class ClauseTests
 {
-    private const string V1 = """
+    private static readonly string V1 = """
     1. Definitions
     "Services" means the services in Schedule 1.
     2. Payment
@@ -14,7 +14,7 @@ public class ClauseTests
     The Customer may withhold a disputed amount in good faith.
     4. Liability
     Neither party's liability shall exceed EUR 50,000 in any year.
-    """;
+    """.ReplaceLineEndings("\n"); // edits below use \n whatever the file's line endings are
 
     private static IReadOnlyList<ClauseChange> Diff(string a, string b) => ClauseDiff.Compare(a, b);
 
@@ -67,7 +67,7 @@ public class ClauseTests
     {
         string v2 = V1.Replace("3. Disputed invoices\nThe Customer may withhold a disputed amount in good faith.\n", "")
             .Replace("4. Liability", "3. Liability") + "\n4. Audit\nThe Supplier shall allow one audit per year on 10 days notice.";
-        var r = Diff(V1.Replace("\r\n", "\n"), v2.Replace("\r\n", "\n"));
+        var r = Diff(V1, v2);
         Assert.Contains(r, x => x.Kind == "Removed" && x.Old!.Label == "§3");
         Assert.Contains(r, x => x.Kind == "Added" && x.New!.Label == "§4");
         Assert.DoesNotContain(r, x => x.Kind == "Changed");
@@ -80,6 +80,16 @@ public class ClauseTests
         string report = ClauseDiff.Report(Diff(V1, v2));
         Assert.StartsWith("Material changes: 1.", report);
         Assert.Contains("CHANGED old §3 \"Disputed invoices\" (line 5) → new §3", report);
+    }
+
+    [Fact]
+    public void AReferenceWrappedToTheStartOfALineIsNotAHeading()
+    {
+        string v2 = V1.Replace("except as set out in Section 3.", "except as set out in\nSection 3 of this agreement.")
+                      .Replace("in any year.", "in any year. Clause\n2 applies.");
+        var c = ClauseDiff.Split(v2);
+        Assert.Equal(["§1", "§2", "§3", "§4"], c.Select(x => x.Label));
+        Assert.Contains("Clause 2 applies.", c[3].Text);
     }
 
     [Fact]
