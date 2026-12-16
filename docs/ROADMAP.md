@@ -1,11 +1,21 @@
 # Durable progress
 
+## Offline-first priorities
+
+Use File Organizer / Invoice Inbox as the first product test. Keep each app independently installable and runnable. A shared service outage must never block local file operations. Defer additional products until both the platform canary and the existing product evidence gates pass.
+
 ## P0 — foundation
 - [x] Root SDK/package policy, manifest schema, app isolation, solution generator, conservative transitive graph, shard planning and regression tests authored.
 - [x] Reference WinUI app and pure .NET core with behavioral tests authored.
 - [x] Affected CI and unsigned tag-driven AOT candidate workflow authored.
 - [ ] Confirm actual Linux CLI tests, Windows x64 build, WinUI launch, both AOT publishes, runner prerequisites and timing; record run links.
 - [ ] Verify NuGet lock files for all build inputs; enforce locked restore after generating and checking in real locks on Windows. Pin third-party actions to reviewed immutable SHAs.
+
+## Offline release checks
+
+- [ ] Test signed x64 and ARM64 Native AOT packages on clean Windows systems. Block outbound traffic before launch, then repeat with an unreachable update endpoint and a standard user account.
+- [ ] Review synthetic invoices from local disk, flag duplicates and verify the CSV independently. Once journaled moves are enabled, interrupt a move, restart, undo and compare file hashes and paths. Treat unavailable cloud placeholders as unavailable, never as empty files.
+- [ ] Reconnect with optional services disabled. Inspect outbound requests during launch, use and recovery. Check for delayed uploads and unexpected endpoints. Record build, OS, hardware, setup, fixture, expected and observed results, network evidence and blockers in PRODUCT.md. Retest failures before release.
 
 ## P1 — production canary, before app #2 ships
 - [ ] Add real UI smoke, coverage/mutation, accessible UI, original assets and localization resources.
