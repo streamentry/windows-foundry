@@ -14,7 +14,7 @@ Turn one approved API response into a portable, secret-free regression check, an
   - Ignored: changed values, array lengths (pagination), key order, and fields that were already optional in the baseline (absent from some baseline items).
   - Empty arrays are not read as removals.
   - The report lists JSON Pointer paths and kinds only, never values.
-- **Import first JSON response** from a local HAR file. Gzip-style base64 bodies are decoded.
+- **Import first JSON response** from a local HAR file. Base64-encoded bodies are decoded; compressed bodies are not supported.
   - Headers and cookies are never imported.
   - Body values under sensitive names (password, token, secret, session, cookie, auth, key, OTP, card…) are replaced. So are credential-shaped strings anywhere (JWT, Bearer/Basic, `sk_live_`, `ghp_`, `xox*-`, AWS key IDs) and e-mail addresses.
   - Replacements keep the JSON kind, so the contract is unchanged.
