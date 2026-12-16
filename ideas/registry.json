@@ -57,10 +57,7 @@
       "price_hypothesis": "$29/month or $199 lifetime team license",
       "disposition": "new-candidate",
       "evidence_status": "unvalidated-hypothesis",
-      "related_work": [
-        "Mac Foundry: strategy/opportunities.json (id pdf-redaction)",
-        "Mac Foundry: Apps/Redline/PRODUCT.md"
-      ],
+      "related_work": [],
       "next_test": "Test detection and irreversible removal on a labeled synthetic corpus, then observe professionals handling false positives and output review.",
       "stop_condition": "Stop if redactions cannot be independently verified or users require legal and compliance claims the app cannot support.",
       "risks": [
@@ -174,7 +171,7 @@
       "job_to_be_done": "Record a polished software walkthrough with cursor focus and automatic zoom, then export a shareable video locally.",
       "offline_value": "Recording and editing work without uploading source footage.",
       "price_hypothesis": "$89–$129/year",
-      "disposition": "new-candidate",
+      "disposition": "overlap-review",
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
         "Windows Foundry: docs/products/competitive-specs.json (spec 17, screen-clip)"
