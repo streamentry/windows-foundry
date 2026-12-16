@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 Desktop Reset: repaired copies of moved shortcuts using explicit rules (home folder, OneDrive known folders, Program Files (x86), drive letter, dotted version folder); exactly one candidate or it is reported ambiguous/missing; originals never written. Synthetic 110-shortcut migration through the real UI: 110/110 correct, 0 wrong, 0 originals changed; Windows ShellLinkObject.Resolve 30/110 (0/80 moved targets). Drive found and fixed a version rule that treated p0/p1 as versions.

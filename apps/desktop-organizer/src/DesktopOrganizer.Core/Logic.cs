@@ -31,6 +31,8 @@ public static class ShortcutBackup
         return bytes;
     }
     private static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
+    /// <summary>Hash of a shortcut as it is now, to confirm it has not changed since preview.</summary>
+    public static string CurrentHash(string path) => Hash(Read(path));
 
     public static ShortcutPlan Preview(string source, string destination)
     {

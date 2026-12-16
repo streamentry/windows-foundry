@@ -6,7 +6,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | --- | --- | --- | --- |
 | 1 | Project Recovery | Explicit checkpoint prototype | Explicit recovery/verification adapters, layout, checkpoint, failure reporting |
 | 2 | QuietBar Travel | Local status window prototype | Event-driven widgets, visual config, resource benchmarks |
-| 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
+| 3 | Desktop Reset | Shortcut backup/restore + rule-based repair of moved targets (copies only); synthetic 110-shortcut migration through the real UI: 110/110 correct, 0 wrong targets, 0 originals changed (Windows resolver 30/110) | Two-VM migration, choose-among-ambiguous, icon placement, Fences comparison, timed user tasks |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
 | 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |
 | 6 | Document Finder | Prototype | PDF/OCR page evidence, coverage, indexing and benchmarks |
