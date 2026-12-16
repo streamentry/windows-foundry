@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-17 Project Recovery: verified Resume (opens only what is not on screen, confirms each item, reports missing). Against tuned PowerToys Workspaces 0.102.3290.0 on 12 synthetic resources, 3 runs each: both 100 % ready; median 4.8 s vs 16.2 s clean and 3.5 s vs 16.2 s with a renamed folder and two already open; Workspaces opened 2 duplicates and 1 stray window and did not report the missing folder. Default Workspaces capture restored 4/12. Fixed: multi-line resource lists were rejected (WinUI line breaks).

@@ -8,6 +8,8 @@ public sealed record ResourceState(string Resource, string State, string Kind);
 public static class ProjectCheckpoint
 {
     private const int MaxBytes = 256_000;
+    /// <summary>Splits typed or pasted text into lines. WinUI text boxes separate lines with a lone carriage return.</summary>
+    public static string[] SplitLines(string text) => text.Split(['\r', '\n'], StringSplitOptions.None);
     public static Checkpoint Create(string title, string next, IEnumerable<string> resources)
     {
         title = title.Trim(); next = next.Trim();

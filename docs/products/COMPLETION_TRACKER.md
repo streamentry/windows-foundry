@@ -4,7 +4,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 
 | Idea | Product | Current source slice | Remaining before V2 candidate |
 | --- | --- | --- | --- |
-| 1 | Project Recovery | Explicit checkpoint prototype | Explicit recovery/verification adapters, layout, checkpoint, failure reporting |
+| 1 | Project Recovery | Checkpoint plus verified Resume; vs tuned PowerToys Workspaces: 12/12 ready, 70-78 % faster, 0 duplicates, missing reported (2026-12-17) | Browser links, window layout, missing monitor, other editors, real-user timing |
 | 2 | QuietBar Travel | Local status window prototype | Event-driven widgets, visual config, resource benchmarks |
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
