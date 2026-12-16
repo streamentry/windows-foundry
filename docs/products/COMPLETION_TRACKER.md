@@ -23,7 +23,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
 | 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
-| 20 | Port Doctor | Prototype; measured bind/connect verdicts (80 live cases: 67 correct, 13 explicit unknown, 0 wrong) with excluded-range check | TCPView comparison, timed user tasks, live excluded-range case, WSL/container forwarding |
+| 20 | Port Doctor | Prototype; 80 real-socket cases: 67 correct, 13 justified "depends", 0 wrong; reading a connection list (TCPView/netstat) is wrong in 22/80 | Launch TCPView after licence acceptance, live excluded-range case, timed user tasks |
 
 Current tranche: source only, not production. Update each row only with links to actual evidence; no percentages guessed. Product-specific gates remain in V2 briefs.
 
