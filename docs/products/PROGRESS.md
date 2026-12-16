@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 Explorer Doctor: 'Find what slows its menu' times a file's right-click menu in a helper process as Explorer builds it, then with each legacy add-on blocked per user (tagged, restored). Seeded handlers through the real UI: 6/6 slow found, 0 false alarms, estimates within 31 ms, 0 left blocked; turn off/on verified. ShellExView 2.01 lists but cannot time. No timed user tasks; packaged items not timed.

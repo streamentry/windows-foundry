@@ -9,7 +9,13 @@ public sealed partial class MainWindow : Window
     private ShellEntry[] snapshot=[];
     private string[] errors=[];
     private bool hasSnapshot;
-    public MainWindow()=>InitializeComponent();
+    public MainWindow()
+    {
+        InitializeComponent();
+        // A timing run that was interrupted can leave its temporary blocks behind; remove only those.
+        try { int restored=RemoveOwnBlocks(MenuDiagnosis.TestMarker); if(restored>0)Status.Text=$"Restored {restored} add-on(s) left turned off by an interrupted timing run."; }
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { Status.Text=ex.Message; }
+    }
     private static (ShellEntry[],string[]) Scan()
     {
         var results=new List<ShellEntry>(); var skipped=new List<string>();

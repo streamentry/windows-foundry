@@ -2,15 +2,23 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Explorer Doctor">
     <Grid Padding="24" RowSpacing="12">
-        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <StackPanel Spacing="4"><TextBlock Text="Explorer Doctor" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Inspect legacy menu registrations. No registry changes or handler execution." TextWrapping="Wrap" /></StackPanel>
-        <Grid Grid.Row="1" ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel Spacing="4"><TextBlock Text="Explorer Doctor" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Find which add-on slows a file's right-click menu, and inspect legacy menu registrations." TextWrapping="Wrap" /></StackPanel>
+        <StackPanel Grid.Row="1" Spacing="8">
+            <TextBox x:Name="FileToTime" Header="File whose right-click menu is slow (full path)" MaxLength="400" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="TimeMenu" Click="TimeMenuClicked" AutomationProperties.Name="Find what slows its menu">Find what slows its menu</Button>
+                <Button x:Name="TurnOff" IsEnabled="False" Click="TurnOffClicked" AutomationProperties.Name="Turn off the slowest add-on for me">Turn off the slowest add-on for me</Button>
+                <Button x:Name="TurnOn" Click="TurnOnClicked" AutomationProperties.Name="Turn back on add-ons I turned off">Turn back on add-ons I turned off</Button>
+            </StackPanel>
+        </StackPanel>
+        <Grid Grid.Row="2" ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <TextBox x:Name="Query" Header="Filter inventory" MaxLength="256" TextChanged="QueryChanged" />
-            <Button x:Name="Refresh" Grid.Column="1" VerticalAlignment="Bottom" Click="RefreshClicked">Scan registrations</Button>
+            <Button x:Name="Refresh" Grid.Column="1" VerticalAlignment="Bottom" Click="RefreshClicked" AutomationProperties.Name="Scan registrations">Scan registrations</Button>
         </Grid>
-        <TextBox x:Name="Output" Grid.Row="2" Header="Registration evidence" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" />
-        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8"><Button x:Name="Generate" IsEnabled="False" Click="GenerateClicked">Generate portable profile</Button><Button x:Name="Compare" IsEnabled="False" Click="CompareClicked">Compare pasted baseline</Button></StackPanel>
-        <TextBox x:Name="ProfileInput" Grid.Row="4" Header="Profile JSON (review before sharing; no commands or raw registry paths)" AcceptsReturn="True" TextWrapping="Wrap" />
-        <TextBlock x:Name="Status" Grid.Row="5" Text="Modern packaged extensions are not included." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <TextBox x:Name="Output" Grid.Row="3" Header="Evidence" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" />
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="8"><Button x:Name="Generate" IsEnabled="False" Click="GenerateClicked">Generate portable profile</Button><Button x:Name="Compare" IsEnabled="False" Click="CompareClicked">Compare pasted baseline</Button></StackPanel>
+        <TextBox x:Name="ProfileInput" Grid.Row="5" Header="Profile JSON (review before sharing; no commands or raw registry paths)" AcceptsReturn="True" TextWrapping="Wrap" />
+        <TextBlock x:Name="Status" Grid.Row="6" Text="Modern packaged extensions are not included." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>

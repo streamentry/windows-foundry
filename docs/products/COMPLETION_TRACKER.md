@@ -7,7 +7,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 1 | Project Recovery | Explicit checkpoint prototype | Explicit recovery/verification adapters, layout, checkpoint, failure reporting |
 | 2 | QuietBar Travel | Local status window prototype | Event-driven widgets, visual config, resource benchmarks |
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
-| 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
+| 4 | Explorer Doctor | Prototype; finds the add-on slowing a file's right-click menu by timing it with each add-on blocked per user and restored: 6/6 seeded slow handlers found, 0 false alarms, 0 left blocked; ShellExView 2.01 has no timing | Modern packaged items, folders/background, timed user tasks, localization |
 | 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |
 | 6 | Document Finder | Prototype | PDF/OCR page evidence, coverage, indexing and benchmarks |
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
