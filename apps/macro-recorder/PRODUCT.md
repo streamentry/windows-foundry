@@ -1,6 +1,6 @@
 # Reliable Checklist Macro
 
-Status: prototype; no production release. Recorded-click replay is measured below on 20 synthetic variants; the Power Automate comparison is not run yet.
+Status: prototype, parked by the owner (2026-12-16). Recorded-click replay is measured below on 20 synthetic variants; the Power Automate comparison was skipped.
 
 ## Implemented slice
 Explicit three-second foreground-window capture and verification for a session-only manual workflow checklist. Target identity includes HWND, process ID, process start time, window class and title. User writes a bounded instruction, associates it with the observed window, switches to the target and explicitly verifies the current step. A mismatch never permits completion. No recorded keyboard or mouse events, no input injection, no hidden capture, no background monitoring or consequential action execution.
@@ -38,7 +38,7 @@ See [V2 brief](../../docs/products/briefs/12-macro-recorder.md). Test source doe
 - **The first run found a recording bug, now fixed.** The pointer was over the button's inner text, so the recorded step had no id and could never be pressed. That run pressed nothing at all, wrong or right.
 - **Emergency stop is not qualified:** each replay is a single confirmed press.
 
-**Power Automate Desktop 1.0.2165.0 has not been compared yet.** Its update signed it out again, and its window allows only clicks from this harness, so a flow cannot be named or edited here.
+**Power Automate Desktop: comparison skipped by the owner (2026-12-16).** A partial attempt showed that PAD's recorder captures the same press as a UI-element selector ("Press Button 'Approve' on Window 'Invoice 1001'"), but the flow could not be finished and run from this harness. The owner judged the flow-tool direction too hard for now and moved on. This app stays a prototype with no incumbent comparison.
 
 `foundry check macro-recorder`: 0 warnings, 13/13 tests (11 new for the replay rules).
 

@@ -15,7 +15,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 9 | Project Handoff | Track #1 | Next-action notes, safe switching |
 | 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype | Local model, microphone, insertion guard, bilingual benchmark |
 | 11 | Intentional Focus | Voluntary timer prototype | Voluntary session/intent checkpoint, emergency override |
-| 12 | Reliable Checklist Macro | Manual checklist plus fail-closed recorded-click replay: 0 wrong presses, 10/12 supported on 20 synthetic variants (2026-12-16) | Power Automate comparison (owner sign-in), multi-step flows, emergency stop, 95 % supported gate |
+| 12 | Reliable Checklist Macro | Manual checklist plus fail-closed recorded-click replay: 0 wrong presses, 10/12 supported on 20 synthetic variants (2026-12-16) | Parked by owner 2026-12-16 (Power Automate comparison skipped); multi-step flows, emergency stop, 95 % supported gate |
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |
 | 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
