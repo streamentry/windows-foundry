@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 Private ClipBox vs CopyQ 17.0.0 (default settings, separate session, owner-approved): 200-item clipboard workload. CopyQ kept 0/70 secrets with exclusion signals but 30/30 unsignalled fake secrets, written unencrypted to its history file; ClipBox kept 0 (it never reads the clipboard). Retrieval is not equal (CopyQ keeps 100/100 normal snippets automatically), so the brief gate is not met.
