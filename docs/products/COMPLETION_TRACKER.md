@@ -19,7 +19,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |
 | 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
-| 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
+| 16 | API Regression Capsule | Prototype; shape-only contract drift + sanitized HAR capsule; 100 synthetic pairs through the real UI: 50/50 breaks caught, 0/50 false alarms (git diff: 50/50 false alarms); 0 of 180 planted secrets exported | Real captures, replay/matchers, Mockoon run, timed developer tasks, independent fixtures |
 | 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
 | 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |

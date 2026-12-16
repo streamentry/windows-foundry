@@ -12,16 +12,25 @@
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
             <TextBlock Text="API Regression Capsule" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Compare two JSON samples. Reports omit raw values; field names may still be sensitive." TextWrapping="Wrap" />
+            <TextBlock Text="Import a response from a HAR file with secrets removed, compare a new response against its contract, and export a secret-free capsule. Everything stays on this PC." TextWrapping="Wrap" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="8">
-                <TextBox x:Name="Before" Header="Baseline JSON" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
-                <TextBox x:Name="After" Header="New JSON" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBox x:Name="HarPath" Header="HAR file (full path)" MinWidth="420" MaxLength="400" AutomationProperties.Name="HAR file path" />
+                    <Button x:Name="ImportHar" VerticalAlignment="Bottom" Click="ImportClicked" AutomationProperties.Name="Import first JSON response">Import first JSON response</Button>
+                </StackPanel>
+                <TextBlock x:Name="ImportInfo" Text="No HAR imported. You can also paste JSON." TextWrapping="Wrap" />
+                <TextBox x:Name="Before" Header="Baseline response (approved)" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
+                <TextBox x:Name="After" Header="New response" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBox x:Name="ExportFolder" Header="Folder for the capsule (full path)" MinWidth="420" MaxLength="400" AutomationProperties.Name="Folder for the capsule" />
+                    <Button x:Name="ExportCapsule" VerticalAlignment="Bottom" Click="ExportClicked" IsEnabled="False" AutomationProperties.Name="Export sanitized capsule">Export sanitized capsule</Button>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-            <Button x:Name="Run" Click="RunClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare responses" /></StackPanel></Button>
+            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Check contract"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Check contract" /></StackPanel></Button>
             <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
         </StackPanel>
         <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />

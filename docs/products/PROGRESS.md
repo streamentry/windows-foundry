@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 API Regression Capsule: shape-only contract drift (removed/missing/type/null breaking; values, pagination, key order, optional fields ignored) and HAR import/export with default-deny sanitizing and a fail-closed leak check. Through the real UI on 100 synthetic pairs: 50/50 material changes caught, 0/50 false alarms; git diff flags 50/50 non-material pairs. 20 HAR files: 0 of 180 planted secrets in saved capsules. Drive found and fixed a non-idempotent sanitizer that blocked every export, and JSON escaping that could hide values from the leak check. Mockoon not run (no Node.js).

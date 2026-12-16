@@ -1,6 +1,6 @@
 # 16. API Regression Capsule
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: dev-proxy.
+State: contract drift and sanitized HAR capsule implemented; 100 synthetic pairs 50/50 caught, 0/50 false alarms vs git diff 50/50 false alarms; 0/180 planted secrets exported (apps/dev-proxy/PRODUCT.md, 2026-12-16). Mockoon not run; no real captures or timed tasks. Reviewed 2026-12-12. Original product identity: dev-proxy.
 
 ## Target customer
 Developers maintaining third-party API integrations
