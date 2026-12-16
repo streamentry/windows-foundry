@@ -20,7 +20,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |
 | 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
-| 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
+| 17 | Bug Report Capsule | Prototype; one-window capture, solid-black areas verified after PNG encoding, offline ZIP; seeded secret windows through the real UI: 0 secret pixels shared in 5/5 bundles | Drag-to-select areas, video/GIF, ScreenToGif comparison, timed QA tasks, independent reproduction |
 | 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
 | 20 | Port Doctor | Prototype | Bind/connect decision tree and verified unknowns |

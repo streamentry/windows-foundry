@@ -1,6 +1,6 @@
 # 17. Bug Report Capsule
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: screen-clip.
+State: one-window capture with verified solid-black redaction and offline bundle implemented; seeded secret windows 0 leaked pixels in 5/5 (apps/screen-clip/PRODUCT.md, 2026-12-16). ScreenToGif not compared; no timed QA tasks. Reviewed 2026-12-12. Original product identity: screen-clip.
 
 ## Target customer
 QA and support staff reporting reproducible application defects

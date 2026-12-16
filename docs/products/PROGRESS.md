@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 Bug Report Capsule: explicit one-window capture (PrintWindow, per-monitor DPI aware), solid-black areas checked after PNG decode before saving, offline ZIP (report.md + screenshot.png, fixed entry times). Seeded secret windows driven through the real UI: 0 secret pixels in 5/5 bundles, kept content intact. Drive found and fixed WinUI \r line breaks and DPI-shrunk capture. ScreenToGif not compared (needs GUI driving).
