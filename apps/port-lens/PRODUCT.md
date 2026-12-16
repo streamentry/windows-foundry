@@ -73,7 +73,7 @@ Findings that the old engine got wrong or left unstated:
 
 All 13 unknowns are binds whose outcome depends on exclusive-use options of the other program that netstat cannot show. In 6 of them the measured default and exclusive attempts gave different results.
 
-**Incumbent comparison.** Built-in `netstat -ano` lists the same rows but never states a cause or an expected error code. It does not show excluded ranges, which needed a separate `netsh` command. Sysinternals TCPView was **not installed or compared**, and no timing comparison with people was run. The brief's "30% faster than TCPView + netstat/netsh" is therefore unverified.
+**Incumbent comparison.** Built-in `netstat -ano` lists the same rows but never states a cause or an expected error code. It does not show excluded ranges, which needed a separate `netsh` command. Sysinternals TCPView 4.19 is now installed; see "Against reading a connection list" below. No timing comparison with people was run, so the brief's "30% faster than TCPView + netstat/netsh" is still unverified.
 
 **Not verified live:** excluded ranges. This PC has none, and adding one needs administrator rights, so it was not done. Range handling is covered by parser tests on `netsh` output.
 
@@ -86,3 +86,27 @@ All 13 unknowns are binds whose outcome depends on exclusive-use options of the 
 0 unnamed buttons, text boxes or combo boxes.
 
 `foundry check port-lens`: 0 warnings, 28/28 tests (13 new verdict and parser tests built from the measured cases). The mojibake "1â€“65535" in an error message is fixed.
+## Against reading a connection list, as with TCPView (2026-12-16)
+TCPView and `netstat -ano` show the same thing: one row per socket, with protocol, local address, remote address, state and owning process. Neither says whether *your* bind or connect will work, so the user has to infer it. The usual reading is:
+- port listed for that protocol → a bind will fail and a connect will work;
+- port not listed → a bind will work and a connect will be refused.
+
+That reading was scored against the same 80 measured cases (`Fixtures/measured-2026-12-15.tsv`) as Port Doctor's verdicts:
+
+| 80 real-socket cases | Right | Right only for some socket options | **Wrong** |
+|---|---|---|---|
+| Reading the connection list (TCPView / netstat) | 53 | 5 | **22** |
+| **Port Doctor** | 67 definite | 13 "depends", with the reason | **0** |
+
+**Where list reading goes wrong.** All 22 cases involve the address:
+- an IPv4 listener doesn't block an IPv6 bind, and vice versa;
+- a connect to `::1` is refused when only `127.0.0.1` listens;
+- a v6-only listener doesn't block IPv4.
+
+Port Doctor answers 15 of those 22 definitely and correctly. For the other 7 it says the outcome depends on the other program's exclusive-use setting, which no list shows. The measurements confirm that this setting changes the answer: holding 0.0.0.0 exclusively turns a bind to 127.0.0.1 from success into access denied.
+
+**Excluded port ranges.** Ranges reserved by Hyper-V, WSL or Docker make a bind fail with access denied (10013) while nothing is listed in TCPView. Port Doctor reads them with `netsh`. This PC has no excluded ranges, and creating one needs administrator rights, so this case is covered by unit tests only, not measured live.
+
+**Not done.**
+- TCPView 4.19 (winget `Microsoft.Sysinternals.TCPView`) was installed but **not launched**: its first run asks the owner to accept the Sysinternals licence. The list-reading model assumes TCPView shows the same socket rows as netstat, as its documentation describes.
+- No timed tasks with people.
