@@ -26,10 +26,11 @@ public sealed partial class MainWindow : Window
         try
         {
             string before = Before.Text, after = After.Text;
-            var result = await Task.Run(() => EvidenceDiff.Compare(before, after, token.Token), token.Token);
+            var result = await Task.Run(() => ClauseDiff.Compare(before, after, token.Token), token.Token);
             token.Token.ThrowIfCancellationRequested();
-            Output.Text = string.Join(Environment.NewLine, result.Lines.Select(x => $"{x.Kind,-9} old {x.OldLine?.ToString() ?? "-"} / new {x.NewLine?.ToString() ?? "-"} | {x.Text}"));
-            Status.Text = $"{result.Added} added lines; {result.Removed} removed lines. Exact text comparison, not a legal or semantic conclusion.";
+            Output.Text = ClauseDiff.Report(result).Replace("\n", Environment.NewLine, StringComparison.Ordinal);
+            int material = result.Count(c => c.Material);
+            Status.Text = $"{material} material changes, each cited in both versions. Clauses are paired by wording, so moved or renumbered clauses are not reported as changes. Not a legal conclusion.";
         }
         catch (OperationCanceledException) { Status.Text = "Cancelled. No result claimed."; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException)
