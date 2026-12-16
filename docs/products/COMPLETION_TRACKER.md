@@ -17,7 +17,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 11 | Intentional Focus | Voluntary timer prototype | Voluntary session/intent checkpoint, emergency override |
 | 12 | Reliable Checklist Macro | Manual checklist and target verification prototype | Explicit recording and supported selectors, fail-stop, emergency stop |
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |
-| 14 | Document Change Evidence | Prototype; clause-level comparison paired by wording; 100 synthetic contract pairs through the real UI: 50/50 edits cited at the right clause, 0/50 false alarms (git diff --word-diff: 40/50 false alarms, 583 lines) | PDF/table extraction, requirement queue, Word/WinMerge/Open WebUI runs, real documents, timed reviewer tasks |
+| 14 | Document Change Evidence | Prototype; clause-level comparison paired by wording; 100 synthetic contract pairs through the real UI: 50/50 edits cited at the right clause, 0/50 false alarms (WinMerge 2.16.60.2: 50/50 false alarms, 885 lines; git diff --word-diff: 40/50) | PDF/table extraction, requirement queue, Word/Open WebUI runs, real documents, timed reviewer tasks |
 | 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
 | 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |

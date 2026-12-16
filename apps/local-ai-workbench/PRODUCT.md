@@ -1,6 +1,6 @@
 # Document Change Evidence
 
-Status: prototype; no signed installer or release approval. Clause-level comparison is implemented and measured below against `git diff` and `fc`. LM Studio, Open WebUI, Word Compare and WinMerge have not been run.
+Status: prototype; no signed installer or release approval. Clause-level comparison is implemented and measured below against WinMerge, `git diff` and `fc`. LM Studio, Open WebUI and Word Compare have not been run.
 
 ## Core job and incumbents
 Show what really changed between two versions of a contract or policy, citing the exact clause in both versions, without making the reviewer wade through layout noise. Incumbents:
@@ -28,11 +28,12 @@ Show what really changed between two versions of a contract or policy, citing th
 | Tool | Material edits flagged | Cited at the edited clause | False alarms on noise-only cases | What the reviewer reads |
 |---|---|---|---|---|
 | **Document Change Evidence** (real UI via `drive-doc.ps1`) | **50/50** | **50/50** | **0/50** | 55 findings (the 5 extras are the planted instructions, a real added sentence) |
+| WinMerge 2.16.60.2 (ignore whitespace, blank lines, case and line endings; `compare-winmerge.ps1`) | 50/50 | not by clause | 50/50 (all five noise kinds) | 885 differing lines |
 | `git diff --word-diff` 2.56.1 (best of 4 git modes) | 50/50 | not by clause | 40/50 (move, quotes, numbering, hyphen) | 583 changed lines |
 | `git diff` / `git diff -w` | 50/50 | not by clause | 50/50 | 2,529 / 2,489 changed lines |
 | Windows `fc /W` | 50/50 | not by clause | 50/50 | 4,999 lines |
 
-(`compare-diff-tools.ps1`.) Every tool notices that something changed. The difference is that diff tools also flag 40–50 of the 50 harmless revisions and show hundreds to thousands of lines. This app flags none of them and names the one clause that changed.
+(`compare-diff-tools.ps1`.) Every tool notices that something changed. The difference is that WinMerge and the other diff tools also flag 40–50 of the 50 harmless revisions and show hundreds to thousands of lines. This app flags none of them and names the one clause that changed.
 
 **Bugs found by the drive and fixed:**
 - **Re-wrapped reference read as a heading:** re-wrapping put "Section 9 survives termination." at the start of a line, and it was read as a heading, giving 2 false alarms. Headings must now start with a capital letter and not go back in numbering, with a test.
@@ -42,7 +43,7 @@ Show what really changed between two versions of a contract or policy, citing th
 - **Fixture bias:** fixtures and checker were written by the same author, and the edits are templated. Real contracts, PDFs and tables are not covered: the brief's PDF/page extraction is still pending, so plain text only, pasted.
 - **Pairing threshold:** clauses are paired at ≥50 % word overlap. A clause rewritten beyond that shows as one removed and one added clause, still material and cited, but not paired.
 - **Formatting is never material:** punctuation-only and case-only edits are set aside as non-material. A comma can matter legally, and they are listed under "Non-material" so they can still be read.
-- **Not compared:** Word Compare (not installed), WinMerge (needs download approval), and LM Studio/Open WebUI (need a local model). No requirement queue or claim-to-passage questions yet. No timed tasks with reviewers; new strings are not localized.
+- **Not compared:** Word Compare (not installed) and LM Studio/Open WebUI (need a local model). No requirement queue or claim-to-passage questions yet. No timed tasks with reviewers; new strings are not localized.
 
 ## Evidence and release gate
 See [V2 product brief](../../docs/products/briefs/14-local-ai-workbench.md). `foundry check local-ai-workbench`: 0 warnings, 15/15 tests. UIA drive: 0 unnamed buttons or text boxes. Windows builds, AOT, accessibility review, real documents, localization, original assets, installer/signing and user evidence must be recorded before promotion. No account, backend, default telemetry, entitlement or release.
