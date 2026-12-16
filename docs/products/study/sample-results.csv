@@ -1,0 +1,5 @@
+participant,app,condition,order,task,seconds,outcome,errors,comment
+P01,delivery-converter,incumbent,1,deliver-40,300.0,errors,6,"synthetic example row, not real data"
+P01,delivery-converter,app,2,deliver-40,120.0,completed,0,"synthetic example row, not real data"
+P02,delivery-converter,app,1,deliver-40,150.0,completed,0,"synthetic example row, not real data"
+P02,delivery-converter,incumbent,2,deliver-40,240.0,errors,4,"synthetic example row, not real data"
