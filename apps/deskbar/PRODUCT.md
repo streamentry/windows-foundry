@@ -32,7 +32,7 @@ See [V2 brief](../../docs/products/briefs/02-deskbar.md). Unit-test source is no
 - **Accessible names hid content.** The clock and budget text had fixed names ("Time"), which hid their content from screen readers. They were removed. UIA check: 0 unnamed buttons, bars or text.
 
 **Limits:**
-- **YASB not compared.** YASB 2.0.9 (the brief's incumbent) ships as an MSI that likely needs an administrator prompt, so it has not been run. The brief's gate (≥30 % lower CPU or energy than configured YASB over 8 h battery and AC traces) is **not** shown. This table compares against our own previous build only.
+- **YASB not compared.** YASB 2.0.9 (the brief's incumbent) has only a machine-wide MSI (winget reports no per-user installer). The install on 2026-12-16 stalled at the administrator prompt, and the owner chose to skip YASB for now. The brief's gate (≥30 % lower CPU or energy than configured YASB over 8 h battery and AC traces) is **not** shown. This table compares against our own previous build only.
 - **Short runs, no energy data.** The previous build's numbers varied between runs; these are 5-minute runs on AC, not 8-hour traces or energy readings.
 - **Not yet built:** microphone state, appbar/always-on-top behaviour, and per-monitor layouts.
 - No timed setup tasks with users. New strings are not localized.
