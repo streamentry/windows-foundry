@@ -103,3 +103,24 @@ NConvert's advantages:
 - its preset is about 25% faster.
 
 `foundry check batch-converter`: 0 warnings, 8/8 tests.
+
+## XnConvert 1.118 through its own window (2026-12-16)
+Run once on the seed-7 set (200 files) through XnConvert's own window, driven with computer use, and scored with `Fixtures/verify-folder.ps1`.
+
+**Settings, the best this job allows:**
+- Resize: Fit 1600 × 1600, keep ratio, follow orientation, reduce only, Lanczos.
+- Output: JPG quality 85, Optimize Huffman, keep metadata.
+- XnConvert has no file-size target, so the 300 KB limit cannot be set.
+
+| | **This app** | XnConvert 1.118 |
+|---|---|---|
+| Files delivered that break the contract or are damaged | **0** | 45 (15 truncated photos written as damaged JPEGs with no error shown; 30 noise images over 300 KB) |
+| Photos, rotated, small, PNG-named-`.jpg` and >30 MP images correct | 120 / 120 | 120 / 120 |
+| Time, 200 files | 13.5–15.8 s | 16 s (its own report) |
+
+XnConvert's status log reported "200 of 200 files", with no warning for the truncated sources. Its result matches the NConvert preset above, as expected from the same engine.
+
+**Not measured:**
+- Transparency was not re-run in the window.
+- The time to set the job up was not measured: that needs real users (see `docs/products/USER_STUDY_KIT.md`).
+
