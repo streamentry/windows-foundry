@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-16 Reliable Checklist Macro: recorded-click replay through UI Automation that presses only when window, id, type, name and enabled state still match (fail-closed, no coordinate fallback). 20 synthetic variants: 0 wrong presses, 8/8 correct stops, 10/12 supported (83 %, below the 95 % gate). Power Automate comparison pending: it was signed out by an update.

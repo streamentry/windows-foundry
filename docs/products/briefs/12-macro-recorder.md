@@ -1,6 +1,6 @@
 # 12. Reliable Checklist Macro
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: macro-recorder.
+State: prototype. Recorded-click replay measured 2026-12-16 on 20 synthetic variants: 0 wrong presses, 8/8 correct stops, 10/12 supported (below the 95 % gate). Power Automate not yet compared. Reviewed 2026-12-12. Original product identity: macro-recorder.
 
 ## Target customer
 Office operators repeating a narrow desktop workflow
