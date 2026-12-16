@@ -3,15 +3,19 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="QuietBar Travel">
     <Grid Padding="24" RowSpacing="12">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <StackPanel Spacing="4"><TextBlock Text="QuietBar Travel" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Local system status. No network widgets." TextWrapping="Wrap" /></StackPanel>
+        <StackPanel Spacing="4"><TextBlock Text="QuietBar Travel" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Local status that wakes only when something changes. Nothing is sampled while the bar is hidden or minimized. No network traffic." TextWrapping="Wrap" /></StackPanel>
         <StackPanel Grid.Row="1" Spacing="16" VerticalAlignment="Center">
             <TextBlock x:Name="Clock" FontSize="40" Text="--:--" />
             <TextBlock x:Name="BatteryText" FontSize="20" Text="Battery: unknown" TextWrapping="Wrap" />
+            <TextBlock x:Name="ConnectionText" FontSize="20" Text="Connection: unknown" TextWrapping="Wrap" />
             <TextBlock x:Name="CpuText" FontSize="20" Text="CPU: sampling" />
-            <ProgressBar x:Name="CpuBar" Minimum="0" Maximum="100" AutomationProperties.Name="Sampled CPU utilization" />
+            <!-- Static bar: the animated ProgressBar cost about 1.3 s of CPU per minute. The text above carries the value. -->
+            <Grid x:Name="CpuTrack" Height="6" CornerRadius="3" Background="{ThemeResource ControlStrokeColorDefaultBrush}" AutomationProperties.AccessibilityView="Raw" SizeChanged="TrackResized"><Rectangle x:Name="CpuFill" HorizontalAlignment="Left" Width="0" RadiusX="3" RadiusY="3" Fill="{ThemeResource AccentFillColorDefaultBrush}" /></Grid>
             <TextBlock x:Name="MemoryText" FontSize="20" Text="Memory: unknown" />
-            <ProgressBar x:Name="MemoryBar" Minimum="0" Maximum="100" AutomationProperties.Name="Physical memory load" />
+            <!-- Static bar: the animated ProgressBar cost about 1.3 s of CPU per minute. The text above carries the value. -->
+            <Grid x:Name="MemoryTrack" Height="6" CornerRadius="3" Background="{ThemeResource ControlStrokeColorDefaultBrush}" AutomationProperties.AccessibilityView="Raw" SizeChanged="TrackResized"><Rectangle x:Name="MemoryFill" HorizontalAlignment="Left" Width="0" RadiusX="3" RadiusY="3" Fill="{ThemeResource AccentFillColorDefaultBrush}" /></Grid>
+            <TextBlock x:Name="BudgetText" Text="" TextWrapping="Wrap" />
         </StackPanel>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="Toggle" Click="ToggleClicked">Pause updates</Button><TextBlock x:Name="Status" Text="Sampling every 2 seconds" VerticalAlignment="Center" /></StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="Toggle" Click="ToggleClicked" AutomationProperties.Name="Pause updates">Pause updates</Button><TextBlock x:Name="Status" Text="" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" /></StackPanel>
     </Grid>
 </Window>
