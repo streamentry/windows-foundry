@@ -44,6 +44,8 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 
 ## App icons and defects found while wiring them (2026-12-17)
 - [x] 18 apps embed their icon, show it in the window, and have package logos in `store/assets/`. All 19 apps build and pass tests locally; each window was launched on x64. Quiet Theme has no art while on HOLD.
-- [ ] `foundry.py publish` output crashes at launch (checked: path-lens win-x64, with and without the icon change): the app's `.pri` and `.xbf` files are missing from the publish folder. Adding them by hand makes it start. Fix it and add a launch check; a successful publish is not evidence that the app runs.
-- [ ] Apps are not DPI-aware (measured: path-lens reports 96 DPI on a 144 DPI display; no app has a manifest), so windows are blurry above 100% scaling. Declare PerMonitorV2, then recheck layouts and icons.
+- [x] Published apps crashed at launch because the app's `.pri` and `.xbf` files were left out. Fixed 2026-12-18 with `EnableMsixTooling` in `Directory.Build.props`. `foundry.py publish` now requires the `.pri` and launches the app when the host can run it. All 19 win-x64 Native AOT builds passed that check locally.
+- [ ] Build and launch-check win-arm64: not linked locally (no ARM64 C++ tools) and never launched on ARM64 hardware.
+- [x] Apps were not DPI-aware and blurred above 100% scaling. Fixed 2026-12-18 with PerMonitorV2 in `shared/app.manifest`; path-lens now reports 144 DPI at 150% and loads 24 and 48 px icons. 100%, 200% and moving between monitors are not checked.
+- [ ] At the default window size, fields are cut off or hidden in Marketplace Delivery Converter, API Regression Capsule, Photo Rescue, Document Change Evidence, Bilingual Dictation, Document Finder, Command Doctor, Bug Report Capsule and Project Recovery. Seen at 150%; the converter does the same without the DPI change. Set a suitable initial size or make the form scroll.
 - [ ] Check icons in the real taskbar, Start menu and an installed package.
