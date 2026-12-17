@@ -71,4 +71,28 @@ public class RedactionTests
         Assert.All(zip.Entries, e => Assert.Equal(2000, e.LastWriteTime.Year));
         Assert.Throws<ArgumentException>(() => Bundle.Write(new MemoryStream(), "x", [1, 2, 3]));
     }
+
+    [Fact]
+    public void DragOnAHalfSizePreviewCoversEveryPixelUnderTheBox()
+    {
+        // Preview shown at half size: 10.2..30.7 shown -> 20.4..61.4 captured, rounded outward to 20..62.
+        var m = Redaction.FromDrag(30.7, 25.0, 10.2, 5.1, 50, 30, 100, 60);
+        Assert.Equal(new MaskRect(20, 10, 42, 40), m);
+    }
+
+    [Fact]
+    public void DragIsClippedToTheCaptureAndClicksAddNothing()
+    {
+        Assert.Equal(new MaskRect(90, 0, 10, 60), Redaction.FromDrag(90, -10, 140, 99, 100, 60, 100, 60));
+        Assert.Null(Redaction.FromDrag(40, 40, 40.5, 40.5, 100, 60, 100, 60));
+        Assert.Null(Redaction.FromDrag(0, 0, 10, 10, 0, 0, 100, 60));
+    }
+
+    [Fact]
+    public void DraggedAreaRoundTripsThroughTheTextForm()
+    {
+        var m = new MaskRect(12, 34, 56, 7);
+        Assert.Equal("12, 34, 56, 7", Redaction.Format(m));
+        Assert.Equal([m], Redaction.ParseMasks(Redaction.Format(m), 100, 60));
+    }
 }

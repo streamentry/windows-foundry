@@ -1,6 +1,6 @@
 # 17. Bug Report Capsule
 
-State: one-window capture with verified solid-black redaction and offline bundle implemented; seeded secret windows 0 leaked pixels in 5/5 (apps/screen-clip/PRODUCT.md, 2026-12-16). ScreenToGif not compared; no timed QA tasks. Reviewed 2026-12-12. Original product identity: screen-clip.
+State: one-window capture with verified solid-black redaction and offline bundle implemented; seeded secret windows 0 leaked pixels in 5/5 (apps/screen-clip/PRODUCT.md, 2026-12-16). ScreenToGif 2.43.2 compared once (same 0 leaked pixels, about 20 steps and no leak check vs this app). Drag-to-hide added 2026-12-17: 6 actions from chosen window to saved bundle, 0 leaked pixels via real mouse drags. No timed QA tasks. Reviewed 2026-12-12. Original product identity: screen-clip.
 
 ## Target customer
 QA and support staff reporting reproducible application defects

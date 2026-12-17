@@ -41,6 +41,25 @@ public static class Redaction
         return masks;
     }
 
+    /// <summary>
+    /// Turns a drag on the scaled preview into an area in captured pixels. Edges round outward, so the hidden area
+    /// always covers everything under the drawn box. Returns null for a click or a drag under 2 pixels.
+    /// </summary>
+    public static MaskRect? FromDrag(double x1, double y1, double x2, double y2, double shownWidth, double shownHeight, int imageWidth, int imageHeight)
+    {
+        if (shownWidth <= 0 || shownHeight <= 0 || imageWidth <= 0 || imageHeight <= 0) return null;
+        double sx = imageWidth / shownWidth, sy = imageHeight / shownHeight;
+        int left = Math.Clamp((int)Math.Floor(Math.Min(x1, x2) * sx), 0, imageWidth);
+        int top = Math.Clamp((int)Math.Floor(Math.Min(y1, y2) * sy), 0, imageHeight);
+        int right = Math.Clamp((int)Math.Ceiling(Math.Max(x1, x2) * sx), 0, imageWidth);
+        int bottom = Math.Clamp((int)Math.Ceiling(Math.Max(y1, y2) * sy), 0, imageHeight);
+        if (right - left < 2 || bottom - top < 2) return null;
+        return new(left, top, right - left, bottom - top);
+    }
+
+    /// <summary>The text form <see cref="ParseMasks"/> reads back.</summary>
+    public static string Format(MaskRect m) => string.Create(CultureInfo.InvariantCulture, $"{m.X}, {m.Y}, {m.Width}, {m.Height}");
+
     /// <summary>Paints every masked pixel opaque black in a BGRA8 buffer.</summary>
     public static void Apply(Span<byte> bgra, int width, int height, IEnumerable<MaskRect> masks)
     {

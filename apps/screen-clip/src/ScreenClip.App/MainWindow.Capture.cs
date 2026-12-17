@@ -31,6 +31,7 @@ public sealed partial class MainWindow
         {
             (captured, capturedWidth, capturedHeight) = WindowCapture.Capture(target.Handle);
             SaveBundle.IsEnabled = true;
+            ShowCapture();
             CaptureInfo.Text = $"Captured \"{target.Title}\": {capturedWidth}×{capturedHeight} pixels. Areas to hide use these pixels, from the top-left corner.";
             Status.Text = "Captured once. Nothing is recorded in the background. Add areas to hide, then save.";
         }

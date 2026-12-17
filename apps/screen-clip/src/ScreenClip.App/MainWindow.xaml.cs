@@ -8,7 +8,18 @@ namespace ScreenClip.App;
 public sealed partial class MainWindow : Window
 {
     private string? preview;
-    public MainWindow() => InitializeComponent();
+    public MainWindow()
+    {
+        InitializeComponent();
+        // Open large enough to see the capture at a useful size: 1280×860 effective pixels, capped to the work area.
+        double scale = GetDpiForWindow(WinRT.Interop.WindowNative.GetWindowHandle(this)) / 96.0;
+        var area = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(AppWindow.Id, Microsoft.UI.Windowing.DisplayAreaFallback.Primary).WorkArea;
+        int width = (int)Math.Min(1280 * scale, area.Width), height = (int)Math.Min(860 * scale, area.Height);
+        AppWindow.MoveAndResize(new(area.X + (area.Width - width) / 2, area.Y + (area.Height - height) / 2, width, height));
+    }
+
+    [System.Runtime.InteropServices.LibraryImport("user32.dll")]
+    private static partial uint GetDpiForWindow(nint hwnd);
     private void Edited(object sender, TextChangedEventArgs e)
     {
         preview = null;

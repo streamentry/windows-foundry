@@ -3,29 +3,43 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Bug Report Capsule">
     <Grid Padding="24" RowSpacing="12">
-        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <StackPanel Spacing="4"><TextBlock Text="Bug Report Capsule" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Write a reproducible report, capture one window and hide private areas with solid black. The saved image is checked before it is written." TextWrapping="Wrap" /></StackPanel>
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Spacing="8">
-            <TextBox x:Name="ReportTitle" Header="Bug title" MaxLength="200" TextChanged="Edited" />
-            <TextBox x:Name="Steps" Header="Steps to reproduce" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
-            <TextBox x:Name="Expected" Header="Expected behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
-            <TextBox x:Name="Actual" Header="Actual behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
-            <TextBox x:Name="EnvironmentText" Header="Environment (optional, review for sensitive data)" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <ComboBox x:Name="WindowList" Header="Window to capture" MinWidth="320" AutomationProperties.Name="Window to capture" />
-                <Button x:Name="ListWindows" VerticalAlignment="Bottom" Click="ListWindowsClicked" AutomationProperties.Name="List windows">List windows</Button>
-                <Button x:Name="CaptureWindow" VerticalAlignment="Bottom" Click="CaptureClicked" AutomationProperties.Name="Capture window">Capture window</Button>
-            </StackPanel>
-            <TextBlock x:Name="CaptureInfo" Text="No capture yet." TextWrapping="Wrap" />
-            <TextBox x:Name="Masks" Header="Areas to hide: x, y, width, height per line, in captured pixels" AcceptsReturn="True" TextWrapping="Wrap" />
-            <TextBox x:Name="Folder" Header="Folder for the bug bundle (full path)" MaxLength="400" />
-        </StackPanel></ScrollViewer>
+        <Grid Grid.Row="1" ColumnSpacing="24">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="280" /><ColumnDefinition Width="3*" /></Grid.ColumnDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0"><StackPanel Spacing="8">
+                <TextBox x:Name="ReportTitle" Header="Bug title" MaxLength="200" TextChanged="Edited" />
+                <TextBox x:Name="Steps" Header="Steps to reproduce" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" TextChanged="Edited" />
+                <TextBox x:Name="Expected" Header="Expected behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+                <TextBox x:Name="Actual" Header="Actual behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+                <TextBox x:Name="EnvironmentText" Header="Environment (optional, review for sensitive data)" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+                <ComboBox x:Name="WindowList" Header="Window to capture" HorizontalAlignment="Stretch" AutomationProperties.Name="Window to capture" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="ListWindows" Click="ListWindowsClicked" AutomationProperties.Name="List windows">List windows</Button>
+                    <Button x:Name="CaptureWindow" Click="CaptureClicked" AutomationProperties.Name="Capture window">Capture window</Button>
+                </StackPanel>
+                <TextBox x:Name="Folder" Header="Folder for the bug bundle (full path)" MaxLength="400" />
+            </StackPanel></ScrollViewer>
+            <Grid Grid.Column="1" RowSpacing="8">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <TextBlock x:Name="CaptureInfo" Text="No capture yet. Choose a window and press Capture window." TextWrapping="Wrap" />
+                <Grid x:Name="PreviewArea" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed">
+                    <Image x:Name="Shot" Stretch="Uniform" SizeChanged="ShotSizeChanged" AutomationProperties.Name="Captured window. Drag over an area to hide it." />
+                    <Canvas x:Name="MaskLayer" Background="Transparent" PointerPressed="AreaPressed" PointerMoved="AreaMoved" PointerReleased="AreaReleased" PointerCanceled="AreaCanceled" />
+                </Grid>
+                <Grid Grid.Row="2" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <TextBox x:Name="Masks" Header="Areas to hide: drag on the capture, or type x, y, width, height per line in captured pixels" AcceptsReturn="True" TextWrapping="Wrap" Height="112" ScrollViewer.VerticalScrollBarVisibility="Auto" TextChanged="MasksChanged" />
+                    <Button x:Name="UndoArea" Grid.Column="1" VerticalAlignment="Bottom" Click="UndoAreaClicked" IsEnabled="False" AutomationProperties.Name="Undo last area">Undo last area</Button>
+                </Grid>
+            </Grid>
+        </Grid>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
             <Button x:Name="PreviewButton" Click="PreviewClicked" AutomationProperties.Name="Preview Markdown">Preview Markdown</Button>
             <Button x:Name="SaveBundle" Click="SaveBundleClicked" IsEnabled="False" AutomationProperties.Name="Save redacted bundle">Save redacted bundle</Button>
             <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False" AutomationProperties.Name="Copy reviewed report"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy reviewed report" /></StackPanel></Button>
         </StackPanel>
-        <TextBox Grid.Row="3" x:Name="Output" Header="Preview" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" />
-        <TextBlock Grid.Row="4" x:Name="Status" Text="No automatic data collection." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <TextBox Grid.Row="3" x:Name="Output" Header="Preview" MaxHeight="160" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="4" x:Name="Status" Text="No automatic data collection." TextWrapping="Wrap" MinHeight="40" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>

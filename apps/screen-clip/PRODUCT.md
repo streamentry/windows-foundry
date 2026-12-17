@@ -30,7 +30,7 @@ See [V2 product brief](../../docs/products/briefs/17-screen-clip.md). This is a 
 - **Test counter:** the counter first flagged 5 reddish pixels, which turned out to be the PowerShell icon in the title bar. It now counts only the fixture's exact red.
 
 **Limits.**
-- Areas are typed as numbers; there's no drag-to-select yet. This is the biggest usability gap against ScreenToGif's editor.
+- Areas were typed as numbers; drag-to-hide was added on 2026-12-17 (below).
 - Screenshots only; no video or GIF.
 - Some windows (for example protected video, or windows that ignore `PrintWindow`) may capture black.
 - The leak check proves the chosen areas are black. It can't know whether you chose the right areas.
@@ -57,4 +57,32 @@ One run on the seed-1 test window, driven with computer use. Steps:
 - One case only, run by me, not a timed user.
 - The first recording also captured the Claude window over the test window. It was discarded and deleted.
 - The difference here is in effort and safety checks, not in the final pixels. Whether that is ≥30 % faster for real users needs the user study (`docs/products/USER_STUDY_KIT.md`).
+
+## Drag to hide, on the capture itself (2026-12-17)
+Typed coordinates were the largest gap against ScreenToGif's editor, so the capture is now shown in the window and you can drag over what to hide.
+- **Drag over an area** of the capture. It turns solid black at once, exactly as it will be saved, and a line is added to the areas list.
+- **Edges round outward** to whole captured pixels, so the hidden area always covers everything under the box you drew (`Redaction.FromDrag`, with tests).
+- **The text list stays the source of truth.** It is the keyboard and screen-reader route, and you can edit it. **Undo last area** removes the last line.
+- **Layout:** the report fields sit on the left, and the capture and areas on the right. The window opens at 1280×860 effective pixels, capped to the screen and centred.
+
+**Checked through the real UI** (seed 4; four drags by mouse with a small margin around each red block; then save):
+- App check: 0 pixels leaked, 4 areas.
+- Independent count of the saved PNG: **0 red pixels, and all 12,000 green pixels kept.**
+- Typed-areas regression (`drive-clip.ps1`, seeds 1–5): still 0 red pixels and 12,000/12,000 green; no unnamed controls.
+- `foundry check screen-clip`: 19/19 tests.
+
+**Usability bugs found by dragging, and fixed:**
+- **The capture filled only a 250 px strip.** It shared space with the Markdown preview, and the hide-areas list was below it, out of view. Fixed with the two-column layout.
+- **The capture moved while you worked.** Adding an area made the list taller, and a two-line status did the same; each shrank the capture between drags. Both now have fixed heights.
+- **The window opened too small,** so the capture showed as a thumbnail.
+
+**Effort compared with ScreenToGif (action counts, not timed users):**
+- From the window being chosen to a saved bundle with four areas, this app takes 6 actions: Capture, 4 drags, Save. The folder field is filled once.
+- The ScreenToGif run on 2026-12-16 took about 20 clicks and fields for the same four areas (record, then Shapes, then fill colour, then export), with no leak check.
+
+**Limits:**
+- This is a count of actions in one run by me, not the brief's timed study with 10 QA users. The ≥30 % faster gate is **not shown**.
+- Video/GIF capture is still not built.
+- The new strings are not localized.
+- No keyboard way to draw an area: the typed list is the keyboard route.
 
