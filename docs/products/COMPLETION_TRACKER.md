@@ -14,7 +14,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 8 | Photo Rescue | Prototype | Byte verification, derivative metadata, recursive import and quarantine/restore |
 | 9 | Project Handoff | Track #1 | Next-action notes, safe switching |
 | 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype | Local model, microphone, insertion guard, bilingual benchmark |
-| 11 | Intentional Focus | Voluntary timer prototype | Voluntary session/intent checkpoint, emergency override |
+| 11 | Intentional Focus | Voluntary timer plus intention checkpoint for listed apps (Back to it / Stay 5 minutes, no blocking); real-UI drive 10/10 checks in 3/3 runs | Cold Turkey comparison, 7-day 10-person pilot, localization |
 | 12 | Reliable Checklist Macro | Manual checklist and target verification prototype | Explicit recording and supported selectors, fail-stop, emergency stop |
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |

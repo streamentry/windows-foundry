@@ -29,6 +29,7 @@ Mauve is for the thread and one button. Everything else is neutral and low contr
 - Empty: the question itself, `What will you do next?`, with the cursor in the field.
 - Paused: the thread stays still and says `Paused`. No count of pauses is shown.
 - Time's up: the thread ends and the question returns. No alarm unless the user turned it on.
+- Check-in (implemented 2026-12-17): a switch to a listed app raises this window above it, never full screen, and shows `You planned to`, the user's sentence at 28 px, `Back to it` (the one mauve button) and `Stay 5 minutes`. Nothing counts down and nothing is locked. It is announced to screen readers when it appears.
 - Motion: the thread moves in steps of at least one second; with reduced motion it updates each minute.
 
 ## Voice
