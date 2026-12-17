@@ -20,4 +20,11 @@ public class LogicTests
         Assert.Throws<ArgumentException>(()=>Transcription.Arguments(new("a","b","c","--translate",""),"out"));
         Assert.Throws<ArgumentException>(()=>Transcription.Arguments(new("a","b","c","auto","bad\nprompt"),"out"));
     }
+    [Fact]
+    public void PromptIsSentWithoutDiacriticsBecauseWhisperCliReadsAnsiArguments()
+    {
+        var args=Transcription.Arguments(new("a","b","c","auto","Nguyễn Văn An, Phạm Quốc Bảo, Trần Thị Mai, Đà Nẵng, kubectl"),"out");
+        Assert.Equal("Nguyen Van An, Pham Quoc Bao, Tran Thi Mai, Da Nang, kubectl",args[^1]);
+        Assert.DoesNotContain("--prompt",Transcription.Arguments(new("a","b","c","auto","日本"),"out"));
+    }
 }

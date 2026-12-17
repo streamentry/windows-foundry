@@ -4,7 +4,7 @@
 # The audio is synthetic and English-only. Nothing is downloaded; you supply a verified whisper-cli.exe and model.
 # Run in Windows PowerShell 5.1:
 #   powershell -NoProfile -File make-whisper-corpus.ps1 -Cli <whisper-cli.exe> -Model <ggml-small.bin>
-param([Parameter(Mandatory)][string]$Cli, [Parameter(Mandatory)][string]$Model, [string]$Out, [int]$Limit = 0)
+param([Parameter(Mandatory)][string]$Cli, [Parameter(Mandatory)][string]$Model, [string]$Out, [int]$Limit = 0, [string]$Sentences = 'asr-corpus.tsv')
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $Out) { $Out = Join-Path $here 'whisper-corpus.tsv' }
@@ -19,9 +19,13 @@ $terms = [ordered]@{
   'Elasticsearch' = 'Elastic search'; 'Prometheus' = 'Prometheus'; 'gRPC' = 'G R P C'; 'TypeScript' = 'TypeScript'
   'Dockerfile' = 'Docker file'; 'Phạm Quốc Bảo' = 'Pham Quoc Bao'
 }
-$hint = ($terms.Keys -join ', ')  # Glossary.PromptHint: terms in glossary order, ", " separated, under 500 characters
+# Glossary.PromptHint (terms in glossary order, ", " separated), then Transcription.AsciiPrompt: whisper-cli reads its
+# arguments in the ANSI code page, so diacritics are removed before the prompt is passed.
+$hint = (($terms.Keys -join ', ').Normalize([Text.NormalizationForm]::FormD).ToCharArray() |
+  Where-Object { [Globalization.CharUnicodeInfo]::GetUnicodeCategory($_) -ne 'NonSpacingMark' } |
+  ForEach-Object { if ($_ -eq [char]0x111) { 'd' } elseif ($_ -eq [char]0x110) { 'D' } elseif ([int]$_ -lt 128) { $_ } }) -join ''
 
-$rows = @(Get-Content -Encoding UTF8 (Join-Path $here 'asr-corpus.tsv') | Where-Object { $_ -and -not $_.StartsWith('#') })
+$rows = @(Get-Content -Encoding UTF8 (Join-Path $here $Sentences) | Where-Object { $_ -and -not $_.StartsWith('#') })
 if ($Limit -gt 0) { $rows = $rows[0..($Limit - 1)] }
 $work = Join-Path ([IO.Path]::GetTempPath()) ('wh-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $work | Out-Null

@@ -14,8 +14,8 @@ namespace LocalDictation.Tests;
 /// </summary>
 public sealed class WhisperBenchmarkTests(ITestOutputHelper log)
 {
-    private static GlossaryBenchmarkTests.Utterance[] Load(string voice, bool prompted) =>
-        File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", "whisper-corpus.tsv"))
+    private static GlossaryBenchmarkTests.Utterance[] Load(string file, string voice, bool prompted) =>
+        File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", file))
             .Where(l => !l.StartsWith('#') && l.Length > 0)
             .Select(l => l.Split('\t'))
             .Where(p => p[0] == voice)
@@ -23,13 +23,16 @@ public sealed class WhisperBenchmarkTests(ITestOutputHelper log)
             .ToArray();
 
     [Theory]
-    [InlineData("Zira")]
-    [InlineData("David")]
-    public void AppCutsTerminologyRetypingOnWhisperOutput(string voice)
+    [InlineData("whisper-corpus.tsv", "Zira", 120)]   // development: the glossary and the prompt fix were made on this set
+    [InlineData("whisper-corpus.tsv", "David", 120)]  // development
+    [InlineData("heldout-whisper.tsv", "Zira", 85)]   // held out: new sentences written after the development set was scored
+    [InlineData("heldout-whisper.tsv", "David", 85)]  // held out
+    public void AppCutsTerminologyRetypingOnWhisperOutput(string file, string voice, int sentences)
     {
-        var plain = Load(voice, prompted: false);
-        var prompted = Load(voice, prompted: true);
-        Assert.Equal(120, plain.Length);
+        var plain = Load(file, voice, prompted: false);
+        var prompted = Load(file, voice, prompted: true);
+        Assert.Equal(sentences, plain.Length);
+        voice = $"{voice} ({file})";
         var alone = GlossaryBenchmarkTests.Run(plain);
         var promptOnly = GlossaryBenchmarkTests.Run(prompted);
         var app = GlossaryBenchmarkTests.Run(prompted, log.WriteLine);

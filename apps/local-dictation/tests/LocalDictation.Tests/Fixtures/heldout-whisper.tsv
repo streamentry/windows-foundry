@@ -1,0 +1,171 @@
+# voice	id	reference	terms	whisper (no prompt)	whisper (glossary prompt)
+Zira	h001	I added a note about Jira to the runbook.	Jira	I added a note about Jira to the runbook.	I added a note about Jira to the runbook.
+Zira	h002	Please ask DynamoDB to review the pull request.	DynamoDB	Please ask DynamoDB to review the poll request.	Please ask DynamoDB to review the poll request.
+Zira	h003	The demo uses OAuth and DynamoDB together.	OAuth|DynamoDB	The demo uses OAuth and DynamoDB together.	The demo uses OAuth and DynamoDB together.
+Zira	h004	Our team still needs access to Prometheus in staging.	Prometheus	Our team still needs access to Prometheus in staging.	Our team still needs access to Prometheus in staging.
+Zira	h005	The new hire asked how gRPC works.	gRPC	The new hire SKTOW GRPC works.	The new higher SKTOW GRPC works
+Zira	h006	Please ask Dockerfile to review the pull request.	Dockerfile	Please ask Dockerfile to review the pull request.	Please ask Dockerfil to review the pull request.
+Zira	h007	We could replace Elasticsearch with something simpler.	Elasticsearch	We could replace elastic search with something simpler.	We could replace Elasticsearch with something simpler.
+Zira	h008	The new hire asked how Terraform works.	Terraform	The new hire asked how Terraform works.	The new hire-esque Terraform works.
+Zira	h009	The new hire asked how JSON works.	JSON	The new hire asked how Jason works.	The new hire asked how JSON works.
+Zira	h010	Please ask Phạm Quốc Bảo to review the pull request.	Phạm Quốc Bảo	Please ask Pham Quoc Bayo to review the poll request.	Please ask Pham Quoc Bao to review the poll request.
+Zira	h011	The new hire asked how Redis works.	Redis	The new hire asked how Reedy's works.	The new hire esq. how Redis works
+Zira	h012	I added a note about Supabase to the runbook.	Supabase	I added a note about supabase to the runbook.	I added a note about Supabase to the runbook.
+Zira	h013	Who owns the TypeScript migration this sprint?	TypeScript	Who owns the TypeScript migration this Sprint?	Who owns the TypeScript migration this sprint?
+Zira	h014	I added a note about PostgreSQL to the runbook.	PostgreSQL	I added a note about postgresql to the runbook.	I added a note about PostgreSQL to the runbook
+Zira	h015	Before you merge, run Grafana once more.	Grafana	Before you merge, run Grafana once more.	Before you merge, run Grafana once more.
+Zira	h016	The demo uses Kafka and kubectl together.	Kafka|kubectl	The demo uses Kafka and kube control together.	The demo uses Kafka and Kube control together.
+Zira	h017	Before you merge, run kubectl once more.	kubectl	Before you merge, run kube control once more.	Before you merge, run kube control once more.
+Zira	h018	Who owns the pytest migration this sprint?	pytest	Who owns the Pi test migration this sprint?	Who owns the pytest migration this sprint?
+Zira	h019	Before you merge, run Vercel once more.	Vercel	Before you merge, run "Versal" once more.	Before you merge, run Vercel once more.
+Zira	h020	I added a note about GraphQL to the runbook.	GraphQL	I added a note about GraphQL to the runbook.	I added a note about GraphQL to the runbook
+Zira	h021	I added a note about Sentry to the runbook.	Sentry	I added a note about Sentry to the runbook.	I added a note about Sentry to the runbook.
+Zira	h022	I added a note about Trần Thị Mai to the runbook.	Trần Thị Mai	I added a note about TRANTHIMI to the runbook.	I added a note about Tran Thi Mai to the Runbook
+Zira	h023	I added a note about Nguyễn Văn An to the runbook.	Nguyễn Văn An	I added a note about nwenvan into the runbook.	I added a note about Nguyen Van An to the runbook.
+Zira	h024	Who owns the nginx migration this sprint?	nginx	Who owns the engine X migration this sprint?	Who owns the nginx migration this sprint?
+Zira	h025	Please ask Kubernetes to review the pull request.	Kubernetes	Please ask Cuba Urnets to review the poll request.	Please ask Cuba Ernets to review the poll request.
+Zira	h026	I added a note about Prometheus to the runbook.	Prometheus	I added a note about Prometheus to the runbook.	I added a note about Prometheus to the runbook.
+Zira	h027	Please ask Kafka to review the pull request.	Kafka	Please ask Kafka to review the poll request.	Please ask Kafka to review the pull request.
+Zira	h028	I added a note about kubectl to the runbook.	kubectl	I added a note about kube control to the runbook.	I added a note about kube control to the runbook
+Zira	h029	Yesterday PostgreSQL stopped responding for ten minutes.	PostgreSQL	Yesterday PostgreSQL stopped responding for 10 minutes.	Yesterday PostgreSQL stopped responding for 10 minutes.
+Zira	h030	The new hire asked how nginx works.	nginx	The new hire asked how engine X works.	The new hire-asked-how-engine-x works
+Zira	h031	I added a note about GraphQL to the runbook.	GraphQL	I added a note about GraphQL to the runbook.	I added a note about GraphQL to the runbook
+Zira	h032	Most of the errors this week came from Phạm Quốc Bảo.	Phạm Quốc Bảo	Most of the errors this week came from Pham Quoc Bale.	Most of the errors this week came from Pham Quoc Bao
+Zira	h033	The new hire asked how Supabase works.	Supabase	The new hire asked how Supabase works.	The new hire-asked how Supabase works
+Zira	h034	Yesterday Dockerfile stopped responding for ten minutes.	Dockerfile	Yesterday Docker file stopped responding for 10 minutes.	Yesterday Dockerfile stopped responding for 10 minutes.
+Zira	h035	The demo uses JSON and Phạm Quốc Bảo together.	JSON|Phạm Quốc Bảo	The demo uses JSON and FAM Qwakbao together.	The demo uses JSON and Pham Quoc Bao together.
+Zira	h036	Please ask OAuth to review the pull request.	OAuth	Please ask OAuth to review the pull request.	Please ask OAuth to review the pull request.
+Zira	h037	The demo uses Redis and Vercel together.	Redis|Vercel	The demo uses readies and versal together.	The demo uses Redis and Vercel together.
+Zira	h038	Please ask Terraform to review the pull request.	Terraform	Please ask Terraform to review the pull request.	Please ask Terraform to review the pull request.
+Zira	h039	I added a note about Nguyễn Văn An to the runbook.	Nguyễn Văn An	I added a note about nwenvan into the runbook.	I added a note about Nguyen Van An to the runbook.
+Zira	h040	Yesterday Kubernetes stopped responding for ten minutes.	Kubernetes	Yesterday Cuba urnets stopped responding for 10 minutes.	Yesterday, Kubernetes stopped responding for 10 minutes.
+Zira	h041	Our team still needs access to Elasticsearch in staging.	Elasticsearch	Our team still needs access to elastic search and staging.	Our team still needs access to Elasticsearch and staging.
+Zira	h042	Before you merge, run Trần Thị Mai once more.	Trần Thị Mai	Before you merge, run TRANTHIMIA once more.	Before you merge, run Tran Thi Mai once more.
+Zira	h043	I added a note about pytest to the runbook.	pytest	I added a note about PyTest to the runbook.	I added a note about pytest to the runbook.
+Zira	h044	The new hire asked how TypeScript works.	TypeScript	The new hire asked how TypeScript works.	The new hire asked how TypeScript works.
+Zira	h045	Yesterday Jira stopped responding for ten minutes.	Jira	Yesterday Jira stopped responding for 10 minutes.	Yesterday Jira stopped responding for 10 minutes.
+Zira	h046	Who owns the Sentry migration this sprint?	Sentry	Who owns the Sentry Migration this Sprint?	Who owns the Sentry migration this Sprint?
+Zira	h047	Yesterday Grafana stopped responding for ten minutes.	Grafana	Yesterday Grafana stopped responding for 10 minutes.	Yesterday Graphana stopped responding for 10 minutes.
+Zira	h048	Please ask Vercel to review the pull request.	Vercel	Please ask Versal to review the pull request.	Please ask Vercel to review the pull request.
+Zira	h049	We could replace gRPC with something simpler.	gRPC	We could replace GRPC with something simpler.	We could replace gRPC with something simpler.
+Zira	h050	The demo uses DynamoDB and Prometheus together.	DynamoDB|Prometheus	The demo uses DynamoDB and Prometheus together.	The demo uses DynamoDB and Prometheus together.
+Zira	h051	Who owns the DynamoDB migration this sprint?	DynamoDB	Who owns the DynamoDB migration this sprint?	Who owns the DynamoDB migration this sprint?
+Zira	h052	The demo uses pytest and PostgreSQL together.	pytest|PostgreSQL	The demo uses PyTest and PostgreSQL together.	The demo uses pytest and PostgreSQL together.
+Zira	h053	Who owns the Grafana migration this sprint?	Grafana	Who owns the Grafana migration this sprint?	Who owns the Graphana migration this sprint?
+Zira	h054	Please ask Supabase to review the pull request.	Supabase	Please ask Supabase to review the poll request.	Please ask Supabaase to review the pull request.
+Zira	h055	I added a note about kubectl to the runbook.	kubectl	I added a note about kube control to the runbook.	I added a note about kube control to the runbook
+Zira	h056	Yesterday Kubernetes stopped responding for ten minutes.	Kubernetes	Yesterday Cuba urnets stopped responding for 10 minutes.	Yesterday, Kubernetes stopped responding for 10 minutes.
+Zira	h057	Yesterday OAuth stopped responding for ten minutes.	OAuth	Yesterday OAuth stopped responding for 10 minutes.	Yesterday OAuth stopped responding for 10 minutes.
+Zira	h058	The demo uses Elasticsearch and DynamoDB together.	Elasticsearch|DynamoDB	The demo uses Elasticsearch and DynamoDB together.	The demo uses Elasticsearch and DynamoDB together.
+Zira	h059	Most of the errors this week came from PostgreSQL.	PostgreSQL	Most of the errors this week came from PostgreSQL.	Most of the errors this week came from PostgreSQL
+Zira	h060	Most of the errors this week came from GraphQL.	GraphQL	Most of the errors this week came from GraphQL.	Most of the errors this week came from GraphQL
+Zira	h061	Yesterday Terraform stopped responding for ten minutes.	Terraform	Yesterday Terraform stopped responding for 10 minutes.	Yesterday Terraform stopped responding for 10 minutes.
+Zira	h062	The demo uses Sentry and Jira together.	Sentry|Jira	The demo uses Sentry and Jira together.	The demo uses Sentry and Jira together.
+Zira	h063	Yesterday Jira stopped responding for ten minutes.	Jira	Yesterday Jira stopped responding for 10 minutes.	Yesterday Jira stopped responding for 10 minutes.
+Zira	h064	Most of the errors this week came from gRPC.	gRPC	Most of the errors this week came from GRPC.	Most of the errors this week came from gRPC
+Zira	h065	Our team still needs access to Kafka in staging.	Kafka	Our team still needs access to Kafka in staging.	Our team still needs access to Kafka in staging.
+Zira	h066	The demo uses TypeScript and Vercel together.	TypeScript|Vercel	The demo uses TypeScript and Versal together.	The demo uses TypeScript and Vercel together.
+Zira	h067	Before you merge, run Nguyễn Văn An once more.	Nguyễn Văn An	Before you merge, run whenvan and once more.	Before you merge, run Nguyen Van An once more.
+Zira	h068	The demo uses Trần Thị Mai and Terraform together.	Trần Thị Mai|Terraform	The demo uses TRAN, T-H-I-M-I and Terraform together.	The demo uses Tran Thi Mai and Terraform together.
+Zira	h069	The demo uses nginx and Prometheus together.	nginx|Prometheus	The demo uses Nginx and Prometheus together.	The demo uses nginx and prometheus together.
+Zira	h070	I added a note about Dockerfile to the runbook.	Dockerfile	I added a note about docker file to the runbook.	I added a note about Dockerfile to the runbook
+Zira	h071	The new hire asked how Redis works.	Redis	The new hire asked how Reedy's works.	The new hire esq. how Redis works
+Zira	h072	The new hire asked how Vercel works.	Vercel	The new hire asked how Versal works.	The new hire asked how Vercel works.
+Zira	h073	Before you merge, run Phạm Quốc Bảo once more.	Phạm Quốc Bảo	Before you merge, run Famquac Bayo once more.	Before you merge, run Pham Quoc Bao once more.
+Zira	h074	The demo uses JSON and nginx together.	JSON|nginx	The demo uses JSON and Nginx together.	The demo uses JSON and nginx together.
+Zira	h075	The demo uses Prometheus and Vercel together.	Prometheus|Vercel	The demo uses Prometheus and Versal together.	The demo uses Prometheus and Vercel together.
+Zira	k076	The jury asked to see the evidence again.		The jury asked to see the evidence again.	The jury asked to see the evidence again.
+Zira	k077	Please put the graph in the appendix.		Please put the graph in the appendix.	Please put the graph in the appendix.
+Zira	k078	The sentry walked along the wall at night.		The sentry walked along the wall at night.	The Sentry walked along the wall at night.
+Zira	k079	Her hair looked reddish in the evening light.		Her hair looked reddish in the evening light.	Her hair looked reddish in the evening light.
+Zira	k080	We drove past a large terra cotta pot.		We drove past a large terracotta pot.	We drove past a large terracotta pot.
+Zira	k081	The engine made a strange noise this morning.		The engine made a strange noise this morning.	The engine made a strange noise this morning.
+Zira	k082	Jason will bring the snacks on Friday.		Jason will bring the snacks on Friday.	JSON will bring the snacks on Friday.
+Zira	k083	The pie tasted better than last time.		The pie tasted better than last time.	The pie tasted better than last time.
+Zira	k084	Send the report to the regional office.		Send the report to the regional office.	Send the report to the regional office.
+Zira	k085	Our cat sleeps on the base of the stairs.		Our cat sleeps on the base of the stairs.	Archad sleeps on the base of the stairs.
+David	h001	I added a note about Jira to the runbook.	Jira	I added a note about Jira to the runbook.	I added a note about Jira to the runbook.
+David	h002	Please ask DynamoDB to review the pull request.	DynamoDB	Please ask DynamoDB to review the pull request.	Please ask DynamoDB to review the pull request.
+David	h003	The demo uses OAuth and DynamoDB together.	OAuth|DynamoDB	The demo uses OAuth and DynamoDB together.	The demo uses OAuth and DynamoDB together.
+David	h004	Our team still needs access to Prometheus in staging.	Prometheus	Our team still needs access to Prometheus in staging.	Our team still needs access to Prometheus in staging.
+David	h005	The new hire asked how gRPC works.	gRPC	The new hire asked how GRPC works.	The new hire asked how gRPC works
+David	h006	Please ask Dockerfile to review the pull request.	Dockerfile	Please ask Dockerfile to review the pull request.	Please ask Dockerfil to review the pull request.
+David	h007	We could replace Elasticsearch with something simpler.	Elasticsearch	We could replace elastic search with something simpler.	We could replace Elasticsearch with something simpler.
+David	h008	The new hire asked how Terraform works.	Terraform	The new hire asked how Terraform works.	The new hire asked how Terraform works.
+David	h009	The new hire asked how JSON works.	JSON	The new hire asked how Jason works.	The new hire asked how JSON works
+David	h010	Please ask Phạm Quốc Bảo to review the pull request.	Phạm Quốc Bảo	Please ask Famquakbao to review the poll request.	Please ask Pham Quoc Bao to review the pull request.
+David	h011	The new hire asked how Redis works.	Redis	The new hire asked how Redis works.	The new hire asked how Redis works
+David	h012	I added a note about Supabase to the runbook.	Supabase	I added a note about supabase to the runbook.	I added a note about Supabase to the runbook.
+David	h013	Who owns the TypeScript migration this sprint?	TypeScript	Who owns the TypeScript migration this Sprint?	Who owns the TypeScript migration this Sprint?
+David	h014	I added a note about PostgreSQL to the runbook.	PostgreSQL	I added a note about PostgreSQL to the runbook.	I added a note about PostgreSQL to the runbook
+David	h015	Before you merge, run Grafana once more.	Grafana	Before you merge, run Grafinet once more.	Before you merge, run Graphinit once more.
+David	h016	The demo uses Kafka and kubectl together.	Kafka|kubectl	The demo uses Kafka and kube control together.	The demo uses Kafka and Kube control together.
+David	h017	Before you merge, run kubectl once more.	kubectl	Before you merge, run cube control once more.	Before you merge, run kube control once more
+David	h018	Who owns the pytest migration this sprint?	pytest	Who owns the pie-test migration this sprint?	Who owns the pytest migration this Sprint?
+David	h019	Before you merge, run Vercel once more.	Vercel	Before you merge, run Versyl once more.	Before you merge, run Vercel once more.
+David	h020	I added a note about GraphQL to the runbook.	GraphQL	I added a note about GraphQL to the runbook.	I added a note about GraphQL to the runbook.
+David	h021	I added a note about Sentry to the runbook.	Sentry	I added a note about Sentry to the runbook.	I added a note about Sentry to the runbook.
+David	h022	I added a note about Trần Thị Mai to the runbook.	Trần Thị Mai	I added a note about Trantimi to the runbook.	I added a note about Tran Thi Mai to the runbook.
+David	h023	I added a note about Nguyễn Văn An to the runbook.	Nguyễn Văn An	I added a note about nwenvanen to the runbook.	I added a note about Nguyen Van An to the runbook.
+David	h024	Who owns the nginx migration this sprint?	nginx	Who owns the engine X migration this sprint?	Who owns the nginx migration this sprint?
+David	h025	Please ask Kubernetes to review the pull request.	Kubernetes	Please ask Kubernets to review the pull request.	Please ask Kubernets to review the pull request.
+David	h026	I added a note about Prometheus to the runbook.	Prometheus	I added a note about Prometheus to the runbook.	I added a note about Prometheus to the runbook.
+David	h027	Please ask Kafka to review the pull request.	Kafka	Please ask Kafka to review the pull request.	Please ask Kafka to review the pull request.
+David	h028	I added a note about kubectl to the runbook.	kubectl	I added a note about cube control to the runbook.	I added a note about kube control to the runbook
+David	h029	Yesterday PostgreSQL stopped responding for ten minutes.	PostgreSQL	Yesterday PostgreSQL stopped responding for 10 minutes.	Yesterday PostgreSQL stopped responding for 10 minutes.
+David	h030	The new hire asked how nginx works.	nginx	The new hire asked how engine X works.	The new hire asked how nginx works
+David	h031	I added a note about GraphQL to the runbook.	GraphQL	I added a note about GraphQL to the runbook.	I added a note about GraphQL to the runbook.
+David	h032	Most of the errors this week came from Phạm Quốc Bảo.	Phạm Quốc Bảo	Most of the errors this week came from Famquacbeau.	Most of the errors this week came from Pham Quoc Bao
+David	h033	The new hire asked how Supabase works.	Supabase	The new hire asked how Supabase works.	The new hire asked how Supabase works.
+David	h034	Yesterday Dockerfile stopped responding for ten minutes.	Dockerfile	Yesterday docker file stopped responding for 10 minutes.	Yesterday Dockerfile stopped responding for 10 minutes.
+David	h035	The demo uses JSON and Phạm Quốc Bảo together.	JSON|Phạm Quốc Bảo	The demo uses JSON and FamQuackBow together.	The demo uses JSON and Pham Quoc Bao together.
+David	h036	Please ask OAuth to review the pull request.	OAuth	Please ask OAuth to review the pull request.	Please ask OAuth to review the pull request.
+David	h037	The demo uses Redis and Vercel together.	Redis|Vercel	The demo uses readies and versal together.	The demo uses Redis and Vercel together.
+David	h038	Please ask Terraform to review the pull request.	Terraform	Please ask Terraform to review the pull request.	Please ask Terraform to review the pull request.
+David	h039	I added a note about Nguyễn Văn An to the runbook.	Nguyễn Văn An	I added a note about nwenvanen to the runbook.	I added a note about Nguyen Van An to the runbook.
+David	h040	Yesterday Kubernetes stopped responding for ten minutes.	Kubernetes	Yesterday Kubernet stopped responding for 10 minutes.	Yesterday Kubernet stopped responding for 10 minutes.
+David	h041	Our team still needs access to Elasticsearch in staging.	Elasticsearch	Our team still needs access to elastic search in staging.	Our team still needs access to Elasticsearch in staging.
+David	h042	Before you merge, run Trần Thị Mai once more.	Trần Thị Mai	Before you merge, run Trantime once more.	Before you merge, run Tran Thi Mai once more
+David	h043	I added a note about pytest to the runbook.	pytest	I added a note about PyTest to the runbook.	I added a note about pytest to the runbook.
+David	h044	The new hire asked how TypeScript works.	TypeScript	The new hire asked how TypeScript works.	The new hire-asked-how-type script works
+David	h045	Yesterday Jira stopped responding for ten minutes.	Jira	Yesterday Jira stopped responding for 10 minutes.	Yesterday Jira stopped responding for 10 minutes.
+David	h046	Who owns the Sentry migration this sprint?	Sentry	Who owns the century migration this sprint?	Who owns the Sentry migration this Sprint?
+David	h047	Yesterday Grafana stopped responding for ten minutes.	Grafana	Yesterday Grafana stopped responding for 10 minutes.	Yesterday Graphana stopped responding for 10 minutes.
+David	h048	Please ask Vercel to review the pull request.	Vercel	Please ask Versal to review the pull request.	Please ask Vercel to review the pull request.
+David	h049	We could replace gRPC with something simpler.	gRPC	We could replace GRPC with something simpler.	We could replace gRPC with something simpler.
+David	h050	The demo uses DynamoDB and Prometheus together.	DynamoDB|Prometheus	The demo uses DynamoDB and Prometheus together.	The demo uses DynamoDB and Prometheus together.
+David	h051	Who owns the DynamoDB migration this sprint?	DynamoDB	Who owns the DynamoDB migration this sprint?	Who owns the DynamoDB migration this Sprint?
+David	h052	The demo uses pytest and PostgreSQL together.	pytest|PostgreSQL	The demo uses PyTest and PostgreSQL together.	The demo uses pytest and PostgreSQL together
+David	h053	Who owns the Grafana migration this sprint?	Grafana	Who owns the Grafana migration this sprint?	Who owns the Grafana migration this Sprint?
+David	h054	Please ask Supabase to review the pull request.	Supabase	Please ask Supabase to review the pull request.	Please ask Supabaase to review the pull request.
+David	h055	I added a note about kubectl to the runbook.	kubectl	I added a note about cube control to the runbook.	I added a note about kube control to the runbook
+David	h056	Yesterday Kubernetes stopped responding for ten minutes.	Kubernetes	Yesterday Kubernet stopped responding for 10 minutes.	Yesterday Kubernet stopped responding for 10 minutes.
+David	h057	Yesterday OAuth stopped responding for ten minutes.	OAuth	Yesterday OAuth stopped responding for 10 minutes.	Yesterday OAuth stopped responding for 10 minutes.
+David	h058	The demo uses Elasticsearch and DynamoDB together.	Elasticsearch|DynamoDB	The demo uses Elasticsearch and DynamoDB together.	The demo uses Elasticsearch and DynamoDB together.
+David	h059	Most of the errors this week came from PostgreSQL.	PostgreSQL	Most of the errors this week came from PostgreSQL.	Most of the errors this week came from PostgreSQL
+David	h060	Most of the errors this week came from GraphQL.	GraphQL	Most of the errors this week came from GraphQL.	Most of the errors this week came from GraphQL
+David	h061	Yesterday Terraform stopped responding for ten minutes.	Terraform	Yesterday Terraform stopped responding for 10 minutes.	Yesterday Terraform stopped responding for 10 minutes.
+David	h062	The demo uses Sentry and Jira together.	Sentry|Jira	The demo uses Sentry and Jira together.	The demo uses Sentry and JIRA together.
+David	h063	Yesterday Jira stopped responding for ten minutes.	Jira	Yesterday Jira stopped responding for 10 minutes.	Yesterday Jira stopped responding for 10 minutes.
+David	h064	Most of the errors this week came from gRPC.	gRPC	Most of the errors this week came from GRPC.	Most of the errors this week came from gRPC
+David	h065	Our team still needs access to Kafka in staging.	Kafka	Our team still needs access to Kafka in staging.	Our team still needs access to Kafka in staging.
+David	h066	The demo uses TypeScript and Vercel together.	TypeScript|Vercel	The demo uses TypeScript and Versal together.	The demo uses TypeScript and Vercel together.
+David	h067	Before you merge, run Nguyễn Văn An once more.	Nguyễn Văn An	Before you merge, run nwenvan and once more.	Before you merge, run Nguyen Van An once more.
+David	h068	The demo uses Trần Thị Mai and Terraform together.	Trần Thị Mai|Terraform	The demo uses Trantymi and Terraform together.	The demo uses Tran Thi Mai and Terraform together.
+David	h069	The demo uses nginx and Prometheus together.	nginx|Prometheus	The demo uses Engine X and Prometheus together.	The demo uses nginx and prometheus together
+David	h070	I added a note about Dockerfile to the runbook.	Dockerfile	I added a note about docker file to the runbook.	I added a note about Dockerfile to the runbook
+David	h071	The new hire asked how Redis works.	Redis	The new hire asked how Redis works.	The new hire asked how Redis works
+David	h072	The new hire asked how Vercel works.	Vercel	The new hire asked how Versal works.	The new hire asked how Vercel works
+David	h073	Before you merge, run Phạm Quốc Bảo once more.	Phạm Quốc Bảo	Before you merge, run famquakbao once more.	Before you merge, run Pham Quoc Bao once more.
+David	h074	The demo uses JSON and nginx together.	JSON|nginx	The demo uses JSON and Engine X together.	The demo uses JSON and nginx together.
+David	h075	The demo uses Prometheus and Vercel together.	Prometheus|Vercel	The demo uses Prometheus and Versyl together.	The demo uses Prometheus and Vercel together.
+David	k076	The jury asked to see the evidence again.		The jury asked to see the evidence again.	The jury asked to see the evidence again.
+David	k077	Please put the graph in the appendix.		Please put the graph in the appendix.	Please put the graph in the appendix.
+David	k078	The sentry walked along the wall at night.		The century walked along the wall at night.	The Sentry walked along the wall at night.
+David	k079	Her hair looked reddish in the evening light.		Her hair looked reddish in the evening light.	Her hair looked reddish in the evening light.
+David	k080	We drove past a large terra cotta pot.		We drove past a large terracotta pot.	We drove past a large terracotta pod
+David	k081	The engine made a strange noise this morning.		The engine made a strange noise this morning.	The engine made a strange noise this morning.
+David	k082	Jason will bring the snacks on Friday.		Jason will bring the snacks on Friday.	JSON will bring the snacks on Friday.
+David	k083	The pie tasted better than last time.		The pie tasted better than last time.	The pie tasted better than last time
+David	k084	Send the report to the regional office.		Send the report to the regional office.	Send the report to the regional office
+David	k085	Our cat sleeps on the base of the stairs.		Arquette sleeps on the base of the stairs.	ArquetteSleeps on the base of the stairs

@@ -31,20 +31,25 @@ UI evidence: UI Automation drive of the built app (Debug x64) over a real recogn
 
 **Handy baseline.** Handy 0.10.3 is installed on this PC but could not be run on the audio: it only takes live microphone input, and this PC's microphone is unplugged and Stereo Mix is disabled. Instead, Handy's custom-word rule from its MIT source (tag v0.10.3, `src-tauri/src/audio_toolkit/text.rs`) was ported as a test-only baseline (`HandyStyleCorrection`): 3-, 2- and 1-word groups, Levenshtein / length with a 0.3 factor on equal Soundex, default threshold 0.18, same 25 terms (Handy has no spoken forms). Its source shows that fuzzy correction is skipped when the model already received the words as vocabulary; which path Handy takes with Whisper Small was not verified, so both are reported. The port uses standard American Soundex; the exact variant in Handy's `natural` crate was not checked.
 
-| Same whisper Small output, 115 term occurrences per voice | Zira | David |
-|---|---|---|
-| Whisper alone (no vocabulary help): terms wrong | 47 | 48 |
-| Handy path A, custom-word correction on whisper alone: terms still wrong + wrong replacements to undo | 31 + 4 = **35** manual fixes | 32 + 3 = **35** |
-| Handy path B / whisper with glossary prompt: terms wrong, all retyped | **24** | **23** |
-| **App** (prompt + glossary): wrong after automatic fixes | 20 | 14 |
-| **App**: one-action accepts + retyped | 10 + **10** | 9 + **5** |
-| App wrong automatic changes / automatic changes on control sentences | 0 / 0 | 0 / 0 |
+**Bug found and fixed (2026-12-17).** whisper-cli on Windows reads its arguments in the ANSI code page, so the glossary hint's Vietnamese letters arrived as "?" and whisper wrote "Ph?m Qu?c B?o" (72 "?" in the prompted column vs 30 genuine question marks without a prompt). `Transcription.AsciiPrompt` now sends the hint without diacritics ("Pham Quoc Bao"); the glossary turns that spoken form back into the written name. Regression test: `PromptIsSentWithoutDiacriticsBecauseWhisperCliReadsAnsiArguments`. Non-ASCII model or WAV paths likely hit the same limit (not tested).
 
-- Terminology errors before any user action: app 20 vs 24 (17% fewer, below the brief's 20%) and 14 vs 23 (39% fewer) against the better Handy path; 43% and 60% fewer than path A.
-- Terms retyped: app 10 vs 24 (58% fewer) and 5 vs 23 (78% fewer); the rest are one-action accepts. This is an action count, not measured correction time.
-- Handy path A's wrong replacements all hit control sentences: "graph in" → Grafana, "the report" → Terraform (equal Soundex T616), "jury" → Jira, and "sentry" → Sentry on Zira. "Jason" is not corrected to JSON (Soundex J250 vs J500).
-- Unrelated suggestions: 11 per voice (the user dismisses or ignores them).
-- Negative results: Zira misses the 20% error gate; the speech is synthetic English TTS, not real speakers or Vietnamese; Handy was not run end to end; no latency, memory or time-on-task comparison. `WhisperBenchmarkTests` asserts only safety (0 wrong automatic changes, 0 on control sentences, bounded noise, never more to retype than whisper alone) and logs the numbers.
+**Held-out set.** Because the bug was found on the scored corpus, that corpus is now development data. `Fixtures/make-heldout-sentences.ps1` writes 85 new sentences per voice (new templates, new seed, 75 with terms and 10 control sentences with sound-alike words: jury, graph in, sentry, reddish, Jason, pie, engine…), written after the development set was scored; no setting was changed after scoring them. Output: `Fixtures/heldout-whisper.tsv` (18 minutes).
+
+| Same whisper Small output | Held-out Zira (88 terms) | Held-out David (88) | Dev Zira (115) | Dev David (115) |
+|---|---|---|---|---|
+| Whisper alone: terms wrong | 34 | 36 | 47 | 48 |
+| Handy path A (custom-word rule on whisper alone): still wrong + wrong replacements | 20 + 5 = 25 | 20 + 4 = 24 | 31 + 4 = 35 | 32 + 3 = 35 |
+| Handy path B / whisper with the glossary prompt: wrong | 20 | 22 | 27 | 26 |
+| Path B if every Vietnamese name had been right (conservative bound) | 10 | 12 | 12 | 11 |
+| **App**: wrong after automatic fixes | **7** | **9** | 11 | 10 |
+| **App**: one-action accepts + retyped | 7 + **0** | 8 + **1** | 10 + 1 | 9 + 1 |
+| App wrong automatic changes / on control sentences | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+- Held out, terminology errors before any user action: 65% and 59% fewer than the better Handy path as measured; **30% and 25% fewer** even against the conservative bound. Both meet the brief's 20%. (Path B was measured with the ASCII prompt; Handy passes words in-process, so its Vietnamese names may be better, hence the bound.)
+- Held out, terms retyped: 0 and 1, against at least 10 and 12. The rest are one-action accepts. Action counts, not measured time.
+- Handy path A's wrong replacements, all on control sentences: "jury" → Jira, "graph in" → Grafana, "sentry" → Sentry, "reddish" → Redis, "the report" → Terraform (equal Soundex). "Jason" is not changed to JSON (Soundex J250 vs J500).
+- Unrelated suggestions: 2 per voice on held-out, 11 on dev.
+- Negative results and limits: before the fix, the dev Zira voice missed the 20% gate (20 vs 24). Speech is synthetic English TTS from two voices, not real speakers or Vietnamese audio; Handy was not run end to end; no latency, memory or time-on-task comparison. `WhisperBenchmarkTests` asserts safety only (0 wrong automatic changes, none on control sentences, bounded noise, never more to retype than whisper alone) and logs the numbers.
 
 The user must install and verify the official engine and model themselves. Selecting an executable authorizes it to run with the current user's permissions; its behavior is not controlled or guaranteed by this app. Do not use an untrusted executable or model. Official CLI reference: https://github.com/ggml-org/whisper.cpp/blob/master/examples/cli/README.md (flags checked 2026-12-12).
 
