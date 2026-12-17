@@ -43,7 +43,8 @@ public sealed partial class MainWindow : Window
 
     private void LoadWindows()
     {
-        try { WindowList.ItemsSource = WindowCapture.List(); }
+        // Copied to an array here so this project generates the Native AOT list support for it.
+        try { WindowList.ItemsSource = WindowCapture.List().ToArray(); }
         catch (InvalidOperationException ex) { Status.Text = ex.Message; }
     }
 
