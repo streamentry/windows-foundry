@@ -94,6 +94,15 @@ QuietBar's largest modules:
 - The memory gap (about 3× working set, about 8× private) is structural to WinUI. It is accepted as a trade-off outside the core job (low CPU and energy).
 - Closing it would need a non-WinUI renderer, which the brief does not justify.
 
+**Memory settings tried (2026-12-17), negative result.** Native AOT win-x64 builds, three alternating runs each, 45 s after start and 30 s after minimizing:
+
+| Build | Working set, visible / minimized | Private memory |
+|---|---|---|
+| Current AOT build | 109 / 108-109 MB | 69-70 MB |
+| Same plus non-concurrent GC, `UseSystemResourceKeys`, `IlcOptimizationPreference=Size` | 109 / 108-109 MB | 69 MB |
+
+No measurable change, and minimizing does not release memory either. Our code and the .NET runtime settings are not where the memory is; it is the WinUI XAML and GPU composition stack. Trimming the working set artificially (for example `EmptyWorkingSet`) was rejected: it moves pages to standby without using less memory. Closing the gap would need a different renderer (for example plain Win32 controls), which changes the app's UI stack and design and needs an owner decision.
+
 **Release blocker found: the AOT publish output crashes at launch.**
 - `foundry.py publish` (the CI release path) runs `dotnet publish -p:PublishAot=true -o <dir>`. That output leaves out the app's own `Deskbar.App.pri`, `App.xbf` and `MainWindow.xbf`.
 - Started from that folder, the exe crashes in `Microsoft.UI.Xaml.dll` (0xC000027B).
