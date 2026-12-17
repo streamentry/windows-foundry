@@ -95,3 +95,10 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 - [ ] Timed comparison with five developers vs PowerToys Environment Variables and Get-Command; stop paid scope if shell tools are equally fast.
 Invoice Inbox OCR slice (2026-12-15): local PDF/scan reading (Windows.Data.Pdf + Windows.Media.Ocr, two-pass agreement) with page/row evidence, precision rules, and a same-invoice-other-file flag. Measured: OCR values are pre-filled for confirmation, never auto-accepted (an auto-proposal gate failed on the CI runner OCR build and a fresh held-out font); pre-fill accuracy 1,304/1,310 on this PC. Next: real anonymised supplier invoices, skewed phone scans, per-item approval, journaled invoice naming, then a timed comparison against File Juggler/File Arbor plus spreadsheet with five bookkeepers.
 Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad/Fit, minimum side, transparency background, independent on-disk JPEG verification and manifest. Measured on 200 synthetic images × 2 contracts: 0 non-compliant PASS outputs, 100% of feasible inputs converted. Next: XnConvert and Caesium timed comparison (needs owner approval to install), PNG/WebP output, real catalog images, Narrator pass, AOT publish.
+
+## Product — Bug Report Capsule (#17)
+- [x] Chosen-window capture that excludes covering windows (GDI occlusion test), minimized/closed refusal, blank-frame refusal.
+- [x] Masks burnt into exported pixels; bundle verified after write; privacy-term block for text; 100-frame seeded leak benchmark (0 leaks).
+- [ ] Ground-truth capture test for GPU-rendered windows (WinUI/DirectX); Windows 10, elevated and mixed-DPI behaviour.
+- [ ] Recording (MP4/GIF) and trim; ticket templates.
+- [ ] ScreenToGif + manual template baseline on the same 15 s defect; 10-user timing study; blinded reproduction ≥8/10.

@@ -2,21 +2,58 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Bug Report Capsule">
-    <Grid Padding="24" RowSpacing="12">
-        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <StackPanel Spacing="4"><TextBlock Text="Bug Report Capsule" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Write a reproducible report. Omit secrets; capture and redaction are not yet available." TextWrapping="Wrap" /></StackPanel>
+    <Grid Padding="24" RowSpacing="12" ColumnSpacing="24">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="3*" /><ColumnDefinition Width="2*" /></Grid.ColumnDefinitions>
+        <StackPanel Grid.ColumnSpan="2" Spacing="4">
+            <TextBlock Text="Bug Report Capsule" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Capture the window you choose, mask anything private, and export a bundle that is checked after it is written. Nothing is captured until you press Capture step, and nothing leaves this PC." TextWrapping="Wrap" />
+        </StackPanel>
+
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Spacing="8">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <ComboBox x:Name="WindowList" Header="Window to capture" HorizontalAlignment="Stretch" PlaceholderText="Choose a window" />
+                <Button Grid.Column="1" VerticalAlignment="Bottom" Click="RefreshClicked" Content="Refresh windows" />
+            </Grid>
+            <TextBox x:Name="Caption" Header="What happens in this step" AcceptsReturn="True" TextWrapping="Wrap" />
+            <Button x:Name="CaptureButton" Click="CaptureClicked" Content="Capture step" Style="{StaticResource AccentButtonStyle}" />
+            <ListView x:Name="StepList" Header="Captured steps" SelectionMode="Single" SelectionChanged="StepSelected" MaxHeight="160" AutomationProperties.Name="Captured steps" />
+            <Button x:Name="RemoveStep" Click="RemoveStepClicked" Content="Remove step" IsEnabled="False" />
+            <TextBlock Text="Drag on the picture to mask a region, or type one. Masked regions are filled solid black in the exported picture." TextWrapping="Wrap" />
+            <Grid x:Name="PreviewHost" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent"
+                  PointerPressed="PreviewPressed" PointerMoved="PreviewMoved" PointerReleased="PreviewReleased" PointerCanceled="PreviewCanceled">
+                <Image x:Name="Preview" Stretch="Uniform" MaxHeight="420" HorizontalAlignment="Left" VerticalAlignment="Top"
+                       AutomationProperties.Name="Selected step as it will be exported" />
+                <Canvas IsHitTestVisible="False"><Rectangle x:Name="Selection" Stroke="{ThemeResource SystemControlForegroundAccentBrush}" StrokeThickness="2" Visibility="Collapsed" /></Canvas>
+            </Grid>
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBox x:Name="MaskText" Header="Mask (x, y, width, height in pixels)" PlaceholderText="40,120,300,24" />
+                <Button Grid.Column="1" x:Name="AddMask" VerticalAlignment="Bottom" Click="AddMaskClicked" Content="Add mask" IsEnabled="False" />
+                <Button Grid.Column="2" x:Name="UndoMask" VerticalAlignment="Bottom" Click="UndoMaskClicked" Content="Remove last mask" IsEnabled="False" />
+            </Grid>
+        </StackPanel></ScrollViewer>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto"><StackPanel Spacing="8">
             <TextBox x:Name="ReportTitle" Header="Bug title" MaxLength="200" TextChanged="Edited" />
             <TextBox x:Name="Steps" Header="Steps to reproduce" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
             <TextBox x:Name="Expected" Header="Expected behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
             <TextBox x:Name="Actual" Header="Actual behavior" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
-            <TextBox x:Name="EnvironmentText" Header="Environment (optional, review for sensitive data)" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+            <TextBox x:Name="EnvironmentText" Header="Environment notes (optional)" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="Edited" />
+            <TextBox x:Name="AppName" Header="Application under test (optional)" />
+            <TextBox x:Name="AppVersion" Header="Its version (optional)" />
+            <CheckBox x:Name="IncludeWindows" Content="Include Windows version" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Click="PreviewClicked">Preview Markdown</Button>
+                <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False" AutomationProperties.Name="Copy reviewed report"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy reviewed report" /></StackPanel></Button>
+            </StackPanel>
+            <TextBox x:Name="Output" Header="Report preview" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" MinHeight="120" />
+            <TextBox x:Name="BundlePath" Header="Save bundle as" />
+            <Button x:Name="ExportButton" Click="ExportClicked" Content="Export verified bundle" Style="{StaticResource AccentButtonStyle}" />
         </StackPanel></ScrollViewer>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-            <Button Click="PreviewClicked">Preview Markdown</Button>
-            <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False" AutomationProperties.Name="Copy reviewed report"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy reviewed report" /></StackPanel></Button>
-        </StackPanel>
-        <TextBox Grid.Row="3" x:Name="Output" Header="Preview" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" />
-        <TextBlock Grid.Row="4" x:Name="Status" Text="No automatic data collection." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" x:Name="Status" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                   Text="Pictures can show private information; mask it before exporting. Your user name, computer name and profile path are blocked from the bundle's text." />
     </Grid>
 </Window>
