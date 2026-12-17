@@ -37,7 +37,7 @@ Rose belongs to the expiry edge and the keep button. Do not tint snippet text: c
 - Never say `secure`, `vault` or `encrypted` for this version.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
 **Logo prompt:** A single paper slip standing in a shallow tray, its top-right corner cut at a steep diagonal, as if time has trimmed it. Rose slip, dark tray. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#A92F50`, `#FF9DB2` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
