@@ -1,4 +1,5 @@
 using FileOrganizer.Core;
+using FileOrganizer.Windows;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -55,14 +56,32 @@ public sealed partial class MainWindow : Window
         try
         {
             string path = Folder.Text.Trim();
-            var batch = await Task.Run(() => InvoiceReconciliation.Scan(path));
+            var convention = DateOrder.SelectedIndex switch { 1 => DateConvention.DayFirst, 2 => DateConvention.MonthFirst, _ => DateConvention.Unknown };
+            bool ocr = DocumentText.IsAvailable;
+            int read = 0;
+            var queue = DispatcherQueue;
+            Func<string, CancellationToken, InvoiceReview>? reader = !ocr ? null : (file, token) =>
+            {
+                int n = Interlocked.Increment(ref read);
+                queue.TryEnqueue(() => Status.Text = $"Reading document {n} locally with Windows OCR (two passes)…");
+                var (first, second) = DocumentText.ReadTwice(file, token);
+                string name = Path.GetFileName(file);
+                // OCR values are pre-filled for confirmation, never accepted automatically.
+                return InvoiceTextExtractor.Prefill(InvoiceTextExtractor.Agree(
+                    InvoiceTextExtractor.Extract(name, first, convention, fromOcr: true),
+                    InvoiceTextExtractor.Extract(name, second, convention, fromOcr: true)));
+            };
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var batch = await Task.Run(() => InvoiceReconciliation.Scan(path, reader));
             invoiceBatch = batch;
             Results.ItemsSource = batch.Documents.OrderByDescending(x => x.RequiresReview).Select(x =>
                 $"{x.Review.File} — {(x.RequiresReview ? "Review required" : "Parsed; unverified")}\n" +
-                string.Join("\n", x.Review.Evidence.Select(v => $"  L{v.Line} {v.Field}: {v.Value}")
+                string.Join("\n", x.Review.Evidence.Select(v => $"  {(v.Page > 0 ? $"p{v.Page} " : "")}L{v.Line} {v.Field}: {v.Value}" + (v.Source is { } s ? $"   ⟵ \"{s}\"" : ""))
                     .Concat(x.Issues().Select(p => "  ! " + p))
                     .Concat(x.Sha256 is { } hash ? new[] { $"  SHA-256: {hash}" } : Array.Empty<string>()))).ToArray();
-            Status.Text = $"{batch.Documents.Count} files · {batch.ReviewCount} review · {batch.DuplicateCount} byte copies · {batch.ConflictCount} identity conflicts. No files moved.";
+            int same = batch.Documents.Count(x => x.SameInvoiceOtherFile);
+            Status.Text = $"{batch.Documents.Count} files · {batch.ReviewCount} review · {batch.DuplicateCount} byte copies · {same} same invoice in another file · {batch.ConflictCount} identity conflicts · {clock.Elapsed.TotalSeconds:F1} s. " +
+                (ocr ? "PDF and image text read locally and pre-filled for you to confirm; nothing uploaded. No files moved." : "No Windows OCR language installed: PDFs and images are fingerprinted only. No files moved.");
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
         finally { Busy(false); }
