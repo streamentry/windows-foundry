@@ -6,6 +6,7 @@
 - [x] Affected CI and unsigned tag-driven AOT candidate workflow authored.
 - [ ] Confirm actual Linux CLI tests, Windows x64 build, WinUI launch, both AOT publishes, runner prerequisites and timing; record run links.
 - [ ] Verify NuGet lock files for all build inputs; enforce locked restore after generating and checking in real locks on Windows. Pin third-party actions to reviewed immutable SHAs.
+- [x] Pin GitHub Actions used by the CI, candidate-release and MSIX workflows to reviewed immutable commit SHAs; keep version tags in comments for Dependabot updates.
 
 ## P1 — production canary, before app #2 ships
 - [ ] Add real UI smoke, coverage/mutation, accessible UI, original assets and localization resources.
@@ -34,6 +35,8 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 
 ## Microsoft Store release path
 - [x] Inventory the 19 app projects: 18 prototype products, one internal canary, no MSIX manifests, Store identities or app artwork.
+- [x] Record the owner's Company Partner Center account choice and prepare the current enrollment and verification checklist in `docs/STORE_ACCOUNT_SETUP.md`.
+- [ ] Owner completes Company Partner Center enrollment and verification, then confirms Apps & Games access.
 - [ ] Reserve the first qualified product in Partner Center and record its assigned package identity; no reservation or account identity values have been provided for this task.
 - [x] Implement a separate, fail-closed MSIX adapter (`foundry.py msix`, test/store flavors) with unit tests. A local x64 JIT test package builds (see RELEASE.md evidence).
 - [x] Prove Native AOT MSIX creation for x64 and ARM64 in CI: run 49441175932 passed. The local AOT build failed for lack of the MSVC linker.

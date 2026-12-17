@@ -18,6 +18,10 @@ Blockers are deliberate: no cloud account, signing profile, public release endpo
 
 Store submission is a separate distribution adapter. Do not submit Velopack artifacts or reuse the direct-release signing workflow for the Store path. Microsoft signs MSIX packages after certification; a CA-trusted publisher certificate is not required for Store submission. The app package still has to carry the exact identity assigned to the reserved Partner Center app.
 
+### Partner Center account setup
+
+The owner selected a Company developer account on 2026-12-18; enrollment and verification are still pending. Follow [docs/STORE_ACCOUNT_SETUP.md](STORE_ACCOUNT_SETUP.md) for the current Microsoft onboarding steps and the exact identity values needed by the Store packager. Account creation, business verification and agreement acceptance require the owner.
+
 ### Inventory checked 2026-12-15
 
 - The repository has 19 executable app projects: 18 are marked `prototype`; `reference-counter` is marked `internal`.
