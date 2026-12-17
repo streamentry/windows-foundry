@@ -169,8 +169,48 @@ What it does: after "Invoice review", each file opens in a confirm form next to 
 
 ### Not done or not verified
 - The Enter-key accelerator was not exercised: the drive's window was not in the foreground, so the button was invoked instead.
-- Supplier memory: a supplier confirmed once is not yet suggested for the next document from the same sender.
+- Supplier memory is built (below) but has not yet been driven in the real window.
 - Recovery of anything older than the latest batch.
 - Real invoices.
 - A timed comparison with File Juggler or File Arbor plus a spreadsheet.
 - Bookkeeper observation.
+
+## Invoice Inbox: supplier memory (2026-12-18)
+Suppliers whose name is only letterhead are never guessed from the document, so they had to be typed on every invoice. That was 3 of the 4 corrections in the five-file drive.
+
+**How it works.** The document's sender details are read as keys:
+- email addresses;
+- website domains;
+- tax/VAT IDs (VAT, Tax ID, TIN, ABN, EIN, GST, USt-IdNr, UID);
+- IBANs.
+
+The buyer's block is left out: a row starting "Bill to", "Ship to", "Sold to", "Invoice to" or "Deliver to", or "Customer:", "Client:" or "Recipient:", plus the three rows after it. For scans, a key counts only if both OCR passes read it identically.
+
+When the user confirms an invoice, the confirmed supplier is stored against those keys. The memory is a local tab-separated file in `%LOCALAPPDATA%\WindowsFoundry\file-organizer\supplier-memory.tsv`, written through a temporary file and capped at 5,000 keys. Nothing is uploaded.
+
+The next document gets a pre-filled supplier only when every sender key on it is known and all point to the same supplier. A key ever confirmed with two different suppliers, such as the buyer's own VAT number printed outside the buyer block, is marked shared and ignored from then on. The source panel says why the supplier was suggested ("…because you confirmed it before for billing@northwind.example; confirm."). It is still only a pre-fill: nothing is filed until the user confirms it.
+
+**Benchmark** (`SupplierMemoryTests`, synthetic, generator written with this change): 240 invoices in session order from 12 recurring suppliers, all with letterhead-only names, read through the real extractor.
+- The sender details vary:
+  - email, website, VAT and IBAN;
+  - two freelancers on the same mail provider with different addresses;
+  - one supplier with no sender details;
+  - one that changes its billing address half-way;
+  - the buyer's own VAT number printed outside the buyer block on half of the invoices.
+- Results:
+  - supplier pre-filled correctly 209 of 240 times;
+  - **0 wrong suggestions**;
+  - 31 not pre-filled: first invoices, the supplier with no details, and the changed address;
+  - supplier characters typed fell from 4,227 to 425 (90% fewer).
+
+**Negative result found by the tests.** The first buyer-block rule matched "customer" anywhere in a row, so `accounts@customer.example` kept extending the block and hid the supplier's IBAN further down. It now needs the label at the start of the row, with a colon for "Customer", "Client" or "Recipient", and does not re-trigger inside a block (regression test).
+
+**Known risk, by design.** Before a buyer key has been seen with two suppliers, an invoice whose only sender detail is that key would get the first supplier pre-filled (covered by a test that documents it). In the benchmark this did not happen, because suppliers with their own details are not suggested while any detail is unknown.
+
+**Checks.** Core tests 76/76 (9 new); WindowsTests 19/19; `foundry check file-organizer` 0 warnings.
+
+**Not verified.**
+- A UI Automation drive of the window with supplier memory.
+- Real invoices.
+- A way to view or clear the memory in the app. Today the file can be deleted by hand.
+

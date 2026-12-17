@@ -31,7 +31,16 @@ public sealed partial class MainWindow : Window
     private DocRow? current;
     private IReadOnlyList<MoveResult> filedResults = [];
     private IReadOnlyDictionary<string, string> filingProblems = new Dictionary<string, string>();
+    private static readonly string MemoryPath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WindowsFoundry", "file-organizer", "supplier-memory.tsv");
+    private readonly SupplierMemory memory = LoadMemory();
     public MainWindow() => InitializeComponent();
+
+    private static SupplierMemory LoadMemory()
+    {
+        try { return SupplierMemory.Load(MemoryPath); }
+        catch (Exception ex) when (ExpectedFailure(ex)) { return new SupplierMemory(); }
+    }
 
     private static MoveJournal Journal() => new(Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -131,7 +140,14 @@ public sealed partial class MainWindow : Window
         finally { Busy(false); }
     }
 
-    private static string? Prefilled(InvoiceDocument doc, string field) => InvoiceFiling.Prefill(doc.Review, field);
+    private string? Prefilled(InvoiceDocument doc, string field) =>
+        InvoiceFiling.Prefill(doc.Review, field) ?? (field == "Supplier" ? memory.Suggest(doc.Review.SenderKeys)?.Supplier : null);
+
+    /// <summary>Why the supplier was pre-filled from memory, shown with the document's evidence.</summary>
+    private string? MemoryReason(InvoiceDocument doc) =>
+        InvoiceFiling.Prefill(doc.Review, "Supplier") is null && memory.Suggest(doc.Review.SenderKeys) is { } s
+            ? $"• Supplier: '{s.Supplier}' suggested because you confirmed it before for {string.Join(", ", s.Keys.Select(k => k[(k.IndexOf(':') + 1)..]))}; confirm."
+            : null;
 
     private void ResultsSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -143,7 +159,7 @@ public sealed partial class MainWindow : Window
         string?[] values = c is not null ? [c.Supplier, c.InvoiceId, c.Date, c.Currency, c.Total] : FieldNames.Select(f => Prefilled(doc, f)).ToArray();
         for (int i = 0; i < Boxes.Length; i++) Boxes[i].Text = values[i] ?? "";
         SourceText.Text = string.Join("\n", doc.Review.Evidence.Select(v => $"{(v.Page > 0 ? $"Page {v.Page}, " : "")}row {v.Line} — {v.Field.Replace(" (candidate)", "", StringComparison.Ordinal)}: {v.Value}" + (v.Source is { } s && s != v.Value ? $"  (source: \"{s}\")" : ""))
-            .Concat(doc.Issues().Select(p => "• " + p)));
+            .Concat(doc.Issues().Select(p => "• " + p)).Concat(MemoryReason(doc) is { } why ? [why] : []));
         Busy(false);
         if (current.CanConfirm) Boxes.FirstOrDefault(b => b.Text.Length == 0)?.Focus(FocusState.Programmatic);
     }
@@ -163,6 +179,11 @@ public sealed partial class MainWindow : Window
         }
         bool edited = FieldNames.Select(f => Prefilled(row.Document, f) ?? "").Where((p, i) => p != values[i]).Any();
         row.Confirmed = new(row.File, row.Document.Sha256!, values[0], values[1], values[2], values[3], values[4], edited);
+        if (memory.Learn(row.Document.Review.SenderKeys, values[0]))
+        {
+            try { memory.Save(MemoryPath); }
+            catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = "Supplier memory could not be saved: " + ex.Message; }
+        }
         var next = rows.Skip(rows.IndexOf(row) + 1).Concat(rows).FirstOrDefault(r => r.CanConfirm && r.Confirmed is null);
         RefreshRows(next ?? row);
         int done = rows.Count(r => r.Confirmed is not null), open = rows.Count(r => r.CanConfirm && r.Confirmed is null);
