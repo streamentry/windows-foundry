@@ -46,7 +46,7 @@ Use File Organizer / Invoice Inbox as the first product test. Keep each app inde
 - [x] Reference WinUI app and pure .NET core with behavioral tests authored.
 - [x] Affected CI and unsigned tag-driven AOT candidate workflow authored.
 - [ ] Confirm actual Linux CLI tests, Windows x64 build, WinUI launch, both AOT publishes, runner prerequisites and timing; record run links.
-- [ ] Verify NuGet lock files for all build inputs; enforce locked restore after generating and checking in real locks on Windows. Pin third-party actions to reviewed immutable SHAs.
+- [ ] Verify NuGet lock files for all build inputs; enforce locked restore after generating and checking in real locks on Windows.
 - [x] Pin GitHub Actions used by the CI, candidate-release and MSIX workflows to reviewed immutable commit SHAs; keep version tags in comments for Dependabot updates.
 
 ## Offline release checks
@@ -58,7 +58,8 @@ Use File Organizer / Invoice Inbox as the first product test. Keep each app inde
 ## P1 — production canary, before app #2 ships
 - [ ] Add real UI smoke, coverage/mutation, accessible UI, original assets and localization resources.
 - [ ] Configure Azure Artifact Signing; implement Velopack, signing and update/rollback qualification, WinGet manifest PR; verify package signatures, SBOM and provenance.
-- [ ] Add tray template with tested lifecycle, optional Rust template with tested C ABI and native runtime packaging; add MSIX adapter only when necessary.
+- [ ] Add tray template with tested lifecycle and optional Rust template with tested C ABI and native runtime packaging.
+- [x] Add a separate MSIX distribution adapter for the requested Microsoft Store path; use it only after each app passes its product and release gates.
 - [ ] Create platform canary release and verify telemetry-free offline behavior and install/update tests.
 
 ## P2 — measured scaling
@@ -96,6 +97,7 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 - [ ] PowerShell 7 rules (measure on a machine that has it before offering it).
 - [ ] Apply and undo the user PATH edit with exact REG_EXPAND_SZ value and type restore, plus a WM_SETTINGCHANGE broadcast; verify on Windows.
 - [ ] Timed comparison with five developers vs PowerToys Environment Variables and Get-Command; stop paid scope if shell tools are equally fast.
+
 Invoice Inbox OCR slice (2026-12-15): local PDF/scan reading (Windows.Data.Pdf + Windows.Media.Ocr, two-pass agreement) with page/row evidence, precision rules, and a same-invoice-other-file flag. Measured: OCR values are pre-filled for confirmation, never auto-accepted (an auto-proposal gate failed on the CI runner OCR build and a fresh held-out font); pre-fill accuracy 1,304/1,310 on this PC. Next: real anonymised supplier invoices, skewed phone scans, per-item approval, journaled invoice naming, then a timed comparison against File Juggler/File Arbor plus spreadsheet with five bookkeepers.
 Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad/Fit, minimum side, transparency background, independent on-disk JPEG verification and manifest. Measured on 200 synthetic images × 2 contracts: 0 non-compliant PASS outputs, 100% of feasible inputs converted. Next: XnConvert and Caesium timed comparison (needs owner approval to install), PNG/WebP output, real catalog images, Narrator pass, AOT publish.
 
@@ -111,21 +113,24 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 - [x] Synthetic benchmark with held-out seed (97/100 recall@10, 0 near-miss hits).
 - [ ] Kensaku/Dowse/Everything on the same corpus; 500 real scanned PDFs with 100 labelled tasks; median retrieval time.
 - [ ] Phrase (non-ID) search over OCR text; version grouping; background/incremental OCR queue; visual check of the highlight.
+
 ## Product — Photo Rescue (#8)
 - [x] Recursive read-only import review with exact (byte-verified), edited-copy, burst, RAW-partner and unknown classes; uncertain items copied by default.
 - [x] Verified non-overwriting copy plan with manifest; synthetic labelled benchmark (2 seeds) and UIA drive.
 - [ ] Real phone export corpus (HEIC, Live Photos, video), 500 labelled pairs, KeepOne/Czkawka review-time comparison (needs owner approval to install).
 - [ ] Persistent archive index for large libraries; quarantine/restore of user-approved duplicates; AOT, installer, signing.
+
 ## Microsoft Store release path
-- [x] Inventory the 19 app projects: 18 prototype products, one internal canary, no MSIX manifests, Store identities or app artwork.
+
+- [x] Inventory 19 executable projects: 18 prototype products and one internal canary. Eighteen apps have package logo files under `store/assets`; `theme-schedule` remains HOLD without Store art. No app has a Partner Center identity or app-specific Store manifest, and no product manifest selects MSIX yet.
 - [x] Record the owner's Company Partner Center account choice and prepare the current enrollment and verification checklist in `docs/STORE_ACCOUNT_SETUP.md`.
 - [ ] Owner completes Company Partner Center enrollment and verification, then confirms Apps & Games access.
-- [ ] Reserve the first qualified product in Partner Center and record its assigned package identity; no reservation or account identity values have been provided for this task.
-- [x] Implement a separate, fail-closed MSIX adapter (`foundry.py msix`, test/store flavors) with unit tests. A local x64 JIT test package builds (see RELEASE.md evidence).
-- [x] Prove Native AOT MSIX creation for x64 and ARM64 in CI: run 49441175932 passed. The local AOT build failed for lack of the MSVC linker.
-- [x] Prove install, launch, N-1 update and uninstall of a signed x64 JIT test package locally (`msix-smoke.ps1` PASS, 2026-12-15).
-- [ ] Install-test the AOT packages (x64) and any package on real ARM64 hardware; add data-migration checks for apps that store data.
-- [ ] Finish the first product's product, accessibility, privacy, security, artwork and listing gates; `file-organizer` remains a prototype.
-- [ ] Submit the canary, pass certification, verify its public listing and Store-managed update, then proceed one product at a time.
+- [x] Implement the fail-closed MSIX adapter (`foundry.py msix`, test/store flavors). Store flavor requires app status `beta`/`ready`, explicit `msix` packaging, Partner Center identity values and app artwork; test identity and assets cannot be uploaded.
+- [x] PR #16 head `84f2218`: CI run 50116897452 built test-flavor Native AOT MSIX packages for win-x64 and win-arm64 after merging current main. Build evidence only; the AOT packages were not installed or launched.
+- [x] PR #16 head `84f2218`: Foundry CI run 50116897458 passed all 21 jobs, including validation/tool checks and all 19 app build/test shards.
+- [ ] Repeat the x64 JIT install/launch/update/uninstall smoke test against the current mainline; its previous pass predates the app-icon and WinUI publish-resource changes.
+- [ ] Install-test the current AOT package on Windows x64 and ARM64; verify app workflows, Store-managed updates, offline use, local-data handling and migration where applicable.
+- [ ] Finish `file-organizer` product, design, accessibility, privacy, security and comparative gates before reserving its name or setting a Store identity. It remains a prototype.
+- [ ] Complete listing copy, localized metadata, screenshots from the shipping build, markets and age rating for each qualified product; submit one app at a time and record certification plus listing URL.
 
-Do not bulk-submit prototypes. `theme-schedule` remains commercial HOLD and `reference-counter` remains internal unless their documented gates and status are explicitly changed.
+Do not mark a prototype as published or silently omit it from the portfolio tracker. `theme-schedule` is commercial HOLD and `reference-counter` is internal until their documented status gates change.
