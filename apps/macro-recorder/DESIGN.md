@@ -37,13 +37,13 @@ Brick is for the current step and filled sockets. A mismatch uses a barred shape
 - Say `matches` and `does not match`, not `success` and `error`.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A square plate with a thick key shape at 45 degrees in its center, half-turned, with one notch on the plate edge. Brick key, pale plate. No play or record symbols. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#8A4733`, `#F0B49E` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Brick brown tile; a thick pale square plate with one notch in its edge and a bold peach key shape turned 45 degrees in its center. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#8A4733`, `#F0B49E` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Detailed still of a heavy cast-metal interlock panel with three keyholes, one key turned, brick-red enamel and worn steel, museum-catalogue lighting. Accent color close to `#8A4733`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: key half-turned in a square lock plate.
+**16 px test:** the silhouette alone must still read as: slanted key on a square plate with one notch.
 
 ## Avoid
 - Record dots, play triangles and robot arms

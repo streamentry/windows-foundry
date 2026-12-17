@@ -37,13 +37,13 @@ Indigo is for the line and the one lifted reading. Normal readings stay neutral.
 - Call the CPU value `sampled`, because it is.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A thick horizontal line across the lower third, with a solid disc resting on it slightly right of center. Nothing else. Light line and disc on deep indigo. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#3F4DA6`, `#B0BAFF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Deep indigo tile; one thick pale horizontal line across the lower third with one solid light-indigo disc resting on it slightly right of center, nothing else. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#3F4DA6`, `#B0BAFF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Minimal night landscape seen from altitude: one long band of faint light on a curved horizon, deep indigo sky, film grain, almost empty. Accent color close to `#3F4DA6`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: a low horizon line with one small disc resting on it.
+**16 px test:** the silhouette alone must still read as: a low horizon line with one disc resting on it.
 
 ## Avoid
 - Gauges, speedometers and neon system-monitor looks

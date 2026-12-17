@@ -38,13 +38,13 @@ Chartreuse is a background stroke behind matches: `#DDF27A` with `#1B1B1B` text 
 - No relevance stars or smart-ranking claims.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A page with three thick text bars, the middle one covered by a wide slanted highlighter stroke that runs past both page edges. Chartreuse stroke, dark bars. No magnifying glass. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#4C6900`, `#BADB5E` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Dark olive green tile; three thick near-white horizontal text bars, the middle one covered by a wide slanted chartreuse highlighter stroke running past both ends. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#4C6900`, `#BADB5E` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Abstract macro of one broad translucent chartreuse marker stroke across stacked white paper edges, hard light, graphic and bold. Accent color close to `#4C6900`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: page with one bright diagonal stroke across a line.
+**16 px test:** the silhouette alone must still read as: highlighter stroke slanting between two text bars.
 
 ## Avoid
 - Magnifying glasses

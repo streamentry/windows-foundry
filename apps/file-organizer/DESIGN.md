@@ -37,13 +37,13 @@ Green marks reviewed rows and the evidence rule. Items to review use the caution
 - No accounting or tax advice, and no `verified` without a person.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A tall sheet whose right edge is perforated, with a narrow stub slightly separated from it and one thick rule crossing both. Green stub, pale sheet, dark outline. No currency sign. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#276747`, `#8FDBB0` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Deep green tile; a tall pale sheet above and a short light-green stub below, separated by a zigzag torn gap. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#276747`, `#8FDBB0` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Still life of green ruled ledger paper, a brass spike holding blank slips and a straight ruler, raking window light, quiet and orderly, slips without writing. Accent color close to `#276747`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: invoice sheet with a torn stub joined by a thin rule.
+**16 px test:** the silhouette alone must still read as: sheet with a torn-off stub below it.
 
 ## Avoid
 - Money bags, coins and dollar signs
