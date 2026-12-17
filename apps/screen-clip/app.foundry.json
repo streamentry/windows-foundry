@@ -7,7 +7,8 @@
   "solution": "ScreenClip.slnx",
   "entryProject": "src/ScreenClip.App/ScreenClip.App.csproj",
   "testProjects": [
-    "tests/ScreenClip.Tests/ScreenClip.Tests.csproj"
+    "tests/ScreenClip.Tests/ScreenClip.Tests.csproj",
+    "tests/ScreenClip.WindowsTests/ScreenClip.WindowsTests.csproj"
   ],
   "architectures": [
     "win-x64",

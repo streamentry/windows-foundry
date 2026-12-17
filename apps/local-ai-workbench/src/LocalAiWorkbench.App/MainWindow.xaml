@@ -21,7 +21,7 @@
             </StackPanel>
         </ScrollViewer>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-            <Button x:Name="Run" Click="RunClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare versions" /></StackPanel></Button>
+            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Compare versions"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare versions" /></StackPanel></Button>
             <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
         </StackPanel>
         <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />

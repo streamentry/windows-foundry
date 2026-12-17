@@ -40,3 +40,21 @@ Full research: [Command Doctor](../../docs/products/briefs/15-path-lens.md). No 
 
 ## Additional functional slice
 Added ordered bare-command candidates from observed process PATH/PATHEXT on fixed local drives, no execution. Not actual shell precedence or reversible edits. Windows/test/benchmark evidence remains pending.
+
+## Command Doctor resolution slice (2026-12-15)
+
+What it does: for a bare command name, predicts which file a NEW Command Prompt or Windows PowerShell 5.1 session runs, from the saved system and user PATH (system entries first, as Windows builds it), PATHEXT, the working folder and the shell's built-in names. Optional pasted `where.exe` or `Get-Command -All` output from the affected window is compared with that prediction. Verdicts: Resolves, ShadowedDuplicate, ShellBuiltinWins, AppExecutionAliasWins, StaleSession, NotFound and Unknown. Unknown is returned instead of a guess when an earlier PATH entry cannot be checked (unresolved variable, network path, relative entry without a folder), when an extension is not in PATHEXT, or when PowerShell built-ins cannot be listed. For each shadowed file, the report says what would make it win. It also says when a user-only change cannot work: system PATH entries always come first. It offers at most one reordered user Path (raw, unexpanded text, copy only, never applied). It never proposes promoting an app execution alias. Nothing is executed except one fixed, no-profile `powershell.exe` listing of aliases, functions and cmdlets; no user input is passed to it.
+
+Resolution rules measured with fixture scripts on Windows 11 Pro 26200 (cmd.exe, Windows PowerShell 5.1); `ShellGroundTruthTests` re-verifies them on every run with real shells:
+- cmd: current folder first unless `NoDefaultCurrentDirectoryInExePath` is set; then PATH order; PATHEXT order within a folder; quoted entries are searched; relative entries resolve against the current folder; `.ps1` is never run.
+- PowerShell 5.1: aliases, functions and cmdlets win (`where` runs Where-Object); the current folder is never searched; within a folder `.ps1` comes before PATHEXT (also before `.exe`); folder order beats extension order; **quoted entries are ignored**.
+- Incumbent baseline: `where.exe` returns nothing for a file in a quoted PATH entry that cmd.exe does run, so `where.exe` can disagree with cmd.
+
+Evidence (2026-12-15, Windows 11 Pro 26200 x64, .NET 10.0.405):
+- `foundry check path-lens`: 0 warnings, 27/27 tests.
+- Real-shell ground truth: 19 shell runs over 8 scenarios. The predicted file equals the file cmd.exe or PowerShell 5.1 actually ran in every run, including not-found and alias cases.
+- Seeded benchmark: 32 cases, 32 correct, 0 confident wrong (gate ≥95%, 0 confident wrong). Caveat: the cases were written together with the implementation, so they guard regressions but are not independent evidence.
+- UI driven through UI Automation on this PC's real PATH: 0 unnamed controls. Results: `python` gives the user Python 3.12 shadowing the WindowsApps alias; `where` in PowerShell gives ShellBuiltinWins; `where` and `git` in cmd give Resolves; a pasted stale `node` path gives StaleSession. Diagnosis takes 5–34 ms.
+- Negative result found by that real run and fixed: the first build offered a reordered PATH that would make the Store python stub win over the real Python. That is now a regression test.
+
+Not done or not verified: PowerShell 7 (not installed here, so unmeasured and not offered), profile-defined aliases without a paste, applying or undoing PATH edits (copy-only for now), and comparative timing against PowerToys Environment Variables or `Get-Command` with real users. No superiority claim. Status remains prototype.

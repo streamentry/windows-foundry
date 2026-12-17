@@ -12,22 +12,42 @@
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
             <TextBlock Text="Marketplace Delivery Converter" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="JPEG only. Fit within your dimensions and size limit; originals are never overwritten." TextWrapping="Wrap" />
+            <TextBlock Text="Delivers JPEGs that meet your declared contract. Every output is re-read from disk and checked; failures are reported, never written. Originals are only read." TextWrapping="Wrap" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="8">
-                <TextBox x:Name="Source" Header="Source folder"  />
-                <TextBox x:Name="Destination" Header="Separate output parent folder"  />
-                <TextBox x:Name="Width" Header="Maximum width (px)" Text="1200" />
-                <TextBox x:Name="Height" Header="Maximum height (px)" Text="1200" />
-                <TextBox x:Name="Kilobytes" Header="Maximum size (decimal KB)" Text="500" />
+                <TextBox x:Name="Source" Header="Source folder (JPEG, PNG, BMP, TIFF, GIF; WebP/HEIC if installed)" />
+                <TextBox x:Name="Destination" Header="Separate output parent folder" />
+                <TextBox x:Name="ContractName" Header="Contract name" Text="My shop main image" />
+                <ComboBox x:Name="CanvasMode" Header="Canvas" SelectedIndex="0" MinWidth="320">
+                    <ComboBoxItem Content="Fit within maximum size" />
+                    <ComboBoxItem Content="Exact size, pad with background" />
+                </ComboBox>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    <TextBox x:Name="Width" Header="Width (px)" Text="1200" />
+                    <TextBox x:Name="Height" Grid.Column="1" Header="Height (px)" Text="1200" />
+                    <TextBox x:Name="MinSide" Grid.Column="2" Header="Minimum longest side (px)" Text="0" />
+                    <TextBox x:Name="Kilobytes" Grid.Column="3" Header="Maximum size (decimal KB)" Text="500" />
+                </Grid>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    <TextBox x:Name="Background" Header="Background for transparency and padding" Text="#FFFFFF" />
+                    <TextBox x:Name="NamePattern" Grid.Column="1" Header="Output name ({name}, {index}, {index:000})" Text="{}{name}" />
+                </Grid>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <TextBox x:Name="ContractPath" Header="Contract file (.json)" PlaceholderText="C:\Users\You\Documents\shop-main.json" />
+                    <Button x:Name="LoadContract" Grid.Column="1" VerticalAlignment="Bottom" Click="LoadClicked">Load contract</Button>
+                    <Button x:Name="SaveContract" Grid.Column="2" VerticalAlignment="Bottom" Click="SaveClicked">Save contract</Button>
+                </Grid>
             </StackPanel>
         </ScrollViewer>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-            <Button x:Name="Run" Click="RunClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Convert batch" /></StackPanel></Button>
+            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Convert batch"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Convert batch" /></StackPanel></Button>
             <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
         </StackPanel>
         <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />
-        <TextBlock x:Name="Status" Grid.Row="4" Text="Only compliant files are written to a new output directory." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <TextBlock x:Name="Status" Grid.Row="4" Text="Only compliant files are written to a new output directory, with delivery-manifest.csv and the contract used." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>
