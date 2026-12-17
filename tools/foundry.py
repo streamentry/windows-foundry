@@ -5,9 +5,11 @@ import math
 import os
 from pathlib import Path
 import re
+import platform
 import shutil
 import subprocess
 import sys
+import time
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -237,6 +239,50 @@ def check(root,slug):
     for test in m["testProjects"]:
         run("dotnet","test",folder/test,"-c","Release","--logger","trx",cwd=root)
 
+def host_rid():
+    return "win-arm64" if platform.machine().lower()=="arm64" else "win-x64"
+
+def published_exe(out,name):
+    exe=out/(name+".exe")
+    require(exe.is_file(),"Publish output missing executable")
+    require((out/(name+".pri")).is_file(),f"Publish output missing UI resources: {name}.pri")
+    return exe
+
+def has_app_window(pid):
+    """True when the process shows a WinUI window; error dialogs do not count."""
+    import ctypes
+    from ctypes import wintypes
+    user32=ctypes.windll.user32
+    found=[]
+    @ctypes.WINFUNCTYPE(wintypes.BOOL,wintypes.HWND,wintypes.LPARAM)
+    def visit(hwnd,_):
+        owner=wintypes.DWORD()
+        user32.GetWindowThreadProcessId(wintypes.HWND(hwnd),ctypes.byref(owner))
+        if owner.value==pid and user32.IsWindowVisible(wintypes.HWND(hwnd)):
+            name=ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(wintypes.HWND(hwnd),name,256)
+            found.append(name.value=="WinUIDesktopWin32WindowClass")
+        return True
+    user32.EnumWindows(visit,0)
+    return any(found)
+
+def launch_check(exe,timeout=30,settle=2):
+    """Start the app, require its window and that it stays running, then stop it."""
+    process=subprocess.Popen([str(exe)],cwd=exe.parent)
+    try:
+        deadline=time.monotonic()+timeout
+        while not has_app_window(process.pid):
+            require(process.poll() is None,f"App exited at launch with code {process.returncode}: {exe}")
+            require(time.monotonic()<deadline,f"App showed no window within {timeout} s: {exe}")
+            time.sleep(0.25)
+        time.sleep(settle)
+        require(process.poll() is None,f"App exited after launch with code {process.returncode}: {exe}")
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+    print(f"Launch check passed: {exe.name}")
+
 def publish(root,slug,rid,version):
     apps,_=validate(root)
     m=apps[slug]
@@ -246,7 +292,11 @@ def publish(root,slug,rid,version):
     out=root/"artifacts"/slug/version/rid
     require(not out.exists(),f"Refusing to overwrite: {out}")
     run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),"-p:FoundryNativePublish=true","-p:PublishAot=true","-p:Version="+version,"--self-contained","true","-o",out,cwd=root)
-    require(any(out.glob("*.exe")), "Publish output missing executable")
+    exe=published_exe(out,Path(m["entryProject"]).stem)
+    if sys.platform=="win32" and rid==host_rid():
+        launch_check(exe)
+    else:
+        print(f"NOT launch-checked: {rid} cannot run on this host")
 
 def main():
     parser=argparse.ArgumentParser()

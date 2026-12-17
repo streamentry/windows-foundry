@@ -8,7 +8,7 @@ Every product must solve a distinct user job. Do not release thin clones or coun
 | Build | Clean restore/build, no warnings, all tests | required PR |
 | Correctness | Critical-path tests, failure cases, regression tests | 90%+ core branch coverage target; report actual |
 | Mutation | Selected high-risk core logic | 80%+ mutation score target |
-| AOT | x64 and ARM64 native publish, no unresolved trim/AOT warnings | every candidate |
+| AOT | x64 and ARM64 native publish, launch check on matching hardware (`foundry.py publish` runs it), no unresolved trim/AOT warnings | every candidate |
 | UX | Keyboard-only, Narrator, high contrast, 100–200% DPI, light/dark, text expansion, localization | documented real run |
 | Reliability | Startup, crash recovery, disk-full, corrupt data, no network | app-specific evidence |
 | Performance | Cold start p95, idle CPU, working set, installer size | establish baseline, prevent regressions |

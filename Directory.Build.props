@@ -11,4 +11,10 @@
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
   </PropertyGroup>
+  <!-- WinUI entry projects (<Name>.App). These must be set before NuGet targets load, so not in Directory.Build.targets.
+       EnableMsixTooling makes publish include the app's own .pri and .xbf files; it does not package the app. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.App'))">
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)shared/app.manifest</ApplicationManifest>
+  </PropertyGroup>
 </Project>

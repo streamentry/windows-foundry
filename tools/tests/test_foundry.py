@@ -1,8 +1,10 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import struct
+import sys
 import tempfile
 import unittest
 
@@ -89,6 +91,22 @@ class FoundryTests(unittest.TestCase):
         (self.root/"AllApps.sln").touch()
         with self.assertRaises(ValueError):
             f.validate(self.root)
+
+    def test_publish_requires_app_resources(self):
+        out=self.root/"out";out.mkdir()
+        with self.assertRaisesRegex(ValueError,"missing executable"):
+            f.published_exe(out,"Sample.App")
+        (out/"Sample.App.exe").touch();(out/"Other.pri").touch()
+        with self.assertRaisesRegex(ValueError,"missing UI resources"):
+            f.published_exe(out,"Sample.App")
+        (out/"Sample.App.pri").touch()
+        self.assertEqual(out/"Sample.App.exe",f.published_exe(out,"Sample.App"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows only")
+    def test_launch_check_rejects_app_that_exits(self):
+        exe=Path(os.environ["SystemRoot"])/"System32"/"whoami.exe"
+        with self.assertRaisesRegex(ValueError,"exited at launch"):
+            f.launch_check(exe)
 
     def test_app_icons_are_wired(self):
         repo=Path(__file__).resolve().parents[2]
