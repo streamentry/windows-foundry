@@ -2,6 +2,15 @@
 
 Mission: build genuinely useful, accessible, trustworthy Windows utilities with sustainable maintenance. Shipping 1,000 apps is a capacity goal, not a reason to publish clones.
 
+## Long-tail publishing and offline ASO
+
+Plan toward **500 distinct, maintained products across all four Foundries**. Windows Foundry has a provisional share of 50. Follow the [portfolio roadmap](docs/ROADMAP.md#long-tail-portfolio-plan) before selecting work, changing a title or preparing a store update. Existing approval and release requirements apply.
+
+- For each listing, record market, locale, one primary search phrase, buyer or player, competing alternative and the specific job or mechanic that earns a separate product. Check existing listings for overlap. Consolidate variants that serve the same intent.
+- Use PRODUCT.md and the stable competitive spec ID. Describe a specific Windows task in Store copy and on the download page. Measure Store and direct downloads separately. Keep the signed canary and competitive gates.
+- For every title review, record the current name, a natural localized challenger, why offline use matters and where the term belongs. Use the title only when it improves clarity. Otherwise use a supported secondary field, screenshot or description, or omit it. Avoid repeated keywords, cloned listings and literal translations. Check each store’s current metadata rules.
+- Demonstrate the advertised task disconnected on the release build, including restart and recovery. State any required initial download or activation. Preserve product identity and IDs. Record proposed edits and evidence before publishing through the normal release process.
+
 ## Offline-first product strategy
 
 Choose recurring jobs where working locally removes a real obstacle such as an upload restriction, poor connectivity, latency or loss of access. In PRODUCT.md, name the user, current workaround, local input, expected result and measurable advantage over the best alternative. Reject a proposal whose only advantage is an offline badge.

@@ -1,5 +1,35 @@
 # Durable progress
 
+## Long-tail portfolio plan
+
+Target **500 live, maintained apps and games across four Foundries** over a provisional 24–36 months. Count one distinct product once across platforms and locales. Exclude prototypes, retired listings, ports counted elsewhere and reskins. Maintain a shared product ID or cross-reference in each portfolio record.
+
+| Portfolio | Planning allocation |
+| --- | ---: |
+| Game Foundry | 250 (100 card and board, 100 word and logic, 50 other accessible games for older adults) |
+| App Foundry | 150 (100 everyday utilities, 50 professional and field tools) |
+| Mac Foundry | 50 |
+| Windows Foundry | 50 |
+
+Revisit the mix at **100, 250 and 500** total live products. Start with 60% of effort on distinct search opportunities, 25% on proven winners and 15% on premium professional experiments. Treat these as adjustable budgets. Protect maintenance time first and retain existing product gates.
+
+### First ASO experiments
+
+These are proposals for review. Confirm current listings before editing. Localize for actual search language in each market.
+
+| Product | Candidate or baseline | Test |
+| --- | --- | --- |
+| File Organizer | “File Organizer” | Retain the name. Test “Organize invoices offline” in the short description after the invoice workflow passes review. |
+| Private Dictation | “Private Dictation Offline” | Compare with the existing name only after model setup and disconnected insertion work on supported hardware. |
+
+### First 90 days and checkpoint decisions
+
+1. **Days 1–30.** Inventory live listings with first availability date, territory, channel, title history and primary intent. Separate launch days 1–7 and 8–14 from days 15–30. Include zero-download days. Keep incomplete windows pending.
+2. **Days 31–60.** Compare two full weeks before and after one approved metadata change in one locale, using an unchanged comparable listing to check seasonal effects. Record search impressions, first-time organic downloads, conversion and completion of the core task. Separate paid, browse and referral traffic where available. Treat aggregate lifts as directional evidence. They cannot identify the exact query.
+3. **Days 61–90.** Compare mature D7 and D30 return, lifetime revenue estimates per download, actual net proceeds, support hours and contribution after maintenance. Mark unavailable metrics unknown. Retain title changes only when acquisition improves without material loss of activation or retention. Revert harmful changes and extend inconclusive trials.
+
+At each checkpoint report mean and median daily organic first downloads per title in days 15–30 (16 days), by release cohort, store and category. Below 0.3 on average, pause that category and diagnose visibility. From 0.3 to under 1, improve listings. From 1 to under 3, continue limited trials. At 3 or more across two mature cohorts, consider expansion if the median also improves and expected contribution covers upkeep. At 5 or more, prioritize proven titles. Check for displaced installs in sibling products. Judge low-volume professional tools by paid demand and contribution as well. At 500, review what to maintain, combine or retire.
+
 ## Offline-first priorities
 
 Use File Organizer / Invoice Inbox as the first product test. Keep each app independently installable and runnable. A shared service outage must never block local file operations. Defer additional products until both the platform canary and the existing product evidence gates pass.
