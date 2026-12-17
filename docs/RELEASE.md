@@ -24,6 +24,7 @@ The owner selected a Company developer account on 2026-12-18; enrollment and ver
 
 ### Inventory checked 2026-12-18
 
+- Track all 19 executable projects individually in [the Store release tracker](STORE_RELEASE_TRACKER.md); it currently records 0 published listings and includes the internal canary and commercial HOLD explicitly.
 - The repository has 19 executable app projects: 18 are marked `prototype`; `reference-counter` is marked `internal`.
 - All 19 manifests currently select only `velopack`. The MSIX adapter has a shared manifest template, but no app-specific `Package.appxmanifest`, Partner Center identity or Store product ID is present.
 - Eighteen apps now have package logo files in `apps/<slug>/store/assets`; all 72 PNGs match the MSIX adapter's required dimensions. `theme-schedule` remains on commercial HOLD without package art. These logos do not constitute a completed Store listing or screenshot set.
