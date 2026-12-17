@@ -108,3 +108,8 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 - [x] Synthetic benchmark with held-out seed (97/100 recall@10, 0 near-miss hits).
 - [ ] Kensaku/Dowse/Everything on the same corpus; 500 real scanned PDFs with 100 labelled tasks; median retrieval time.
 - [ ] Phrase (non-ID) search over OCR text; version grouping; background/incremental OCR queue; visual check of the highlight.
+## Product — Photo Rescue (#8)
+- [x] Recursive read-only import review with exact (byte-verified), edited-copy, burst, RAW-partner and unknown classes; uncertain items copied by default.
+- [x] Verified non-overwriting copy plan with manifest; synthetic labelled benchmark (2 seeds) and UIA drive.
+- [ ] Real phone export corpus (HEIC, Live Photos, video), 500 labelled pairs, KeepOne/Czkawka review-time comparison (needs owner approval to install).
+- [ ] Persistent archive index for large libraries; quarantine/restore of user-approved duplicates; AOT, installer, signing.

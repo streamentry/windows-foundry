@@ -5,26 +5,42 @@
     <Grid Padding="24" RowSpacing="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="2*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
             <TextBlock Text="Photo Rescue" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Read-only audit of a new import against an existing archive (top-level files only)." TextWrapping="Wrap" />
+            <TextBlock Text="Check a phone or camera import against your photo archive, then copy only what the archive is missing. Nothing is deleted, moved or overwritten." TextWrapping="Wrap" />
         </StackPanel>
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel Spacing="8">
-                <TextBox x:Name="Incoming" Header="Incoming photo folder"  />
-                <TextBox x:Name="Archive" Header="Existing archive folder"  />
-            </StackPanel>
-        </ScrollViewer>
+        <Grid Grid.Row="1" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="Incoming" Header="Import folder (phone or camera copy)" />
+            <TextBox x:Name="Archive" Grid.Column="1" Header="Photo archive folder (subfolders included)" />
+        </Grid>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Compare imports"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare imports" /></StackPanel></Button>
+            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Review import">
+                <StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Review import" /></StackPanel>
+            </Button>
             <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
         </StackPanel>
-        <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />
-        <TextBlock x:Name="Status" Grid.Row="4" Text="Ready. Nothing has been changed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <TextBlock x:Name="Summary" Grid.Row="3" TextWrapping="Wrap" AutomationProperties.AutomationId="Summary" />
+        <ListView x:Name="Results" Grid.Row="4" SelectionMode="Multiple" AutomationProperties.Name="Import review: selected photos will be copied"
+                  SelectionChanged="ResultsSelectionChanged" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Grid Grid.Row="5" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="Destination" Header="Copy selected photos into" />
+            <Button x:Name="CopyButton" Grid.Column="1" VerticalAlignment="Bottom" Click="CopyClicked" IsEnabled="False">Copy selected and verify</Button>
+        </Grid>
+        <TextBlock x:Name="Status" Grid.Row="6" Text="Ready. Nothing has been changed." TextWrapping="Wrap" AutomationProperties.AutomationId="Status" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>
