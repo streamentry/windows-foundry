@@ -102,3 +102,9 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 - [ ] Ground-truth capture test for GPU-rendered windows (WinUI/DirectX); Windows 10, elevated and mixed-DPI behaviour.
 - [ ] Recording (MP4/GIF) and trim; ticket templates.
 - [ ] ScreenToGif + manual template baseline on the same 15 s defect; 10-user timing study; blinded reproduction ≥8/10.
+
+## Product — Document Finder (#6)
+- [x] Scanned PDF/TIFF/image ID search with page boxes, exact and OCR-tolerant tiers, citation CSV with hashes, per-page coverage, cloud-only skip, OCR cache keyed by content hash.
+- [x] Synthetic benchmark with held-out seed (97/100 recall@10, 0 near-miss hits).
+- [ ] Kensaku/Dowse/Everything on the same corpus; 500 real scanned PDFs with 100 labelled tasks; median retrieval time.
+- [ ] Phrase (non-ID) search over OCR text; version grouping; background/incremental OCR queue; visual check of the highlight.
