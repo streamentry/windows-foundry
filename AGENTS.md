@@ -30,10 +30,29 @@ Apply this review to every new concept and every material product or listing upd
 | Local AI | Offline Voice Transcriber | Run inference disconnected on supported hardware. State model size, setup and device limits. |
 | Ownership | PDF Editor No Subscription | Verify purchase terms, ongoing access and export. Name any separately billed services. |
 
+### Product, ASO and offline acceptance tests
+
+For each product and locale, choose **2–4 relevant modifiers** below around one unbranded task. Record the exact query, the reason someone would switch, and a build test for each promise. Lead with the natural local phrase in the title where it fits. Use the subtitle or short description to explain the benefit and screenshot one to show it. Avoid repetition, keyword stuffing and claims the shipped tier cannot prove.
+
+| Search modifiers | Evidence required |
+| --- | --- |
+| offline, no wifi, no internet, works offline | From a fresh install with radios off, cold-start, complete every core flow, save, relaunch, restore and export without an account. Separately disclose and test optional downloads. Label LAN dependencies explicitly. |
+| no subscription, one time purchase, no account, buy once | Keep basic local work free of recurring cloud gates. Where paid access is authorized, prefer a transparent one-time unlock and test continued offline use. |
+| no ads, ad free, minimal, no bloat, fast | Open directly into a usable action in under 3 seconds on the slowest supported device. No onboarding carousel, login wall or forced interstitial. Verify ad-free claims across the promised scope. |
+| private, local only, no cloud, encrypted, on device | Store locally by default. Exclude third-party ad tracking. Check traffic, logs, backup destinations and encryption boundaries. |
+| offline ai, local ai, on device ai, private ai | Test inference disconnected and inspect traffic when connected. No silent remote fallback. Measure model size, latency, memory and unsupported-device behavior. |
+| log, tracker, inspector, calculator, offline report | Complete a real field task and generate a usable local PDF or CSV where records are needed. |
+| large print, for seniors, big buttons, high contrast, simple | Offer a preset with body text at least 18 pt or platform equivalent, generous targets and a mode meeting WCAG AAA text contrast. Check scaling and clipping. |
+| no timer, untimed, relaxed, calm | Make countdown challenges opt-in for relaxed modes. Avoid energy gates and artificial waits. |
+| airplane, flight, road trip, travel offline | Aim for a base download below 50 MB where feasible. Measure battery use and test preloaded packs without service. |
+| two player, 2 player, same device, pass and play | Start a local round without signup or a lobby. Test private handoff and resume for both players. |
+
+For every product with saved user data or progress, ship offline backup, tested restore and human-readable export (CSV, JSON, PDF or Markdown). Protect sensitive backups and require explicit user action for readable exports. Never dump secrets by default. Record when a stateless tool has nothing to export.
+
 ### Choosing what to build or improve
 
 1. **Rank demand before coding.** Compare the proposed work with improving an existing title for the same audience. Record the storefront, locale, date and sources in the product brief. Favor repeated user problems with evidence of search demand, repeat use or spending. Seek two independent signals such as store acquisition data and recent reviews across competing products. Mark missing data unknown. Autocomplete, chart rank and a launch spike alone cannot establish demand.
-2. **Compete with current leaders.** Identify a popular or fast-rising direct rival using dated category charts, recent review activity or other observable traction in the target market. Include the strongest free or built-in alternative and a paid leader where relevant. Record names, links, versions, prices and why each is comparable. Keep competitor names out of keyword fields. Use original branding, assets and interactions.
+2. **Compete with current leaders.** Before feature coding, compare 3–5 leading direct competitors. Use dated top-grossing evidence for the category and storefront where available. Otherwise mark grossing rank unknown and cite observable proxies such as charts and recent review activity. Group recent 1–3 star reviews by repeated complaint, record sample sizes and dates, and choose the most consequential recurring pain. Benchmark the frequent task in taps, time or errors and define the improvement that would justify switching. If evidence is sparse, test with users before treating the pain as established. Include the strongest free or built-in alternative and a paid leader where relevant. Record names, links, versions, prices and why each is comparable. Keep competitor names out of keyword fields. Use original branding, assets and interactions.
 3. **Win a task users care about.** Reproduce a recurring complaint on the current rival where possible. Before building, write down the user, task, baseline, target improvement and stop condition. Run the same task on comparable devices and record failures as well as wins. Keep untested comparisons labeled as hypotheses. If users see no meaningful advantage, narrow the scope, improve an existing product or park the idea.
 4. **Measure the result.** Compare search discovery, completion, repeat use and net contribution against the previous listing and sibling titles. Check displacement across the portfolio. Expand only when the gain persists beyond launch and meets the existing Foundry gates. Avoid separate releases for synonymous keywords.
 
