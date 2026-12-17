@@ -36,8 +36,24 @@ The brief's core workflow is now built. Before a session, the user can list apps
   - No unnamed buttons, edits or combo boxes.
 
 **Limits:**
-- **Not compared with Cold Turkey**, the brief's incumbent, which needs a download, and **no pilot**: the gate is a 7-day counterbalanced pilot with 10 consenting adults. Whether the checkpoint reduces unwanted switches is **unknown**.
+- **No pilot**: the gate is a 7-day counterbalanced pilot with 10 consenting adults. Whether the checkpoint reduces unwanted switches is **unknown**.
 - Windows can refuse to give focus back. If that happens, the status says to use Alt+Tab rather than claiming success.
 - Apps are matched by process name, so every window of a browser counts as the browser. Sites are not distinguished.
 - The new strings are not localized. The checkpoint was not checked at 200 % text size.
+
+## Cold Turkey Blocker Free 4.9.2 on the same task (2026-12-17)
+Installed with winget (`ColdTurkey.Blocker.Free`, from getcoldturkey.com; the installer needs administrator rights) and tried through its own window. The task was the one above: ask the user to check in when they switch to Character Map during focus time.
+
+**The free version cannot do this task:**
+- The block's **Apps** tab shows "this feature is reserved for pro users". App blocking is paid.
+- Every break type that could act as a gentle checkpoint is paid as well: Pomodoro shows the same pro message, and Delay did not respond to clicks. Free blocks allow only "No breaks", which is a hard block for the whole duration.
+- The free version's own action is blocking **websites**. On first start it asks to install extensions into every browser, and it force-closes browsers whose extension is disabled during a locked block. The extensions were not installed for this run, to leave the owner's browsers unchanged.
+
+**Reading:**
+- For this workflow (an app, a gentle check-in, an always-available way to stay), Intentional Focus does for free what Cold Turkey Blocker Free cannot do at all.
+- Cold Turkey **Pro** (paid) has app blocking and Delay/Allowance breaks. It was not bought or tested, so this is **not** a comparison with Cold Turkey's best configuration.
+- Its approach is enforcement (hard blocks, locks, administrator service), which the brief records as serving a different preference.
+- This is a capability check, not the brief's gate (a 7-day pilot, 20 % fewer self-reported unwanted switches). Whether the checkpoint reduces switching is still **unknown**.
+
+Left on the owner's PC: Cold Turkey Blocker Free 4.9.2 installed (machine-wide, with its service). No block was turned on or saved, and no browser extension was installed.
 
