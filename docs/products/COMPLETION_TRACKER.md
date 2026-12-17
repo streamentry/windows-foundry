@@ -5,7 +5,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | Idea | Product | Current source slice | Remaining before V2 candidate |
 | --- | --- | --- | --- |
 | 1 | Project Recovery | Explicit checkpoint prototype | Explicit recovery/verification adapters, layout, checkpoint, failure reporting |
-| 2 | QuietBar Travel | Event-driven status window (minute clock, power/network events, sampling only while visible, static bars); own CPU cost 112 ms/min visible and 25 minimized vs 1,547/1,166 for the previous build ; vs TrafficMonitor 1.86 Lite: CPU 58-66 % lower visible, 95-99 % minimized, memory 3-4.5x higher (2026-12-17) | YASB comparison (MSI, needs admin), 8 h battery/AC traces, mic state, appbar, per-monitor layout, user setup timing |
+| 2 | QuietBar Travel | Event-driven status window (minute clock, power/network events, sampling only while visible, static bars); own CPU cost 112 ms/min visible and 25 minimized vs 1,547/1,166 for the previous build ; vs TrafficMonitor 1.86 Lite: CPU 58-66 % lower visible, 95-99 % minimized, memory 3-4.5x higher (AOT 109 vs 37 MB) (2026-12-17); AOT publish output crashes: app .pri/.xbf missing | YASB comparison (MSI, needs admin), 8 h battery/AC traces, mic state, appbar, per-monitor layout, user setup timing |
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
 | 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |

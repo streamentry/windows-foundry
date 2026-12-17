@@ -76,7 +76,30 @@ QuietBar's largest modules:
 - **The Intel GPU shader compiler, `igc64.dll`, 83 MB mapped.** WinUI draws through Direct3D composition, so the GPU driver loads even for a small text window.
 - **.NET in this JIT build:** the Windows SDK projection (24 MB), CoreLib (15 MB) and WinUI XAML (14.5 + 7 MB).
 
-Native AOT is the shipping form and would remove the JIT, along with most of the projection and CoreLib cost. It cannot be built on this PC, which has no MSVC linker; only CI builds AOT. **AOT memory is therefore unmeasured.** The GPU composition cost is inherent to WinUI. Matching TrafficMonitor's memory would need a non-WinUI renderer, which this brief does not justify yet.
+**Native AOT build (2026-12-17):** built locally after Visual Studio Build Tools 2026 (C++) was installed. Same matched TrafficMonitor settings; one run.
+
+| | QuietBar (AOT) | TrafficMonitor 1.86 Lite (3 s) |
+|---|---|---|
+| Visible, ms of CPU per minute | **72** | 159 (QuietBar 55 % lower) |
+| Minimized, ms of CPU per minute | **9.4** | 234 (QuietBar 96 % lower) |
+| Working set | 109-110 MB | **36-37 MB** |
+| Private memory | 70 MB | **9 MB** |
+
+**Effect of AOT on memory:**
+- AOT cut the working set from 134 to 109 MB and loaded modules from 132 to 105.
+- Private memory did not change (70 MB).
+- The GPU stack that WinUI composition loads is still the largest item: `igc64.dll` maps 83 MB.
+
+**Conclusion:**
+- The memory gap (about 3× working set, about 8× private) is structural to WinUI. It is accepted as a trade-off outside the core job (low CPU and energy).
+- Closing it would need a non-WinUI renderer, which the brief does not justify.
+
+**Release blocker found: the AOT publish output crashes at launch.**
+- `foundry.py publish` (the CI release path) runs `dotnet publish -p:PublishAot=true -o <dir>`. That output leaves out the app's own `Deskbar.App.pri`, `App.xbf` and `MainWindow.xbf`.
+- Started from that folder, the exe crashes in `Microsoft.UI.Xaml.dll` (0xC000027B).
+- Copying the three files from the `win-x64` build folder fixes it. The measurement above used that fix.
+- `foundry.py publish` only checks that an exe exists, so CI would not catch this.
+- This is a platform issue for every WinUI app, to be fixed in its own change.
 
 **Not shown:**
 - 8-hour battery and AC energy traces;

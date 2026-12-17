@@ -37,3 +37,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 2026-12-17 QuietBar vs TrafficMonitor matched run (3 s updates, CPU and memory shown): CPU 106 vs 253 ms/min visible (58 % lower), 12.5 vs 259 minimized (95 % lower); working set 139 vs 31 MB.
 
 2026-12-17 QuietBar memory breakdown: private 70 MB vs TrafficMonitor 9 MB; largest QuietBar modules are the Intel GPU shader compiler (WinUI Direct3D composition, 83 MB mapped) and JIT-build .NET (SDK projection 24 MB, CoreLib 15 MB). AOT memory unmeasured: no MSVC linker on this PC.
+
+2026-12-17 QuietBar Native AOT (built locally with VS Build Tools 2026) vs TrafficMonitor 3 s: CPU 72 vs 159 ms/min visible (55 % lower), 9.4 vs 234 minimized (96 % lower); working set 109 vs 37 MB, private 70 vs 9 MB (unchanged by AOT; WinUI GPU stack). Release blocker: `foundry.py publish` AOT output omits the app .pri/.xbf and crashes in Microsoft.UI.Xaml.dll (0xC000027B) at launch; affects WinUI apps generally, platform fix needed.
