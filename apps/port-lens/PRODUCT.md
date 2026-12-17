@@ -39,3 +39,19 @@ Full research: [Port Doctor](../../docs/products/briefs/20-port-lens.md). No pro
 
 ## Additional functional slice
 Added TCP/UDP loopback/wildcard bind and TCP connect snapshot diagnosis with explicit evidence and unknowns. Not excluded-range inspection, active probes or WSL/firewall diagnosis. Windows/test/benchmark evidence remains pending.
+
+## Port Doctor diagnosis slice (2026-12-15)
+Implemented:
+- Typed verdicts: InUse, Reserved, AddressMismatch, ListenerPresent, NoListener, NoConflictObserved and Unknown. Every Unknown states its reason; NoConflictObserved never claims availability.
+- Excluded port ranges from read-only `netsh interface ipv4|ipv6 show excludedportrange protocol=tcp|udp`. Parsing ignores the localized header text. A bind inside a range is reported as Reserved with the 10013 (WSAEACCES) explanation. TCPView and `netstat` do not show these ranges.
+- Bind rules measured on real Windows sockets: an exact address match fails with 10048, while a specific address beside a wildcard depends on SO_EXCLUSIVEADDRUSE (10013 or success), so it is reported as Unknown with both outcomes explained. An IPv6-only `[::]` listener does not block or accept IPv4; netstat lists dual-mode sockets under both families.
+- Connect diagnosis spots the `localhost`/IPv6 trap (for example a server on `[::1]` reached through `127.0.0.1`). Localized listener states are recognized through the language-independent foreign port `:0`. PID 4 points to HTTP.sys with `netsh http show servicestate`.
+- Safe next checks only (no kill, firewall or reservation changes, nothing remote). The plain-text case report is copied only when you choose Copy report; Refresh has F5.
+
+Evidence (Windows 11 Pro 26200 x64, .NET SDK 10.0.405):
+- `foundry.py check port-lens`: 0 warnings, 34/34 tests.
+- Seeded 30-scenario fixture from the V2 brief: 30/30, with 0 wrong observed verdicts and no destructive advice. Caveat: the same author wrote the fixture and the code.
+- Negative result: the first rules expected InUse for specific-beside-wildcard binds and Unknown for `[::]`-only rows. Real-socket ground-truth tests (`RealSocketGroundTruthTests`) disproved both, and the rules and fixture were corrected to the measured Winsock outcomes. These tests open loopback sockets, run real netstat/netsh, diagnose, then perform the real bind or connect. The excluded-range 10013 test skips here because this PC has no ranges, so it needs a Hyper-V/WSL machine or CI.
+- The real UI was driven through Windows UI Automation: Refresh (2.8 s) → Port → TCP connect → Diagnose produced AddressMismatch for a real `[::1]`-only listener, with owner name and Copy report enabled. Fixed a defect found there: the Refresh button had an empty accessible name.
+
+Not yet measured: the brief's 30%-faster median versus TCPView+netstat/netsh needs timed trials with real developers; no user has tried it. Also pending: Narrator walkthrough, DPI, ARM64, WSL/container forwarding diagnosis and the installer. The status stays prototype.
