@@ -1,0 +1,7 @@
+Source note (synthetic, every value is fake). Copy each line once.
+
+Thanks for reaching out - we are looking into this and will reply within one working day.
+ACC-48213-FAKE
+12 Example Lane, Testville 00000
+ORD-2026-77341
+FAKE-INTEGRATION-KEY-study-0000

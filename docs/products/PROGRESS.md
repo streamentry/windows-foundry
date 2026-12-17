@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-17 User study kit: added the ClipBox retrieval task (fake snippets, CopyQ 17 and Win+V baselines, secret retention scored), QuietBar against TrafficMonitor (YASB skipped), the drag-to-hide build for Bug Report Capsule, and the Intentional Focus 7-day pilot (counterbalanced T/C/I orders, evening diary tool, summary with the 20 % gate). Tools checked on sample data only; no participants yet.

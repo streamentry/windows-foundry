@@ -1,0 +1,22 @@
+Support reply form (synthetic). Fill each blank with the matching item from your clipboard tool.
+
+Reply 1
+  Template: ____
+  Account: ____
+  Address: ____
+  Order: ____
+  Integration key: ____
+
+Reply 2
+  Order: ____
+  Template: ____
+  Integration key: ____
+  Account: ____
+  Address: ____
+
+Reply 3
+  Address: ____
+  Integration key: ____
+  Order: ____
+  Template: ____
+  Account: ____

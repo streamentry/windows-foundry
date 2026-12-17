@@ -1,0 +1,8 @@
+participant,day,condition,sessions,unwanted_switches,disruptions,emergency_needed,emergency_worked,comment
+P01,1,T,3,12,0,false,true,"sample row, not real data"
+P01,3,C,3,7,1,false,true,"sample"
+P01,5,I,2,9,2,true,true,"sample"
+P02,1,T,2,10,0,false,true,"sample"
+P02,3,I,3,8,1,false,true,"sample"
+P02,5,C,3,6,0,false,true,"sample"
+P02,7,free,2,3,0,false,true,"sample"
