@@ -22,11 +22,12 @@ Store submission is a separate distribution adapter. Do not submit Velopack arti
 
 The owner selected a Company developer account on 2026-12-18; enrollment and verification are still pending. Follow [docs/STORE_ACCOUNT_SETUP.md](STORE_ACCOUNT_SETUP.md) for the current Microsoft onboarding steps and the exact identity values needed by the Store packager. Account creation, business verification and agreement acceptance require the owner.
 
-### Inventory checked 2026-12-15
+### Inventory checked 2026-12-18
 
 - The repository has 19 executable app projects: 18 are marked `prototype`; `reference-counter` is marked `internal`.
-- All 19 manifests currently select only `velopack`. No app has a `Package.appxmanifest` or Store artwork in its `assets` directory.
-- The WinUI entry projects set `WindowsPackageType=None`. There are no Partner Center product IDs or Store package identities in the repository.
+- All 19 manifests currently select only `velopack`. The MSIX adapter has a shared manifest template, but no app-specific `Package.appxmanifest`, Partner Center identity or Store product ID is present.
+- Eighteen apps now have package logo files in `apps/<slug>/store/assets`; all 72 PNGs match the MSIX adapter's required dimensions. `theme-schedule` remains on commercial HOLD without package art. These logos do not constitute a completed Store listing or screenshot set.
+- The WinUI entry projects set `WindowsPackageType=None`.
 - `file-organizer` is the first product candidate to qualify, not a release-ready app. Its product and recovery evidence remains incomplete. `theme-schedule` is on commercial HOLD; `reference-counter` is an internal canary. Neither is eligible for a public listing while those statuses remain in force.
 
 ### MSIX adapter (account-independent)
