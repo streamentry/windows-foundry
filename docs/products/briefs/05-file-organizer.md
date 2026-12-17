@@ -9,7 +9,7 @@ Bookkeepers and small businesses with recurring PDF inboxes
 These are current vendor/project claims, not installed-product results. Recheck versions and run the same task and fixture before making a superiority claim.
 
 - File Juggler's vendor news lists version 3.1.10, released 2026-12-05. Its documentation describes rules that monitor selected folders and use document contents. The vendor offers a full-feature 30-day trial and says a license includes future upgrades; its purchase page sends buyers to FastSpring, so record the live checkout price during the hands-on comparison.
-- File Arbor's vendor pages describe text and value rules for PDFs, Word documents and scans, generated folder/name patterns, file previews before a run, and history with per-item undo. The site displays version 1.4. The free tier is limited to one watched folder, two rules, 100 files on day one then 20 a day; Pro is listed at $24.99 once and adds document values and scans. This covers much of the proposed generic organizing and extraction work.
+- File Arbor's vendor pages describe text and value rules for PDFs, Word documents and scans, generated folder/name patterns, file previews before a run, and history with per-item undo. Its homepage displays version 1.4; a vendor comparison page reports 1.4.3 for December 2026, so record the installed Store version during the comparison. The vendor links a Microsoft Store listing (product ID `9NK7GWMPCSFD`) and says its Store build omits the Run Command action; the listing is JavaScript-rendered and its current review sample is not recorded. The free tier is limited to one watched folder, two rules, 100 files on day one then 20 a day; Pro is listed at $24.99 once and adds document values and scans. This covers much of the proposed generic organizing and extraction work.
 - Download Organizer's latest GitHub release is v0.2.0 (released 2026-11-14). Its release notes describe preview, conflict review, skip/keep rules and safe undo; v0.2.0 adds File Explorer folder entry points and searchable history. This raises the bar for a free, review-first general organizer.
 - DropIt remains a free, portable alternative. Its official site lists v8.5.1 and shows last update `10/02/2018` (date order not stated), with filters for names, properties, contents and regular expressions plus 21 actions. Its age and behavior need an installed check before excluding it from the benchmark.
 
@@ -21,7 +21,10 @@ Sources (official docs/project/vendor claims or explicitly labeled community rep
 - https://www.filejuggler.com/faq/trial-and-licensing/
 - https://filearbor.com/blog/rename-pdf-files-based-on-content
 - https://filearbor.com/
+- https://filearbor.com/download
 - https://filearbor.com/docs
+- https://filearbor.com/blog/windows-file-organizer-software
+- https://apps.microsoft.com/detail/9nk7gwmpcsfd
 - https://github.com/thonyydev/DownloadOrganizer/releases
 - https://www.dropitproject.com/index.php
 - https://www.reddit.com/r/windowsapps/comments/1xqygtj/i_made_a_free_open_source_app_that_organizes_your/
