@@ -9,8 +9,6 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
 | 5 | Invoice Inbox | Prototype: local PDF/scan OCR pre-fill (never auto-accepted), 1,304/1,310 pre-filled values correct on synthetic PDFs ([PRODUCT](../../apps/file-organizer/PRODUCT.md)) ; confirm-and-file handoff: one-key confirm of pre-filled values, journaled undoable renaming into Filed\YYYY-MM, handoff CSV of every file | Real invoices and phone scans, installed crash/undo tests, bookkeeper timing vs incumbents |
-| 6 | Document Finder | Prototype | PDF/OCR page evidence, coverage, indexing and benchmarks |
-| 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |
 | 6 | Document Finder | Prototype: scanned PDF/TIFF ID search with page boxes, coverage, citations, OCR cache; synthetic recall@10 97/100 held-out, 0 near-miss hits | Kensaku/Dowse/Everything comparison, real 500-PDF corpus, timing benchmark, phrase search, AOT/installer |
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
 | 8 | Photo Rescue | Prototype: recursive import review (exact byte-verified, edits, bursts, RAW partners), verified non-overwriting copy plan with manifest, synthetic labelled benchmark passed | Real phone/HEIC corpus, KeepOne/Czkawka comparison, 500-pair corpus, persistent index, quarantine/restore, AOT/installer |
@@ -22,10 +20,8 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |
 | 15 | Command Doctor | Prototype: cmd/PowerShell 5.1 resolution verified against real shells (19/19), seeded 32/32, UIA-driven ([PRODUCT](../../apps/path-lens/PRODUCT.md)) | PowerShell 7, apply/undo of user PATH edit with exact value/type restore, user comparison vs PowerToys/Get-Command |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
-| 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
 | 18 | Marketplace Delivery Converter | Prototype: contract, Pad/Fit, alpha, metadata strip, on-disk verification, manifest; 0 non-compliant PASS outputs over 400 synthetic conversions ([PRODUCT](../../apps/batch-converter/PRODUCT.md)) | XnConvert/Caesium timed comparison, real catalog images, PNG/WebP output, Narrator, AOT/installer |
 | 17 | Bug Report Capsule | Prototype: chosen-window capture (occlusion test passes for GDI), masks, verified ZIP (0/100k seeded pixels leaked) | GPU-window ground truth, recording/trim, ScreenToGif benchmark, QA user study, independent reproduction |
-| 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
 | 20 | Port Doctor | Bind/connect verdicts with excluded ranges; 30/30 seeded fixture; real-socket ground truth on Windows 11 x64 (apps/port-lens/PRODUCT.md) | Timed comparison vs TCPView+netstat/netsh with real developers, WSL/container forwarding, Narrator/DPI/ARM64, installer |
 

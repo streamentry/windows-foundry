@@ -47,6 +47,7 @@ Use File Organizer / Invoice Inbox as the first product test. Keep each app inde
 - [x] Affected CI and unsigned tag-driven AOT candidate workflow authored.
 - [ ] Confirm actual Linux CLI tests, Windows x64 build, WinUI launch, both AOT publishes, runner prerequisites and timing; record run links.
 - [ ] Verify NuGet lock files for all build inputs; enforce locked restore after generating and checking in real locks on Windows. Pin third-party actions to reviewed immutable SHAs.
+- [x] Pin GitHub Actions used by the CI, candidate-release and MSIX workflows to reviewed immutable commit SHAs; keep version tags in comments for Dependabot updates.
 
 ## Offline release checks
 
@@ -113,3 +114,16 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 - [x] Verified non-overwriting copy plan with manifest; synthetic labelled benchmark (2 seeds) and UIA drive.
 - [ ] Real phone export corpus (HEIC, Live Photos, video), 500 labelled pairs, KeepOne/Czkawka review-time comparison (needs owner approval to install).
 - [ ] Persistent archive index for large libraries; quarantine/restore of user-approved duplicates; AOT, installer, signing.
+## Microsoft Store release path
+- [x] Inventory the 19 app projects: 18 prototype products, one internal canary, no MSIX manifests, Store identities or app artwork.
+- [x] Record the owner's Company Partner Center account choice and prepare the current enrollment and verification checklist in `docs/STORE_ACCOUNT_SETUP.md`.
+- [ ] Owner completes Company Partner Center enrollment and verification, then confirms Apps & Games access.
+- [ ] Reserve the first qualified product in Partner Center and record its assigned package identity; no reservation or account identity values have been provided for this task.
+- [x] Implement a separate, fail-closed MSIX adapter (`foundry.py msix`, test/store flavors) with unit tests. A local x64 JIT test package builds (see RELEASE.md evidence).
+- [x] Prove Native AOT MSIX creation for x64 and ARM64 in CI: run 49441175932 passed. The local AOT build failed for lack of the MSVC linker.
+- [x] Prove install, launch, N-1 update and uninstall of a signed x64 JIT test package locally (`msix-smoke.ps1` PASS, 2026-12-15).
+- [ ] Install-test the AOT packages (x64) and any package on real ARM64 hardware; add data-migration checks for apps that store data.
+- [ ] Finish the first product's product, accessibility, privacy, security, artwork and listing gates; `file-organizer` remains a prototype.
+- [ ] Submit the canary, pass certification, verify its public listing and Store-managed update, then proceed one product at a time.
+
+Do not bulk-submit prototypes. `theme-schedule` remains commercial HOLD and `reference-counter` remains internal unless their documented gates and status are explicitly changed.
