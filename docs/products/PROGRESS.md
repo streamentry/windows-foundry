@@ -1,5 +1,7 @@
 # Product progress
 
+2026-12-18 Invoice Inbox competitive desk-check: refreshed File Juggler, File Arbor, DropIt and Download Organizer evidence with current vendor/project pages. File Arbor's published PDF/scan extraction, preview and history claims plus Download Organizer's free review/undo path make generic organizing a weak wedge; retain Invoice Inbox only if its evidence-backed reconciliation, duplicate/conflict review and skipped-file CSV show a measured advantage. No competitor was installed, no user interview or timing comparison was run, and the prototype still lacks the full PDF/OCR workflow. Sources and observations are in the #5 brief; status remains prototype.
+
 2026-12-12: imported all 20 ideas; consolidated two overlaps, leaving 18 product directions. First wave source prototypes authored for File Organizer, Path Lens, Port Lens. Each has a separate solution, core, unit test project, manifest and product brief. No Windows build or user validation claimed. No production releases.
 
 Next: qualify foundation PR, verify CLI graph and Windows build/test for the three prototypes, verify actual Windows behavior, then fix defects and collect user feedback. File Organizer needs undo/history and junction/permission tests before real-data release. Path Lens needs actual reversible user PATH editing if validated. Port Lens needs test against real netstat output and localization. Keep all three prototype status until evidence supports promotion.

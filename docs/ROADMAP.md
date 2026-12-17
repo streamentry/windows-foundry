@@ -46,7 +46,8 @@ Use File Organizer / Invoice Inbox as the first product test. Keep each app inde
 - [x] Reference WinUI app and pure .NET core with behavioral tests authored.
 - [x] Affected CI and unsigned tag-driven AOT candidate workflow authored.
 - [ ] Confirm actual Linux CLI tests, Windows x64 build, WinUI launch, both AOT publishes, runner prerequisites and timing; record run links.
-- [ ] Verify NuGet lock files for all build inputs; enforce locked restore after generating and checking in real locks on Windows. Pin third-party actions to reviewed immutable SHAs.
+- [ ] Verify NuGet lock files for all build inputs; enforce locked restore after generating and checking in real locks on Windows.
+- [x] Pin GitHub Actions used by the CI, candidate-release and MSIX workflows to reviewed immutable commit SHAs; keep version tags in comments for Dependabot updates.
 
 ## Offline release checks
 
@@ -57,7 +58,8 @@ Use File Organizer / Invoice Inbox as the first product test. Keep each app inde
 ## P1 — production canary, before app #2 ships
 - [ ] Add real UI smoke, coverage/mutation, accessible UI, original assets and localization resources.
 - [ ] Configure Azure Artifact Signing; implement Velopack, signing and update/rollback qualification, WinGet manifest PR; verify package signatures, SBOM and provenance.
-- [ ] Add tray template with tested lifecycle, optional Rust template with tested C ABI and native runtime packaging; add MSIX adapter only when necessary.
+- [ ] Add tray template with tested lifecycle and optional Rust template with tested C ABI and native runtime packaging.
+- [x] Add a separate MSIX distribution adapter for the requested Microsoft Store path; use it only after each app passes its product and release gates.
 - [ ] Create platform canary release and verify telemetry-free offline behavior and install/update tests.
 
 ## P2 — measured scaling
@@ -86,3 +88,18 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 - [x] Apps were not DPI-aware and blurred above 100% scaling. Fixed 2026-12-18 with PerMonitorV2 in `shared/app.manifest`; path-lens now reports 144 DPI at 150% and loads 24 and 48 px icons. 100%, 200% and moving between monitors are not checked.
 - [ ] At the default window size, fields are cut off or hidden in Marketplace Delivery Converter, API Regression Capsule, Photo Rescue, Document Change Evidence, Bilingual Dictation, Document Finder, Command Doctor, Bug Report Capsule and Project Recovery. Seen at 150%; the converter does the same without the DPI change. Set a suitable initial size or make the form scroll.
 - [ ] Check icons in the real taskbar, Start menu and an installed package.
+
+## Microsoft Store release path
+
+- [x] Inventory 19 executable projects: 18 prototype products and one internal canary. Eighteen apps have package logo files under `store/assets`; `theme-schedule` remains HOLD without Store art. No app has a Partner Center identity or app-specific Store manifest, and no product manifest selects MSIX yet.
+- [x] Record the owner's Company Partner Center account choice and prepare the current enrollment and verification checklist in `docs/STORE_ACCOUNT_SETUP.md`.
+- [ ] Owner completes Company Partner Center enrollment and verification, then confirms Apps & Games access.
+- [x] Implement the fail-closed MSIX adapter (`foundry.py msix`, test/store flavors). Store flavor requires app status `beta`/`ready`, explicit `msix` packaging, Partner Center identity values and app artwork; test identity and assets cannot be uploaded.
+- [x] PR #16 head `84f2218`: CI run 50116897452 built test-flavor Native AOT MSIX packages for win-x64 and win-arm64 after merging current main. Build evidence only; the AOT packages were not installed or launched.
+- [x] PR #16 head `84f2218`: Foundry CI run 50116897458 passed all 21 jobs, including validation/tool checks and all 19 app build/test shards.
+- [ ] Repeat the x64 JIT install/launch/update/uninstall smoke test against the current mainline; its previous pass predates the app-icon and WinUI publish-resource changes.
+- [ ] Install-test the current AOT package on Windows x64 and ARM64; verify app workflows, Store-managed updates, offline use, local-data handling and migration where applicable.
+- [ ] Finish `file-organizer` product, design, accessibility, privacy, security and comparative gates before reserving its name or setting a Store identity. It remains a prototype.
+- [ ] Complete listing copy, localized metadata, screenshots from the shipping build, markets and age rating for each qualified product; submit one app at a time and record certification plus listing URL.
+
+Do not mark a prototype as published or silently omit it from the portfolio tracker. `theme-schedule` is commercial HOLD and `reference-counter` is internal until their documented status gates change.

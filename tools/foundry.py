@@ -298,6 +298,25 @@ def publish(root,slug,rid,version):
     else:
         print(f"NOT launch-checked: {rid} cannot run on this host")
 
+def msix(root,slug,rid,version,flavor,aot=True):
+    import foundry_msix
+    apps,_=validate(root)
+    m=apps[slug]
+    require(rid in m["architectures"] and VERSION.fullmatch(version),"Invalid architecture or version")
+    require(aot or flavor=="test","Store MSIX packages must be Native AOT")
+    require(not m["nativeCrates"],"Native DLL integration not qualified yet")
+    require(flavor=="test" or "msix" in m["packaging"],"Store MSIX requires 'msix' in the app manifest packaging list")
+    base=root/"artifacts"/slug/version/("msix-"+flavor+("" if aot else "-jit"))/rid
+    require(not base.exists(),f"Refusing to overwrite: {base}")
+    stage_dir,out=base/"stage",base/"package"
+    identity=foundry_msix.stage(root,m,flavor,version,stage_dir)
+    mode=["-p:FoundryNativePublish=true","-p:PublishAot=true"] if aot else ["-p:PublishAot=false"]
+    run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),*mode,"--self-contained","true",*foundry_msix.msbuild_properties(flavor,rid,version,stage_dir.resolve(),out.resolve()),cwd=root)
+    packages=sorted(p for p in out.rglob("*") if p.suffix in {".msix",".msixupload"})
+    require(packages,"Packaging produced no .msix or .msixupload")
+    print(json.dumps({"identity":identity["identityName"],"packages":[str(p.relative_to(root)) for p in packages]},separators=(",",":")))
+    return packages
+
 def main():
     parser=argparse.ArgumentParser()
     sub=parser.add_subparsers(dest="command",required=True)
@@ -306,6 +325,7 @@ def main():
     a=sub.add_parser("affected"); a.add_argument("--base"); a.add_argument("--head",default="HEAD"); a.add_argument("--all",action="store_true"); a.add_argument("--matrix",action="store_true")
     c=sub.add_parser("check"); c.add_argument("slugs",nargs="+")
     p=sub.add_parser("publish"); p.add_argument("slug"); p.add_argument("--rid",required=True); p.add_argument("--version",required=True)
+    x=sub.add_parser("msix"); x.add_argument("slug"); x.add_argument("--rid",required=True); x.add_argument("--version",required=True); x.add_argument("--flavor",choices=["test","store"],required=True); x.add_argument("--jit",action="store_true",help="test flavor only: skip Native AOT where the MSVC linker is unavailable")
     r=sub.add_parser("release-plan"); r.add_argument("--tag",required=True)
     args=parser.parse_args()
     if args.command=="validate":
@@ -325,6 +345,8 @@ def main():
             check(ROOT,slug)
     elif args.command=="publish":
         publish(ROOT,args.slug,args.rid,args.version)
+    elif args.command=="msix":
+        msix(ROOT,args.slug,args.rid,args.version,args.flavor,aot=not args.jit)
     else:
         match=re.fullmatch(r"([a-z][a-z0-9-]*)/v("+VERSION.pattern+r")",args.tag)
         require(match,"Expected <slug>/vX.Y.Z")
