@@ -66,6 +66,24 @@ class FoundryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.validate(self.root)
 
+    def test_design_doc_required(self):
+        p=self.root/"apps/reference-counter/DESIGN.md"
+        text=p.read_text(encoding="utf-8")
+        p.write_text(text.replace("## Signature element","## Other"),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Signature element"):
+            f.validate(self.root)
+        p.unlink()
+        with self.assertRaisesRegex(ValueError,"Missing DESIGN.md"):
+            f.validate(self.root)
+
+    def test_unfinished_design_blocks_beta(self):
+        f.new_app(self.root,"second-app","Second")
+        p=self.root/"apps/second-app/app.foundry.json"
+        m=json.loads(p.read_text(encoding="utf-8"));m["status"]="beta"
+        p.write_text(json.dumps(m),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Unfinished DESIGN.md"):
+            f.validate(self.root)
+
     def test_no_root_solution(self):
         (self.root/"AllApps.sln").touch()
         with self.assertRaises(ValueError):

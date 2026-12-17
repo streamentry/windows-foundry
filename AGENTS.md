@@ -11,7 +11,7 @@ Every app must be much better at its core job than the best free and paid altern
 - If the bar is not met, keep the app a prototype and improve, narrow, pivot or retire it. Do not release it. Until it is measured, call the advantage a hypothesis.
 
 ## Working rules
-Read app metadata, PRODUCT.md, docs/ARCHITECTURE.md and docs/QUALITY.md before modifying an app.
+Read app metadata, PRODUCT.md, DESIGN.md, docs/ARCHITECTURE.md and docs/QUALITY.md before modifying an app.
 - Work in one app boundary at a time unless a platform change is explicitly required. Create independent branches and small PRs. Use the generator; do not copy random older apps.
 - Root package pins and build policy are the only source of truth. Never make a global solution, cross-app reference, unreviewed global dependency, runtime code generation in AOT code, or automatic network upload of user data.
 - Prefer native controls, keyboard-first navigation, accessible names, DPI scaling, system theme, localization-ready strings, minimal copy, obvious feedback and local-first behavior.
@@ -19,6 +19,17 @@ Read app metadata, PRODUCT.md, docs/ARCHITECTURE.md and docs/QUALITY.md before m
 - Never label a build signed, tested, released or production-ready without observable evidence. Never bypass gate failures. Do not create release tags or publish installers without owner authorization.
 - Update each app's PRODUCT.md and docs/ROADMAP.md with verified progress, failed checks, next actions and blockers. Close obsolete plans.
 - For shared changes, review affected apps and keep old APIs compatible; isolate risky migrations by module/version. Prefer an additive change over a forced migration.
+
+## Design system and original art
+Every app must look and feel like its own product while behaving like a native Windows app.
+- Each app has `apps/<slug>/DESIGN.md`. Read it and docs/DESIGN_SYSTEM.md before any UI, icon, store art or copy change, and update it in the same PR when the design changes. `foundry validate` fails without it.
+- It must be excellent, not a filled-in form: one idea taken from the app's core job, a signature element that makes that job faster or clearer, its own palette with measured contrast, layout, states, motion, voice, logo and art brief, things to avoid and testable acceptance. If it would still make sense with another app's name on it, rewrite it.
+- Keep identities distinct. Check the registry in docs/DESIGN_SYSTEM.md before choosing a hue, logo silhouette or signature element, and add the new app's row.
+- Create logos, icons, illustrations and store art with the Codex agent's built-in image generation, using the brief in DESIGN.md. Other agents (including Claude Code) delegate this step to Codex. If Codex image generation is unavailable, record the asset as missing; do not substitute stock art, clip art, emoji, another generator or a generic placeholder.
+- Explore at least three different logo directions, then choose by legibility at 16, 24, 32 and 48 px, in light, dark and high contrast, next to the other apps' icons. Refine the choice and export clean transparent PNG and multi-size ICO files; redraw it as vector when small sizes blur.
+- Never put private data, user files, secrets or third-party logos, characters or living artists' names in a prompt. Do not generate text inside images; set real, localizable text separately. Store screenshots must be real captures of the shipping build, never generated.
+- Save final assets in `apps/<slug>/assets/` and record the prompt, tool, date, edits, reviewer and similarity check for each in `assets/README.md`. An image is not done until someone has looked at it at its real sizes.
+- Use native Fluent icons for commands. Art must never replace a label, carry meaning alone, slow startup or push the core task off the first screen.
 
 ## Language support
 - Target more than 30 languages (at least 31 locales, including the en-US source) for every app, in both the app UI and the store listing title and description. Use the same BCP-47 locale list for both; record it and any gaps in the app's PRODUCT.md.

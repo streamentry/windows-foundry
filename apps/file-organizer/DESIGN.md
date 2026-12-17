@@ -1,0 +1,57 @@
+# Invoice Inbox design system
+
+> **The ledger stub.** Signature: evidence stub. Hue: ledger green.
+
+Status: target design, not yet implemented or tested in the app. Shared rules are in [DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md); this file covers only what makes this app itself. Elements that depend on a feature still pending in [PRODUCT.md](PRODUCT.md) ship with that feature, not before.
+
+## Concept
+A bookkeeper trusts a number when the paper it came from is stapled to it. Here every extracted field keeps its stub: a thin rule back to the exact line it was read from. The month closes when every stub is reviewed. The feeling is a ruled ledger: green, quiet, exact.
+
+## Signature element
+Every field in the review row has an **evidence stub**: the source line quoted beside the value, joined by a hairline rule, with page or line number. A missing value is an empty stub with a dotted rule and `Not found`, never a blank cell. Selecting a field highlights its source; editing it marks the stub `Entered by you`.
+
+## Color
+| Role | Light | Dark | Lowest measured contrast |
+| --- | --- | --- | --- |
+| Accent: text, icons, signature | `#276747` | `#8FDBB0` | 5.9:1 light, 8.1:1 dark |
+| Text on accent fill | `#FFFFFF` | `#1B1B1B` | 6.7:1 light, 10.6:1 dark |
+| Tint: selected or signature background | `#E6F5EC` | `#1C3527` | Included in the accent row |
+
+Green marks reviewed rows and the evidence rule. Items to review use the caution icon and the word `Review`. Green never means that an amount is correct, only that a person approved it.
+
+## Layout and type
+- Ledger table: supplier, date, invoice no., total, state. The evidence pane stays docked on the right.
+- Amounts are right-aligned with tabular figures and keep their original currency. No invented totals across currencies.
+- Rows that need review come first, then approved, then unreadable. Unreadable rows stay in the count.
+- Moving files is a separate step with its own preview: from, to, conflict.
+
+## States and motion
+- Empty: one ruled empty ledger page and `Choose this month's invoice folder. Nothing is moved.`
+- Conflict: same invoice number with different totals opens as a pair, side by side.
+- Interrupted move: a full-width notice with `Recover last batch` before anything else can start.
+- Motion: an approved row settles in 150 ms and focus goes to the next row to review.
+
+## Voice
+- Bookkeeper's tone: `12 ready, 3 to review, 1 unreadable.`
+- Show uncertainty: `Two possible dates found.`
+- No accounting or tax advice, and no `verified` without a person.
+
+## Logo and art
+Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+
+**Logo prompt:** A tall sheet whose right edge is perforated, with a narrow stub slightly separated from it and one thick rule crossing both. Green stub, pale sheet, dark outline. No currency sign. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#276747`, `#8FDBB0` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+
+**Hero and store art prompt:** Still life of green ruled ledger paper, a brass spike holding blank slips and a straight ruler, raking window light, quiet and orderly, slips without writing. Accent color close to `#276747`. No text, logos, interface or recognizable people.
+
+**16 px test:** the silhouette alone must still read as: invoice sheet with a torn stub joined by a thin rule.
+
+## Avoid
+- Money bags, coins and dollar signs
+- Robots or sparkles that imply guessed data
+- Folder-with-arrow logos from generic organizers
+
+## Design acceptance
+- For any value, the source line is visible in one action or less.
+- A missing field cannot be mistaken for zero or approved, also in grayscale.
+- A month of 30 invoices can be reviewed with the keyboard only.
+- The shared checks in [DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md#acceptance-for-every-app) pass on the real UI.
