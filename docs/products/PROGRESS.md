@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-17 Command Doctor: resolver for cmd and Windows PowerShell 5.1 (current and new terminal, pasted session report, unknown instead of guessing). 33 seeded cases with real-shell ground truth: 33/33 correct, 0 confidently wrong; where/Get-Command in the open terminal 26/33 (misses: where alphabetical order, NoDefaultCurrentDirectoryInExePath, quoted entry, cmd built-in, 3 stale-terminal cases). Not in the UI; no timed users; PowerShell 7 untested; rules learned on similar probes, held-out set needed.
