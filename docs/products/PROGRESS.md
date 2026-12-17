@@ -33,3 +33,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 2026-12-16 QuietBar Travel: event-driven updates (minute clock, PowerManager and NetworkInformation events, CPU/memory only while visible, slower on battery/energy saver), connection widget, per-widget budget line. Measured side by side for 5 min each: 112 ms CPU/min visible and 25 minimized vs 1,547 and 1,166 for the previous build. Splitting the cost showed animated WinUI ProgressBars were ~90 % of it; replaced with static bars. YASB not run (MSI needs admin).
 
 2026-12-17 QuietBar vs TrafficMonitor 1.86 Lite (portable, defaults, 1 s updates), side by side on AC: CPU 184 vs 538 ms/min visible (66 % lower), 3 vs 394 ms/min minimized (99 % lower); working set 149 vs 46 MB (QuietBar about 3x higher, recorded trade-off). Matched-interval run, battery traces and user setup task not done.
+
+2026-12-17 QuietBar vs TrafficMonitor matched run (3 s updates, CPU and memory shown): CPU 106 vs 253 ms/min visible (58 % lower), 12.5 vs 259 minimized (95 % lower); working set 139 vs 31 MB.

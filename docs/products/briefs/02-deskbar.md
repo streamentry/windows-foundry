@@ -1,6 +1,6 @@
 # 2. QuietBar Travel
 
-State: event-driven slice implemented; own CPU time 93 % (visible) and 98 % (minimized) lower than the previous build in 5-minute runs (apps/deskbar/PRODUCT.md, 2026-12-16). YASB skipped by owner. Against TrafficMonitor 1.86 Lite defaults (2026-12-17, one 5+5 min run): CPU 66 % lower visible and 99 % lower minimized, but working set about 3× higher (149 vs 46 MB). Battery traces and user setup task not run. Reviewed 2026-12-12. Original product identity: deskbar.
+State: event-driven slice implemented; own CPU time 93 % (visible) and 98 % (minimized) lower than the previous build in 5-minute runs (apps/deskbar/PRODUCT.md, 2026-12-16). YASB skipped by owner. Against TrafficMonitor 1.86 Lite defaults (2026-12-17, one 5+5 min run): CPU 66 % lower visible and 99 % lower minimized (matched 3 s run: 58 % and 95 %), but working set 3-4.5x higher. Battery traces and user setup task not run. Reviewed 2026-12-12. Original product identity: deskbar.
 
 ## Target customer
 Laptop users who dock and undock daily

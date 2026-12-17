@@ -51,8 +51,18 @@ YASB was skipped (above), so the market comparison uses TrafficMonitor 1.86, a w
 **Reading:**
 - **CPU:** QuietBar clears the brief's ≥30 % lower-CPU bar against this incumbent on AC, visible and minimized.
 - **Memory is a real trade-off:** the WinUI runtime makes QuietBar's working set about three times TrafficMonitor's native (MFC) window. This is recorded against the "not clearly worse outside the core job" rule.
-- **The defaults differ:** TrafficMonitor updates every 1 s and QuietBar samples CPU every 3 s on AC. A run with TrafficMonitor set to a matching interval has not been done.
+- **The defaults differ:** TrafficMonitor updates every 1 s, and its main window shows only network speed unless "show CPU and memory" is turned on. QuietBar samples CPU every 3 s on AC. A matched run follows.
 - **The widgets are not identical:** TrafficMonitor shows network speed, and QuietBar shows clock, battery and connection state.
+
+**Matched run:** TrafficMonitor `monitor_time_span = 3000`, CPU and memory shown, update check off.
+
+| | QuietBar | TrafficMonitor 1.86 Lite (3 s, CPU and memory shown) |
+|---|---|---|
+| Visible, ms of CPU per minute | **106** | 253 (QuietBar 58 % lower) |
+| Minimized, ms of CPU per minute | **12.5** | 259 (QuietBar 95 % lower) |
+| Working set | 139 MB | **31 MB** (QuietBar about 4.5× more) |
+
+Across both runs QuietBar stays at least 58 % lower on CPU and at least 3× higher on memory.
 
 **Not shown:**
 - 8-hour battery and AC energy traces;
