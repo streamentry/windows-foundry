@@ -1,1 +1,18 @@
 Release requires original icon, real localized screenshots and attribution; no placeholder marketing assets.
+
+## Explorer Doctor icon
+| File | Purpose |
+| --- | --- |
+| `icon.svg`, `icon-small.svg` | Vector source: 32 px and larger, and 16-24 px |
+| `icon.ico` | 16, 20, 24, 32, 40, 48, 64 and 256 px; the small drawing is used up to 24 px |
+| `icon-256.png`, `icon-1024.png` | Transparent exports |
+| `icon-concept-codex.png` | Chosen Codex concept at 512 px, kept for provenance; do not ship |
+
+- **Tool and date:** Codex CLI 0.178.0-alpha.5, built-in image generation, 2026-12-17.
+- **Prompt (direction b, chosen):** deep teal tile; three thick slanted parallel plates floating apart in axonometric view, the middle one bright teal.
+- **Shared style sent with it:** app icon artwork, one rounded-square tile filling most of the frame on a plain pure white background, one idea, very bold flat geometric shapes readable at 16 pixels, large clear gaps, no text, letters, numbers, gradients, gloss, shadows, texture or fine detail, at most three colors. Colors: #0A6666, #62D3CF, near-white.
+- **Rejected:** a was too close to a text-align icon and to Document Finder; c lost the menu.
+- **Edits (Claude Code):** Redrawn as vector with exact palette colors. Plates simplified; middle plate pushed right.
+- **Checked by:** Claude Code viewed ICO frames from 16 to 256 px on one of light, dark or black, next to all 17 other new icons. Owner review pending.
+- **Similarity check:** compared by eye with the other Windows Foundry icons only. Incumbent icon comparison and trademark search not done; required before release.
+- **Not done:** the icon is not yet wired into the app or package, not checked on every background, and not checked in the real taskbar or Start menu.

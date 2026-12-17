@@ -37,13 +37,13 @@ Slate is for the requested berth and main action. Occupied is neutral and solid,
 - No kill-process language and no blame.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** Three berths seen from above as a thick comb shape; the middle one holds a simple pointed hull. Slate comb, pale hull. No anchor and no plug. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#43607A`, `#AFCBE6` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Slate blue tile; one thick pale U-shaped dock seen from above with a single light-blue pointed hull inside it, clear gaps. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#43607A`, `#AFCBE6` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Aerial view of a minimal harbour at dawn with three stone berths, one plain vessel moored, slate-blue water, fog at the edges, geometric composition. Accent color close to `#43607A`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: boat hull shape filling one of three berths.
+**16 px test:** the silhouette alone must still read as: one pointed hull inside a square dock.
 
 ## Avoid
 - Anchors, ship's wheels and network plugs

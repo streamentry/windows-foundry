@@ -37,9 +37,9 @@ Graphite only. This app shows that a system can have character without a bright 
 - No tips, promotion or extra statistics.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** Four thick vertical strokes crossed by one diagonal, the classic tally, optically balanced to fill the tile. Graphite tile, pale strokes. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#4B4F54`, `#CDD2D8` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Graphite tile; four thick pale vertical strokes crossed by one thick diagonal stroke, a classic tally mark filling the tile. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#4B4F54`, `#CDD2D8` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Five clean grooves cut in pale stone, four upright and one diagonal, hard side light, monochrome. Accent color close to `#4B4F54`. No text, logos, interface or recognizable people.
 

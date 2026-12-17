@@ -37,13 +37,13 @@ Use ochre for the gauge fill, the primary button and nothing else. A failed trac
 - Failure: `Still 38 KB over at the lowest quality allowed. Not written.`
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A plain parcel seen front-on, passing through a square gauge with one notch cut into its top edge. Two shapes, thick strokes, ochre parcel and dark gauge. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#875600`, `#F2B84B` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Ochre tile; a thick pale square ring with one notch in its top edge and a smaller solid golden square centered inside. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#875600`, `#F2B84B` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Cut-paper still life of a packing bench: kraft parcels of different sizes beside one precise metal gauge, soft side light, wide empty area on the left for a headline. Accent color close to `#875600`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: parcel passing through a notched gauge.
+**16 px test:** the silhouette alone must still read as: notched square gauge with a smaller square inside.
 
 ## Avoid
 - Shopping carts, price tags or marketplace logos

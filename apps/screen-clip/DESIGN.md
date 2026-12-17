@@ -37,13 +37,13 @@ Magenta is for pins and the copy button. The card is neutral paper, so it looks 
 - Never `submit`; this app only copies.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A card held by one round pin at the top center, with two thick lines and one solid bar like a redaction. Magenta pin, pale card, dark bar. No insect. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#96307F`, `#FFA6E6` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Deep magenta tile; a pale tilted card with a big light-pink round pin at its top corner, card otherwise having one dark solid bar. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#96307F`, `#FFA6E6` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Museum drawer of blank specimen cards, each held by a magenta-headed pin, precise grid, soft overhead light, one card raised slightly. Accent color close to `#96307F`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: pinned card with one blacked-out bar.
+**16 px test:** the silhouette alone must still read as: tilted card with one pin and one bar.
 
 ## Avoid
 - Cartoon bugs, beetles and warning triangles

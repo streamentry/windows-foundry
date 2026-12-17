@@ -37,13 +37,13 @@ Brass is for the weave and knots. The two strands differ by line style (solid an
 - Never promise accuracy or `perfect` transcription.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** Two thick ribbons crossing once in the middle and leaving as one aligned pair. One solid brass, one pale with a center line. No microphone and no speech bubble. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#6A6000`, `#DDD04F` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Dark brass olive tile; two thick ribbons, one yellow brass and one near-white, crossing once in the middle and leaving as one aligned parallel pair. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#6A6000`, `#DDD04F` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Close-up of handwoven cloth in which brass and ivory threads swap dominance halfway across, shallow depth of field, warm light. Accent color close to `#6A6000`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: two ribbons crossing once to form one band.
+**16 px test:** the silhouette alone must still read as: two ribbons crossing once, then running side by side.
 
 ## Avoid
 - Microphones, sound waves and speech bubbles

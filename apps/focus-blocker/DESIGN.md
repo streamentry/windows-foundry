@@ -37,9 +37,9 @@ Mauve is for the thread and one button. Everything else is neutral and low contr
 - Never claim better productivity or health.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A thick ring with one gap at the upper right and a solid dot just inside the gap, on its way back in. Mauve dot, pale ring on dusk. Must not read as a power button or a timer. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#6B5278`, `#D9BFE6` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Dusk mauve tile; one thick pale ring with a single gap at the upper right and a solid light-mauve dot just inside the gap on its way back in, must not look like a power button. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#6B5278`, `#D9BFE6` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** A single thread lying in a loose curve across heavy mauve paper, ending beside a small smooth stone, evening light, very empty. Accent color close to `#6B5278`. No text, logos, interface or recognizable people.
 
