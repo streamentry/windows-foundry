@@ -16,7 +16,9 @@ public sealed record RecoveryBatch(string Id, bool Finished, IReadOnlyList<Recov
     public int NeedsReview => Entries.Count(e => e.State == RecoveryState.NeedsReview);
 }
 
-internal sealed record MoveIntent(string Root, string Name, string Category, long Length, DateTime LastWriteUtc, string Sha256);
+/// <param name="Target">Null for a category move (Category\Name). Otherwise a relative path under <see cref="InvoiceFiling.Folder"/>
+/// for a confirmed, renamed invoice. Journals written before this field existed read it as null.</param>
+internal sealed record MoveIntent(string Root, string Name, string Category, long Length, DateTime LastWriteUtc, string Sha256, string? Target = null);
 [JsonSerializable(typeof(MoveIntent))]
 internal partial class JournalJsonContext : JsonSerializerContext { }
 
@@ -130,6 +132,8 @@ public sealed class MoveJournal
             intent.Length < 0 || intent.Sha256 is null || intent.Sha256.Length != 64 ||
             !intent.Sha256.All(Uri.IsHexDigit))
             throw new IOException("Invalid journal entry.");
+        if (intent.Target is { } target)
+            return (Path.Combine(root, intent.Name), InvoiceFiling.TargetPath(root, target, intent.Name));
         string directory = Path.Combine(root, category);
         if (Organizer.UnsafeDirectory(directory)) throw new IOException("Unsafe destination folder.");
         return (Path.Combine(root, intent.Name), Path.Combine(directory, intent.Name));
@@ -140,7 +144,9 @@ public sealed class MoveJournal
         if (item.Conflict) throw new IOException("Conflict in preview; skipped.");
         string name = Path.GetFileName(item.Source);
         string category = Organizer.Category(name) ?? throw new IOException("Unsupported file type.");
-        var intent = new MoveIntent(root, name, category, item.Length, item.LastWriteUtc, new string('0', 64));
+        string relative = Path.GetRelativePath(root, Path.GetFullPath(item.Destination));
+        string? target = relative.Equals(Path.Combine(category, name), Organizer.PathComparison) ? null : relative;
+        var intent = new MoveIntent(root, name, category, item.Length, item.LastWriteUtc, new string('0', 64), target);
         var paths = Paths(root, intent);
         if (!paths.Source.Equals(Path.GetFullPath(item.Source), Organizer.PathComparison) ||
             !paths.Destination.Equals(Path.GetFullPath(item.Destination), Organizer.PathComparison))
@@ -197,7 +203,7 @@ public sealed class MoveJournal
             catch (Exception ex) when (ExpectedFailure(ex))
             { results.Add(new(name, false, ex.Message)); continue; }
             checkpoint?.Invoke(JournalBoundary.FileMoved);
-            results.Add(new(name, true, intent.Category));
+            results.Add(new(name, true, intent.Target ?? intent.Category));
         }
         MarkFinished(batch);
         return results.AsReadOnly();
@@ -254,6 +260,54 @@ public sealed class MoveJournal
         return batch is null ? null : Review(root, batch, ReadIntents(batch));
     }
 
+    /// <summary>How many earlier batches recovery looks through; older history stays on disk but is not offered.</summary>
+    public const int RecoverableHistory = 50;
+
+    private static string[] Batches(string store)
+    {
+        _ = Latest(store); // validates every batch folder name
+        return Directory.EnumerateDirectories(store).OrderByDescending(p => p, StringComparer.Ordinal).ToArray();
+    }
+
+    /// <summary>
+    /// The batch that recovery should offer next: an interrupted latest batch first; otherwise the newest finished batch
+    /// that still has files to restore, so repeated recovery steps back one batch at a time (newest first).
+    /// Returns the latest batch when nothing is left to restore, and null when nothing was ever recorded.
+    /// </summary>
+    public RecoveryBatch? InspectRecoverable(string folder)
+    {
+        string root = Organizer.ValidRoot(folder);
+        string store = Store(root);
+        using var gate = Lock(store);
+        var batches = Batches(store);
+        if (batches.Length == 0) return null;
+        if (!Finished(batches[0])) return Review(root, batches[0], ReadIntents(batches[0]));
+        foreach (string batch in batches.Take(RecoverableHistory))
+        {
+            var review = Review(root, batch, ReadIntents(batch));
+            if (review.CanRestore > 0) return review;
+        }
+        return Review(root, batches[0], ReadIntents(batches[0]));
+    }
+
+    /// <summary>
+    /// Undoes one batch. An older batch is undone only when every newer batch is finished and has nothing left to
+    /// restore, so batches are always undone newest first. Same per-file rules as <see cref="UndoLatest"/>.
+    /// </summary>
+    public RecoveryBatch UndoBatch(string folder, string approvedBatchId)
+    {
+        string root = Organizer.ValidRoot(folder);
+        string store = Store(root);
+        using var gate = Lock(store);
+        var batches = Batches(store);
+        int at = Array.FindIndex(batches, b => string.Equals(Path.GetFileName(b), approvedBatchId, StringComparison.Ordinal));
+        if (at < 0 || at >= RecoverableHistory) throw new IOException("Journal changed. Inspect recovery again.");
+        foreach (string newer in batches.Take(at))
+            if (!Finished(newer) || Review(root, newer, ReadIntents(newer)).CanRestore > 0)
+                throw new IOException("A newer batch still has files to restore. Undo batches newest first.");
+        return Restore(root, batches[at]);
+    }
+
     public RecoveryBatch UndoLatest(string folder, string approvedBatchId)
     {
         string root = Organizer.ValidRoot(folder);
@@ -262,6 +316,11 @@ public sealed class MoveJournal
         string batch = Latest(store) ?? throw new IOException("No batch to recover.");
         if (!string.Equals(Path.GetFileName(batch), approvedBatchId, StringComparison.Ordinal))
             throw new IOException("Journal changed. Inspect the latest batch again.");
+        return Restore(root, batch);
+    }
+
+    private RecoveryBatch Restore(string root, string batch)
+    {
         var intents = ReadIntents(batch);
         // No auto-delete, no overwrite. Reverse order; a repeated undo is idempotent
         // for unchanged paths. Changed, ambiguous or missing data stays untouched.

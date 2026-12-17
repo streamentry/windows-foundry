@@ -16,12 +16,36 @@
         </Grid>
         <CommandBar Grid.Row="2" DefaultLabelPosition="Right" IsOpen="False">
             <AppBarButton x:Name="Invoices" Icon="Document" Label="Invoice review" Click="InvoicesClicked" />
+            <AppBarButton x:Name="FileInvoices" Icon="MoveToFolder" Label="File confirmed" IsEnabled="False" Click="FileInvoicesClicked" />
+            <AppBarButton x:Name="Handoff" Icon="Save" Label="Export handoff CSV" IsEnabled="False" Click="HandoffClicked" />
             <AppBarButton x:Name="Export" Icon="Save" Label="Export CSV" IsEnabled="False" Click="ExportClicked" />
             <AppBarButton x:Name="Scan" Icon="Find" Label="Preview" Click="ScanClicked" />
             <AppBarButton x:Name="Move" Icon="MoveToFolder" Label="Move" IsEnabled="False" Click="MoveClicked" />
-            <AppBarButton x:Name="Recovery" Icon="Undo" Label="Recover last batch" Click="RecoveryClicked" />
+            <AppBarButton x:Name="Recovery" Icon="Undo" Label="Undo batches" Click="RecoveryClicked" />
         </CommandBar>
-        <ListView x:Name="Results" Grid.Row="3" SelectionMode="None" />
-        <TextBlock x:Name="Status" Grid.Row="4" Text="Choose a folder. Preview does not change files." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <Grid Grid.Row="3" ColumnSpacing="16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="ConfirmColumn" Width="0" /></Grid.ColumnDefinitions>
+            <ListView x:Name="Results" SelectionMode="None" SelectionChanged="ResultsSelectionChanged" AutomationProperties.Name="Results" />
+            <ScrollViewer x:Name="ConfirmPanel" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Padding="0,0,12,0">
+                    <TextBlock x:Name="ConfirmTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.AutomationId="ConfirmTitle" />
+                    <TextBlock Text="Check each value against the source row below. Enter confirms and opens the next invoice." TextWrapping="Wrap" />
+                    <TextBox x:Name="SupplierBox" Header="Supplier" />
+                    <TextBox x:Name="IdBox" Header="Invoice ID" />
+                    <TextBox x:Name="DateBox" Header="Invoice date (YYYY-MM-DD)" />
+                    <TextBox x:Name="CurrencyBox" Header="Currency (EUR, USD…)" />
+                    <TextBox x:Name="TotalBox" Header="Total (1190.00; negative for credit notes)" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="ConfirmButton" Style="{StaticResource AccentButtonStyle}" Click="ConfirmClicked">
+                            Confirm and next
+                            <Button.KeyboardAccelerators><KeyboardAccelerator Key="Enter" /></Button.KeyboardAccelerators>
+                        </Button>
+                        <Button x:Name="SkipButton" Click="SkipClicked">Skip (do not file)</Button>
+                    </StackPanel>
+                    <TextBlock x:Name="SourceText" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.AutomationId="SourceText" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <TextBlock x:Name="Status" Grid.Row="4" Text="Choose a folder. Preview does not change files." TextWrapping="Wrap" AutomationProperties.AutomationId="Status" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>
