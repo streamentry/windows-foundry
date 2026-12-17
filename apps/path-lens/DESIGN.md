@@ -37,7 +37,7 @@ Jade is for the live route and the winning station. Problems on the line use sha
 - Never promise a fix; say `proposed change`.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
 **Logo prompt:** One thick vertical track that splits into two near the top; the left branch is solid and continues, the right is cut short. Jade route, pale siding on dark enamel. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#00694F`, `#63DBB8` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 

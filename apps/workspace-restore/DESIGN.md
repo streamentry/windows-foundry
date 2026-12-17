@@ -37,7 +37,7 @@ Moss is for the top stone and the main action. Missing resources use an outline 
 - Never claim to restore windows, sessions or unsaved work.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
 **Logo prompt:** Three smooth stacked stones, wide at the base, the top one slightly offset and brighter. Flat shapes with clear gaps that survive at 16 px. Moss top stone. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#48652F`, `#B7D69A` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
