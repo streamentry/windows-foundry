@@ -107,6 +107,24 @@ public class ResolutionTests
     }
 
     [Fact]
+    public void RouteShowsEveryStopInOrder()
+    {
+        var r = CommandResolver.Resolve(Cmd("tool", @"C:\a;;%X%;C:\b;C:\a;C:\c", cwd: null) with { SkipCurrentFolder = true },
+            new FakeProbe(@"C:\b\tool.exe", @"C:\c\tool.cmd"));
+        Assert.Equal(new[] { StopState.NoMatch, StopState.Skipped, StopState.Match, StopState.Duplicate, StopState.Shadowed },
+            r.Route.Select(x => x.State));
+        Assert.Equal(Finding.IgnoredUnexpandedEntry, r.Route[1].SkipReason);
+        Assert.Equal(new[] { @"C:\b\tool.exe" }, r.Route[2].Files);
+    }
+
+    [Fact]
+    public void FileBehindAnAliasIsShadowed()
+    {
+        var r = CommandResolver.Resolve(Ps("where", @"C:\s", "Alias where"), new FakeProbe(@"C:\s\where.exe"));
+        Assert.Equal(StopState.Shadowed, r.Route.Single().State);
+    }
+
+    [Fact]
     public void ParsesACmdReport()
     {
         var r = SessionReport.TryParse("CDR1 cmd\r\nC:\\work\r\nPath=C:\\Program Files (x86)\\x;C:\\p\r\nPATHEXT=.COM;.EXE\r\nNODEFCWD\r\n")!;
@@ -123,6 +141,15 @@ public class ResolutionTests
         Assert.Equal(new[] { "Alias where" }, r.ShellCommands);
         Assert.Equal(new[] { @"C:\Windows\System32\where.exe" }, r.ObservedFiles);
         Assert.Equal(new[] { "Alias where" }, r.ToInput("where").ShellCommands);
+    }
+
+    [Fact]
+    public void ParsesAReportPastedIntoAWinUITextBox()
+    {
+        // WinUI TextBox stores line breaks as a bare carriage return.
+        var r = SessionReport.TryParse("CDR1 cmd\rC:\\work\rPATH=C:\\p\rPATHEXT=.EXE")!;
+        Assert.Equal(@"C:\work", r.CurrentFolder);
+        Assert.Equal(@"C:\p", r.Path);
     }
 
     [Theory]

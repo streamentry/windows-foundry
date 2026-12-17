@@ -1,23 +1,67 @@
 <Window x:Class="PathLens.App.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Path Lens">
-    <Grid Padding="24" RowSpacing="12">
-        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <TextBlock Text="Command Doctor" Style="{StaticResource TitleTextBlockStyle}" />
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-            <Button Click="RefreshClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Refresh" /><TextBlock Text="Refresh" /></StackPanel></Button>
-            <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock Text="Copy user proposal" /></StackPanel></Button>
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <ScrollViewer.Resources>
+            <!-- Paths use Cascadia Mono; labels keep the system font. -->
+            <DataTemplate x:Key="PlainHeader" x:DataType="x:String"><TextBlock Text="{x:Bind}" FontFamily="{ThemeResource ContentControlThemeFontFamily}" /></DataTemplate>
+        </ScrollViewer.Resources>
+        <StackPanel Padding="24" Spacing="16" MaxWidth="1200">
+            <TextBlock x:Uid="AppTitle" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBox x:Name="Command" x:Uid="CommandBox" HeaderTemplate="{StaticResource PlainHeader}" MaxLength="128" KeyDown="CommandKeyDown" FontFamily="Cascadia Mono" />
+                <ComboBox x:Name="Shell" x:Uid="ShellPicker" Grid.Column="1" VerticalAlignment="Bottom" SelectedIndex="0" MinWidth="200">
+                    <ComboBoxItem x:Uid="ShellCmd" />
+                    <ComboBoxItem x:Uid="ShellPowerShell" />
+                </ComboBox>
+                <Button x:Name="Check" Grid.Column="2" VerticalAlignment="Bottom" Style="{StaticResource AccentButtonStyle}" Click="CheckClicked">
+                    <TextBlock x:Uid="CheckButton" />
+                </Button>
+            </Grid>
+
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="ReportHelp" TextWrapping="Wrap" />
+                <Button Click="CopyReportCommandClicked">
+                    <StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock x:Uid="CopyReportCommand" /></StackPanel>
+                </Button>
+                <TextBox x:Name="Report" x:Uid="ReportBox" HeaderTemplate="{StaticResource PlainHeader}" AcceptsReturn="True" TextWrapping="Wrap" Height="96" FontFamily="Cascadia Mono" />
+            </StackPanel>
+
+            <InfoBar x:Name="Stale" x:Uid="StaleBar" Severity="Warning" IsClosable="False" IsOpen="False" />
+
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <StackPanel Spacing="6">
+                    <TextBlock x:Uid="ThisTerminalHeading" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="SessionBasis" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="SessionWinner" FontFamily="Cascadia Mono" FontWeight="SemiBold" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBlock x:Name="SessionReasons" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBox x:Name="SessionRoute" x:Uid="SessionRouteBox" HeaderTemplate="{StaticResource PlainHeader}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap" FontFamily="Cascadia Mono" FontSize="13" MinHeight="120" MaxHeight="320" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                    <TextBlock x:Uid="NewTerminalHeading" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="FreshBasis" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="FreshWinner" FontFamily="Cascadia Mono" FontWeight="SemiBold" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBlock x:Name="FreshReasons" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBox x:Name="FreshRoute" x:Uid="FreshRouteBox" HeaderTemplate="{StaticResource PlainHeader}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap" FontFamily="Cascadia Mono" FontSize="13" MinHeight="120" MaxHeight="320" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock x:Name="Status" x:Uid="StatusIdle" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+
+            <Expander x:Uid="CleanupExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Click="RefreshClicked"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Refresh" /><TextBlock x:Uid="RefreshButton" /></StackPanel></Button>
+                        <Button x:Name="Copy" Click="CopyClicked" IsEnabled="False"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Copy" /><TextBlock x:Uid="CopyProposal" /></StackPanel></Button>
+                    </StackPanel>
+                    <TextBox x:Name="UserPath" x:Uid="UserPathBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="240" />
+                    <TextBlock x:Name="Summary" x:Uid="CleanupIdle" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <TextBox x:Name="MachinePath" x:Uid="MachinePathBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="240" />
+                </StackPanel>
+            </Expander>
         </StackPanel>
-        <TextBox x:Name="UserPath" Grid.Row="2" Header="User PATH — reviewed proposal" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
-        <TextBlock x:Name="Summary" Grid.Row="3" Text="Refresh to inspect PATH." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-        <TextBox x:Name="MachinePath" Grid.Row="4" Header="System PATH — read only" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
-        <Grid Grid.Row="5" ColumnSpacing="8">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-            <TextBox x:Name="Command" Header="Command name (process PATH candidates only)" PlaceholderText="python" MaxLength="128" />
-            <Button x:Name="Diagnose" Grid.Column="1" VerticalAlignment="Bottom" Click="DiagnoseClicked">Find candidates</Button>
-        </Grid>
-        <TextBox x:Name="CommandReport" Grid.Row="6" Header="Observed process PATH candidates" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
-        <TextBlock x:Name="Status" Grid.Row="7" Text="No environment variables are changed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-    </Grid>
+    </ScrollViewer>
 </Window>

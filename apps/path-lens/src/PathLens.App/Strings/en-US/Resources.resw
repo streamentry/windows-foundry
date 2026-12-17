@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle.Text" xml:space="preserve"><value>Command Doctor</value></data>
+  <data name="CommandBox.Header" xml:space="preserve"><value>Which command runs?</value></data>
+  <data name="CommandBox.PlaceholderText" xml:space="preserve"><value>python</value></data>
+  <data name="ShellPicker.Header" xml:space="preserve"><value>Terminal</value></data>
+  <data name="ShellCmd.Content" xml:space="preserve"><value>Command Prompt (cmd)</value></data>
+  <data name="ShellPowerShell.Content" xml:space="preserve"><value>Windows PowerShell 5.1</value></data>
+  <data name="CheckButton.Text" xml:space="preserve"><value>Check</value></data>
+  <data name="ReportHelp.Text" xml:space="preserve"><value>To see what your open terminal runs, copy the report command, run it there, and paste the result below. The report holds that terminal's PATH, PATHEXT and current folder and, for PowerShell, its commands with this name. This app runs nothing.</value></data>
+  <data name="CopyReportCommand.Text" xml:space="preserve"><value>Copy report command</value></data>
+  <data name="ReportBox.Header" xml:space="preserve"><value>Report from your terminal (optional)</value></data>
+  <data name="StaleBar.Title" xml:space="preserve"><value>A new terminal would run something else</value></data>
+  <data name="ThisTerminalHeading.Text" xml:space="preserve"><value>In your open terminal</value></data>
+  <data name="NewTerminalHeading.Text" xml:space="preserve"><value>In a new terminal</value></data>
+  <data name="SessionRouteBox.Header" xml:space="preserve"><value>Route in your open terminal</value></data>
+  <data name="FreshRouteBox.Header" xml:space="preserve"><value>Route in a new terminal</value></data>
+  <data name="StatusIdle.Text" xml:space="preserve"><value>Type a command name, such as python, and choose Check. Nothing is run and nothing is changed.</value></data>
+  <data name="CleanupExpander.Header" xml:space="preserve"><value>PATH cleanup proposal</value></data>
+  <data name="RefreshButton.Text" xml:space="preserve"><value>Read PATH</value></data>
+  <data name="CopyProposal.Text" xml:space="preserve"><value>Copy user proposal</value></data>
+  <data name="UserPathBox.Header" xml:space="preserve"><value>User PATH: reviewed proposal</value></data>
+  <data name="CleanupIdle.Text" xml:space="preserve"><value>Read PATH to look for duplicate and empty entries.</value></data>
+  <data name="MachinePathBox.Header" xml:space="preserve"><value>System PATH: read only</value></data>
+  <data name="BasisReport" xml:space="preserve"><value>Predicted from your terminal's report.</value></data>
+  <data name="BasisPowerShellConfirmed" xml:space="preserve"><value>Predicted from your terminal's report; PowerShell reported the same answer.</value></data>
+  <data name="BasisNoReport" xml:space="preserve"><value>Paste a report from your terminal to see what it runs.</value></data>
+  <data name="BasisNew" xml:space="preserve"><value>Predicted from the PATH saved in Windows, which a newly opened terminal gets.</value></data>
+  <data name="BasisNewPowerShell" xml:space="preserve"><value>Predicted from the PATH saved in Windows. Assumes the same PowerShell aliases and functions as your open terminal.</value></data>
+  <data name="WinnerProgram" xml:space="preserve"><value>Runs {0}</value></data>
+  <data name="WinnerScript" xml:space="preserve"><value>Runs the PowerShell script {0}</value></data>
+  <data name="WinnerAppAlias" xml:space="preserve"><value>Runs the Microsoft Store shortcut {0}</value></data>
+  <data name="WinnerAssociation" xml:space="preserve"><value>Opens {0} with its default app instead of running it</value></data>
+  <data name="WinnerShellCommand" xml:space="preserve"><value>Runs the shell's own command: {0}</value></data>
+  <data name="WinnerNone" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="WinnerUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Because" xml:space="preserve"><value>From {0} ({1}): the first place on the route with a match.</value></data>
+  <data name="ScopeSession" xml:space="preserve"><value>this terminal's PATH</value></data>
+  <data name="ScopeSystem" xml:space="preserve"><value>system PATH</value></data>
+  <data name="ScopeUser" xml:space="preserve"><value>user PATH</value></data>
+  <data name="ScopeCurrentFolder" xml:space="preserve"><value>current folder</value></data>
+  <data name="Finding_NotFound" xml:space="preserve"><value>No folder on the route has a matching file.</value></data>
+  <data name="Finding_ShellCommandFirst" xml:space="preserve"><value>Shell commands (aliases, functions and built-ins) run before any file.</value></data>
+  <data name="Finding_AppAliasFirst" xml:space="preserve"><value>This is a Microsoft Store shortcut: if the app isn't installed from the Store, it opens the Store. You can turn it off in Settings &gt; Apps &gt; Advanced app settings &gt; App execution aliases.</value></data>
+  <data name="Finding_ScriptFirst" xml:space="preserve"><value>PowerShell runs a .ps1 script before .exe or .cmd files in the same folder. If scripts are blocked on this PC, that is where the error comes from.</value></data>
+  <data name="Finding_OpenedByAssociation" xml:space="preserve"><value>PowerShell found a file with no extension and will open it with its default app, not run it.</value></data>
+  <data name="Finding_CurrentFolderFirst" xml:space="preserve"><value>cmd looks in the current folder before PATH.</value></data>
+  <data name="Finding_SystemBeforeUser" xml:space="preserve"><value>System PATH always comes before user PATH, so a match in user PATH can't win. Changing only user PATH won't fix this.</value></data>
+  <data name="Finding_OtherFileSameFolder" xml:space="preserve"><value>The same folder has other files with this name. The shell picks by PATHEXT order, not alphabetically as where.exe lists them.</value></data>
+  <data name="Finding_IgnoredQuotedEntry" xml:space="preserve"><value>PowerShell skips PATH entries written in quotes.</value></data>
+  <data name="Finding_IgnoredPaddedEntry" xml:space="preserve"><value>Both shells skip a PATH entry with spaces around it.</value></data>
+  <data name="Finding_IgnoredUnexpandedEntry" xml:space="preserve"><value>A PATH entry with an unexpanded %variable% is skipped.</value></data>
+  <data name="Unknown_PowerShellCommandsNotReported" xml:space="preserve"><value>PowerShell aliases, functions and module commands can't be seen without your terminal's report.</value></data>
+  <data name="Unknown_RelativeEntryWithoutFolder" xml:space="preserve"><value>A relative PATH entry depends on the current folder, which isn't known.</value></data>
+  <data name="Unknown_NetworkFolderNotChecked" xml:space="preserve"><value>A network folder comes first on the route, and it isn't checked.</value></data>
+  <data name="Unknown_CmdFolderNotReported" xml:space="preserve"><value>cmd looks in the current folder first, which isn't known.</value></data>
+  <data name="Stop_Match" xml:space="preserve"><value>● match</value></data>
+  <data name="Stop_Shadowed" xml:space="preserve"><value>○ shadowed</value></data>
+  <data name="Stop_NoMatch" xml:space="preserve"><value>· no match</value></data>
+  <data name="Stop_Skipped" xml:space="preserve"><value>× skipped</value></data>
+  <data name="Stop_Duplicate" xml:space="preserve"><value>= duplicate</value></data>
+  <data name="Stop_NotChecked" xml:space="preserve"><value>? not checked</value></data>
+  <data name="StaleMessage" xml:space="preserve"><value>Your open terminal runs {0}, but a new one would run {1}. Open a new terminal. If your terminal is inside an app that was already open, such as an editor, restart that app.</value></data>
+  <data name="PsMismatch" xml:space="preserve"><value>PowerShell reported {0} first, which differs from this prediction. Trust PowerShell's report.</value></data>
+  <data name="StatusDone" xml:space="preserve"><value>Checked. Nothing was run or changed.</value></data>
+  <data name="StatusBadReport" xml:space="preserve"><value>The pasted text isn't a Command Doctor report. Copy the report command again and run it in your terminal.</value></data>
+  <data name="StatusShellFromReport" xml:space="preserve"><value>The report came from {0}, so the terminal choice was switched to match.</value></data>
+  <data name="StatusCopiedCommand" xml:space="preserve"><value>Report command copied. Paste it into {0}, press Enter, then paste the result here.</value></data>
+  <data name="StatusNeedName" xml:space="preserve"><value>Enter a bare command name, such as python, not a path or command line.</value></data>
+  <data name="StatusCopyFailed" xml:space="preserve"><value>Couldn't use the clipboard. Try again.</value></data>
+  <data name="CleanupSummary" xml:space="preserve"><value>{0} user entries · {1} duplicates · {2} empty. Copy returns the semicolon-separated proposal; review it before using it.</value></data>
+  <data name="CleanupReadOnly" xml:space="preserve"><value>Read only. Nothing changed.</value></data>
+  <data name="CleanupCopied" xml:space="preserve"><value>Proposal copied. The environment is unchanged.</value></data>
+  <data name="CleanupUnreadable" xml:space="preserve"><value>Unable to read PATH.</value></data>
+  <data name="ShellNameCmd" xml:space="preserve"><value>Command Prompt</value></data>
+  <data name="ShellNamePowerShell" xml:space="preserve"><value>Windows PowerShell</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Command Doctor</value></data>
+</root>

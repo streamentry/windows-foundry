@@ -27,7 +27,7 @@ public sealed record SessionReport(ShellKind Shell, string? CurrentFolder, strin
     public static SessionReport? TryParse(string text)
     {
         if (text.Length is 0 or > MaxChars) return null;
-        var lines = text.Replace("\r", "").Split('\n').Select(x => x.TrimEnd()).Where(x => x.Length > 0).ToArray();
+        var lines = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n').Select(x => x.TrimEnd()).Where(x => x.Length > 0).ToArray();
         if (lines.Length == 0) return null;
         ShellKind shell;
         if (lines[0].Equals(Marker + " cmd", StringComparison.OrdinalIgnoreCase)) shell = ShellKind.Cmd;

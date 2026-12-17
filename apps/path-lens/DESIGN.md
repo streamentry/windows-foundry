@@ -2,7 +2,7 @@
 
 > **The signal box.** Signature: resolution route. Hue: signal jade.
 
-Status: target design, not yet implemented or tested in the app. Shared rules are in [DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md); this file covers only what makes this app itself. Elements that depend on a feature still pending in [PRODUCT.md](PRODUCT.md) ship with that feature, not before.
+Status: partly implemented (2026-12-17). The command-first layout, the two answers (open terminal and new terminal), "Predicted" basis lines and the route as a monospace text list are in the app; the drawn route line, jade palette, motion and diff view are not. Shared rules are in [DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md); this file covers only what makes this app itself. Elements that depend on a feature still pending in [PRODUCT.md](PRODUCT.md) ship with that feature, not before.
 
 ## Concept
 A signal box shows every track, and which one the next train will take. Typing `python` is the same: many candidates, one route. This app lights the route Windows is predicted to take and shows the sidings it passed. It should feel like an enamelled diagram: clear, flat and authoritative about what it can see.

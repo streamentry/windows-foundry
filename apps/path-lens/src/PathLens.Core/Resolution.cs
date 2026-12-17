@@ -17,7 +17,13 @@ public enum Finding
 public sealed record PathEntry(string Raw, EntryScope Scope);
 public sealed record Hit(string Target, HitKind Kind, PathEntry? Entry);
 
-public sealed record Resolution(Hit? First, IReadOnlyList<Hit> Later, IReadOnlyList<UnknownReason> Unknowns, IReadOnlyList<Finding> Findings)
+public enum StopState { Match, Shadowed, NoMatch, Skipped, Duplicate, NotChecked }
+
+/// <summary>One stop on the route: a PATH entry (or the current folder) and what the shell found there.</summary>
+public sealed record RouteStop(PathEntry Entry, string? Folder, StopState State, Finding? SkipReason, IReadOnlyList<string> Files);
+
+public sealed record Resolution(Hit? First, IReadOnlyList<Hit> Later, IReadOnlyList<UnknownReason> Unknowns, IReadOnlyList<Finding> Findings,
+    IReadOnlyList<RouteStop> Route)
 {
     public bool Known => Unknowns.Count == 0;
 }
@@ -101,21 +107,33 @@ public static class CommandResolver
         }
         entries.AddRange(input.Path);
         var seenDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var route = new List<RouteStop>();
         foreach (var entry in entries)
         {
-            string? dir = Folder(entry, input, Unknown, Note);
-            if (dir is null || !seenDirs.Add(dir)) continue;
+            Finding? skip = null;
+            bool notChecked = false;
+            string? dir = Folder(entry, input, r => { notChecked = true; Unknown(r); }, f => { skip = f; Note(f); });
+            if (dir is null)
+            {
+                if (entry.Raw.Length > 0) route.Add(new RouteStop(entry, null, notChecked ? StopState.NotChecked : StopState.Skipped, skip, []));
+                continue;
+            }
+            if (!seenDirs.Add(dir)) { route.Add(new RouteStop(entry, dir, StopState.Duplicate, null, [])); continue; }
             int inThisFolder = 0;
+            var found = new List<string>();
             foreach (string name in names)
             {
                 string? candidate = probe.Find(Path.Combine(dir, name));
                 if (candidate is null) continue;
                 inThisFolder++;
+                found.Add(candidate);
                 var hit = new Hit(candidate, Kind(candidate, probe), entry);
                 firstFile ??= hit;
                 if (hits.Count < MaxHits) hits.Add(hit);
             }
             if (inThisFolder > 1 && ReferenceEquals(firstFile?.Entry, entry)) Note(Finding.OtherFileSameFolder);
+            var state = found.Count == 0 ? StopState.NoMatch : ReferenceEquals(firstFile?.Entry, entry) && hits[0] == firstFile ? StopState.Match : StopState.Shadowed;
+            if (route.Count < 4096) route.Add(new RouteStop(entry, dir, state, null, found));
         }
 
         var first = hits.FirstOrDefault();
@@ -134,7 +152,7 @@ public static class CommandResolver
             if (first.Entry?.Scope == EntryScope.CurrentFolder) Note(Finding.CurrentFolderFirst);
             if (first.Entry?.Scope == EntryScope.System && hits.Skip(1).Any(h => h.Entry?.Scope == EntryScope.User)) Note(Finding.SystemBeforeUser);
         }
-        return new(first, hits.Skip(1).ToArray(), unknowns.ToArray(), findings.ToArray());
+        return new(first, hits.Skip(1).ToArray(), unknowns.ToArray(), findings.ToArray(), route.ToArray());
     }
 
     /// <summary>True when a new terminal would run something other than this session (<see cref="Finding.StaleSession"/>).</summary>

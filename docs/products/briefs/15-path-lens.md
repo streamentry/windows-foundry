@@ -1,6 +1,6 @@
 # 15. Command Doctor
 
-State: resolver prototype (not in the UI). 2026-12-17: 33/33 seeded cmd/PowerShell 5.1 cases correct with 0 confidently wrong, against real-shell ground truth; where/Get-Command in the open terminal 26/33. No timed user comparison; PowerShell 7 untested. Reviewed 2026-12-12. Original product identity: path-lens.
+State: resolver prototype, in the window. 2026-12-17: 33/33 seeded cmd/PowerShell 5.1 cases correct with 0 confidently wrong, against real-shell ground truth; where/Get-Command in the open terminal 26/33. No timed user comparison; PowerShell 7 untested. Reviewed 2026-12-12. Original product identity: path-lens.
 
 ## Target customer
 Developers debugging wrong Python, Node or Git

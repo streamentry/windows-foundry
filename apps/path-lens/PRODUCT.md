@@ -42,7 +42,7 @@ Full research: [Command Doctor](../../docs/products/briefs/15-path-lens.md). No 
 Added ordered bare-command candidates from observed process PATH/PATHEXT on fixed local drives, no execution. Not actual shell precedence or reversible edits. Windows/test/benchmark evidence remains pending.
 
 ## Command resolver measured against the real shells (2026-12-17)
-`PathLens.Core/Resolution.cs` predicts what **cmd** and **Windows PowerShell 5.1** run for a bare name, in the open terminal and in a new one, without running anything. It is **not wired into the UI yet**.
+`PathLens.Core/Resolution.cs` predicts what **cmd** and **Windows PowerShell 5.1** run for a bare name, in the open terminal and in a new one, without running anything. It is wired into the window (see "Window" below).
 
 **How the shells resolve a name** (probed on this PC, Windows 10.0.26300, PowerShell 5.1.26100):
 - **cmd:** built-in commands (such as `ver`) first, then the current folder (unless `NoDefaultCurrentDirectoryInExePath` is set), then PATH in order. Inside a folder it uses PATHEXT order (`.exe` before `.cmd`). It strips quotes around a PATH entry and ignores `.ps1` files and files without an extension.
@@ -72,7 +72,7 @@ Added ordered bare-command candidates from observed process PATH/PATHEXT on fixe
 **Reading:**
 - The brief's accuracy gate (≥ 95 % correct or explicit unknown, no false confident result, 30 cases) is **met on this fixture**.
 - The advantage over native tools is **narrow**. In an open PowerShell, `Get-Command` was already right in every same-session case, so the gain is cmd's `where` pitfalls, new-terminal prediction and naming the cause (system before user PATH, Store alias, `.ps1` first, file opened rather than run).
-- **Not shown yet:** that users diagnose faster. There is no UI for it and no timed study. Superiority is still a **hypothesis**.
+- **Not shown yet:** that users diagnose faster. There is no timed study. Superiority is still a **hypothesis**.
 - **Caveats:**
   - The rules were learned from probes similar to the cases, so a held-out case set is needed.
   - PowerShell 7 is not installed here and is untested.
@@ -80,7 +80,17 @@ Added ordered bare-command candidates from observed process PATH/PATHEXT on fixe
   - PowerToys Environment Variables was not compared: it edits PATH but does not say which file runs.
 
 **Next:**
-- Wire the resolver into the window: a report box, both answers, the cause in plain words, and a reversible user-PATH proposal.
+- A reversible user-PATH proposal from the diagnosis.
 - Add held-out cases and PowerShell 7.
 - Run a timed comparison against `where`/`Get-Command`.
+
+## Window (2026-12-17)
+- **Layout:** the command name and terminal come first, then an optional report box with a "Copy report command" button. Below that, two answers side by side, "In your open terminal" and "In a new terminal", each with what runs, why, and the route of every PATH stop (match, shadowed, no match, skipped, duplicate, not checked). A warning bar appears when the two answers differ. The old PATH cleanup proposal moved into an expander.
+- **Text:** all of it lives in `Strings/en-US/Resources.resw` (75 strings). This is the app's first resource file; other locales are not started.
+- **Checked in the real app (Debug x64):**
+  - cmd, no report: predicted `python` in a new terminal → `...\Python312\python.exe` from user PATH. A cmd started with Windows' saved PATH confirmed it: `sys.executable` was the same file.
+  - cmd, with a real report from a terminal whose PATH put a stub `python.exe` first: "this terminal" named the stub, "new terminal" named Python 3.12, and the stale-terminal warning showed both.
+  - PowerShell, no report: "Unknown", with the reason.
+- **Bug found and fixed:** a WinUI text box stores line breaks as a bare carriage return, so pasted reports were not recognized. There is now a regression test.
+- **Not checked:** PowerShell with a pasted report in the real UI, Narrator, high contrast, DPI other than this screen's, keyboard-only use of the Check button, AOT build. The route is a text list, not yet the drawn line in DESIGN.md.
 
