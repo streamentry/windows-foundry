@@ -169,7 +169,6 @@ What it does: after "Invoice review", each file opens in a confirm form next to 
 
 ### Not done or not verified
 - The Enter-key accelerator was not exercised: the drive's window was not in the foreground, so the button was invoked instead.
-- Supplier memory is built (below) but has not yet been driven in the real window.
 - Recovery of anything older than the latest batch.
 - Real invoices.
 - A timed comparison with File Juggler or File Arbor plus a spreadsheet.
@@ -209,8 +208,15 @@ The next document gets a pre-filled supplier only when every sender key on it is
 
 **Checks.** Core tests 76/76 (9 new); WindowsTests 19/19; `foundry check file-organizer` 0 warnings.
 
+**Window drive (2026-12-18, Release x64, UI Automation, two launches).** Synthetic PDFs read through Windows OCR (two passes).
+- Launch 1, empty memory: `northwind-march.pdf` (letterhead-only supplier, email and VAT number) showed an empty supplier. The supplier was typed and the invoice confirmed. The memory file then held both keys.
+- Launch 2, a fresh process on a new inbox:
+  - `northwind-april.pdf` (same sender details) opened with "Northwind Traders Ltd" pre-filled. The source panel read "suggested because you confirmed it before for billing@northwind.example, GB123456789; confirm."
+  - `wideworld-april.pdf` (unknown sender) stayed empty.
+- Found and fixed: the panel also showed "not labeled… enter it during review" next to the suggestion. That line is now hidden when memory supplies the supplier.
+- The drive backed up and restored any existing memory file.
+
 **Not verified.**
-- A UI Automation drive of the window with supplier memory.
 - Real invoices.
 - A way to view or clear the memory in the app. Today the file can be deleted by hand.
 

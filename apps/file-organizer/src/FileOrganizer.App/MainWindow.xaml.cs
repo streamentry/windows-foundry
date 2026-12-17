@@ -158,8 +158,10 @@ public sealed partial class MainWindow : Window
         var c = current.Confirmed;
         string?[] values = c is not null ? [c.Supplier, c.InvoiceId, c.Date, c.Currency, c.Total] : FieldNames.Select(f => Prefilled(doc, f)).ToArray();
         for (int i = 0; i < Boxes.Length; i++) Boxes[i].Text = values[i] ?? "";
+        string? why = MemoryReason(doc);
         SourceText.Text = string.Join("\n", doc.Review.Evidence.Select(v => $"{(v.Page > 0 ? $"Page {v.Page}, " : "")}row {v.Line} — {v.Field.Replace(" (candidate)", "", StringComparison.Ordinal)}: {v.Value}" + (v.Source is { } s && s != v.Value ? $"  (source: \"{s}\")" : ""))
-            .Concat(doc.Issues().Select(p => "• " + p)).Concat(MemoryReason(doc) is { } why ? [why] : []));
+            .Concat(doc.Issues().Where(p => why is null || !p.StartsWith("Supplier: not labeled", StringComparison.Ordinal)).Select(p => "• " + p))
+            .Concat(why is not null ? [why] : []));
         Busy(false);
         if (current.CanConfirm) Boxes.FirstOrDefault(b => b.Text.Length == 0)?.Focus(FocusState.Programmatic);
     }
