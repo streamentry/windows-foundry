@@ -55,5 +55,5 @@ Installed with winget (`ColdTurkey.Blocker.Free`, from getcoldturkey.com; the in
 - Its approach is enforcement (hard blocks, locks, administrator service), which the brief records as serving a different preference.
 - This is a capability check, not the brief's gate (a 7-day pilot, 20 % fewer self-reported unwanted switches). Whether the checkpoint reduces switching is still **unknown**.
 
-Left on the owner's PC: Cold Turkey Blocker Free 4.9.2 installed (machine-wide, with its service). No block was turned on or saved, and no browser extension was installed.
+Left on the owner's PC: Cold Turkey Blocker Free 4.9.2 installed (machine-wide, with its service). No block was turned on or saved, and no browser extension was installed. The owner chose to keep it installed.
 
