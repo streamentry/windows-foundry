@@ -95,7 +95,9 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 - [x] Record the owner's Company Partner Center account choice and prepare the current enrollment and verification checklist in `docs/STORE_ACCOUNT_SETUP.md`.
 - [ ] Owner completes Company Partner Center enrollment and verification, then confirms Apps & Games access.
 - [x] Implement the fail-closed MSIX adapter (`foundry.py msix`, test/store flavors). Store flavor requires app status `beta`/`ready`, explicit `msix` packaging, Partner Center identity values and app artwork; test identity and assets cannot be uploaded.
-- [x] Historical evidence on the previous mainline: the x64 JIT test package installed, launched, updated and uninstalled; CI run 49441175932 built Native AOT packages for x64 and ARM64. Re-run both checks against this updated mainline because app icons and WinUI publish resources changed.
+- [x] PR #16 head `e158cfb`: CI run 50114778510 built test-flavor Native AOT MSIX packages for win-x64 and win-arm64 after the app-icon and WinUI publish-resource changes. Build evidence only; the AOT packages were not installed or launched.
+- [x] PR #16 head `e158cfb`: Foundry CI run 50114778534 passed all 21 jobs, including validation/tool checks and all 19 app build/test shards.
+- [ ] Repeat the x64 JIT install/launch/update/uninstall smoke test against the current mainline; its previous pass predates the app-icon and WinUI publish-resource changes.
 - [ ] Install-test the current AOT package on Windows x64 and ARM64; verify app workflows, Store-managed updates, offline use, local-data handling and migration where applicable.
 - [ ] Finish `file-organizer` product, design, accessibility, privacy, security and comparative gates before reserving its name or setting a Store identity. It remains a prototype.
 - [ ] Complete listing copy, localized metadata, screenshots from the shipping build, markets and age rating for each qualified product; submit one app at a time and record certification plus listing URL.
