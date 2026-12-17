@@ -64,6 +64,20 @@ YASB was skipped (above), so the market comparison uses TrafficMonitor 1.86, a w
 
 Across both runs QuietBar stays at least 58 % lower on CPU and at least 3× higher on memory.
 
+**Where the memory goes** (JIT Release build, 45 s after start):
+
+| | QuietBar | TrafficMonitor |
+|---|---|---|
+| Working set | 134 MB | 31 MB |
+| Private memory | 70 MB | 9 MB |
+| Loaded modules | 132 | 71 |
+
+QuietBar's largest modules:
+- **The Intel GPU shader compiler, `igc64.dll`, 83 MB mapped.** WinUI draws through Direct3D composition, so the GPU driver loads even for a small text window.
+- **.NET in this JIT build:** the Windows SDK projection (24 MB), CoreLib (15 MB) and WinUI XAML (14.5 + 7 MB).
+
+Native AOT is the shipping form and would remove the JIT, along with most of the projection and CoreLib cost. It cannot be built on this PC, which has no MSVC linker; only CI builds AOT. **AOT memory is therefore unmeasured.** The GPU composition cost is inherent to WinUI. Matching TrafficMonitor's memory would need a non-WinUI renderer, which this brief does not justify yet.
+
 **Not shown:**
 - 8-hour battery and AC energy traces;
 - missed-state checks;

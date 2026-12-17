@@ -35,3 +35,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 2026-12-17 QuietBar vs TrafficMonitor 1.86 Lite (portable, defaults, 1 s updates), side by side on AC: CPU 184 vs 538 ms/min visible (66 % lower), 3 vs 394 ms/min minimized (99 % lower); working set 149 vs 46 MB (QuietBar about 3x higher, recorded trade-off). Matched-interval run, battery traces and user setup task not done.
 
 2026-12-17 QuietBar vs TrafficMonitor matched run (3 s updates, CPU and memory shown): CPU 106 vs 253 ms/min visible (58 % lower), 12.5 vs 259 minimized (95 % lower); working set 139 vs 31 MB.
+
+2026-12-17 QuietBar memory breakdown: private 70 MB vs TrafficMonitor 9 MB; largest QuietBar modules are the Intel GPU shader compiler (WinUI Direct3D composition, 83 MB mapped) and JIT-build .NET (SDK projection 24 MB, CoreLib 15 MB). AOT memory unmeasured: no MSVC linker on this PC.
