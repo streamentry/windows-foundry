@@ -2,6 +2,19 @@
 
 Mission: build genuinely useful, accessible, trustworthy Windows utilities with sustainable maintenance. Shipping 1,000 apps is a capacity goal, not a reason to publish clones.
 
+## Offline-first product strategy
+
+Choose recurring jobs where working locally removes a real obstacle such as an upload restriction, poor connectivity, latency or loss of access. In PRODUCT.md, name the user, current workaround, local input, expected result and measurable advantage over the best alternative. Reject a proposal whose only advantage is an offline badge.
+
+- Keep launch, the core task, saving, reopening and applicable export or recovery usable without connectivity, a service account or a live license check after documented setup. Disclose any initial activation or asset download before users commit. Test first launch separately.
+- Prefer deterministic local code, then on-device inference where it improves outcomes. Document device limits, model size and recovery from interrupted downloads. Never silently switch to remote processing.
+- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Preserve the telemetry-free baseline. A timeout, revoked permission or unavailable service must leave local work intact.
+- Before release, run the [offline checks](docs/ROADMAP.md#offline-release-checks) on the shipping build. Record missing evidence as unverified. Block release for a broken core path, data loss or undisclosed transmission. Limit public claims to the tested scope.
+
+## Idea intake registry
+
+Record newly supplied concepts in the shared [idea registry](ideas/README.md). Preserve source IDs and explicitly link possible duplicates to `docs/products/competitive-specs.json`. Keep market claims, pricing and revenue statements unverified until sourced. Registry entries do not change the original stable product IDs or authorize implementation.
+
 ## Key criterion: much better than the market
 Every app must be much better at its core job than the best free and paid alternatives. This decides what to build, continue and release; parity, a nicer look or a longer feature list is not enough.
 - Name the core job and the strongest incumbents in PRODUCT.md before building, and state what will make the app much better for the user.
