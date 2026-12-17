@@ -245,8 +245,13 @@ def publish(root,slug,rid,version):
     require(not m["nativeCrates"],"Native DLL integration not qualified yet")
     out=root/"artifacts"/slug/version/rid
     require(not out.exists(),f"Refusing to overwrite: {out}")
-    run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),"-p:FoundryNativePublish=true","-p:PublishAot=true","-p:Version="+version,"--self-contained","true","-o",out,cwd=root)
+    # EnableMsixTooling: without it, unpackaged WinUI publish leaves out the app's own .pri (which holds the XAML),
+    # and the exe crashes at launch.
+    run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),"-p:FoundryNativePublish=true","-p:PublishAot=true","-p:EnableMsixTooling=true","-p:Version="+version,"--self-contained","true","-o",out,cwd=root)
     require(any(out.glob("*.exe")), "Publish output missing executable")
+    if (out/"Microsoft.UI.Xaml.dll").exists():
+        exe=Path(m["entryProject"]).stem
+        require((out/(exe+".pri")).exists(), f"WinUI publish output missing {exe}.pri: the app would crash at launch")
 
 def main():
     parser=argparse.ArgumentParser()

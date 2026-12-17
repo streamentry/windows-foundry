@@ -29,3 +29,5 @@ Do not add production paywalls, marketing claims, install bundles or more apps u
 
 
 2026-12-12 File Organizer follow-up: implemented a bounded read-only invoice reconciliation snapshot, separate repeated-byte and conflicting-identity flags, all-file review rows, explicit non-overwriting CSV export and regression test source. Stacked on recovery PR #13 to preserve its review boundary. PDF/image content extraction, OCR, approvals and invoice-specific moves remain pending. No production release, comparative benchmark or real customer evidence.
+
+2026-12-17 Platform: `foundry.py publish` output for WinUI apps crashed at launch (0xC000027B in Microsoft.UI.Xaml.dll) because unpackaged publish left out the app's own .pri, which holds its XAML. Publish now passes `-p:EnableMsixTooling=true`, and fails if a WinUI output lacks `<App>.pri`. Verified locally with Native AOT x64 (VS Build Tools 2026): QuietBar and Project Recovery outputs launch; Project Recovery with its .pri removed crashes as before. arm64 and CI not yet run.
