@@ -37,6 +37,14 @@ Synthetic 300-document corpus, mixed date/currency conventions, scans, duplicate
 
 Run incumbent with reasonable configuration on same hardware, task and fixture. Record version, hardware, task results, time and failure cases. These are target thresholds, not observed results.
 
+## Bookkeeper observation protocol (not run)
+1. Recruit five bookkeepers who personally complete a recurring invoice handoff. Ask about the last completed month before showing a prototype; map the actual steps, tools, volume, exceptions and handoff artifact. Do not lead with the proposed solution.
+2. Use a synthetic 30-document task for observation. Do not request or copy client invoices, account numbers or supplier identities. Record a session only with consent, and use synthetic data in any recording.
+3. After the 300-document safety corpus passes and the candidate implements the complete workflow, compare it with each participant's best reasonable File Juggler or File Arbor setup plus their spreadsheet. Alternate tool order and use the same fixture and hardware. Record installed versions, configuration, task time, manual touches, corrections, unresolved items and handoff quality.
+4. Continue only if at least four of five participants finish the task, there are zero severe safety failures, and the candidate is at least 30% faster at the median or demonstrates a verified material outcome gap over the strongest tested option. One lost or overwritten file blocks release. If five bookkeepers do not have recurring inbox pain, or a competitor already completes the handoff, stop or change the product hypothesis.
+
+No participant sessions, installed competitor comparison, timing results or payment signal have been collected. This plan does not establish demand or product superiority.
+
 ## Distribution and pricing
 Search-intent hypotheses, not measured keyword volume: rename invoice PDFs by invoice number Windows; organize invoices offline; invoice document reconciliation.
 
