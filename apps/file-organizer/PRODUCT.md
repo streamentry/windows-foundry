@@ -220,3 +220,19 @@ The next document gets a pre-filled supplier only when every sender key on it is
 - Real invoices.
 - A way to view or clear the memory in the app. Today the file can be deleted by hand.
 
+## Invoice Inbox: rotated scans (2026-12-18)
+Synthetic test (`RotatedScanTests`): 12 invoices rendered as 150 dpi scans and saved as JPEGs, turned 90°, 180° or 270°. Each turn was tried two ways: with the pixels rotated, and with the pixels turned plus an EXIF orientation tag (as camera photos store it). Measured on this PC's Windows OCR (en-US).
+
+| | Upright | EXIF-tagged turns | Rotated pixels, before | Rotated pixels, after |
+|---|---|---|---|---|
+| Values pre-filled correctly | 26/26 | 26/26 at each angle | **0** at each angle | 26/26 at each angle |
+
+- **Negative result:** Windows OCR does not turn a sideways or upside-down page. A rotated scan gave no field at all, so every value had to be typed.
+- **Fix:** if the upright read finds fewer than two distinct invoice label words (invoice, date, total, VAT, due …, plus a few German, French, Italian and Spanish ones), the reader tries the other three turns and keeps the one with the most labels. Ties keep the upright read. Both OCR passes do this on their own, so they still have to agree.
+- **Cost:** rotated scans take about 2.3× longer, because up to four reads are made. Upright documents take the same path as before.
+- **Regression:** upright documents are unchanged. The 18 OCR sets still give 1,304/1,310 correct pre-filled values, the same as recorded.
+- **Not verified:**
+  - real phone photos (skew, curl, shadows);
+  - pages turned by a small angle;
+  - pages with almost no label words. A non-invoice page stays upright, and nothing is ever accepted without confirmation.
+
