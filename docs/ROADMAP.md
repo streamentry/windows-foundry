@@ -31,3 +31,9 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 
 
 Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot, duplicate-vs-identity conflict flags and new-file CSV export implemented in source with tests. Verify CI and spreadsheet interoperability; page-level PDF text/OCR, manual review approvals and invoice-specific naming remain open.
+
+## App icons and defects found while wiring them (2026-12-17)
+- [x] 18 apps embed their icon, show it in the window, and have package logos in `store/assets/`. All 19 apps build and pass tests locally; each window was launched on x64. Quiet Theme has no art while on HOLD.
+- [ ] `foundry.py publish` output crashes at launch (checked: path-lens win-x64, with and without the icon change): the app's `.pri` and `.xbf` files are missing from the publish folder. Adding them by hand makes it start. Fix it and add a launch check; a successful publish is not evidence that the app runs.
+- [ ] Apps are not DPI-aware (measured: path-lens reports 96 DPI on a 144 DPI display; no app has a manifest), so windows are blurry above 100% scaling. Declare PerMonitorV2, then recheck layouts and icons.
+- [ ] Check icons in the real taskbar, Start menu and an installed package.

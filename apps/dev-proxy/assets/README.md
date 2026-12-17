@@ -15,4 +15,5 @@ Release requires original icon, actual localized screenshots and documented attr
 - **Edits (Claude Code):** Redrawn as vector with exact palette colors. Four rows reduced to three; shifted block moved further out.
 - **Checked by:** Claude Code viewed ICO frames from 16 to 256 px on one of light, dark or black, next to all 17 other new icons. Owner review pending.
 - **Similarity check:** compared by eye with the other Windows Foundry icons only. Incumbent icon comparison and trademark search not done; required before release.
-- **Not done:** the icon is not yet wired into the app or package, not checked on every background, and not checked in the real taskbar or Start menu.
+- **Wired in (2026-12-17):** embedded in the exe, set as the window icon by `shared/AppIcon.cs`, and exported from `icon-1024.png` to `../store/assets/` at the sizes the pending MSIX packager reads (44, 50, 150 and 310x150). Window icon seen in the running x64 build.
+- **Not done:** not checked on every background, and not checked in the real taskbar or Start menu.
