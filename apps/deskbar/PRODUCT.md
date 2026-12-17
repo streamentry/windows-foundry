@@ -37,3 +37,27 @@ See [V2 brief](../../docs/products/briefs/02-deskbar.md). Unit-test source is no
 - **Not yet built:** microphone state, appbar/always-on-top behaviour, and per-monitor layouts.
 - No timed setup tasks with users. New strings are not localized.
 
+## Compared with TrafficMonitor 1.86 Lite (2026-12-17)
+YASB was skipped (above), so the market comparison uses TrafficMonitor 1.86, a widely used lightweight Windows status window. Its portable x64 "Lite" build from its GitHub releases needs no installer or administrator, and leaves out the hardware-monitor driver. It ran with default settings: CPU, memory and network speed, updated every 1 s.
+
+**The run:** `Fixtures/measure-cpu.ps1`, both bars side by side on the same PC (Windows 11, AC power), with 30 s warm-up, then 5 min visible and 5 min minimized. The figures are process CPU time; one run.
+
+| | QuietBar | TrafficMonitor 1.86 Lite (defaults) |
+|---|---|---|
+| Visible, ms of CPU per minute | **184** | 538 (QuietBar 66 % lower) |
+| Minimized, ms of CPU per minute | **3** | 394 (QuietBar 99 % lower) |
+| Working set | 149 MB | **46 MB** (QuietBar about 3× more) |
+
+**Reading:**
+- **CPU:** QuietBar clears the brief's ≥30 % lower-CPU bar against this incumbent on AC, visible and minimized.
+- **Memory is a real trade-off:** the WinUI runtime makes QuietBar's working set about three times TrafficMonitor's native (MFC) window. This is recorded against the "not clearly worse outside the core job" rule.
+- **The defaults differ:** TrafficMonitor updates every 1 s and QuietBar samples CPU every 3 s on AC. A run with TrafficMonitor set to a matching interval has not been done.
+- **The widgets are not identical:** TrafficMonitor shows network speed, and QuietBar shows clock, battery and connection state.
+
+**Not shown:**
+- 8-hour battery and AC energy traces;
+- missed-state checks;
+- the 5-user, 60-second layout task.
+
+The gate is therefore still not fully met.
+
