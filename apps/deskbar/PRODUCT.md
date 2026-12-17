@@ -117,3 +117,41 @@ No measurable change, and minimizing does not release memory either. Our code an
 
 The gate is therefore still not fully met.
 
+## Win32 renderer experiment (2026-12-18)
+The owner asked to try closing the memory gap with a different UI stack. `src/Deskbar.Win32` is the same status window on plain Win32 `STATIC` and `BUTTON` controls, Native AOT, with no WinUI and no WinRT. It reuses `Deskbar.Core` unchanged and keeps the same behaviour:
+- clock once a minute;
+- battery and battery saver from `WM_POWERBROADCAST` and a power-setting notification;
+- connection from `NotifyNetworkConnectivityHintChange`, with Wi-Fi, wired or mobile taken from the active adapter;
+- CPU and memory sampled only while visible and not minimized (3 s on AC, 5 s on battery, 15 s with battery saver);
+- the same text, the update-cost line, and Pause/Resume.
+
+The bars are painted and carry no information of their own. The WinUI app is still the entry project; this is an experiment, not a replacement.
+
+**Memory and CPU** (Native AOT x64 builds; TrafficMonitor 1.86 Lite with the matched settings: 3 s, CPU and memory shown, update check off). Two alternating runs each. Memory is read 45 s after start and again after minimizing; CPU is measured over 2 minutes visible and 1 minute minimized.
+
+| | Win32 experiment | WinUI app (AOT) | TrafficMonitor 1.86 Lite |
+|---|---|---|---|
+| Working set | **21 MB** | 109 MB | 36-38 MB |
+| Private memory | **5 MB** | 69 MB | 10 MB |
+| CPU, visible (ms/min) | 31, 78 | 16, 78 | 578, 141 |
+| CPU, minimized (ms/min) | 0, 0 | 16, 0 | 375, 344 |
+
+- The Win32 window uses about 43 % less working set and half the private memory of TrafficMonitor, and about a fifth of the WinUI build's.
+- Our builds' visible CPU figures are near the 15.6 ms timer resolution of the process CPU counter, so the two runs differ widely; both stay well below TrafficMonitor's. Minimized, the Win32 window used no measurable CPU.
+- Executable: 1.7 MB, one file.
+
+**Checked.**
+- Through MSAA (the layer screen readers use for classic controls), every label is static text (role 41) and the button is a push button (role 43), all with the right names.
+- PowerShell's managed UI Automation client showed every control as a "Pane"; it could not load its proxies for classic controls. Narrator itself was not run.
+- Keyboard: the button has focus at start; Space and Enter pause and resume it.
+- Minimizing puts sampling to sleep ("Hidden; CPU and memory sampling is asleep."), and restoring resumes it.
+- Rendered correctly at 150 % (144 DPI) in the light theme: wrapped text, accent-coloured bars, and the status beside the button.
+- `foundry check deskbar`: 19/19 tests. The 10 new tests cover DPI scaling of the layout, bar clamping, system colours in high contrast, and text contrast of at least 7:1 in both themes.
+
+**Not checked or missing.**
+- Dark mode and high contrast were not viewed on screen; checking them means switching the owner's Windows theme.
+- The status line is not announced as a live region, as the WinUI version does.
+- ARM64 was not built. There is no installer.
+- Strings are still inline, as in the WinUI app; there is no localization.
+- No DESIGN.md exists on this branch. Adopting the Win32 window as the product would change the UI stack and needs a design review and an owner decision.
+

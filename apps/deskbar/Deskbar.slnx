@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="src/Deskbar.App/Deskbar.App.csproj" />
   <Project Path="src/Deskbar.Core/Deskbar.Core.csproj" />
+  <Project Path="src/Deskbar.Win32/Deskbar.Win32.csproj" />
   <Project Path="tests/Deskbar.Tests/Deskbar.Tests.csproj" />
 </Solution>
