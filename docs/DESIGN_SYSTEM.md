@@ -31,6 +31,7 @@ Follow the generation and provenance rules in [AGENTS.md](../AGENTS.md). In addi
 - Draw 16 and 24 px versions separately when detail is lost; do not only scale down.
 - Icons have no text, gloss or long shadow, and no generic AI look such as purple gradients, glowing orbs or sparkles.
 - Export ICO with 16, 20, 24, 32, 40, 48, 64 and 256 px, plus transparent PNG at 256 and 1024 px. Keep each committed PNG under 1 MB.
+- The build picks up `assets/icon.ico` on its own: it is embedded in the exe and `shared/AppIcon.cs` applies it to the window. Add the package logos to `apps/<slug>/store/assets/`; the tool tests check them.
 - Compare new icons side by side with this registry and the named incumbents before accepting them.
 
 Provenance entry for `assets/README.md`:
@@ -44,7 +45,7 @@ No two apps may share an idea, silhouette or signature. Related hues are allowed
 | App | Idea | Hue, light / dark | Logo silhouette | Signature |
 | --- | --- | --- | --- | --- |
 | [Marketplace Delivery Converter](../apps/batch-converter/DESIGN.md) | The go/no-go gauge | Kraft ochre `#875600` / `#F2B84B` | Notched square gauge with a smaller square inside | Contract gauge |
-| [Private ClipBox](../apps/clipbox/DESIGN.md) | The slip that shortens | Faded rose `#A92F50` / `#FF9DB2` | Paper slip with its top edge burning down inside a shallow tray | Expiry edge |
+| [Private ClipBox](../apps/clipbox/DESIGN.md) | The slip that shortens | Faded rose `#A92F50` / `#FF9DB2` | Paper slip with one steep diagonal cut, standing in a shallow tray | Expiry edge |
 | [Explorer Doctor](../apps/context-menu-manager/DESIGN.md) | The exploded menu | Verdigris `#0A6666` / `#62D3CF` | Three floating slanted plates with the middle one slid out | Menu anatomy strip |
 | [QuietBar Travel](../apps/deskbar/DESIGN.md) | The night horizon | Deep indigo `#3F4DA6` / `#B0BAFF` | A low horizon line with one disc resting on it | Horizon line |
 | [Desktop Reset](../apps/desktop-organizer/DESIGN.md) | The shadow board | Signal orange `#AD430B` / `#FFB28A` | Two-by-two board with one outlined empty slot | Shadow slots |

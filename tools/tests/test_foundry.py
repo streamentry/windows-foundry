@@ -2,6 +2,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import struct
 import tempfile
 import unittest
 
@@ -88,6 +89,23 @@ class FoundryTests(unittest.TestCase):
         (self.root/"AllApps.sln").touch()
         with self.assertRaises(ValueError):
             f.validate(self.root)
+
+    def test_app_icons_are_wired(self):
+        repo=Path(__file__).resolve().parents[2]
+        sizes={"StoreLogo":(50,50),"Square44x44Logo":(44,44),"Square150x150Logo":(150,150),"Wide310x150Logo":(310,150)}
+        icons=sorted(repo.glob("apps/*/assets/icon.ico"))
+        self.assertTrue(icons)
+        for icon in icons:
+            app=icon.parents[1]
+            with self.subTest(app=app.name):
+                raw=icon.read_bytes()
+                frames={raw[6+16*i] or 256 for i in range(struct.unpack("<H",raw[4:6])[0])}
+                self.assertLessEqual({16,24,32,48,256},frames)
+                source=next(app.glob("src/*.App/App.xaml.cs")).read_text(encoding="utf-8")
+                self.assertIn("Foundry.AppIcon.Apply(window)",source)
+                for name,size in sizes.items():
+                    png=(app/"store"/"assets"/(name+".png")).read_bytes()
+                    self.assertEqual(size,struct.unpack(">II",png[16:24]),name)
 
 if __name__=="__main__":
     unittest.main()
