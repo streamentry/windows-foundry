@@ -1,0 +1,241 @@
+# voice	id	reference	terms	whisper (no prompt)	whisper (glossary prompt)
+Zira	u001	The Prometheus change broke the nightly build.	Prometheus	The Prometheus change broke the nightly build.	The Prometheus change broke the nightly build.
+Zira	u002	I think Supabase is the reason the tests are slow.	Supabase	I think super bass is the reason the tests are slow.	I think Supabase is the reason the tests are slow.
+Zira	u003	I think Terraform is the reason the tests are slow.	Terraform	I think terraform is the reason the tests are slow.	I think Terraform is the reason the tests are slow.
+Zira	u004	I think JSON is the reason the tests are slow.	JSON	I think Jason is the reason the tests are slow.	I think JSON is the reason the tests are slow.
+Zira	u005	We moved the billing service to PostgreSQL last month.	PostgreSQL	We moved the billing service to PostgreSQL last month.	We moved the billing service to PostgreSQL last month.
+Zira	u006	Let us review the Vercel settings tomorrow morning.	Vercel	Let us review the Versal settings tomorrow morning.	Let us review the Vercel settings tomorrow morning.
+Zira	u007	The alert came from nginx at three in the morning.	nginx	The alert came from EngineX at 3 in the morning.	The alert came from Nginx at 3 in the morning.
+Zira	u008	I think Redis is the reason the tests are slow.	Redis	I think readies is the reason the tests are slow.	I think Redis is the reason the tests are slow.
+Zira	u009	We moved the billing service to kubectl last month.	kubectl	We moved the billing service to cube control last month.	We moved the billing service to KubeControl last month.
+Zira	u010	Let us review the Kafka settings tomorrow morning.	Kafka	Let us review the Kafka settings tomorrow morning.	Let us review the Kafka settings tomorrow morning.
+Zira	u011	Can you ask Elasticsearch about the deployment window?	Elasticsearch	Can you ask Elasticsearch about the deployment window?	Can you ask Elasticsearch about the deployment window?
+Zira	u012	Can you ask Trần Thị Mai about the deployment window?	Trần Thị Mai	Can you ask TranTHMI about the deployment window?	Can you ask Tr?n Th?mai about the deployment window?
+Zira	u013	Write a short note about OAuth for the new engineers.	OAuth	Write a short note about OAuth for the new engineers.	Write a short note about OAuth for the new engineers.
+Zira	u014	Send the gRPC report to the team and copy Trần Thị Mai.	gRPC|Trần Thị Mai	Send the GRPC report to the team and copy Tranthim	Send the gRPC report to the team and copy Tr?n Th?m I?
+Zira	u015	Can you ask Phạm Quốc Bảo about the deployment window?	Phạm Quốc Bảo	Can you ask Pham Quoc Bayo about the deployment window?	Can you ask Ph?m Qu?c B?o about the deployment window?
+Zira	u016	Write a short note about TypeScript for the new engineers.	TypeScript	Write a short note about TypeScript for the new engineers.	Write a short note about TypeScript for the new engineers.
+Zira	u017	After the upgrade, pytest works with the Kubernetes module.	pytest|Kubernetes	After the upgrade, PyTest works with the kuburnetz module.	After the upgrade, Pytest works with the kuburnets module.
+Zira	u018	Please check Grafana before the release on Friday.	Grafana	Please check Grafana before the release on Friday.	Please check Grafana before the release on Friday.
+Zira	u019	Send the Nguyễn Văn An report to the team and copy Trần Thị Mai.	Nguyễn Văn An|Trần Thị Mai	Send the Nguyen Van and report to the team and copy Tranthim.	Send the Nguy?n Van An report to the team and copy Tr?n Th?m I?
+Zira	u020	I think Dockerfile is the reason the tests are slow.	Dockerfile	I think docker file is the reason the tests are slow.	I think Dockerfil is the reason the tests are slow.
+Zira	u021	After the upgrade, Jira works with the Sentry module.	Jira|Sentry	After the upgrade, Jira works with the Sentry module.	After the upgrade, Jira works with the Sentry module.
+Zira	u022	The alert came from GraphQL at three in the morning.	GraphQL	The alert came from GraphQL at 3 in the morning.	The alert came from GraphQL at 3 in the morning.
+Zira	u023	I think Sentry is the reason the tests are slow.	Sentry	I think sentry is the reason the tests are slow.	I think Sentry is the reason the tests are slow.
+Zira	u024	Write a short note about DynamoDB for the new engineers.	DynamoDB	Write a short note about DynamoDB for the new engineers.	Write a short note about DynamoDB for the new engineers.
+Zira	u025	Let us review the Kubernetes settings tomorrow morning.	Kubernetes	Let us review the Cuba Ernet's settings tomorrow morning.	Let us review the Kubernetes settings tomorrow morning.
+Zira	u026	The alert came from OAuth at three in the morning.	OAuth	The alert came from OAuth at 3 in the morning.	The alert came from OAuth at 3 in the morning.
+Zira	u027	The alert came from Nguyễn Văn An at three in the morning.	Nguyễn Văn An	The alert came from Nguyen Van Nhat 3 in the morning.	The alert came from Nguyen Van An at 3 in the morning.
+Zira	u028	Let us review the Grafana settings tomorrow morning.	Grafana	Let us review the graph in a settings tomorrow morning.	Let us review the Grafana settings tomorrow morning.
+Zira	u029	Please check Kafka before the release on Friday.	Kafka	Please check Kafka before the release on Friday.	Please check Kafka before the release on Friday.
+Zira	u030	Write a short note about nginx for the new engineers.	nginx	Write a short note about Nginx for the new engineers.	Write a short note about nginx for the new engineers.
+Zira	u031	Please check DynamoDB before the release on Friday.	DynamoDB	Please check DynamoDB before the release on Friday.	Please check DynamoDB before the release on Friday.
+Zira	u032	I think Supabase is the reason the tests are slow.	Supabase	I think super bass is the reason the tests are slow.	I think Supabase is the reason the tests are slow.
+Zira	u033	After the upgrade, Vercel works with the TypeScript module.	Vercel|TypeScript	After the upgrade, Versal works with the TypeScript module.	After the upgrade, Vercel works with the TypeScript module.
+Zira	u034	Can you ask Redis about the deployment window?	Redis	Can you ask Redis about the deployment window?	Can you ask Redis about the deployment window?
+Zira	u035	The alert came from Terraform at three in the morning.	Terraform	The alert came from Terraform at 3 in the morning.	The alert came from Terraform at 3 in the morning.
+Zira	u036	Please check Phạm Quốc Bảo before the release on Friday.	Phạm Quốc Bảo	Please check Pham Kwok Bao before the release on Friday.	Please check Ph?m Quak B?o before the release on Friday.
+Zira	u037	Write a short note about Elasticsearch for the new engineers.	Elasticsearch	Write a short note about Elasticsearch for the new engineers.	Write a short note about Elasticsearch for the new engineers.
+Zira	u038	We moved the billing service to TypeScript last month.	TypeScript	We moved the billing service to TypeScript last month.	We moved the billing service to TypeScript last month.
+Zira	u039	I think Sentry is the reason the tests are slow.	Sentry	I think sentry is the reason the tests are slow.	I think Sentry is the reason the tests are slow.
+Zira	u040	Please check PostgreSQL before the release on Friday.	PostgreSQL	Please check PostgreSQL before the release on Friday.	Please check PostgreSQL before the release on Friday.
+Zira	u041	Please check JSON before the release on Friday.	JSON	Please check Jason before the release on Friday.	Please check JSON before the release on Friday.
+Zira	u042	Can you ask gRPC about the deployment window?	gRPC	Can you ask GRPC about the deployment window?	Can you ask gRPC about the deployment window?
+Zira	u043	Write a short note about kubectl for the new engineers.	kubectl	Write a short note about kube control for the new engineers.	Write a short note about Kube control for the new engineers.
+Zira	u044	We moved the billing service to pytest last month.	pytest	We moved the billing service to PyTest last month.	We moved the billing service to pytest last month.
+Zira	u045	Can you ask Trần Thị Mai about the deployment window?	Trần Thị Mai	Can you ask TranTHMI about the deployment window?	Can you ask Tr?n Th?mai about the deployment window?
+Zira	u046	Please check GraphQL before the release on Friday.	GraphQL	Please check GraphQL before the release on Friday.	Please check GraphQL before the release on Friday.
+Zira	u047	I think Kubernetes is the reason the tests are slow.	Kubernetes	I think Cuba urnets is the reason the tests are slow.	I think Kubernetes is the reason the tests are slow.
+Zira	u048	I think Jira is the reason the tests are slow.	Jira	I think JIRA is the reason the tests are slow.	I think Jira is the reason the tests are slow.
+Zira	u049	We moved the billing service to Dockerfile last month.	Dockerfile	We moved the billing service to Dockerfile last month.	We moved the billing service to Dockerfile last month.
+Zira	u050	We moved the billing service to Prometheus last month.	Prometheus	We moved the billing service to Prometheus last month.	We moved the billing service to Prometheus last month.
+Zira	u051	Can you ask gRPC about the deployment window?	gRPC	Can you ask GRPC about the deployment window?	Can you ask gRPC about the deployment window?
+Zira	u052	The alert came from Elasticsearch at three in the morning.	Elasticsearch	The alert came from Elasticsearch at 3 in the morning.	The alert came from Elasticsearch at 3 in the morning.
+Zira	u053	The alert came from DynamoDB at three in the morning.	DynamoDB	The alert came from DynamoDB at 3 in the morning.	The alert came from DynamoDB at 3 in the morning.
+Zira	u054	Can you ask GraphQL about the deployment window?	GraphQL	Can you ask GraphQL about the deployment window?	Can you ask GraphQL about the deployment window?
+Zira	u055	We moved the billing service to Jira last month.	Jira	We moved the billing service to Jira last month.	We moved the billing service to JIRA last month.
+Zira	u056	The Trần Thị Mai change broke the nightly build.	Trần Thị Mai	The TRAN THI MI change broke the nightly build.	The Tr?n Th?m iChange broke the nightly build.
+Zira	u057	After the upgrade, pytest works with the Kubernetes module.	pytest|Kubernetes	After the upgrade, PyTest works with the kuburnetz module.	After the upgrade, Pytest works with the kuburnets module.
+Zira	u058	I think Supabase is the reason the tests are slow.	Supabase	I think super bass is the reason the tests are slow.	I think Supabase is the reason the tests are slow.
+Zira	u059	Write a short note about nginx for the new engineers.	nginx	Write a short note about Nginx for the new engineers.	Write a short note about nginx for the new engineers.
+Zira	u060	Send the Terraform report to the team and copy Redis.	Terraform|Redis	Send the Terraform Report to the team and copy Reedys.	Send the Terraform report to the team and copy Redis.
+Zira	u061	The alert came from Kubernetes at three in the morning.	Kubernetes	The alert came from Cuba Ernets at 3 in the morning.	The alert came from Cuba urnets at 3 in the morning.
+Zira	u062	Can you ask Phạm Quốc Bảo about the deployment window?	Phạm Quốc Bảo	Can you ask Pham Quoc Bayo about the deployment window?	Can you ask Ph?m Qu?c B?o about the deployment window?
+Zira	u063	Let us review the Redis settings tomorrow morning.	Redis	Let us review the Reedy's settings tomorrow morning.	Let us review the Redis settings tomorrow morning.
+Zira	u064	After the upgrade, Vercel works with the Phạm Quốc Bảo module.	Vercel|Phạm Quốc Bảo	After the upgrade, Versal works with the FAM Quoc Baill module.	After the upgrade, Vercel works with the Ph?m Qu?c B?o module.
+Zira	u065	We moved the billing service to Prometheus last month.	Prometheus	We moved the billing service to Prometheus last month.	We moved the billing service to Prometheus last month.
+Zira	u066	The alert came from Kafka at three in the morning.	Kafka	The alert came from Kafka at 3 in the morning.	The alert came from Kafka at 3 in the morning.
+Zira	u067	After the upgrade, OAuth works with the Dockerfile module.	OAuth|Dockerfile	After the upgrade, OAuth works with the Dockerfile module.	After the upgrade, OAuth works with the Dockerfile module.
+Zira	u068	Can you ask TypeScript about the deployment window?	TypeScript	Can you ask TypeScript about the deployment window?	Can you ask TypeScript about the deployment window?
+Zira	u069	Send the JSON report to the team and copy PostgreSQL.	JSON|PostgreSQL	Send the JSON report to the team and copy PostgreSQL.	Send the JSON report to the team and copy PostgreSQL.
+Zira	u070	We moved the billing service to kubectl last month.	kubectl	We moved the billing service to cube control last month.	We moved the billing service to KubeControl last month.
+Zira	u071	Can you ask Sentry about the deployment window?	Sentry	Can you ask Sentry about the deployment window?	Can you ask Sentry about the deployment window?
+Zira	u072	The alert came from Grafana at three in the morning.	Grafana	The alert came from Grafana at 3 in the morning.	The alert came from Grafana at 3 in the morning.
+Zira	u073	The alert came from PostgreSQL at three in the morning.	PostgreSQL	The alert came from PostgreSQL at 3 in the morning.	The alert came from PostgreSQL at 3 in the morning.
+Zira	u074	We moved the billing service to Dockerfile last month.	Dockerfile	We moved the billing service to Dockerfile last month.	We moved the billing service to Dockerfile last month.
+Zira	u075	After the upgrade, Nguyễn Văn An works with the Vercel module.	Nguyễn Văn An|Vercel	After the upgrade, Nguyen Van N works with the Versal module.	After the upgrade, Nguyen Van An works with the Vercel module.
+Zira	u076	Let us review the GraphQL settings tomorrow morning.	GraphQL	Let us review the GraphQL settings tomorrow morning.	Let us review the GraphQL settings tomorrow morning.
+Zira	u077	Please check Kafka before the release on Friday.	Kafka	Please check Kafka before the release on Friday.	Please check Kafka before the release on Friday.
+Zira	u078	Write a short note about pytest for the new engineers.	pytest	Write a short note about PyTest for the new engineers.	Write a short note about pytest for the new engineers.
+Zira	u079	After the upgrade, JSON works with the Terraform module.	JSON|Terraform	After the upgrade, Jason works with the Terraform module.	After the upgrade, JSON works with the Terraform module.
+Zira	u080	The alert came from Supabase at three in the morning.	Supabase	The alert came from Superbase at 3 in the morning.	The alert came from Supabase at 3 in the morning.
+Zira	u081	After the upgrade, Jira works with the Vercel module.	Jira|Vercel	After the upgrade, Jira works with the Versal module.	After the upgrade, Jira works with the Vercel module.
+Zira	u082	Please check Kubernetes before the release on Friday.	Kubernetes	Please check Cubaternets before the release on Friday.	Please check Cubaternets before the release on Friday.
+Zira	u083	Write a short note about Sentry for the new engineers.	Sentry	Write a short note about Sentry for the new engineers.	Write a short note about Sentry for the new engineers.
+Zira	u084	Write a short note about Trần Thị Mai for the new engineers.	Trần Thị Mai	Write a short note about TranTHMI for the new engineers.	Write a short note about Tr?n Th?m I for the new engineers.
+Zira	u085	The Prometheus change broke the nightly build.	Prometheus	The Prometheus change broke the nightly build.	The Prometheus change broke the nightly build.
+Zira	u086	Please check nginx before the release on Friday.	nginx	Please check Nginx before the release on Friday.	Please check nginx before the release on Friday.
+Zira	u087	We moved the billing service to Grafana last month.	Grafana	We moved the billing service to Grafana last month.	We moved the billing service to Grafana last month.
+Zira	u088	Write a short note about OAuth for the new engineers.	OAuth	Write a short note about OAuth for the new engineers.	Write a short note about OAuth for the new engineers.
+Zira	u089	I think gRPC is the reason the tests are slow.	gRPC	I think GRPC is the reason the tests are slow.	I think gRPC is the reason the tests are slow.
+Zira	u090	After the upgrade, Dockerfile works with the JSON module.	Dockerfile|JSON	After the upgrade, Docker file works with the JSON module.	After the upgrade, Dockerfile works with the JSON module.
+Zira	u091	The Redis change broke the nightly build.	Redis	The Reedy's change broke the nightly build.	The Redis change broke the nightly build.
+Zira	u092	After the upgrade, PostgreSQL works with the TypeScript module.	PostgreSQL|TypeScript	After the upgrade, PostgreSQL works with the TypeScript module.	After the upgrade, PostgreSQL works with the TypeScript module.
+Zira	u093	The Terraform change broke the nightly build.	Terraform	The terraform change broke the nightly build.	The Terraform change broke the nightly build.
+Zira	u094	Let us review the kubectl settings tomorrow morning.	kubectl	Let us review the cube control settings tomorrow morning.	Let us review the Kube control settings tomorrow morning.
+Zira	u095	Can you ask Nguyễn Văn An about the deployment window?	Nguyễn Văn An	Can you ask Nguyen Vanen about the deployment window?	Can you ask Nguyen Van An about the deployment window?
+Zira	u096	Can you ask Vercel about the deployment window?	Vercel	Can you ask Versal about the deployment window?	Can you ask Vercel about the deployment window?
+Zira	u097	We moved the billing service to Phạm Quốc Bảo last month.	Phạm Quốc Bảo	We moved the billing service to Pham Quoc Bayou last month.	We moved the billing service to Ph?m Qu?c B?o last month.
+Zira	u098	We moved the billing service to TypeScript last month.	TypeScript	We moved the billing service to TypeScript last month.	We moved the billing service to TypeScript last month.
+Zira	u099	Can you ask DynamoDB about the deployment window?	DynamoDB	Can you ask DynamoDB about the deployment window?	Can you ask DynamoDB about the deployment window?
+Zira	u100	Let us review the Elasticsearch settings tomorrow morning.	Elasticsearch	Let us review the elastic search settings tomorrow morning.	Let us review the Elasticsearch settings tomorrow morning.
+Zira	c101	Please send the meeting notes to the whole team.		Please send the meeting notes to the whole team.	Please send the meeting notes to the whole team.
+Zira	c102	The quarterly report is due next Thursday.		The quarterly report is due next Thursday.	The quarterly report is due next Thursday.
+Zira	c103	I will call the customer after lunch.		I will call the customer after lunch.	I will call the customer after lunch.
+Zira	c104	Let us move the review to the afternoon.		Let us move the review to the afternoon.	Let us move the review to the afternoon.
+Zira	c105	The printer on the second floor is broken again.		The printer on the second floor is broken again.	The printer on the second floor is broken again.
+Zira	c106	Thanks for fixing the login page so quickly.		Thanks for fixing the login page so quickly.	Thanks for fixing the login page so quickly.
+Zira	c107	We should hire two more people for support.		We should hire two more people for support.	We should hire two more people for support.
+Zira	c108	The build passed after the second attempt.		The build passed after the second attempt.	The build passed after the second attempt.
+Zira	c109	Remember to update the holiday calendar.		Remember to update the holiday calendar.	Remember to update the holiday calendar.
+Zira	c110	Our office will be closed on Monday.		Our office will be closed on Monday.	Our office will be closed on Monday.
+Zira	c111	The graph in the report looks much better now.		The graph in the report looks much better now.	The graph in the report looks much better now.
+Zira	c112	Can you share the slides before the call?		Can you share the slides before the call?	Can you share the slides before the call?
+Zira	c113	The engine of the delivery van needs service.		The engine of the delivery van needs service.	The engine of the delivery van needs service.
+Zira	c114	She wrote a long post about the base camp trip.		She wrote a long post about the base camp trip.	She wrote a long post about the base camp trip.
+Zira	c115	The sentry at the gate checked our badges.		The sentry at the gate checked our badges.	The Sentry at the gate checked our badges.
+Zira	c116	He gave a short talk about type safety.		He gave a short talk about type safety.	He gave a short talk about type safety.
+Zira	c117	The doctor asked me to rest for a week.		The doctor asked me to rest for a week.	The doctor asked me to rest for a week.
+Zira	c118	We need a better file naming scheme.		We need a better filenaming scheme.	We need a better filenaming scheme.
+Zira	c119	The jury reached a decision this morning.		The jury reached a decision this morning.	The jury reached a decision this morning.
+Zira	c120	Please do not park in front of the main door.		Please do not park in front of the main door.	Please do not park in front of the main door.
+David	u001	The Prometheus change broke the nightly build.	Prometheus	The Prometheus change broke the nightly build.	The Prometheus change broke the nightly build.
+David	u002	I think Supabase is the reason the tests are slow.	Supabase	I think super bass is the reason the tests are slow.	I think Supabase is the reason the tests are slow.
+David	u003	I think Terraform is the reason the tests are slow.	Terraform	I think terraform is the reason the tests are slow.	I think Terraform is the reason the tests are slow.
+David	u004	I think JSON is the reason the tests are slow.	JSON	I think Jason is the reason the tests are slow.	I think JSON is the reason the tests are slow.
+David	u005	We moved the billing service to PostgreSQL last month.	PostgreSQL	We moved the billing service to PostgreSQL last month.	We moved the billing service to PostgreSQL last month.
+David	u006	Let us review the Vercel settings tomorrow morning.	Vercel	Let us review the Versal settings tomorrow morning.	Let us review the Vercel settings tomorrow morning.
+David	u007	The alert came from nginx at three in the morning.	nginx	The alert came from Engine X at 3 in the morning.	The alert came from Nginx at 3 in the morning.
+David	u008	I think Redis is the reason the tests are slow.	Redis	I think readies is the reason the tests are slow.	I think Redis is the reason the tests are slow.
+David	u009	We moved the billing service to kubectl last month.	kubectl	We moved the billing service to cube control last month.	We moved the billing service to CUBE control last month.
+David	u010	Let us review the Kafka settings tomorrow morning.	Kafka	Let us review the Kafka settings tomorrow morning.	Let us review the Kafka settings tomorrow morning.
+David	u011	Can you ask Elasticsearch about the deployment window?	Elasticsearch	Can you ask Elasticsearch about the deployment window?	Can you ask Elasticsearch about the deployment window?
+David	u012	Can you ask Trần Thị Mai about the deployment window?	Trần Thị Mai	Can you ask Tranty Mai about the deployment window?	Can you ask Tranty Mai about the deployment window?
+David	u013	Write a short note about OAuth for the new engineers.	OAuth	Write a short note about OAuth for the new engineers.	Write a short note about OAuth for the new engineers.
+David	u014	Send the gRPC report to the team and copy Trần Thị Mai.	gRPC|Trần Thị Mai	Send a GRPC report to the team and copy Tran team I.	Send the gRPC report to the team and copy Tranty Mai.
+David	u015	Can you ask Phạm Quốc Bảo about the deployment window?	Phạm Quốc Bảo	Can you ask Famquacbao about the deployment window?	Can you ask Ph?m Qu?c B?o about the deployment window?
+David	u016	Write a short note about TypeScript for the new engineers.	TypeScript	Write a short note about TypeScript for the new engineers.	Write a short note about TypeScript for the new engineers.
+David	u017	After the upgrade, pytest works with the Kubernetes module.	pytest|Kubernetes	After the upgrade, PyTest works with the Kubernetes module.	After the upgrade, pytest works with the Kubernetes module.
+David	u018	Please check Grafana before the release on Friday.	Grafana	Please check Grafana before the release on Friday.	Please check Grafana before the release on Friday.
+David	u019	Send the Nguyễn Văn An report to the team and copy Trần Thị Mai.	Nguyễn Văn An|Trần Thị Mai	Send an Wenvanen report to the team and copy Tran Timai.	Send an when Van An report to the team and copy Tr?n Th?m I?
+David	u020	I think Dockerfile is the reason the tests are slow.	Dockerfile	I think Dockerfile is the reason the tests are slow.	I think Dockerfil is the reason the tests are slow.
+David	u021	After the upgrade, Jira works with the Sentry module.	Jira|Sentry	After the upgrade, Jira works with the Sentry module.	After the upgrade, Jira works with the Sentry module.
+David	u022	The alert came from GraphQL at three in the morning.	GraphQL	The alert came from GraphQL at 3 in the morning.	The alert came from GraphQL at 3 in the morning.
+David	u023	I think Sentry is the reason the tests are slow.	Sentry	I think century is the reason the tests are slow.	I think Sentry is the reason the tests are slow.
+David	u024	Write a short note about DynamoDB for the new engineers.	DynamoDB	Write a short note about DynamoDB for the new engineers.	Write a short note about DynamoDB for the new engineers.
+David	u025	Let us review the Kubernetes settings tomorrow morning.	Kubernetes	Let us review the Kubernet settings tomorrow morning.	Let us review the Kubernetes settings tomorrow morning.
+David	u026	The alert came from OAuth at three in the morning.	OAuth	The alert came from OAuth at 3 in the morning.	The alert came from OAuth at 3 in the morning.
+David	u027	The alert came from Nguyễn Văn An at three in the morning.	Nguyễn Văn An	The alert came from Nguyen Van Nhat 3 in the morning.	The alert came from Nguyen Van An at 3 in the morning.
+David	u028	Let us review the Grafana settings tomorrow morning.	Grafana	Let us review the graffitis settings tomorrow morning.	Let us review the Grafana settings tomorrow morning.
+David	u029	Please check Kafka before the release on Friday.	Kafka	Please check Kafka before the release on Friday.	Please check Kafka before the release on Friday.
+David	u030	Write a short note about nginx for the new engineers.	nginx	Write a short note about engine X for the new engineers.	Write a short note about Nginx for the new engineers.
+David	u031	Please check DynamoDB before the release on Friday.	DynamoDB	Please check DynamoDB before the release on Friday.	Please check DynamoDB before the release on Friday.
+David	u032	I think Supabase is the reason the tests are slow.	Supabase	I think super bass is the reason the tests are slow.	I think Supabase is the reason the tests are slow.
+David	u033	After the upgrade, Vercel works with the TypeScript module.	Vercel|TypeScript	After the upgrade, Versyl works with the TypeScript module.	After the upgrade, Vercel works with the TypeScript module
+David	u034	Can you ask Redis about the deployment window?	Redis	Can you ask Redis about the deployment window?	Can you ask Redis about the deployment window?
+David	u035	The alert came from Terraform at three in the morning.	Terraform	The alert came from Terraform at 3 in the morning.	The alert came from Terraform at 3 in the morning.
+David	u036	Please check Phạm Quốc Bảo before the release on Friday.	Phạm Quốc Bảo	Please check Famquakbao before the release on Friday.	Please check Ph?m Quakbao before the release on Friday.
+David	u037	Write a short note about Elasticsearch for the new engineers.	Elasticsearch	Write a short note about Elasticsearch for the new engineers.	Write a short note about Elasticsearch for the new engineers.
+David	u038	We moved the billing service to TypeScript last month.	TypeScript	We moved the billing service to TypeScript last month.	We moved the billing service to TypeScript last month.
+David	u039	I think Sentry is the reason the tests are slow.	Sentry	I think century is the reason the tests are slow.	I think Sentry is the reason the tests are slow.
+David	u040	Please check PostgreSQL before the release on Friday.	PostgreSQL	Please check PostgreSQL before the release on Friday.	Please check PostgreSQL before the release on Friday.
+David	u041	Please check JSON before the release on Friday.	JSON	Please check Jason before the release on Friday.	Please check JSON before the release on Friday.
+David	u042	Can you ask gRPC about the deployment window?	gRPC	Can you ask gRPC about the deployment window?	Can you ask gRPC about the deployment window?
+David	u043	Write a short note about kubectl for the new engineers.	kubectl	Write a short note about cube control for the new engineers.	Write a short note about CUBE control for the new engineers.
+David	u044	We moved the billing service to pytest last month.	pytest	We moved the billing service to Pytest last month.	We moved the billing service to pytest last month.
+David	u045	Can you ask Trần Thị Mai about the deployment window?	Trần Thị Mai	Can you ask Tranty Mai about the deployment window?	Can you ask Tranty Mai about the deployment window?
+David	u046	Please check GraphQL before the release on Friday.	GraphQL	Please check GraphQL before the release on Friday.	Please check GraphQL before the release on Friday.
+David	u047	I think Kubernetes is the reason the tests are slow.	Kubernetes	I think Kavernet's is the reason the tests are slow.	I think Kubernetes is the reason the tests are slow.
+David	u048	I think Jira is the reason the tests are slow.	Jira	I think JIRA is the reason the tests are slow.	I think Jira is the reason the tests are slow.
+David	u049	We moved the billing service to Dockerfile last month.	Dockerfile	We moved the billing service to Dockerfile last month.	We moved the billing service to Dockerfile last month.
+David	u050	We moved the billing service to Prometheus last month.	Prometheus	We moved the billing service to Prometheus last month.	We moved the billing service to Prometheus last month.
+David	u051	Can you ask gRPC about the deployment window?	gRPC	Can you ask gRPC about the deployment window?	Can you ask gRPC about the deployment window?
+David	u052	The alert came from Elasticsearch at three in the morning.	Elasticsearch	The alert came from Elasticsearch at 3 in the morning.	The alert came from Elasticsearch at 3 in the morning.
+David	u053	The alert came from DynamoDB at three in the morning.	DynamoDB	The alert came from DynamoDB at 3 in the morning.	The alert came from DynamoDB at 3 in the morning.
+David	u054	Can you ask GraphQL about the deployment window?	GraphQL	Can you ask GraphQL about the deployment window?	Can you ask GraphQL about the deployment window?
+David	u055	We moved the billing service to Jira last month.	Jira	We moved the billing service to Jiro last month.	We moved the billing service to Jiro last month.
+David	u056	The Trần Thị Mai change broke the nightly build.	Trần Thị Mai	The trantee my change broke the nightly build.	The Tranty Mai change broke the nightly build.
+David	u057	After the upgrade, pytest works with the Kubernetes module.	pytest|Kubernetes	After the upgrade, PyTest works with the Kubernetes module.	After the upgrade, pytest works with the Kubernetes module.
+David	u058	I think Supabase is the reason the tests are slow.	Supabase	I think super bass is the reason the tests are slow.	I think Supabase is the reason the tests are slow.
+David	u059	Write a short note about nginx for the new engineers.	nginx	Write a short note about engine X for the new engineers.	Write a short note about Nginx for the new engineers.
+David	u060	Send the Terraform report to the team and copy Redis.	Terraform|Redis	Send the Terraform report to the team and copy Reedys.	Send the Terraform report to the team and copy Redis.
+David	u061	The alert came from Kubernetes at three in the morning.	Kubernetes	The alert came from Kubernets at 3 in the morning.	The alert came from Kubernetes at 3 in the morning.
+David	u062	Can you ask Phạm Quốc Bảo about the deployment window?	Phạm Quốc Bảo	Can you ask Famquacbao about the deployment window?	Can you ask Ph?m Qu?c B?o about the deployment window?
+David	u063	Let us review the Redis settings tomorrow morning.	Redis	Let us review the Reedy's settings tomorrow morning.	Let us review the Redis settings tomorrow morning.
+David	u064	After the upgrade, Vercel works with the Phạm Quốc Bảo module.	Vercel|Phạm Quốc Bảo	After the upgrade, Versyl works with the Famquac Bow module.	After the upgrade, Vercel works with the Ph?m Qu?c B?o module.
+David	u065	We moved the billing service to Prometheus last month.	Prometheus	We moved the billing service to Prometheus last month.	We moved the billing service to Prometheus last month.
+David	u066	The alert came from Kafka at three in the morning.	Kafka	The alert came from Kafka at 3 in the morning.	The alert came from Kafka at 3 in the morning.
+David	u067	After the upgrade, OAuth works with the Dockerfile module.	OAuth|Dockerfile	After the upgrade, OAuth works with the Dockerfile module.	After the upgrade, OAuth works with the Dockerfile module.
+David	u068	Can you ask TypeScript about the deployment window?	TypeScript	Can you ask TypeScript about the deployment window?	Can you ask TypeScript about the deployment window?
+David	u069	Send the JSON report to the team and copy PostgreSQL.	JSON|PostgreSQL	Send the JSON report to the team and copy PostgreSQL.	Send the JSON report to the team and copy PostgreSQL.
+David	u070	We moved the billing service to kubectl last month.	kubectl	We moved the billing service to cube control last month.	We moved the billing service to CUBE control last month.
+David	u071	Can you ask Sentry about the deployment window?	Sentry	Can you ask Sentry about the deployment window?	Can you ask Sentry about the deployment window?
+David	u072	The alert came from Grafana at three in the morning.	Grafana	The alert came from Grafana at 3 in the morning.	The alert came from Grafana at 3 in the morning.
+David	u073	The alert came from PostgreSQL at three in the morning.	PostgreSQL	The alert came from PostgreSQL at 3 in the morning.	The alert came from PostgreSQL at 3 in the morning.
+David	u074	We moved the billing service to Dockerfile last month.	Dockerfile	We moved the billing service to Dockerfile last month.	We moved the billing service to Dockerfile last month.
+David	u075	After the upgrade, Nguyễn Văn An works with the Vercel module.	Nguyễn Văn An|Vercel	After the upgrade, Nwenvanen works with the Versal module.	After the upgrade, Nwenvanen works with the Vercel module.
+David	u076	Let us review the GraphQL settings tomorrow morning.	GraphQL	Let us review the GraphQL settings tomorrow morning.	Let us review the GraphQL settings tomorrow morning.
+David	u077	Please check Kafka before the release on Friday.	Kafka	Please check Kafka before the release on Friday.	Please check Kafka before the release on Friday.
+David	u078	Write a short note about pytest for the new engineers.	pytest	Write a short note about PyTest for the new engineers.	Write a short note about pytest for the new engineers.
+David	u079	After the upgrade, JSON works with the Terraform module.	JSON|Terraform	After the upgrade, Jason works with the Terraform module.	After the upgrade, JSON works with the Terraform module.
+David	u080	The alert came from Supabase at three in the morning.	Supabase	The alert came from Supabase at 3 in the morning.	The alert came from Supabase at 3 in the morning.
+David	u081	After the upgrade, Jira works with the Vercel module.	Jira|Vercel	After the upgrade, Jira works with the Versal module.	After the upgrade, Jira works with the Versal module.
+David	u082	Please check Kubernetes before the release on Friday.	Kubernetes	Please check Kubernets before the release on Friday.	Please check Kubernetes before the release on Friday.
+David	u083	Write a short note about Sentry for the new engineers.	Sentry	Write a short note about Sentry for the new engineers.	Write a short note about Sentry for the new engineers.
+David	u084	Write a short note about Trần Thị Mai for the new engineers.	Trần Thị Mai	Write a short note about Trantimi for the new engineers.	Write a short note about Tranty Mai for the new engineers.
+David	u085	The Prometheus change broke the nightly build.	Prometheus	The Prometheus change broke the nightly build.	The Prometheus change broke the nightly build.
+David	u086	Please check nginx before the release on Friday.	nginx	Please check Engine X before the release on Friday.	Please check Nginx before the release on Friday.
+David	u087	We moved the billing service to Grafana last month.	Grafana	We moved the billing service to Grafana last month.	We moved the billing service to Graphina last month.
+David	u088	Write a short note about OAuth for the new engineers.	OAuth	Write a short note about OAuth for the new engineers.	Write a short note about OAuth for the new engineers.
+David	u089	I think gRPC is the reason the tests are slow.	gRPC	I think GRPC is the reason the tests are slow.	I think gRPC is the reason the tests are slow.
+David	u090	After the upgrade, Dockerfile works with the JSON module.	Dockerfile|JSON	After the upgrade, Dockerfile works with the JSON module.	After the upgrade, Dockerfile works with the JSON module.
+David	u091	The Redis change broke the nightly build.	Redis	The Reedy's change broke the nightly build.	The Redis change broke the nightly build.
+David	u092	After the upgrade, PostgreSQL works with the TypeScript module.	PostgreSQL|TypeScript	After the upgrade, PostgreSQL works with the TypeScript module.	After the upgrade, PostgreSQL works with the TypeScript module
+David	u093	The Terraform change broke the nightly build.	Terraform	The terraform change broke the nightly build.	The Terraform change broke the nightly build.
+David	u094	Let us review the kubectl settings tomorrow morning.	kubectl	Let us review the cube control settings tomorrow morning.	Let us review the CUBE control settings tomorrow morning.
+David	u095	Can you ask Nguyễn Văn An about the deployment window?	Nguyễn Văn An	Can you ask Nwenvanen about the deployment window?	Can you ask Nguyen Van An about the deployment window?
+David	u096	Can you ask Vercel about the deployment window?	Vercel	Can you ask Versal about the deployment window?	Can you ask Vercel about the deployment window?
+David	u097	We moved the billing service to Phạm Quốc Bảo last month.	Phạm Quốc Bảo	We moved the billing service to Famquakbao last month.	We moved the billing service to Pham Quakbao last month.
+David	u098	We moved the billing service to TypeScript last month.	TypeScript	We moved the billing service to TypeScript last month.	We moved the billing service to TypeScript last month.
+David	u099	Can you ask DynamoDB about the deployment window?	DynamoDB	Can you ask DynamoDB about the deployment window?	Can you ask DynamoDB about the deployment window?
+David	u100	Let us review the Elasticsearch settings tomorrow morning.	Elasticsearch	Let us review the elastic search settings tomorrow morning.	Let us review the Elasticsearch settings tomorrow morning.
+David	c101	Please send the meeting notes to the whole team.		Please send the meeting notes to the whole team.	Please send the meeting notes to the whole team.
+David	c102	The quarterly report is due next Thursday.		The quarterly report is due next Thursday.	The quarterly report is due next Thursday.
+David	c103	I will call the customer after lunch.		I will call the customer after lunch.	I will call the customer after lunch.
+David	c104	Let us move the review to the afternoon.		Let us move the review to the afternoon.	Let us move the review to the afternoon.
+David	c105	The printer on the second floor is broken again.		The printer on the second floor is broken again.	The printer on the second floor is broken again.
+David	c106	Thanks for fixing the login page so quickly.		Thanks for fixing the login page so quickly.	Thanks for fixing the login page so quickly.
+David	c107	We should hire two more people for support.		We should hire two more people for support.	We should hire two more people for support.
+David	c108	The build passed after the second attempt.		The build passed after the second attempt.	The build passed after the second attempt.
+David	c109	Remember to update the holiday calendar.		Remember to update the holiday calendar.	Remember to update the holiday calendar.
+David	c110	Our office will be closed on Monday.		Our office will be closed on Monday.	Our office will be closed on Monday.
+David	c111	The graph in the report looks much better now.		The graph in the report looks much better now.	The graph in the report looks much better now.
+David	c112	Can you share the slides before the call?		Can you share the slides before the call?	Can you share the slides before the call?
+David	c113	The engine of the delivery van needs service.		The engine of the delivery van needs service.	The engine of the delivery van needs service.
+David	c114	She wrote a long post about the base camp trip.		She wrote a long post about the base camp trip.	She wrote a long post about the base camp trip.
+David	c115	The sentry at the gate checked our badges.		The Sentry at the Gate checked our badges.	The Sentry at the gate checked our badges.
+David	c116	He gave a short talk about type safety.		He gave a short talk about type safety.	He gave a short talk about type safety.
+David	c117	The doctor asked me to rest for a week.		The doctor asked me to rest for a week.	The doctor asked me to rest for a week.
+David	c118	We need a better file naming scheme.		We need a better file naming scheme.	We need a better file naming scheme.
+David	c119	The jury reached a decision this morning.		The jury reached a decision this morning.	The jury reached a decision this morning.
+David	c120	Please do not park in front of the main door.		Please do not park in front of the main door.	Please do not park in front of the main door.
