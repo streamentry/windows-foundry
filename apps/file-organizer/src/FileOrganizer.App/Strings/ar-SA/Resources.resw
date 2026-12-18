@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>منظّم الملفات</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>منظّم الملفات</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>المجلد</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>التواريخ الرقمية مثل 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>اسألني (للمراجعة)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>اليوم أولًا (3 أبريل)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>الشهر أولًا (4 مارس)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>مراجعة الفواتير</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>أرشفة المؤكدة</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>تصدير ملف التسليم CSV</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>تصدير CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>معاينة</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>نقل</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>التراجع عن الدفعات</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>النتائج</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>قارن كل قيمة بصف المصدر أدناه. يؤكد Enter القيم ويفتح الفاتورة التالية.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>المورّد</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>رقم الفاتورة</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>تاريخ الفاتورة (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>العملة (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>الإجمالي (1190.00؛ بالسالب للإشعارات الدائنة)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>تأكيد والتالي</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>تخطٍّ (دون أرشفة)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>اختر مجلدًا. المعاينة لا تغيّر الملفات.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>تمت الأرشفة باسم {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>تم التأكيد: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>تتعذر الأرشفة: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>بانتظار التأكيد: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>بانتظار التأكيد</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>جارٍ الفحص...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (تعارض)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} مؤهلة؛ {1:N0} تعارضات. معاينة فقط.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>جارٍ فحص صندوق الفواتير محليًا...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>جارٍ قراءة المستند {0:N0} محليًا باستخدام OCR في Windows (مرحلتان)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} ملفات · {1:N0} بانتظار التأكيد · {2:N0} نسخ متطابقة بايتًا ببايت · {3:N0} الفاتورة نفسها في ملف آخر · {4:N0} تعارضات في الهوية · {5:F1} ث.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>قُرئت القيم محليًا وعُبّئت مسبقًا؛ أكّد كل فاتورة بالضغط على Enter. لم يُرفع شيء ولم تُنقل أي ملفات.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>لا توجد لغة OCR مثبّتة في Windows: يُؤخذ لملفات PDF والصور بصمة فقط؛ أدخل القيم يدويًا. لم تُنقل أي ملفات.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>المورّد: اقتُرح '{0}' لأنك أكدته سابقًا لـ {1}؛ أكّد.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>الصفحة {0}، الصف {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>الصف {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (المصدر: &quot;{0}&quot;)</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>المورّد</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>رقم الفاتورة</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>العملة</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>لم يتم التأكيد: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>تعذّر حفظ ذاكرة المورّدين: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>تم تأكيد {0}. المؤكدة: {1:N0}، المتبقية: {2:N0}.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>تم تأكيد {0} (مع تصحيحاتك). المؤكدة: {1:N0}، المتبقية: {2:N0}.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>استخدم «أرشفة المؤكدة» لإعادة تسميتها ونقلها إلى Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>لن تتم أرشفة {0}؛ يبقى في مكانه.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>تم تخطي {0}؛ يبقى في مكانه.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>تغيّر المجلد. شغّل «مراجعة الفواتير» مرة أخرى.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>موقوف: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>أرشفة {0:N0} فاتورة مؤكدة؟</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>أرشفة {0:N0} فواتير مؤكدة؟</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>تُعاد تسمية كل ملف بتاريخه ومورّده ورقم فاتورته داخل {0}\YYYY-MM في هذا المجلد. لا يُستبدل أي ملف، ويعيد «التراجع عن الدفعات» الأسماء الأصلية بدءًا من أحدث دفعة.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>أرشفة</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>لا يمكن أرشفة أي ملف: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>جارٍ تسجيل معلومات الاسترداد والأرشفة…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>تمت أرشفة {0:N0} فاتورة؛ {1:N0} موقوفة. يتراجع «التراجع عن الدفعات» عن ذلك. يسرد «تصدير ملف التسليم CSV» كل ملف.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>تمت أرشفة {0:N0} فواتير؛ {1:N0} موقوفة. يتراجع «التراجع عن الدفعات» عن ذلك. يسرد «تصدير ملف التسليم CSV» كل ملف.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} راجع آخر دفعة قبل المتابعة.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>مسار ملف CSV جديد</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>حفظ ملف CSV جديد</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>تصدير ملف التسليم CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>صف لكل ملف: القيم المؤكدة، والاسم الأصلي واسم الأرشفة، وبصمة SHA-256، وسبب عدم تأكيد أي ملف أو أرشفته. للمراجعة؛ وليس استيرادًا محاسبيًا معتمدًا.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>تم حفظ ملف التسليم لـ {0:N0} ملفات ({1:N0} مؤكدة، {2:N0} مؤرشفة) في {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>تغيّر المجلد. افحص الفواتير مرة أخرى.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>تصدير لقطة المراجعة</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>تتضمن أسماء الملفات وحقول الفواتير المقترحة وأدلة الأسطر وأسباب المراجعة. اختر وجهة محلية موثوقة. وليست استيرادًا محاسبيًا معتمدًا.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>تم تصدير {0:N0} صفوف من اللقطة إلى {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>تغيّر المجلد. عاين مرة أخرى.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>نقل الملفات؟</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>سيتم نقل ما يصل إلى {0:N0} ملفات داخل {1}. لن تُستبدل الملفات الموجودة. يمكن مراجعة أحدث دفعة واستردادها إذا بقيت الملفات دون تغيير.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>نقل</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>جارٍ تسجيل معلومات الاسترداد ونقل الملفات...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — نُقل إلى {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — تم تخطيه: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>نُقل {0:N0}؛ وتخطّي {1:N0}. استخدم «التراجع عن الدفعات» للفحص أو التراجع.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>الدفعة: {0:N0} قابلة للاسترداد؛ {1:N0} تحتاج إلى مراجعة يدوية.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>دفعة متقطعة: {0:N0} قابلة للاسترداد؛ {1:N0} تحتاج إلى مراجعة يدوية.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>لا توجد دفعة مسجّلة لهذا المجلد.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>التراجع عن هذه الدفعة؟</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>استرداد الدفعة المتقطعة؟</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>ستُعاد {0:N0} ملفات دون تغيير إلى مساراتها الأصلية. أما {1:N0} ملفات ملتبسة فلن تُمسّ. لا تُستبدل الملفات الموجودة أبدًا. تراجع مرة أخرى بعد ذلك للرجوع إلى الدفعة التي سبقتها.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>استرداد</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>جارٍ استرداد الملفات التي تم التحقق منها...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: قيمة غير صالحة في السطر {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: مفقود</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: قيم متعارضة</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>التاريخ: استخدم تاريخًا غير ملتبس بصيغة YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>العملة: المتوقع رمز من ثلاثة أحرف كبيرة؛ تحقق من العملة الفعلية</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>الإجمالي: المتوقع عدد عشري غير سالب دون فواصل آلاف أو رموز عملات</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>مورّد ورقم فاتورة مكرران؛ قارن المستندات المصدر يدويًا.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>غير مقروء أو غير مدعوم: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>رقم الفاتورة: قد يكون '{0}' مقطوعًا أو مقروءًا خطأً؛ أكّد.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>العملة: قرأ OCR القيمة {0} من رمز عملة، وقد يخلط بين £ و€ وE؛ أكّد.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>العملة: الرمز ¥ يُستخدم لـ JPY وCNY معًا؛ أكّد.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>العملة: الرمز '$' وحده يُستخدم لـ USD وCAD وAUD وغيرها؛ أكّد.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>الإجمالي: قد يكون '{0}' فاصل آلاف أو مبلغًا بثلاث خانات عشرية؛ أكّد العملة والمبلغ.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>الإجمالي: يذكر المستند '{0}'؛ أكّد الإشارة والمبلغ.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>الإجمالي: '{0}' بلا خانات عشرية كما قرأها OCR، وقد يُسقطها؛ أكّد.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>الإجمالي: المجموع الفرعي {0} + الضريبة {1} = {2}، وليس {3}؛ أكّد.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>الإجمالي: يبدو أن OCR قسّم '{0}'؛ أكّد المبلغ.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>الإجمالي: مبلغ سالب (إشعار دائن؟)؛ أكّد.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>الإجمالي: يبدأ '{0}' بصفر، وغالبًا هو رمز عملة مقروء خطأً؛ أكّد.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>الإجمالي: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>صيغة الرقم '{0}' غير واضحة؛ أكّد.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>قد يعني '{0}' القيمة {1} أو {2}؛ أكّد.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' ليس مبلغًا مدعومًا؛ أكّد.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} قيم مختلفة ({2})؛ أكّد القيمة الصحيحة.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>المورّد: غير موسوم في المستند؛ أدخله أثناء المراجعة.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: لم يُعثر عليه بتسمية معروفة.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: قرأ OCR القيمة '{1}' ولا يمكن التحقق منها من بنيتها؛ أكّد.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: عُبّئت '{1}' مسبقًا من OCR (المرحلتان متفقتان)؛ أكّد.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: قرأت مرحلتا OCR قيمتين مختلفتين ({1} / {2})؛ أكّد.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: قرأت قيمةً مرحلة OCR واحدة فقط من اثنتين ({1})؛ أكّد.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>التاريخ: السنة من خانتين؛ أكّد التاريخ.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>التاريخ: قد يكون '{0}' اليوم أولًا أو الشهر أولًا؛ أكّد أو حدّد ترتيب التاريخ.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>التاريخ: '{0}' ليس تاريخًا صحيحًا في التقويم.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>بصمة بايتات مكررة؛ تحقق من النسخ. لم يُحدَّد أي ملف للحذف.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>مورّد ورقم فاتورة مكرران ببصمات مختلفة.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>رقم الفاتورة وتاريخها وإجماليها كما في ملف آخر ببايتات مختلفة (مثل ملف PDF ونسخته الممسوحة)؛ احتفظ بواحد.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>تم تخطي ملف مرتبط أو مخفي أو نظامي أو غير متصل.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>نوع ملف غير مدعوم؛ لم يُقرأ.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>يتجاوز الملف حد البصمة البالغ 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>استُنفدت حصة القراءة للدفعة؛ لم يُقرأ.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>نص المستند غير مقروء: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>تغيّر الملف أثناء قراءة نصه؛ افحص مرة أخرى.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>يتجاوز النص حد المحلل؛ بصمة فقط.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>استخراج النص من PDF والصور غير مدعوم بعد؛ بصمة فقط.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>ترميز UTF-8 غير صالح أو يتجاوز النص حد المحلل؛ بصمة فقط.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>غير مقروء أو تغيّر أثناء الفحص: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>المورّد: أدخل اسم المورّد (حتى 120 حرفًا).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>رقم الفاتورة: أدخل رقم الفاتورة (حتى 60 حرفًا).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>التاريخ: استخدم YYYY-MM-DD، مثل 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>العملة: استخدم رمزًا من ثلاثة أحرف مثل EUR أو USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>الإجمالي: استخدم أرقامًا مع نقطة للكسور العشرية ودون فواصل آلاف، مثل 1190.00 (بالسالب للإشعارات الدائنة).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>لم يعد الملف في المجلد.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>تغيّر الملف بعد قراءته؛ افحص مرة أخرى.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>الاسم نفسه كما في {0}: غالبًا هي الفاتورة نفسها مرتين. احتفظ بواحدة؛ لن تتم أرشفة أي منهما.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>يوجد ملف بهذا الاسم مؤرشف بالفعل.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>لا تزال في دفعة أحدث ملفات تنتظر الاسترجاع. تراجع عن الدفعات بدءًا من الأحدث.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>توجد دفعة متقطعة تحتاج إلى استرداد. راجع آخر دفعة قبل تنظيم المزيد من الملفات.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>اختر مجلدًا على قرص ثابت محلي.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>اختر مجلدًا موجودًا، وليس جذر قرص.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>اختر مجلدًا موجودًا غير جذري.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>اختر {0} ملفات كحد أقصى من المستوى الأعلى في كل دفعة.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>تعارض في المعاينة؛ تم التخطي.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>السجل تالف. لم تتغير أي ملفات استرداد.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>تعذّرت قراءة نص المستند: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>الوجهة موجودة بالفعل.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>لا تنظّم سجل التطبيق.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>يتجاوز نص المستند الحجم المدعوم.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>إدخال سجل فارغ.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>أدخل مسار مجلد كاملًا.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>أدخل مسار مجلد محلي كاملًا.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>أدخل مسارًا كاملًا ينتهي بـ .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>تغيّر الملف قبل القراءة.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>تغيّر الملف أثناء القراءة.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>تغيّر الملف أو يتعذر الوصول إليه أو ليس ملفًا عاديًا مدعومًا.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>زاد حجم الملف أثناء القراءة.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>تغيّرت بيانات الملف الوصفية أثناء القراءة.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>تغيّر الملف أو الوجهة بعد المعاينة.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>وجهة أرشفة غير صالحة.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>إدخال سجل غير صالح.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>اسم ملف الإخراج غير صالح.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>تغيّر السجل. افحص الاسترداد مرة أخرى.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>تغيّر السجل. افحص أحدث دفعة مرة أخرى.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>يتجاوز إدخال السجل الحد المسموح.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>يتطلب السجل مسارًا مطلقًا.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>نقاط الوصل والروابط الرمزية غير مدعومة.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>المجلدات المرتبطة غير مدعومة.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>ملف مرتبط أو مخفي أو نظامي.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>إدخال سجل مرتبط.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>قفل سجل مرتبط.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>النقل خارج المجلد أو الفئة المحددة.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>مجلدات الشبكة غير مدعومة.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>لا توجد دفعة للاسترداد.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>لا توجد لغة OCR مثبّتة في Windows.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>ملف PDF محمي بكلمة مرور.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>التقرير موجود بالفعل. اختر اسم ملف جديدًا.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>راجع 300 ملف نصي من المستوى الأعلى كحد أقصى في كل دفعة.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>رجعت ساعة النظام إلى الوراء. راجع سجل التاريخ قبل المتابعة.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>يتجاوز النص الحجم المدعوم.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>يتجاوز الملف النصي حد البايتات.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>مجلد سجل غير معروف؛ افحصه يدويًا.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>مجلد وجهة غير آمن.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>نوع ملف غير مدعوم.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>المساران موجودان؛ لن يُستبدل شيء.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>الوجهة تطابق السجل؛ المسار الأصلي متاح.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>ملف مفقود أو متغيّر؛ راجعه يدويًا.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>الأصل موجود وتم التحقق منه.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>في مساره الأصلي</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>منقول؛ يمكن استرجاعه</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>يحتاج إلى مراجعتك</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>RightToLeft</value></data>
+</root>

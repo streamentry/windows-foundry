@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>ファイル整理</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>ファイル整理</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>フォルダー</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>03/04/2026 のような数字の日付</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>確認する (レビュー)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>日が先 (4 月 3 日)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>月が先 (3 月 4 日)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>請求書の確認</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>確認済みを整理</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>引き継ぎ用 CSV を書き出し</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>CSV を書き出し</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>プレビュー</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>移動</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>バッチを元に戻す</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>結果</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>各項目を下の元の行と見比べてください。Enter キーで確定し、次の請求書を開きます。</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>取引先</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>請求書番号</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>請求日 (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>通貨 (EUR、USD など)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>合計 (1190.00。クレジットノートは負の値)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>確定して次へ</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>スキップ (整理しない)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>フォルダーを選んでください。プレビューではファイルは変更されません。</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>{0} として整理済み</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>確認済み: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>整理できません: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>要確認: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>要確認</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>スキャンしています...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (競合)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>移動可能 {0:N0} 件、競合 {1:N0} 件。プレビューのみです。</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>請求書フォルダーをこの PC 上でスキャンしています...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Windows の OCR で ドキュメント {0:N0} をこの PC 上で読み取っています (2 回実行)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} ファイル · 要確認 {1:N0} · バイト単位で同一のコピー {2:N0} · 別ファイルにある同じ請求書 {3:N0} · 識別情報の競合 {4:N0} · {5:F1} 秒</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>値をこの PC 上で読み取り、入力済みです。各項目を確認して Enter キーを押してください。アップロードやファイルの移動は行っていません。</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Windows の OCR 言語がインストールされていないため、PDF と画像はフィンガープリントのみ作成します。値は手入力してください。ファイルは移動していません。</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>取引先: {1} で以前に確認したため「{0}」を提案しています。内容を確認してください。</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>{0} ページ、{1} 行目 — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>{0} 行目 — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (元の文字列: 「{0}」)</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>取引先</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>請求書番号</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>日付</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>通貨</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>合計</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>確定できません: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>取引先の記憶を保存できませんでした: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} を確定しました。確認済み {1:N0} 件、残り {2:N0} 件です。</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} を確定しました (修正あり)。確認済み {1:N0} 件、残り {2:N0} 件です。</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>「確認済みを整理」を使うと、Filed フォルダーにファイル名を変更して移動できます。</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} は整理されず、元の場所に残ります。</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} をスキップしました。元の場所に残ります。</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>フォルダーが変更されました。もう一度「請求書の確認」を実行してください。</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>保留: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>確認済みの請求書 {0:N0} 件を整理しますか?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>確認済みの請求書 {0:N0} 件を整理しますか?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>このフォルダー内の {0}\YYYY-MM に、日付、取引先、請求書番号の名前でファイル名を変更して移動します。上書きは行われません。「バッチを元に戻す」で、新しいバッチから順に元の名前に戻せます。</value></data>
+  <data name="FileButton" xml:space="preserve"><value>整理する</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>整理できるファイルがありません: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>復元用の情報を記録して整理しています…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>請求書 {0:N0} 件を整理しました。保留は {1:N0} 件です。「バッチを元に戻す」で取り消せます。「引き継ぎ用 CSV を書き出し」ですべてのファイルを一覧できます。</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>請求書 {0:N0} 件を整理しました。保留は {1:N0} 件です。「バッチを元に戻す」で取り消せます。「引き継ぎ用 CSV を書き出し」ですべてのファイルを一覧できます。</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} 続行する前に、直前のバッチを確認してください。</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>新しい CSV ファイルのパス</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>新しい CSV を保存</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>引き継ぎ用 CSV を書き出し</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>1 ファイルにつき 1 行で、確認済みの値、元のファイル名と整理後のファイル名、SHA-256、確認または整理できなかった理由を含みます。確認用の資料であり、会計ソフトの正式な取り込み形式ではありません。</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>{0:N0} ファイルの引き継ぎ情報 (確認済み {1:N0} 件、整理済み {2:N0} 件) を {3} に保存しました</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>フォルダーが変更されました。もう一度請求書をスキャンしてください。</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>確認用スナップショットを書き出し</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>ファイル名、入力案の請求書項目、根拠となる行、確認が必要な理由を含みます。信頼できるローカルの保存先を選んでください。会計ソフトの正式な取り込み形式ではありません。</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>スナップショット {0:N0} 行を {1} に書き出しました</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>フォルダーが変更されました。もう一度プレビューしてください。</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>ファイルを移動しますか?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>{1} 内で最大 {0:N0} 件のファイルを移動します。既存のファイルは上書きされません。ファイルが変更されていなければ、最新のバッチを確認して復元できます。</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>移動</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>復元用の情報を記録してファイルを移動しています...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — {1} に移動しました</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — スキップ: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} 件を移動し、{1:N0} 件をスキップしました。確認や取り消しは「バッチを元に戻す」で行えます。</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>バッチ: 復元可能 {0:N0} 件、手動確認が必要 {1:N0} 件。</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>中断されたバッチ: 復元可能 {0:N0} 件、手動確認が必要 {1:N0} 件。</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>このフォルダーに記録されたバッチはありません。</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>このバッチを元に戻しますか?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>中断されたバッチを復元しますか?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>変更のない {0:N0} 件のファイルを元のパスに戻します。判別できない {1:N0} 件には何も行いません。既存のファイルは上書きされません。続けて元に戻すと、その前のバッチに戻れます。</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>復元</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>検証済みのファイルを復元しています...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: {1} 行目の値が正しくありません</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: 見つかりません</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: 値が競合しています</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>日付: あいまいさのない YYYY-MM-DD 形式で入力してください</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>通貨: 大文字 3 文字のコードが必要です。実際の通貨を確認してください</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>合計: 桁区切りや通貨記号のない 0 以上の小数が必要です</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>取引先と請求書番号が重複しています。元の書類を手作業で比較してください。</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>読み取れないか、未対応です: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>請求書番号: 「{0}」は途切れているか、誤読の可能性があります。確認してください。</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>通貨: {0} は OCR が通貨記号から読み取ったもので、£、€、E を取り違えることがあります。確認してください。</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>通貨: ¥ は JPY と CNY の両方で使われます。確認してください。</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>通貨: 「$」だけでは USD、CAD、AUD などの区別がつきません。確認してください。</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>合計: 「{0}」は桁区切りか、小数点以下 3 桁の金額の可能性があります。通貨と金額を確認してください。</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>合計: 書類には「{0}」とあります。符号と金額を確認してください。</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>合計: 「{0}」は OCR の読み取り結果に小数点以下がありません。欠落の可能性があるため確認してください。</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>合計: 小計 {0} + 税 {1} = {2} で、{3} と一致しません。確認してください。</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>合計: 「{0}」は OCR で分割されている可能性があります。金額を確認してください。</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>合計: 負の金額です (クレジットノートでは?)。確認してください。</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>合計: 「{0}」は先頭が 0 で、通貨記号の誤読と思われます。確認してください。</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>合計: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>「{0}」は数値の形式が不明確です。確認してください。</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>「{0}」は {1} または {2} の可能性があります。確認してください。</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>「{0}」は未対応の金額形式です。確認してください。</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} 種類の異なる値があります ({2})。どれが正しいか確認してください。</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>取引先: 書類にラベルがありません。確認時に入力してください。</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: 認識できるラベルが見つかりません。</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: 「{1}」は OCR で読み取った値で、構造からは検証できません。確認してください。</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: 「{1}」を OCR から入力しました (2 回の結果が一致)。確認してください。</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: 2 回の OCR で読み取った値が異なります ({1} / {2})。確認してください。</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: 2 回の OCR のうち 1 回だけ値を読み取れました ({1})。確認してください。</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>日付: 年が 2 桁です。日付を確認してください。</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>日付: 「{0}」は日が先か月が先か判別できません。確認するか、日付の順序を設定してください。</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>日付: 「{0}」は存在しない日付です。</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>バイト単位のフィンガープリントが重複しています。コピーを確認してください。削除の対象には選ばれていません。</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>取引先と請求書番号が同じで、フィンガープリントが異なります。</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>請求書番号、日付、合計が別のファイルと同じですが、内容は異なります (たとえば PDF とそのスキャン)。どちらか 1 つを残してください。</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>リンク、隠し、システム、またはオフラインのファイルをスキップしました。</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>未対応のファイルの種類のため、読み取っていません。</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>ファイルがフィンガープリントの上限 64 MiB を超えています。</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>バッチの読み取り上限に達したため、読み取っていません。</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>ドキュメントのテキストを読み取れません: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>テキストの読み取り中にファイルが変更されました。もう一度スキャンしてください。</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>テキストが解析の上限を超えています。フィンガープリントのみ作成します。</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>PDF や画像からの抽出にはまだ対応していません。フィンガープリントのみ作成します。</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 として無効か、テキストが解析の上限を超えています。フィンガープリントのみ作成します。</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>スキャン中に読み取れなくなったか、変更されました: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>取引先: 取引先名を入力してください (120 文字まで)。</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>請求書番号: 請求書の番号を入力してください (60 文字まで)。</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>日付: YYYY-MM-DD 形式で入力してください。例: 2026-03-04</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>通貨: EUR や USD のような 3 文字のコードを入力してください。</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>合計: 数字と小数点のドットで入力し、桁区切りは使わないでください。例: 1190.00 (クレジットノートは負の値)</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>ファイルがフォルダーにありません。</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>読み取り後にファイルが変更されました。もう一度スキャンしてください。</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>{0} と同じ名前です。同じ請求書が 2 件ある可能性があります。どちらか 1 つを残してください。これらは整理されません。</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>この名前のファイルは整理済みです。</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>より新しいバッチに、まだ復元していないファイルがあります。「バッチを元に戻す」は新しいものから順に行ってください。</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>中断されたバッチの復元が必要です。ほかのファイルを整理する前に、直前のバッチを確認してください。</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>ローカルの固定ドライブ上のフォルダーを選んでください。</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>ドライブのルートではなく、既存のフォルダーを選んでください。</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>ルート以外の既存のフォルダーを選んでください。</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>1 回のバッチで選べる最上位のファイルは最大 {0} 件です。</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>プレビューで競合したため、スキップしました。</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>ジャーナルが壊れています。復元対象のファイルは変更されていません。</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>ドキュメントのテキストを読み取れませんでした: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>移動先に同名のファイルが既にあります。</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>アプリのジャーナルは整理しないでください。</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>ドキュメントのテキストが対応サイズを超えています。</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>ジャーナルのエントリが空です。</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>フォルダーの完全なパスを入力してください。</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>ローカルフォルダーの完全なパスを入力してください。</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>.csv で終わる完全なパスを入力してください。</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>読み取り前にファイルが変更されました。</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>読み取り中にファイルが変更されました。</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>ファイルが変更されたか、アクセスできないか、対応する通常のファイルではありません。</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>読み取り中にファイルが大きくなりました。</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>読み取り中にファイルのメタデータが変更されました。</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>プレビュー後にファイルまたは移動先が変更されました。</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>整理先が正しくありません。</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>ジャーナルのエントリが正しくありません。</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>出力ファイル名が正しくありません。</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>ジャーナルが変更されました。もう一度復元の内容を確認してください。</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>ジャーナルが変更されました。もう一度最新のバッチを確認してください。</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>ジャーナルのエントリが上限を超えています。</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>ジャーナルには絶対パスが必要です。</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>ジャンクションとシンボリックリンクには対応していません。</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>リンクされたフォルダーには対応していません。</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>リンク、隠し、またはシステムのファイルです。</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>リンクされたジャーナルのエントリです。</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>リンクされたジャーナルのロックです。</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>移動先が選択したフォルダーまたはカテゴリの外にあります。</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>ネットワークフォルダーには対応していません。</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>復元できるバッチがありません。</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Windows の OCR 言語がインストールされていません。</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>パスワードで保護された PDF です。</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>レポートが既に存在します。新しいファイル名を指定してください。</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>1 回のバッチで確認できる最上位のテキストファイルは最大 300 件です。</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>システムの時計が戻されました。続行する前にジャーナルの履歴を確認してください。</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>テキストが対応サイズを超えています。</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>テキストファイルがバイト数の上限を超えています。</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>ジャーナルのフォルダーを認識できません。手動で確認してください。</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>安全でない移動先フォルダーです。</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>未対応のファイルの種類です。</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>どちらのパスにもファイルがあります。上書きは行われません。</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>移動先はジャーナルと一致し、元のパスは空いています。</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>ファイルが見つからないか、変更されています。手動で確認してください。</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>元のファイルがあり、検証済みです。</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>元のパスにあります</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>移動済み。復元できます</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>確認が必要です</value></data>
+</root>

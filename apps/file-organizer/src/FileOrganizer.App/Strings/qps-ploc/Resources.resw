@@ -209,4 +209,5 @@
   <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>[Àt îtš öŕîgîñàl pàth !!]</value></data>
   <data name="RecoveryStateMoved" xml:space="preserve"><value>[Mövéd; çàñ bé ŕéštöŕéd !!]</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>[Ñéédš ýöûŕ ŕévîéw !!]</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
 </root>

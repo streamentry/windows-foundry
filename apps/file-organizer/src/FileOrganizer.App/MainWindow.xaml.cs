@@ -261,7 +261,7 @@ public sealed partial class MainWindow : Window
                 .Concat(filing.Problems.Take(8).Select(p => L("FilingHeldBack", p.Key, Review(p.Value))));
             var confirm = new ContentDialog
             {
-                XamlRoot = Root.XamlRoot, Title = L(ready.Length == 1 ? "FileDialogTitleOne" : "FileDialogTitleOther", ready.Length),
+                XamlRoot = Root.XamlRoot, FlowDirection = Root.FlowDirection, Title = L(ready.Length == 1 ? "FileDialogTitleOne" : "FileDialogTitleOther", ready.Length),
                 Content = new ScrollViewer
                 {
                     MaxHeight = 360,
@@ -294,7 +294,7 @@ public sealed partial class MainWindow : Window
         var path = new TextBox { Header = L("CsvPathHeader"), Text = suggested };
         var confirm = new ContentDialog
         {
-            XamlRoot = Root.XamlRoot, Title = title,
+            XamlRoot = Root.XamlRoot, FlowDirection = Root.FlowDirection, Title = title,
             Content = new StackPanel { Spacing = 12, Children = { new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap }, path } },
             PrimaryButtonText = L("SaveCsvButton"), CloseButtonText = L("CancelButton"), DefaultButton = ContentDialogButton.Close
         };
@@ -355,7 +355,7 @@ public sealed partial class MainWindow : Window
             if (!SameFolder(snapshot.Root)) { plan = null; Status.Text = L("StatusFolderChangedPreview"); return; }
             var confirm = new ContentDialog
             {
-                XamlRoot = Root.XamlRoot, Title = L("MoveDialogTitle"),
+                XamlRoot = Root.XamlRoot, FlowDirection = Root.FlowDirection, Title = L("MoveDialogTitle"),
                 Content = L("MoveDialogBody", snapshot.Items.Count(x => !x.Conflict), snapshot.Root),
                 PrimaryButtonText = L("MoveButton"), CloseButtonText = L("CancelButton"), DefaultButton = ContentDialogButton.Close
             };
@@ -394,7 +394,7 @@ public sealed partial class MainWindow : Window
             if (report.CanRestore == 0 && report.Finished) return;
             var confirm = new ContentDialog
             {
-                XamlRoot = Root.XamlRoot, Title = L(report.Finished ? "UndoDialogTitle" : "RecoverDialogTitle"),
+                XamlRoot = Root.XamlRoot, FlowDirection = Root.FlowDirection, Title = L(report.Finished ? "UndoDialogTitle" : "RecoverDialogTitle"),
                 Content = L("UndoDialogBody", report.CanRestore, report.NeedsReview),
                 PrimaryButtonText = L("RecoverButton"), CloseButtonText = L("CancelButton"), DefaultButton = ContentDialogButton.Close
             };

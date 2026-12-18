@@ -209,4 +209,5 @@
   <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>At its original path</value><comment>Recovery state of a file.</comment></data>
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Moved; can be restored</value><comment>Recovery state of a file.</comment></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Needs your review</value><comment>Recovery state of a file.</comment></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value><comment>Not text: LeftToRight, or RightToLeft for right-to-left languages (Arabic, Hebrew, Persian, Urdu). Dialogs follow it.</comment></data>
 </root>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Ordner</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Sie\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numerische Datumsangaben wie 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Nachfragen (Prüfung)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Tag zuerst (3. April)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Monat zuerst (4. März)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Rechnungsprüfung</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Bestätigte ablegen</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Übergabe-CSV exportieren</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>CSV exportieren</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Vorschau</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Stapel rückgängig</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ergebnisse</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Prüfen Sie jeden Wert anhand der Quellzeile unten. Mit der Eingabetaste bestätigen Sie und öffnen die nächste Rechnung.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Lieferant</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Rechnungsnummer</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Rechnungsdatum (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Währung (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Gesamtbetrag (1190.00; negativ bei Gutschriften)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Bestätigen und weiter</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Überspringen (nicht ablegen)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Wählen Sie einen Ordner. Die Vorschau ändert keine Dateien.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Abgelegt als {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Bestätigt: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Kann nicht abgelegt werden: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Zu bestätigen: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Zu bestätigen</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Suche läuft...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (Konflikt)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} verschiebbar; {1:N0} Konflikte. Nur Vorschau.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Rechnungseingang wird lokal durchsucht...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Dokument {0:N0} wird lokal mit Windows-OCR gelesen (zwei Durchgänge)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} Dateien · {1:N0} zu bestätigen · {2:N0} Byte-Kopien · {3:N0} gleiche Rechnung in anderer Datei · {4:N0} Identitätskonflikte · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Die Werte wurden lokal gelesen und vorausgefüllt; bestätigen Sie jeden mit der Eingabetaste. Nichts hochgeladen, keine Dateien verschoben.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Keine Windows-OCR-Sprache installiert: PDFs und Bilder erhalten nur einen Fingerabdruck; geben Sie die Werte von Hand ein. Keine Dateien verschoben.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Lieferant: '{0}' wird vorgeschlagen, weil Sie ihn bereits für {1} bestätigt haben; bitte bestätigen.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Seite {0}, Zeile {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>Zeile {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (Quelle: &quot;{0}&quot;)</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Lieferant</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Rechnungsnummer</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Währung</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Gesamtbetrag</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Nicht bestätigt: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Der Lieferantenspeicher konnte nicht gespeichert werden: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} bestätigt. {1:N0} bestätigt, {2:N0} noch zu bestätigen.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} bestätigt (mit Ihren Korrekturen). {1:N0} bestätigt, {2:N0} noch zu bestätigen.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Mit „Bestätigte ablegen“ werden sie umbenannt und im Ordner Filed abgelegt.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} wird nicht abgelegt und bleibt an seinem Platz.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} übersprungen; die Datei bleibt an ihrem Platz.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Der Ordner wurde geändert. Starten Sie die Rechnungsprüfung erneut.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Zurückgehalten: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>{0:N0} bestätigte Rechnung ablegen?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>{0:N0} bestätigte Rechnungen ablegen?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Jede Datei wird in {0}\YYYY-MM in diesem Ordner nach Datum, Lieferant und Rechnungsnummer umbenannt. Es wird nichts überschrieben, und mit Stapel rückgängig stellen Sie die ursprünglichen Namen wieder her, zuerst den neuesten Stapel.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Ablegen</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Es kann nichts abgelegt werden: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Wiederherstellungsdaten werden gespeichert und Dateien abgelegt…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>{0:N0} Rechnung abgelegt; {1:N0} zurückgehalten. Mit Stapel rückgängig machen Sie das rückgängig. Übergabe-CSV exportieren listet jede Datei auf.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>{0:N0} Rechnungen abgelegt; {1:N0} zurückgehalten. Mit Stapel rückgängig machen Sie das rückgängig. Übergabe-CSV exportieren listet jede Datei auf.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Prüfen Sie den letzten Stapel, bevor Sie fortfahren.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Pfad der neuen CSV-Datei</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Neue CSV speichern</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Übergabe-CSV exportieren</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Eine Zeile pro Datei: bestätigte Werte, ursprüngliche und abgelegte Namen, SHA-256 sowie der Grund, warum eine Datei nicht bestätigt oder abgelegt wurde. Zur Prüfung; kein freigegebener Buchhaltungsimport.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Übergabe für {0:N0} Dateien gespeichert ({1:N0} bestätigt, {2:N0} abgelegt) unter {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Der Ordner wurde geändert. Durchsuchen Sie die Rechnungen erneut.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Prüfungsübersicht exportieren</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Enthält Dateinamen, vorgeschlagene Rechnungsfelder, Zeilennachweise und Prüfgründe. Wählen Sie ein vertrauenswürdiges lokales Ziel. Kein freigegebener Buchhaltungsimport.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>{0:N0} Übersichtszeilen nach {1} exportiert</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Der Ordner wurde geändert. Erstellen Sie die Vorschau erneut.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Dateien verschieben?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Bis zu {0:N0} Dateien in {1} verschieben. Vorhandene Dateien werden nicht überschrieben. Der letzte Stapel kann geprüft und wiederhergestellt werden, solange die Dateien unverändert sind.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Wiederherstellungsdaten werden gespeichert und Dateien verschoben...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Verschoben nach {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Übersprungen: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} verschoben; {1:N0} übersprungen. Mit „Stapel rückgängig“ können Sie den Stapel prüfen oder rückgängig machen.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Stapel: {0:N0} wiederherstellbar; {1:N0} erfordern manuelle Prüfung.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Unterbrochener Stapel: {0:N0} wiederherstellbar; {1:N0} erfordern manuelle Prüfung.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Für diesen Ordner ist kein Stapel aufgezeichnet.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Diesen Stapel rückgängig machen?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Unterbrochenen Stapel wiederherstellen?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>{0:N0} unveränderte Dateien werden an ihre ursprünglichen Pfade zurückgelegt. {1:N0} nicht eindeutige Dateien bleiben unberührt. Vorhandene Dateien werden nie überschrieben. Machen Sie danach erneut rückgängig, um zum davorliegenden Stapel zurückzugehen.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Wiederherstellen</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Geprüfte Dateien werden wiederhergestellt...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: ungültiger Wert in Zeile {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: fehlt</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: widersprüchliche Werte</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Datum: Verwenden Sie ein eindeutiges Datum im Format YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Währung: erwartet wird ein dreistelliger Code in Großbuchstaben; prüfen Sie die tatsächliche Währung</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Gesamtbetrag: erwartet wird eine nicht negative Dezimalzahl ohne Tausendertrennzeichen und Währungssymbole</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Lieferant und Rechnungsnummer wiederholt; vergleichen Sie die Quelldokumente manuell.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Nicht lesbar oder nicht unterstützt: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Rechnungsnummer: '{0}' ist möglicherweise abgeschnitten oder falsch gelesen; bitte bestätigen.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Währung: {0} wurde per OCR aus einem Währungssymbol gelesen; £, € und E können verwechselt werden. Bitte bestätigen.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Währung: ¥ steht sowohl für JPY als auch für CNY; bitte bestätigen.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Währung: '$' allein steht für USD, CAD, AUD und weitere; bitte bestätigen.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Gesamtbetrag: '{0}' könnte eine Tausendergruppe oder ein Betrag mit drei Dezimalstellen sein; bestätigen Sie Währung und Betrag.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Gesamtbetrag: Das Dokument nennt '{0}'; bestätigen Sie Vorzeichen und Betrag.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Gesamtbetrag: '{0}' hat laut OCR keine Dezimalstellen, die dabei verloren gehen können; bitte bestätigen.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Gesamtbetrag: Zwischensumme {0} + Steuer {1} = {2}, nicht {3}; bitte bestätigen.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Gesamtbetrag: '{0}' wurde von der OCR offenbar getrennt; bestätigen Sie den Betrag.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Gesamtbetrag: negativer Betrag (Gutschrift?); bitte bestätigen.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Gesamtbetrag: '{0}' hat eine führende Null, vermutlich ein falsch gelesenes Währungssymbol; bitte bestätigen.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Gesamtbetrag: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' hat ein unklares Zahlenformat; bitte bestätigen.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' könnte {1} oder {2} bedeuten; bitte bestätigen.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' ist kein unterstützter Betrag; bitte bestätigen.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} verschiedene Werte ({2}); bestätigen Sie, welcher gilt.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Lieferant: im Dokument nicht beschriftet; geben Sie ihn bei der Prüfung ein.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: mit erkannter Beschriftung nicht gefunden.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' wurde per OCR gelesen und lässt sich nicht anhand seiner Struktur prüfen; bitte bestätigen.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' per OCR vorausgefüllt (beide Durchgänge stimmen überein); bitte bestätigen.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: Die zwei OCR-Durchgänge lasen unterschiedliche Werte ({1} / {2}); bitte bestätigen.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: Nur einer von zwei OCR-Durchgängen las einen Wert ({1}); bitte bestätigen.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Datum: zweistellige Jahreszahl; bestätigen Sie das Datum.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Datum: '{0}' könnte Tag zuerst oder Monat zuerst sein; bestätigen Sie es oder legen Sie die Datumsreihenfolge fest.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Datum: '{0}' ist kein gültiges Kalenderdatum.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Byte-Fingerabdruck wiederholt; prüfen Sie die Kopien. Keine Datei ist zum Löschen ausgewählt.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Lieferant und Rechnungsnummer wiederholt, aber mit unterschiedlichen Fingerabdrücken.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Gleiche Rechnungsnummer, gleiches Datum und gleicher Gesamtbetrag wie eine andere Datei mit anderen Bytes (zum Beispiel PDF und Scan davon); behalten Sie nur eine.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Verknüpfte, versteckte, System- oder Offlinedatei übersprungen.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Nicht unterstützter Dateityp; nicht gelesen.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Datei überschreitet das Fingerabdruck-Limit von 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Lesebudget des Stapels erschöpft; nicht gelesen.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Dokumenttext nicht lesbar: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Die Datei hat sich beim Lesen des Texts geändert; durchsuchen Sie sie erneut.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Text überschreitet das Parser-Limit; nur Fingerabdruck.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>PDF-/Bildextraktion wird noch nicht unterstützt; nur Fingerabdruck.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Ungültiges UTF-8 oder Text überschreitet das Parser-Limit; nur Fingerabdruck.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Nicht lesbar oder während der Suche geändert: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Lieferant: Geben Sie den Lieferantennamen ein (bis zu 120 Zeichen).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Rechnungsnummer: Geben Sie die Rechnungsnummer ein (bis zu 60 Zeichen).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Datum: Verwenden Sie YYYY-MM-DD, zum Beispiel 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Währung: Verwenden Sie einen dreistelligen Code wie EUR oder USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Gesamtbetrag: Verwenden Sie Ziffern mit Punkt als Dezimaltrennzeichen und ohne Tausendertrennzeichen, zum Beispiel 1190.00 (negativ bei Gutschriften).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Die Datei befindet sich nicht mehr im Ordner.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Die Datei hat sich nach dem Lesen geändert; durchsuchen Sie sie erneut.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Gleicher Name wie {0}: vermutlich dieselbe Rechnung doppelt. Behalten Sie eine; für diese wird nichts abgelegt.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Eine Datei mit diesem Namen ist bereits abgelegt.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Ein neuerer Stapel enthält noch wiederherzustellende Dateien. Nutzen Sie „Stapel rückgängig“ für den neuesten Stapel zuerst.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Ein unterbrochener Stapel muss wiederhergestellt werden. Prüfen Sie den letzten Stapel, bevor Sie weitere Dateien organisieren.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Wählen Sie einen Ordner auf einem lokalen, festen Laufwerk.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Wählen Sie einen vorhandenen Ordner, kein Laufwerksstammverzeichnis.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Wählen Sie einen vorhandenen Ordner, der kein Stammverzeichnis ist.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Wählen Sie höchstens {0} Dateien der obersten Ebene pro Stapel.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Konflikt in der Vorschau; übersprungen.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Beschädigtes Journal. Keine Wiederherstellungsdateien geändert.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Dokumenttext konnte nicht gelesen werden: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Das Ziel ist bereits vorhanden.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Organisieren Sie nicht das Journal der App.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Der Dokumenttext überschreitet die unterstützte Größe.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Leerer Journaleintrag.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Geben Sie einen vollständigen Ordnerpfad ein.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Geben Sie einen vollständigen lokalen Ordnerpfad ein.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Geben Sie einen vollständigen Pfad mit der Endung .csv ein.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Die Datei wurde vor dem Lesen geändert.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Die Datei wurde während des Lesens geändert.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Die Datei wurde geändert, ist nicht zugänglich oder keine reguläre unterstützte Datei.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Die Datei ist während des Lesens gewachsen.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Die Dateimetadaten wurden während des Lesens geändert.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Datei oder Ziel wurden nach der Vorschau geändert.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Ungültiges Ablageziel.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Ungültiger Journaleintrag.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Ungültiger Ausgabedateiname.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Das Journal wurde geändert. Prüfen Sie die Wiederherstellung erneut.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Das Journal wurde geändert. Prüfen Sie den neuesten Stapel erneut.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Der Journaleintrag überschreitet das Limit.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Das Journal erfordert einen absoluten Pfad.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Junctions und symbolische Links werden nicht unterstützt.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Verknüpfte Ordner werden nicht unterstützt.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Verknüpfte, versteckte oder Systemdatei.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Verknüpfter Journaleintrag.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Verknüpfte Journalsperre.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Die Verschiebung liegt außerhalb des gewählten Ordners oder der Kategorie.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Netzwerkordner werden nicht unterstützt.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Kein Stapel zum Wiederherstellen.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Es ist keine Windows-OCR-Sprache installiert.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Passwortgeschütztes PDF.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Der Bericht ist bereits vorhanden. Wählen Sie einen neuen Dateinamen.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Prüfen Sie höchstens 300 Textdateien der obersten Ebene pro Stapel.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Die Systemuhr wurde zurückgestellt. Prüfen Sie den Journalverlauf, bevor Sie fortfahren.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Der Text überschreitet die unterstützte Größe.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Die Textdatei überschreitet das Byte-Limit.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Unbekannter Journalordner; prüfen Sie ihn manuell.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Unsicherer Zielordner.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Nicht unterstützter Dateityp.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Beide Pfade sind vorhanden; es wird nichts überschrieben.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Das Ziel stimmt mit dem Journal überein; der ursprüngliche Pfad ist frei.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Datei fehlt oder wurde geändert; manuell prüfen.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Das Original ist vorhanden und geprüft.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Am ursprünglichen Pfad</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Verschoben; kann wiederhergestellt werden</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Erfordert Ihre Prüfung</value></data>
+</root>
