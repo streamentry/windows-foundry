@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="App icon">
+  <clipPath id="t"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+  <g clip-path="url(#t)">
+    <rect width="256" height="256" fill="#8A4733"/>
+    <path fill="#FAFAFA" d="M54 46 C54 46 202 46 202 46 C206.42 46 210 49.58 210 54 C210 54 210 202 210 202 C210 206.42 206.42 210 202 210 C202 210 54 210 54 210 C49.58 210 46 206.42 46 202 C46 202 46 54 46 54 C46 49.58 49.58 46 54 46Z"/>
+    <path fill="#8A4733" d="M186 114 L210 114 L210 142 L186 142Z"/>
+    <path fill="#8A4733" d="M144 68 C144 68 144 68 144 68 C163.88 68 180 84.12 180 104 C180 104 180 104 180 104 C180 123.88 163.88 140 144 140 C144 140 144 140 144 140 C124.12 140 108 123.88 108 104 C108 104 108 104 108 104 C108 84.12 124.12 68 144 68Z"/>
+    <path fill="none" stroke="#8A4733" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M130 118 C130 118 82 174 82 174"/>
+    <path fill="none" stroke="#8A4733" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M96 158 C96 158 114 174 114 174"/>
+    <path fill="#F0B49E" d="M146 87 C146 87 146 87 146 87 C154.28 87 161 93.72 161 102 C161 102 161 102 161 102 C161 110.28 154.28 117 146 117 C146 117 146 117 146 117 C137.72 117 131 110.28 131 102 C131 102 131 102 131 102 C131 93.72 137.72 87 146 87Z"/>
+  </g>
+</svg>

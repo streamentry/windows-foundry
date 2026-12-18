@@ -1,8 +1,10 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Net.Sockets;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using PortLens.Core;
+using Windows.ApplicationModel.DataTransfer;
 
 namespace PortLens.App;
 
@@ -10,7 +12,10 @@ public sealed partial class MainWindow : Window
 {
     private string[] snapshot = [];
     private Endpoint[] endpoints = [];
+    private IReadOnlyList<ExcludedRange>? reservations;
+    private Dictionary<int, string> names = [];
     private DateTimeOffset? observedAt;
+    private string report = "";
     public MainWindow() => InitializeComponent();
 
     private static string ProcessName(int pid)
@@ -24,22 +29,23 @@ public sealed partial class MainWindow : Window
         { return "Unavailable"; }
     }
 
-    private static async Task<(Endpoint[] Endpoints, string[] Lines)> Capture()
+    /// <summary>Runs a System32 tool with fixed arguments: no shell, no elevation, bounded time.</summary>
+    private static async Task<string> RunSystemTool(string exe, string arguments)
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         using var process = new Process
         {
             StartInfo = new ProcessStartInfo
             {
-                FileName = Path.Combine(Environment.SystemDirectory, "netstat.exe"),
-                Arguments = "-ano",
+                FileName = Path.Combine(Environment.SystemDirectory, exe),
+                Arguments = arguments,
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true
             }
         };
-        if (!process.Start()) throw new IOException("Could not start netstat.");
+        if (!process.Start()) throw new IOException($"Could not start {exe}.");
         try
         {
             Task<string> stdout = process.StandardOutput.ReadToEndAsync(timeout.Token);
@@ -47,11 +53,8 @@ public sealed partial class MainWindow : Window
             await process.WaitForExitAsync(timeout.Token);
             string output = await stdout;
             string error = await stderr;
-            if (process.ExitCode != 0) throw new IOException("netstat failed: " + error);
-            var rows = NetstatParser.Parse(output);
-            var names = rows.Select(x => x.ProcessId).Distinct().ToDictionary(x => x, ProcessName);
-            return (rows.ToArray(), rows.OrderBy(x => x.Port).ThenBy(x => x.ProcessId)
-                .Select(x => $"{x.Protocol}  {x.Local}  →  {x.Remote}  {x.State}  ·  PID {x.ProcessId}  ·  {names[x.ProcessId]}").ToArray());
+            if (process.ExitCode != 0) throw new IOException($"{exe} failed: {error}");
+            return output;
         }
         catch
         {
@@ -61,15 +64,35 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private async void RefreshClicked(object sender, RoutedEventArgs e)
+    private static async Task<IReadOnlyList<ExcludedRange>?> CaptureReservations()
     {
-        Refresh.IsEnabled = Diagnose.IsEnabled = false;
-        observedAt = null; endpoints = []; snapshot = []; Rows.ItemsSource = null; Report.Text = "";
-        Status.Text = "Reading endpoints...";
+        var all = new List<ExcludedRange>();
         try
         {
-            var result = await Task.Run(Capture);
-            endpoints = result.Endpoints; snapshot = result.Lines;
+            foreach (var (family, name) in new[] { (AddressFamily.InterNetwork, "ipv4"), (AddressFamily.InterNetworkV6, "ipv6") })
+                foreach (string protocol in new[] { "TCP", "UDP" })
+                    all.AddRange(ExcludedPortRangeParser.Parse(
+                        await RunSystemTool("netsh.exe", $"interface {name} show excludedportrange protocol={protocol.ToLowerInvariant()}"), protocol, family));
+            return all.AsReadOnly();
+        }
+        catch (Exception ex) when (ex is IOException or Win32Exception or OperationCanceledException)
+        { return null; }
+    }
+
+    private async void RefreshClicked(object sender, RoutedEventArgs e)
+    {
+        Refresh.IsEnabled = Diagnose.IsEnabled = CopyReport.IsEnabled = false;
+        observedAt = null; endpoints = []; snapshot = []; reservations = null; report = "";
+        Rows.ItemsSource = null; Report.Text = "";
+        Status.Text = "Reading endpoints and excluded port ranges...";
+        try
+        {
+            var rows = NetstatParser.Parse(await Task.Run(() => RunSystemTool("netstat.exe", "-ano")));
+            reservations = await Task.Run(CaptureReservations);
+            names = await Task.Run(() => rows.Select(x => x.ProcessId).Distinct().ToDictionary(x => x, ProcessName));
+            endpoints = rows.ToArray();
+            snapshot = rows.OrderBy(x => x.Port).ThenBy(x => x.ProcessId)
+                .Select(x => $"{x.Protocol}  {x.Local}  →  {x.Remote}  {x.State}  ·  PID {x.ProcessId}  ·  {names[x.ProcessId]}").ToArray();
             observedAt = DateTimeOffset.Now;
             Diagnose.IsEnabled = true;
             ApplyFilter();
@@ -82,16 +105,29 @@ public sealed partial class MainWindow : Window
 
     private void DiagnoseClicked(object sender, RoutedEventArgs e)
     {
-        if (observedAt is null) return;
+        if (observedAt is not { } at) return;
         try
         {
             if (!int.TryParse(Port.Text, out int port)) throw new ArgumentException("Enter a numeric port.");
-            var result = PortDiagnosis.Analyze(endpoints, Mode.SelectedIndex == 2 ? "UDP" : "TCP", Target.Text.Trim(), port, Mode.SelectedIndex == 1);
-            Report.Text = $"Snapshot: {observedAt:O}\n{result.Summary}\n\n" +
-                string.Join("\n", result.Evidence.Select(x => $"{x.Protocol} {x.Local} {x.State} PID {x.ProcessId}")) +
-                "\n\n" + string.Join("\n", result.Limits);
+            bool connect = Mode.SelectedIndex == 1;
+            string protocol = Mode.SelectedIndex == 2 ? "UDP" : "TCP";
+            string target = Target.Text.Trim();
+            var result = PortDiagnosis.Analyze(endpoints, protocol, target, port, connect, reservations, names);
+            report = PortDiagnosis.Report(result, at, $"{protocol} {(connect ? "connect" : "bind")} {target} port {port}");
+            Report.Text = report;
+            CopyReport.IsEnabled = true;
+            Status.Text = $"Verdict: {result.Verdict}.";
         }
-        catch (ArgumentException ex) { Report.Text = ex.Message; }
+        catch (ArgumentException ex) { Report.Text = ex.Message; CopyReport.IsEnabled = false; }
+    }
+
+    private void CopyReportClicked(object sender, RoutedEventArgs e)
+    {
+        if (report.Length == 0) return;
+        var package = new DataPackage();
+        package.SetText(report);
+        Clipboard.SetContent(package);
+        Status.Text = "Report copied. It contains local addresses, ports, PIDs and process names only.";
     }
 
     private void FilterChanged(object sender, TextChangedEventArgs e)
@@ -104,6 +140,7 @@ public sealed partial class MainWindow : Window
         string query = Filter.Text.Trim();
         var filtered = snapshot.Where(x => x.Contains(query, StringComparison.OrdinalIgnoreCase)).ToArray();
         Rows.ItemsSource = filtered;
-        Status.Text = $"{filtered.Length} of {snapshot.Length} endpoints in last snapshot.";
+        string ranges = reservations is null ? "excluded ranges unavailable" : $"{reservations.Count} excluded range(s)";
+        Status.Text = $"{filtered.Length} of {snapshot.Length} endpoints and {ranges} in last snapshot.";
     }
 }

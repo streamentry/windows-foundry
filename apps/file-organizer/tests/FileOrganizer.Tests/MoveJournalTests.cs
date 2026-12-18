@@ -23,6 +23,46 @@ public sealed class MoveJournalTests : IDisposable
     });
 
     [Fact]
+    public void RecoveryStepsBackThroughEarlierBatchesNewestFirst()
+    {
+        var journal = new MoveJournal(Store);
+        Assert.True(Assert.Single(journal.Apply(Organizer.Preview(Inbox))).Moved);            // batch 1: note.txt
+        string second = Path.Combine(Inbox, "later.txt");
+        File.WriteAllText(second, "later");
+        Assert.True(Assert.Single(journal.Apply(Organizer.Preview(Inbox))).Moved);            // batch 2: later.txt
+        var newest = Assert.IsType<RecoveryBatch>(journal.InspectRecoverable(Inbox));
+        var older = journal.InspectLatest(Inbox)!;
+        Assert.Equal(older.Id, newest.Id);
+        Assert.Equal("later.txt", Assert.Single(newest.Entries).File);
+
+        // The older batch cannot jump the queue.
+        string firstId = Directory.GetDirectories(Directory.GetDirectories(Store).Single()).Select(Path.GetFileName).Order(StringComparer.Ordinal).First()!;
+        Assert.Throws<IOException>(() => journal.UndoBatch(Inbox, firstId));
+        Assert.True(File.Exists(Destination));
+
+        Assert.Equal(0, journal.UndoBatch(Inbox, newest.Id).CanRestore);
+        Assert.Equal("later", File.ReadAllText(second));
+        var next = Assert.IsType<RecoveryBatch>(journal.InspectRecoverable(Inbox));
+        Assert.Equal(firstId, next.Id);
+        Assert.Equal(0, journal.UndoBatch(Inbox, next.Id).CanRestore);
+        Assert.Equal("original", File.ReadAllText(Source));
+        Assert.Equal(0, journal.InspectRecoverable(Inbox)!.CanRestore); // nothing left; latest batch shown
+        Assert.Throws<IOException>(() => journal.UndoBatch(Inbox, "not-a-batch"));
+    }
+
+    [Fact]
+    public void InterruptedLatestBatchIsOfferedBeforeOlderOnes()
+    {
+        var journal = new MoveJournal(Store);
+        journal.Apply(Organizer.Preview(Inbox));
+        File.WriteAllText(Path.Combine(Inbox, "later.txt"), "later");
+        Assert.Throws<SimulatedStop>(() => NewJournal(JournalBoundary.IntentPersisted).Apply(Organizer.Preview(Inbox)));
+        var offered = journal.InspectRecoverable(Inbox)!;
+        Assert.False(offered.Finished);
+        Assert.Equal("later.txt", Assert.Single(offered.Entries).File);
+    }
+
+    [Fact]
     public void FinishedBatchCanBeUndoneAndRepeated()
     {
         var journal = new MoveJournal(Store);
