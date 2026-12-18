@@ -14,5 +14,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <ProjectReference Include="../FileOrganizer.Core/FileOrganizer.Core.csproj" />
+    <ProjectReference Include="../FileOrganizer.Windows/FileOrganizer.Windows.csproj" />
   </ItemGroup>
 </Project>

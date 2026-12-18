@@ -5,6 +5,22 @@
     <PublishAot Condition="'$(FoundryNativePublish)' == 'true'">true</PublishAot>
     <SelfContained Condition="'$(FoundryNativePublish)' == 'true'">true</SelfContained>
   </PropertyGroup>
+  <!-- Each app exe embeds apps/<slug>/assets/icon.ico and ships a copy that shared/AppIcon.cs applies to the
+       window, because WinUI does not take it from the exe. Apps without final art build without one. -->
+  <PropertyGroup Condition="'$(FoundryApplication)' == 'true' and '$(ApplicationIcon)' == '' and Exists('$(MSBuildProjectDirectory)/../../assets/icon.ico')">
+    <ApplicationIcon>$(MSBuildProjectDirectory)/../../assets/icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FoundryApplication)' == 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)shared/AppIcon.cs" Link="AppIcon.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FoundryApplication)' == 'true' and Exists('$(MSBuildProjectDirectory)/../../assets/icon.ico')">
+    <Content Include="$(MSBuildProjectDirectory)/../../assets/icon.ico" Link="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- MSIX adapter: inert unless tools/foundry.py msix stages a manifest and assets and passes FoundryMsixStage. -->
+  <ItemGroup Condition="'$(FoundryApplication)' == 'true' and '$(FoundryMsixStage)' != ''">
+    <AppxManifest Include="$(FoundryMsixStage)Package.appxmanifest" />
+    <Content Include="$(FoundryMsixStage)Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
   <Target Name="FoundryValidatePublish" BeforeTargets="PrepareForBuild" Condition="'$(FoundryApplication)' == 'true' and '$(FoundryNativePublish)' == 'true'">
     <Error Condition="'$(RuntimeIdentifier)' != 'win-x64' and '$(RuntimeIdentifier)' != 'win-arm64'" Text="Foundry Native AOT requires an explicit supported Windows RID." />
     <Error Condition="'$(Configuration)' != 'Release'" Text="Native AOT candidates must use Release configuration." />

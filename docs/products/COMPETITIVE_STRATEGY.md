@@ -6,6 +6,10 @@ Desk research of official product pages, documentation, repositories and communi
 ## Portfolio thesis
 Free incumbents are the baseline. Win a complete task through fewer steps, trustworthy recovery, actionable diagnosis or verifiable output. Native UI/local-first is a constraint, not a moat. Preserve the original 20 ideas; #9 and #13 are feature tracks of #1 and #4. Priority is a qualitative decision based on pain, testability, distribution intent and cost, not a measured market ranking. P0 means improve existing prototypes; P1 means test demand next; P2/P3 means defer until evidence; HOLD means no commercial build without differentiated demand.
 
+## New idea intake
+
+The shared [idea registry](../../ideas/README.md) records incoming concepts and maps overlaps to the existing 20 stable specifications. Its source IDs are separate from those product IDs. Entries are unvalidated hypotheses and do not change priority or authorize a build.
+
 ## Product specs
 ### 1. Project Resume — P1
 - Baseline: PowerToys Workspaces; DisplayFusion
