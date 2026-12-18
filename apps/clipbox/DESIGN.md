@@ -43,7 +43,7 @@ Generate with Codex image generation under the AGENTS.md rules. Status: icon dra
 
 **Hero and store art prompt:** Macro paper-craft scene: a few blank slips in a ceramic tray, each a different height, warm morning light and long soft shadows. No writing on the slips. Accent color close to `#A92F50`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: paper slip with its top edge burning down inside a shallow tray.
+**16 px test:** the silhouette alone must still read as: paper slip with one steep diagonal cut, standing in a shallow tray.
 
 ## Avoid
 - Padlocks, shields and vault doors

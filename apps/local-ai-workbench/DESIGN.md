@@ -37,13 +37,13 @@ Blue is for brackets and the current change. Added and removed text also use und
 - Keep AI words out: this version is a deterministic comparison.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** Two vertical page edges facing each other, joined in the middle by one thick angular bracket. Blue bracket, pale pages on dark. Reads as a link between two documents, not a letter. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#1D5CB8`, `#9DC5FF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Deep blue tile; two pale pages side by side, a thick light-blue link stroke going from high on the left page to lower on the right page. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#1D5CB8`, `#9DC5FF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Two large sheets of blank cream paper side by side on a dark desk, a blue pencil lying exactly in the gap, directional light, editorial photography look. Accent color close to `#1D5CB8`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: two page edges linked by a short bracket.
+**16 px test:** the silhouette alone must still read as: two pages joined by one stepped link.
 
 ## Avoid
 - Robots, brains, sparkles and chat bubbles

@@ -37,13 +37,13 @@ Blue is for film edges and selection. Photo areas sit on neutral gray (`#F3F3F3`
 - Say `identical file`, not `duplicate photo`; edits and bursts are different things.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** One film frame, landscape, with two sprocket notches on its lower edge and a small open square in the top-right corner. Blue frame, pale window, no mountain-and-sun picture. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#00628A`, `#7CCFFF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Deep blue tile; a three-frame vertical film strip, two frames solid near-white and one only a light-blue outline, notches along one side. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#00628A`, `#7CCFFF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Overhead view of a glowing light table in a dark room with a strip of blank translucent frames and a loupe at the edge, cyan-blue glow, wide negative space. Accent color close to `#00628A`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: film frame with one corner registration mark.
+**16 px test:** the silhouette alone must still read as: film strip with one highlighted frame.
 
 ## Avoid
 - Trash cans or any delete imagery

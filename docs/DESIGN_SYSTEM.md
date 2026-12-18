@@ -31,6 +31,7 @@ Follow the generation and provenance rules in [AGENTS.md](../AGENTS.md). In addi
 - Draw 16 and 24 px versions separately when detail is lost; do not only scale down.
 - Icons have no text, gloss or long shadow, and no generic AI look such as purple gradients, glowing orbs or sparkles.
 - Export ICO with 16, 20, 24, 32, 40, 48, 64 and 256 px, plus transparent PNG at 256 and 1024 px. Keep each committed PNG under 1 MB.
+- The build picks up `assets/icon.ico` on its own: it is embedded in the exe and `shared/AppIcon.cs` applies it to the window. Add the package logos to `apps/<slug>/store/assets/`; the tool tests check them.
 - Compare new icons side by side with this registry and the named incumbents before accepting them.
 
 Provenance entry for `assets/README.md`:
@@ -43,23 +44,23 @@ No two apps may share an idea, silhouette or signature. Related hues are allowed
 
 | App | Idea | Hue, light / dark | Logo silhouette | Signature |
 | --- | --- | --- | --- | --- |
-| [Marketplace Delivery Converter](../apps/batch-converter/DESIGN.md) | The go/no-go gauge | Kraft ochre `#875600` / `#F2B84B` | Parcel passing through a notched gauge | Contract gauge |
-| [Private ClipBox](../apps/clipbox/DESIGN.md) | The slip that shortens | Faded rose `#A92F50` / `#FF9DB2` | Paper slip with its top edge burning down inside a shallow tray | Expiry edge |
-| [Explorer Doctor](../apps/context-menu-manager/DESIGN.md) | The exploded menu | Verdigris `#0A6666` / `#62D3CF` | Three stacked menu bars with the middle one slid out | Menu anatomy strip |
-| [QuietBar Travel](../apps/deskbar/DESIGN.md) | The night horizon | Deep indigo `#3F4DA6` / `#B0BAFF` | A low horizon line with one small disc resting on it | Horizon line |
-| [Desktop Reset](../apps/desktop-organizer/DESIGN.md) | The shadow board | Signal orange `#AD430B` / `#FFB28A` | Outlined empty tool slot beside a filled one on a board | Shadow slots |
-| [API Regression Capsule](../apps/dev-proxy/DESIGN.md) | The core sample | Iodine violet `#6A3FA3` / `#CFB3FF` | Capsule split lengthwise with one offset band | Drift gutter |
-| [Photo Rescue](../apps/duplicate-finder/DESIGN.md) | The contact sheet | Film-edge blue `#00628A` / `#7CCFFF` | Film frame with one corner registration mark | Match marks |
-| [Invoice Inbox](../apps/file-organizer/DESIGN.md) | The ledger stub | Ledger green `#276747` / `#8FDBB0` | Invoice sheet with a torn stub joined by a thin rule | Evidence stub |
+| [Marketplace Delivery Converter](../apps/batch-converter/DESIGN.md) | The go/no-go gauge | Kraft ochre `#875600` / `#F2B84B` | Notched square gauge with a smaller square inside | Contract gauge |
+| [Private ClipBox](../apps/clipbox/DESIGN.md) | The slip that shortens | Faded rose `#A92F50` / `#FF9DB2` | Paper slip with one steep diagonal cut, standing in a shallow tray | Expiry edge |
+| [Explorer Doctor](../apps/context-menu-manager/DESIGN.md) | The exploded menu | Verdigris `#0A6666` / `#62D3CF` | Three floating slanted plates with the middle one slid out | Menu anatomy strip |
+| [QuietBar Travel](../apps/deskbar/DESIGN.md) | The night horizon | Deep indigo `#3F4DA6` / `#B0BAFF` | A low horizon line with one disc resting on it | Horizon line |
+| [Desktop Reset](../apps/desktop-organizer/DESIGN.md) | The shadow board | Signal orange `#AD430B` / `#FFB28A` | Two-by-two board with one outlined empty slot | Shadow slots |
+| [API Regression Capsule](../apps/dev-proxy/DESIGN.md) | The core sample | Iodine violet `#6A3FA3` / `#CFB3FF` | Two columns of blocks with one block shifted out | Drift gutter |
+| [Photo Rescue](../apps/duplicate-finder/DESIGN.md) | The contact sheet | Film-edge blue `#00628A` / `#7CCFFF` | Film strip with one highlighted frame | Match marks |
+| [Invoice Inbox](../apps/file-organizer/DESIGN.md) | The ledger stub | Ledger green `#276747` / `#8FDBB0` | Sheet with a torn-off stub below it | Evidence stub |
 | [Intentional Focus](../apps/focus-blocker/DESIGN.md) | The thread back | Dusk mauve `#6B5278` / `#D9BFE6` | Open ring with a dot returning through the gap | Next-action line |
-| [Document Change Evidence](../apps/local-ai-workbench/DESIGN.md) | The proofreader's margin | Blue pencil `#1D5CB8` / `#9DC5FF` | Two page edges linked by a short bracket | Twin margin |
-| [Bilingual Dictation](../apps/local-dictation/DESIGN.md) | Two voices, one weave | Brass `#6A6000` / `#DDD04F` | Two ribbons crossing once to form one band | Language weave |
-| [Document Finder](../apps/local-search/DESIGN.md) | The highlighter | Highlighter chartreuse `#4C6900` / `#BADB5E` | Page with one bright diagonal stroke across a line | Evidence strip |
-| [Reliable Checklist Macro](../apps/macro-recorder/DESIGN.md) | The interlock key | Brick `#8A4733` / `#F0B49E` | Key half-turned in a square lock plate | Interlock step |
+| [Document Change Evidence](../apps/local-ai-workbench/DESIGN.md) | The proofreader's margin | Blue pencil `#1D5CB8` / `#9DC5FF` | Two pages joined by one stepped link | Twin margin |
+| [Bilingual Dictation](../apps/local-dictation/DESIGN.md) | Two voices, one weave | Brass `#6A6000` / `#DDD04F` | Two ribbons crossing once, then running side by side | Language weave |
+| [Document Finder](../apps/local-search/DESIGN.md) | The highlighter | Highlighter chartreuse `#4C6900` / `#BADB5E` | Highlighter stroke slanting between two text bars | Evidence strip |
+| [Reliable Checklist Macro](../apps/macro-recorder/DESIGN.md) | The interlock key | Brick `#8A4733` / `#F0B49E` | Slanted key on a square plate with one notch | Interlock step |
 | [Command Doctor](../apps/path-lens/DESIGN.md) | The signal box | Signal jade `#00694F` / `#63DBB8` | Branching track with one route thrown | Resolution route |
-| [Port Doctor](../apps/port-lens/DESIGN.md) | The harbour board | Harbour slate `#43607A` / `#AFCBE6` | Boat hull shape filling one of three berths | Berth diagram |
+| [Port Doctor](../apps/port-lens/DESIGN.md) | The harbour board | Harbour slate `#43607A` / `#AFCBE6` | One pointed hull inside a square dock | Berth diagram |
 | [Reference Counter](../apps/reference-counter/DESIGN.md) | The tally | Graphite `#4B4F54` / `#CDD2D8` | Four upright strokes crossed by one | Tally count |
-| [Bug Report Capsule](../apps/screen-clip/DESIGN.md) | The specimen card | Specimen magenta `#96307F` / `#FFA6E6` | Pinned card with one blacked-out bar | Completeness pins |
+| [Bug Report Capsule](../apps/screen-clip/DESIGN.md) | The specimen card | Specimen magenta `#96307F` / `#FFA6E6` | Tilted card with one pin and one bar | Completeness pins |
 | [Quiet Theme](../apps/theme-schedule/DESIGN.md) | The stage lamp | Warm taupe `#6C5A48` / `#DFC9B2` | Circle split into light and dark halves held by a bracket | Baseline pair |
 | [Project Recovery](../apps/workspace-restore/DESIGN.md) | The cairn | Moss `#48652F` / `#B7D69A` | Three stacked stones with an offset top stone | Cairn |
 

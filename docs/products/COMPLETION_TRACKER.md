@@ -8,22 +8,22 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 2 | QuietBar Travel | Local status window prototype | Event-driven widgets, visual config, resource benchmarks |
 | 3 | Desktop Reset | Shortcut backup/restore prototype | Supported shortcut inventory/migration, restore and failure evidence |
 | 4 | Explorer Doctor | Legacy registration inventory prototype | Supported shell inventory, timing and reversible edits |
-| 5 | Invoice Inbox | Prototype | Evidence-backed invoice extraction, reconciliation, durable journal, crash/undo |
-| 6 | Document Finder | Prototype | PDF/OCR page evidence, coverage, indexing and benchmarks |
+| 5 | Invoice Inbox | Prototype: local PDF/scan OCR pre-fill (never auto-accepted), 1,304/1,310 pre-filled values correct on synthetic PDFs ([PRODUCT](../../apps/file-organizer/PRODUCT.md)) ; confirm-and-file handoff: one-key confirm of pre-filled values, journaled undoable renaming into Filed\YYYY-MM, handoff CSV of every file | Real invoices and phone scans, installed crash/undo tests, bookkeeper timing vs incumbents |
+| 6 | Document Finder | Prototype: scanned PDF/TIFF ID search with page boxes, coverage, citations, OCR cache; synthetic recall@10 97/100 held-out, 0 near-miss hits | Kensaku/Dowse/Everything comparison, real 500-PDF corpus, timing benchmark, phrase search, AOT/installer |
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
-| 8 | Photo Rescue | Prototype | Byte verification, derivative metadata, recursive import and quarantine/restore |
+| 8 | Photo Rescue | Prototype: recursive import review (exact byte-verified, edits, bursts, RAW partners), verified non-overwriting copy plan with manifest, synthetic labelled benchmark passed | Real phone/HEIC corpus, KeepOne/Czkawka comparison, 500-pair corpus, persistent index, quarantine/restore, AOT/installer |
 | 9 | Project Handoff | Track #1 | Next-action notes, safe switching |
 | 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype | Local model, microphone, insertion guard, bilingual benchmark |
 | 11 | Intentional Focus | Voluntary timer plus intention checkpoint for listed apps (Back to it / Stay 5 minutes, no blocking); real-UI drive 10/10 checks in 3/3 runs ; Cold Turkey Free 4.9.2 cannot do the task (apps and breaks are Pro-only) | Cold Turkey Pro not tested, 7-day 10-person pilot, localization |
 | 12 | Reliable Checklist Macro | Manual checklist and target verification prototype | Explicit recording and supported selectors, fail-stop, emergency stop |
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |
 | 14 | Document Change Evidence | Prototype | PDF/table extraction and evidence version pairing |
-| 15 | Command Doctor | Prototype | Shell-specific command evidence, safe proposed diff and recovery |
+| 15 | Command Doctor | Prototype: cmd/PowerShell 5.1 resolution verified against real shells (19/19), seeded 32/32, UIA-driven ([PRODUCT](../../apps/path-lens/PRODUCT.md)) | PowerShell 7, apply/undo of user PATH edit with exact value/type restore, user comparison vs PowerToys/Get-Command |
 | 16 | API Regression Capsule | Prototype | Sanitized fixture import/export, deterministic replay, regression |
-| 17 | Bug Report Capsule | Prototype | Real capture/redaction verification, ZIP, independent reproduction |
-| 18 | Marketplace Delivery Converter | Prototype | Actual JPEG fixture results, exact dimensions/alpha/metadata, manifest |
+| 18 | Marketplace Delivery Converter | Prototype: contract, Pad/Fit, alpha, metadata strip, on-disk verification, manifest; 0 non-compliant PASS outputs over 400 synthetic conversions ([PRODUCT](../../apps/batch-converter/PRODUCT.md)) | XnConvert/Caesium timed comparison, real catalog images, PNG/WebP output, Narrator, AOT/installer |
+| 17 | Bug Report Capsule | Prototype: chosen-window capture (occlusion test passes for GDI), masks, verified ZIP (0/100k seeded pixels leaked) | GPU-window ground truth, recording/trim, ScreenToGif benchmark, QA user study, independent reproduction |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
-| 20 | Port Doctor | Prototype | Bind/connect decision tree and verified unknowns |
+| 20 | Port Doctor | Bind/connect verdicts with excluded ranges; 30/30 seeded fixture; real-socket ground truth on Windows 11 x64 (apps/port-lens/PRODUCT.md) | Timed comparison vs TCPView+netstat/netsh with real developers, WSL/container forwarding, Narrator/DPI/ARM64, installer |
 
 Current tranche: source only, not production. Update each row only with links to actual evidence; no percentages guessed. Product-specific gates remain in V2 briefs.
 

@@ -1,6 +1,6 @@
 # 8. Photo Rescue Import Review
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: duplicate-finder.
+State: import review prototype (2026-12-15). Exact/edit/burst/RAW-partner classification and a verified copy plan are implemented and pass a synthetic labelled benchmark (0 distinct originals left out; edits 30/30 precision). No incumbent comparison or real-library evidence yet; see apps/duplicate-finder/PRODUCT.md. Reviewed 2026-12-12. Original product identity: duplicate-finder.
 
 ## Target customer
 Families consolidating phone exports, RAW and edited copies

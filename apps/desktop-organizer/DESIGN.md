@@ -37,13 +37,13 @@ Orange marks the slots that this action will fill. Present tiles are neutral; co
 - Warn once, plainly: `Only restore backups you made yourself.`
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A square board with two positions: on the left a solid rounded key-like tool shape, on the right the same shape as a thick empty outline. Orange solid, pale outline. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#AD430B`, `#FFB28A` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Burnt orange tile; a two by two grid of rounded squares, three solid near-white, one only a thick light-orange outline. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#AD430B`, `#FFB28A` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Top-down photo-real paper model of a pegboard with painted tool outlines, most tools hung, two outlines empty, crisp daylight, orange accents. Accent color close to `#AD430B`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: outlined empty tool slot beside a filled one on a board.
+**16 px test:** the silhouette alone must still read as: two-by-two board with one outlined empty slot.
 
 ## Avoid
 - Brooms, sparkles and other cleaning images

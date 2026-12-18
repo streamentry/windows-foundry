@@ -37,13 +37,13 @@ Violet marks the selected drift and the capsule header. Change kinds are told ap
 - Never `broken`; use `changed`. The user decides if it matters.
 
 ## Logo and art
-Generate with Codex image generation under the AGENTS.md rules. Status: not generated.
+Generate with Codex image generation under the AGENTS.md rules. Status: icon drawn and exported, not yet used by the app; see [assets](assets/README.md). Hero and store art not generated.
 
-**Logo prompt:** A horizontal capsule cut lengthwise into two halves of stacked bands; one band in the lower half is shifted sideways. Violet bands, dark outline, no braces. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#6A3FA3`, `#CFB3FF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
+**Logo prompt:** Deep violet tile; two thick vertical cylinders side by side made of stacked blocks, identical except one block in the right cylinder is bright lilac and shifted outward. Flat app-icon artwork, centered, bold geometric shapes, at most three colors (`#6A3FA3`, `#CFB3FF` and one neutral), generous margin, plain background, no text, letters, gradients, gloss or fine detail.
 
 **Hero and store art prompt:** Studio image of two translucent cylindrical core samples lying parallel, their colored strata aligned except for one shifted band, violet and bone palette, soft shadow. Accent color close to `#6A3FA3`. No text, logos, interface or recognizable people.
 
-**16 px test:** the silhouette alone must still read as: capsule split lengthwise with one offset band.
+**16 px test:** the silhouette alone must still read as: two columns of blocks with one block shifted out.
 
 ## Avoid
 - Medicine capsules that read as pills
