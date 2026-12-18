@@ -1,6 +1,6 @@
 # 11. Intentional Focus
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: focus-blocker.
+State: intention checkpoint implemented 2026-12-17 (listed apps, once per entry, Back to it / Stay 5 minutes, foreground process names only); real-UI drive 10/10 checks in 3/3 runs (apps/focus-blocker/PRODUCT.md). Cold Turkey Blocker Free 4.9.2 cannot act on apps or offer breaks (both Pro-only; free = hard website blocks via browser extensions); Pro not tested. 7-day pilot not run. Reviewed 2026-12-12. Original product identity: focus-blocker.
 
 ## Target customer
 Knowledge workers who habitually switch apps
