@@ -1,6 +1,6 @@
 # 3. Desktop Reset
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: desktop-organizer.
+State: rule-based shortcut repair implemented; synthetic 110-shortcut migration 110/110 correct vs Windows resolver 30/110, 0 wrong targets, 0 originals changed (apps/desktop-organizer/PRODUCT.md, 2026-12-16). Two-VM run and Fences comparison pending. Reviewed 2026-12-12. Original product identity: desktop-organizer.
 
 ## Target customer
 Hybrid-office workers using several desks and remote desktops
