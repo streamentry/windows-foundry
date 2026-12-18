@@ -1,4 +1,4 @@
-using FileOrganizer.Core;
+﻿using FileOrganizer.Core;
 using Windows.Data.Pdf;
 using Windows.Graphics.Imaging;
 using Windows.Media.Ocr;
@@ -71,17 +71,39 @@ public static class DocumentText
     private static IEnumerable<TextRow> Recognize(OcrEngine engine, IRandomAccessStream stream, int page, double imageScale, CancellationToken token)
     {
         var decoder = BitmapDecoder.CreateAsync(stream).AsTask(token).GetAwaiter().GetResult();
-        if (imageScale < 1.0 || decoder.PixelWidth > OcrEngine.MaxImageDimension || decoder.PixelHeight > OcrEngine.MaxImageDimension)
+        double s = Math.Min(Math.Min(imageScale, 1.0), (double)OcrEngine.MaxImageDimension / Math.Max(decoder.PixelWidth, decoder.PixelHeight));
+        IReadOnlyList<TextRow> Read(BitmapRotation rotation)
         {
-            double s = Math.Min(imageScale, (double)OcrEngine.MaxImageDimension / Math.Max(decoder.PixelWidth, decoder.PixelHeight));
-            var transform = new BitmapTransform { ScaledWidth = (uint)(decoder.PixelWidth * s), ScaledHeight = (uint)(decoder.PixelHeight * s) };
-            using var scaled = decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, transform,
+            var transform = new BitmapTransform { ScaledWidth = (uint)(decoder.PixelWidth * s), ScaledHeight = (uint)(decoder.PixelHeight * s), Rotation = rotation };
+            using var bitmap = decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, transform,
                 ExifOrientationMode.RespectExifOrientation, ColorManagementMode.DoNotColorManage).AsTask(token).GetAwaiter().GetResult();
-            return Rows(engine.RecognizeAsync(scaled).AsTask(token).GetAwaiter().GetResult(), page);
+            return Rows(engine.RecognizeAsync(bitmap).AsTask(token).GetAwaiter().GetResult(), page);
         }
-        using var bitmap = decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied).AsTask(token).GetAwaiter().GetResult();
-        return Rows(engine.RecognizeAsync(bitmap).AsTask(token).GetAwaiter().GetResult(), page);
+        // Windows OCR does not turn a page whose pixels are rotated by 90, 180 or 270 degrees (measured: no field read at
+        // all). When the upright read finds fewer than two invoice labels, the other three turns are tried and the one
+        // that reads the most labels wins; ties keep the upright read.
+        var best = Read(BitmapRotation.None);
+        int score = LabelScore(best);
+        if (score >= 2) return best;
+        foreach (var rotation in new[] { BitmapRotation.Clockwise90Degrees, BitmapRotation.Clockwise180Degrees, BitmapRotation.Clockwise270Degrees })
+        {
+            token.ThrowIfCancellationRequested();
+            var rows = Read(rotation);
+            int n = LabelScore(rows);
+            if (n > score) (best, score) = (rows, n);
+        }
+        return best;
     }
+
+    /// <summary>Distinct invoice label words read (invoice, date, total, VAT ...): a page read the right way up has several.</summary>
+    internal static int LabelScore(IEnumerable<TextRow> rows) =>
+        rows.SelectMany(r => r.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            .Select(w => w.Trim(':', '.', '#', ',').ToLowerInvariant())
+            .Where(w => Labels.Contains(w)).Distinct().Count();
+
+    private static readonly HashSet<string> Labels = new(StringComparer.Ordinal)
+    { "invoice", "date", "total", "subtotal", "vat", "tax", "due", "amount", "supplier", "vendor", "bill", "number", "no", "issue",
+      "payment", "description", "qty", "price", "rechnung", "datum", "betrag", "facture", "montant", "fattura", "factura" };
 
     private sealed record Word(string Text, double X, double Top, double Bottom);
 

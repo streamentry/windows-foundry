@@ -196,7 +196,7 @@ public static partial class InvoiceTextExtractor
         // Only a single, problem-free value is proposed; everything else stays evidence for review.
         var proposed = evidence.Where(e => !problems.Any(p => p.StartsWith(e.Field + ":", StringComparison.Ordinal))).ToList();
         var unresolved = evidence.Except(proposed).Select(e => e with { Field = e.Field + " (candidate)" });
-        return new(file, proposed.Concat(unresolved).ToArray(), problems.AsReadOnly());
+        return new(file, proposed.Concat(unresolved).ToArray(), problems.AsReadOnly()) { SenderKeys = Core.SenderKeys.From(rows) };
     }
 
     /// <summary>
@@ -225,7 +225,8 @@ public static partial class InvoiceTextExtractor
             }
         }
         problems.AddRange(first.Problems.Concat(second.Problems).Where(p => !fields.Any(f => p.StartsWith(f + ":", StringComparison.Ordinal))).Distinct());
-        return new(first.File, evidence.AsReadOnly(), problems.Distinct().ToArray());
+        // Sender keys count only when both passes read them identically (an OCR misread must not match a stored key).
+        return new(first.File, evidence.AsReadOnly(), problems.Distinct().ToArray()) { SenderKeys = first.SenderKeys.Intersect(second.SenderKeys, StringComparer.Ordinal).ToArray() };
     }
 
     /// <summary>
@@ -240,7 +241,7 @@ public static partial class InvoiceTextExtractor
         var problems = ocr.Problems.Concat(accepted.Select(e => e.Field).Distinct()
             .Select(f => $"{f}: '{ocr.ValueOf(f)}' pre-filled from OCR (both passes agree); confirm.")).ToArray();
         var evidence = ocr.Evidence.Select(e => accepted.Contains(e) ? e with { Field = e.Field + " (candidate)" } : e).ToArray();
-        return new(ocr.File, evidence, problems);
+        return new(ocr.File, evidence, problems) { SenderKeys = ocr.SenderKeys };
     }
 
     [GeneratedRegex(@"\bcredit\s*(?:note|memo)\b|\brefund\b|\bgutschrift\b|\bavoir\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
