@@ -5,15 +5,16 @@ using System.Text;
 namespace FileOrganizer.Core;
 
 public sealed record InvoiceDocument(InvoiceReview Review, long? Length, string? Sha256,
-    bool ExactDuplicate = false, bool IdentityConflict = false)
+    bool ExactDuplicate = false, bool IdentityConflict = false, bool SameInvoiceOtherFile = false)
 {
-    public bool RequiresReview => Review.RequiresReview || ExactDuplicate || IdentityConflict;
+    public bool RequiresReview => Review.RequiresReview || ExactDuplicate || IdentityConflict || SameInvoiceOtherFile;
     public string Status => RequiresReview ? "REVIEW_REQUIRED" : "PARSED_UNVERIFIED";
     public IEnumerable<string> Issues()
     {
         foreach (string problem in Review.Problems) yield return problem;
         if (ExactDuplicate) yield return "Repeated byte fingerprint; verify copies. No file is selected for deletion.";
         if (IdentityConflict) yield return "Repeated supplier and invoice ID with different fingerprints.";
+        if (SameInvoiceOtherFile) yield return "Same invoice ID, date and total as another file with different bytes (for example the PDF and a scan of it); keep one.";
     }
 }
 
@@ -40,7 +41,11 @@ public static class InvoiceReconciliation
     private static InvoiceDocument Problem(string name, string reason, long? length = null, string? hash = null) =>
         new(new InvoiceReview(name, [], [reason]), length, hash);
 
-    public static InvoiceBatch Scan(string folder, CancellationToken token = default)
+    public static InvoiceBatch Scan(string folder, CancellationToken token = default) => Scan(folder, null, token);
+
+    /// <param name="readDocument">Optional local text reader for PDFs and images (the Windows app supplies Windows OCR).
+    /// Called only after the file was fingerprinted; the file must be unchanged afterwards or the result is discarded.</param>
+    public static InvoiceBatch Scan(string folder, Func<string, CancellationToken, InvoiceReview>? readDocument, CancellationToken token = default)
     {
         string root = Organizer.ValidRoot(folder);
         DateTimeOffset captured = DateTimeOffset.UtcNow;
@@ -52,7 +57,7 @@ public static class InvoiceReconciliation
         {
             token.ThrowIfCancellationRequested();
             Organizer.ValidRoot(root);
-            documents.Add(Read(path, ref remaining, token));
+            documents.Add(Read(path, ref remaining, readDocument, token));
         }
         // Hash plus length is a strong fingerprint, not proof of invoice identity.
         var copies = documents.Where(x => x.Sha256 is not null)
@@ -64,12 +69,20 @@ public static class InvoiceReconciliation
                            x.Review.ValueOf("Invoice ID")!.ToUpperInvariant()))
             .Where(g => g.Select(x => (x.Sha256, x.Length)).Distinct().Skip(1).Any())
             .SelectMany(g => g).ToHashSet();
+        // The same invoice arriving twice as different files (PDF plus a scan, or re-sent with new metadata).
+        // Measured in the app: on a scan only one of two OCR passes read the ID, so the flag (a review prompt, never
+        // a deletion) also uses single unconfirmed candidates.
+        var sameInvoice = documents.Where(x => x.Sha256 is not null && x.Review.CandidateOf("Invoice ID") is not null &&
+                x.Review.CandidateOf("Date") is not null && x.Review.CandidateOf("Total") is not null)
+            .GroupBy(x => (x.Review.CandidateOf("Invoice ID")!.ToUpperInvariant(), x.Review.CandidateOf("Date"), x.Review.CandidateOf("Total")))
+            .Where(g => g.Select(x => (x.Sha256, x.Length)).Distinct().Skip(1).Any())
+            .SelectMany(g => g).ToHashSet();
         var reviewed = documents.Select(x => x with
-        { ExactDuplicate = copies.Contains(x), IdentityConflict = conflicts.Contains(x) }).ToArray();
+        { ExactDuplicate = copies.Contains(x), IdentityConflict = conflicts.Contains(x), SameInvoiceOtherFile = sameInvoice.Contains(x) }).ToArray();
         return new(root, captured, Array.AsReadOnly(reviewed));
     }
 
-    private static InvoiceDocument Read(string path, ref long remaining, CancellationToken token)
+    private static InvoiceDocument Read(string path, ref long remaining, Func<string, CancellationToken, InvoiceReview>? readDocument, CancellationToken token)
     {
         string name = Path.GetFileName(path);
         long? length = null;
@@ -111,6 +124,16 @@ public static class InvoiceReconciliation
                 (info.Attributes & (Organizer.Excluded | FileAttributes.Offline | FileAttributes.Directory)) != 0)
                 throw new IOException("File metadata changed during read.");
             string fingerprint = Convert.ToHexString(hash.GetHashAndReset());
+            if (text is null && readDocument is not null && !extension.Equals(".txt", StringComparison.OrdinalIgnoreCase))
+            {
+                InvoiceReview review;
+                try { review = readDocument(path, token) with { File = name }; }
+                catch (IOException ex) { return Problem(name, "Document text unreadable: " + ex.Message, length, fingerprint); }
+                info.Refresh();
+                if (!info.Exists || info.Length != length.Value || info.LastWriteTimeUtc != modified)
+                    return Problem(name, "File changed while its text was read; scan again.", length, fingerprint);
+                return new(review, length, fingerprint);
+            }
             if (text is null)
                 return Problem(name, extension.Equals(".txt", StringComparison.OrdinalIgnoreCase)
                     ? "Text exceeds parser limit; fingerprint only."
@@ -138,9 +161,12 @@ public static class ReconciliationCsv
     // Every value is quoted; dangerous leading characters (including those after
     // whitespace/control/format characters) are neutralized for common spreadsheets.
     // CSV is for review, not an approved accounting import.
-    private static string Cell(string? value)
+    internal static string Cell(string? value)
     {
         string text = value ?? "";
+        // A plain signed decimal such as -45.00 is a number to a spreadsheet, not a formula; keep it importable.
+        if (text.Length is > 0 and < 40 && text[0] == '-' && text.Skip(1).All(c => char.IsAsciiDigit(c) || c == '.') && text.Count(c => c == '.') <= 1 && char.IsAsciiDigit(text[^1]))
+            return "\"" + text + "\"";
         int first = 0;
         while (first < text.Length && (char.IsWhiteSpace(text[first]) || char.IsControl(text[first]) ||
                char.GetUnicodeCategory(text[first]) == UnicodeCategory.Format)) first++;
@@ -155,7 +181,7 @@ public static class ReconciliationCsv
         void Row(IEnumerable<string?> values) => writer.Write(string.Join(",", values.Select(Cell)) + "\r\n");
         Row(["file", "snapshot_utc", "status", "size_bytes", "sha256", "exact_fingerprint_duplicate", "identity_conflict",
             "proposed_supplier", "proposed_invoice_id", "proposed_date", "proposed_currency", "proposed_total",
-            "source_line_evidence", "review_reasons"]);
+            "source_line_evidence", "review_reasons", "same_invoice_other_file"]);
         string timestamp = batch.CapturedAt.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture);
         foreach (var doc in batch.Documents)
         {
@@ -166,15 +192,19 @@ public static class ReconciliationCsv
             };
             values.AddRange(Fields.Select(doc.Review.ValueOf));
             values.Add(string.Join(" | ", doc.Review.Evidence.Select(e =>
-                $"L{e.Line.ToString(CultureInfo.InvariantCulture)} {e.Field}: {e.Value}")));
+                (e.Page > 0 ? $"p{e.Page.ToString(CultureInfo.InvariantCulture)} " : "") +
+                $"L{e.Line.ToString(CultureInfo.InvariantCulture)} {e.Field}: {e.Value}" + (e.Source is { } s && s != e.Value ? $" [{s}]" : ""))));
             values.Add(string.Join(" | ", doc.Issues()));
+            values.Add(doc.SameInvoiceOtherFile ? "yes" : "no");
             Row(values);
         }
     }
 
     // Only invoked after explicit user approval. Write a new file via a temporary
     // sibling; never overwrite an existing report, never alter any source invoice.
-    public static string SaveNew(InvoiceBatch batch, string destination)
+    public static string SaveNew(InvoiceBatch batch, string destination) => SaveNewCsv(destination, writer => Write(batch, writer));
+
+    internal static string SaveNewCsv(string destination, Action<TextWriter> write)
     {
         if (!Path.IsPathFullyQualified(destination) ||
             !Path.GetExtension(destination).Equals(".csv", StringComparison.OrdinalIgnoreCase))
@@ -194,7 +224,7 @@ public static class ReconciliationCsv
             {
                 created = true;
                 using (var writer = new StreamWriter(stream, new UTF8Encoding(true), 4096, leaveOpen: true))
-                    Write(batch, writer);
+                    write(writer);
                 stream.Flush(flushToDisk: true);
             }
             Organizer.ValidRoot(folder);

@@ -9,7 +9,7 @@ public static class Organizer
     private static readonly Dictionary<string, string> Categories = new(StringComparer.OrdinalIgnoreCase)
     {
         [".jpg"]="Images", [".jpeg"]="Images", [".png"]="Images", [".webp"]="Images",
-        [".gif"]="Images", [".heic"]="Images", [".bmp"]="Images", [".tiff"]="Images",
+        [".gif"]="Images", [".heic"]="Images", [".bmp"]="Images", [".tiff"]="Images", [".tif"]="Images",
         [".pdf"]="Documents", [".txt"]="Documents", [".docx"]="Documents", [".xlsx"]="Documents",
         [".pptx"]="Documents", [".csv"]="Documents", [".md"]="Documents",
         [".zip"]="Archives", [".7z"]="Archives", [".rar"]="Archives",
