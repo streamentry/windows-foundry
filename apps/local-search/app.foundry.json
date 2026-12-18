@@ -7,7 +7,8 @@
   "solution": "LocalSearch.slnx",
   "entryProject": "src/LocalSearch.App/LocalSearch.App.csproj",
   "testProjects": [
-    "tests/LocalSearch.Tests/LocalSearch.Tests.csproj"
+    "tests/LocalSearch.Tests/LocalSearch.Tests.csproj",
+    "tests/LocalSearch.WindowsTests/LocalSearch.WindowsTests.csproj"
   ],
   "architectures": [
     "win-x64",

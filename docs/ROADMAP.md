@@ -75,7 +75,7 @@ Stop conditions: no expansion until canary passes; no release if any required ga
 - [x] Labeled text invoice review source and evidence flags.
 - [x] Generic category-move journal and latest-batch recovery source; regression tests authored.
 - [ ] Verify Windows CI, x64/ARM64 AOT, actual process termination at each intent/rename/finish/restore boundary, disk-full and permission/junction behavior; record actual evidence.
-- [ ] Reconciliation manifest/export, exact duplicate evidence, PDF text and scan review; then invoice-specific approved naming through journal.
+- [x] Reconciliation manifest/export, exact duplicate evidence, PDF text and scan review; then invoice-specific approved naming through journal (2026-12-15: confirm form, Filed\YYYY-MM renaming through the write-ahead journal, handoff CSV; UIA drive on a 5-file inbox).
 - [ ] Observe five real bookkeepers, benchmark current monthly handoff against incumbent, and assess 30% time improvement and zero data loss before expanding automation.
 
 
@@ -84,10 +84,41 @@ Invoice reconciliation follow-up: read-only bounded fingerprint/review snapshot,
 ## App icons and defects found while wiring them (2026-12-17)
 - [x] 18 apps embed their icon, show it in the window, and have package logos in `store/assets/`. All 19 apps build and pass tests locally; each window was launched on x64. Quiet Theme has no art while on HOLD.
 - [x] Published apps crashed at launch because the app's `.pri` and `.xbf` files were left out. Fixed 2026-12-18 with `EnableMsixTooling` in `Directory.Build.props`. `foundry.py publish` now requires the `.pri` and launches the app when the host can run it. All 19 win-x64 Native AOT builds passed that check locally.
+- [x] Native AOT builds crashed or showed an error whenever an app filled a results list (seen in Port Doctor, Photo Rescue, Document Finder, File Organizer and Bug Report Capsule). Fixed 2026-12-18: `AllowUnsafeBlocks` lets CsWinRT generate the list support, and `CsWinRTAotWarningLevel=2` fails the build without it. Lists in those five apps were driven in win-x64 AOT builds with synthetic data. Lists built inside a library still need a copy in the app project.
+- [ ] Drive the core task of every app in its native build; tests run in JIT and a launch check does not exercise the task.
 - [ ] Build and launch-check win-arm64: not linked locally (no ARM64 C++ tools) and never launched on ARM64 hardware.
 - [x] Apps were not DPI-aware and blurred above 100% scaling. Fixed 2026-12-18 with PerMonitorV2 in `shared/app.manifest`; path-lens now reports 144 DPI at 150% and loads 24 and 48 px icons. 100%, 200% and moving between monitors are not checked.
 - [ ] At the default window size, fields are cut off or hidden in Marketplace Delivery Converter, API Regression Capsule, Photo Rescue, Document Change Evidence, Bilingual Dictation, Document Finder, Command Doctor, Bug Report Capsule and Project Recovery. Seen at 150%; the converter does the same without the DPI change. Set a suitable initial size or make the form scroll.
 - [ ] Check icons in the real taskbar, Start menu and an installed package.
+
+## Product P0 - Command Doctor (#15, path-lens)
+- [x] Resolution prediction for new Command Prompt and Windows PowerShell 5.1 sessions; rules measured and re-verified with real shells (19/19 runs match).
+- [x] Stale-window comparison from pasted where.exe / Get-Command -All output; explicit Unknown; system-vs-user scope explanation; one copy-only reordered user Path; never promotes an app execution alias.
+- [ ] PowerShell 7 rules (measure on a machine that has it before offering it).
+- [ ] Apply and undo the user PATH edit with exact REG_EXPAND_SZ value and type restore, plus a WM_SETTINGCHANGE broadcast; verify on Windows.
+- [ ] Timed comparison with five developers vs PowerToys Environment Variables and Get-Command; stop paid scope if shell tools are equally fast.
+
+Invoice Inbox OCR slice (2026-12-15): local PDF/scan reading (Windows.Data.Pdf + Windows.Media.Ocr, two-pass agreement) with page/row evidence, precision rules, and a same-invoice-other-file flag. Measured: OCR values are pre-filled for confirmation, never auto-accepted (an auto-proposal gate failed on the CI runner OCR build and a fresh held-out font); pre-fill accuracy 1,304/1,310 on this PC. Next: real anonymised supplier invoices, skewed phone scans, per-item approval, journaled invoice naming, then a timed comparison against File Juggler/File Arbor plus spreadsheet with five bookkeepers.
+Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad/Fit, minimum side, transparency background, independent on-disk JPEG verification and manifest. Measured on 200 synthetic images × 2 contracts: 0 non-compliant PASS outputs, 100% of feasible inputs converted. Next: XnConvert and Caesium timed comparison (needs owner approval to install), PNG/WebP output, real catalog images, Narrator pass, AOT publish.
+
+## Product — Bug Report Capsule (#17)
+- [x] Chosen-window capture that excludes covering windows (GDI occlusion test), minimized/closed refusal, blank-frame refusal.
+- [x] Masks burnt into exported pixels; bundle verified after write; privacy-term block for text; 100-frame seeded leak benchmark (0 leaks).
+- [ ] Ground-truth capture test for GPU-rendered windows (WinUI/DirectX); Windows 10, elevated and mixed-DPI behaviour.
+- [ ] Recording (MP4/GIF) and trim; ticket templates.
+- [ ] ScreenToGif + manual template baseline on the same 15 s defect; 10-user timing study; blinded reproduction ≥8/10.
+
+## Product — Document Finder (#6)
+- [x] Scanned PDF/TIFF/image ID search with page boxes, exact and OCR-tolerant tiers, citation CSV with hashes, per-page coverage, cloud-only skip, OCR cache keyed by content hash.
+- [x] Synthetic benchmark with held-out seed (97/100 recall@10, 0 near-miss hits).
+- [ ] Kensaku/Dowse/Everything on the same corpus; 500 real scanned PDFs with 100 labelled tasks; median retrieval time.
+- [ ] Phrase (non-ID) search over OCR text; version grouping; background/incremental OCR queue; visual check of the highlight.
+
+## Product — Photo Rescue (#8)
+- [x] Recursive read-only import review with exact (byte-verified), edited-copy, burst, RAW-partner and unknown classes; uncertain items copied by default.
+- [x] Verified non-overwriting copy plan with manifest; synthetic labelled benchmark (2 seeds) and UIA drive.
+- [ ] Real phone export corpus (HEIC, Live Photos, video), 500 labelled pairs, KeepOne/Czkawka review-time comparison (needs owner approval to install).
+- [ ] Persistent archive index for large libraries; quarantine/restore of user-approved duplicates; AOT, installer, signing.
 
 ## Microsoft Store release path
 

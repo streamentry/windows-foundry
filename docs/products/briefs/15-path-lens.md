@@ -1,6 +1,6 @@
 # 15. Command Doctor
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: path-lens.
+State: first slice implemented and verified against real shells 2026-12-15 (see apps/path-lens/PRODUCT.md); comparative user benchmark not done. Reviewed 2026-12-12. Original product identity: path-lens.
 
 ## Target customer
 Developers debugging wrong Python, Node or Git

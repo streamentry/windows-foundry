@@ -179,7 +179,7 @@
         "id": 5,
         "name": "Invoice Inbox",
         "audience": "Bookkeepers and small businesses with recurring PDF inboxes",
-        "verifiedBaseline": "Published vendor/project claims checked 2026-12-18 (not installed): File Juggler 3.1.10 documents folder monitoring and document-content rules; File Arbor vendor pages describe PDF/Word/scan value extraction, previews and per-item undo, with a $24.99 one-time Pro tier and Store listing 9NK7GWMPCSFD; its homepage and December comparison page report different version strings, and the Store review sample remains unrecorded. Download Organizer v0.2.0 describes preview, conflict review and safe undo; DropIt v8.5.1 remains a portable rule-based alternative, with its official page showing last update 10/02/2018 (date order not stated).",
+        "verifiedBaseline": "Published vendor/project claims checked 2026-12-18 (not installed): File Juggler 3.1.10 documents folder monitoring and document-content rules; File Arbor vendor pages describe PDF/Word/scan value extraction, previews and per-item undo, with a one-time Pro tier whose listed price differs between vendor pages ($9.99 pricing page, $24.99 banner and blog on 2026-12-18) and Store listing 9NK7GWMPCSFD; its homepage and December comparison page report different version strings, and the Store review sample remains unrecorded. Download Organizer v0.2.0 describes preview, conflict review and safe undo; DropIt v8.5.1 remains a portable rule-based alternative, with its official page showing last update 10/02/2018 (date order not stated).",
         "sources": [
           "https://www.filejuggler.com/organize-documents-by-their-content/use-dates-in-documents-to-move-and-rename-files/",
           "https://www.filejuggler.com/news/",
