@@ -13,7 +13,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 7 | Private ClipBox | Manual expiring snippets prototype | Explicit capture and exclusion enforcement, bounded encrypted storage |
 | 8 | Photo Rescue | Prototype: recursive import review (exact byte-verified, edits, bursts, RAW partners), verified non-overwriting copy plan with manifest, synthetic labelled benchmark passed | Real phone/HEIC corpus, KeepOne/Czkawka comparison, 500-pair corpus, persistent index, quarantine/restore, AOT/installer |
 | 9 | Project Handoff | Track #1 | Next-action notes, safe switching |
-| 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype | Local model, microphone, insertion guard, bilingual benchmark |
+| 10 | Bilingual Dictation | User-provided local engine, WAV transcription prototype; session glossary with safe auto-fix, suggestions and learned corrections. On held-out whisper Small output (synthetic TTS, 2 voices): 25-30% fewer term errors than a conservative bound of the better path of a port of Handy 0.10.3's custom-word rule, 0-1 retyped terms vs 10-12, 0 wrong auto-fixes; fixed Vietnamese prompt corruption (2026-12-17) | Handy end to end (no microphone on this PC), real speakers, Vietnamese, timing, microphone and insertion guard |
 | 11 | Intentional Focus | Voluntary timer prototype | Voluntary session/intent checkpoint, emergency override |
 | 12 | Reliable Checklist Macro | Manual checklist and target verification prototype | Explicit recording and supported selectors, fail-stop, emergency stop |
 | 13 | Explorer Support Profiles | Track #4: portable read-only profile comparison | Supported reversible edits and rollback |

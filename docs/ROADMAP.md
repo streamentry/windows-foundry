@@ -134,3 +134,9 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 - [ ] Complete listing copy, localized metadata, screenshots from the shipping build, markets and age rating for each qualified product; submit one app at a time and record certification plus listing URL.
 
 Do not mark a prototype as published or silently omit it from the portfolio tracker. `theme-schedule` is commercial HOLD and `reference-counter` is internal until their documented status gates change.
+## Product P1 - Bilingual Dictation glossary
+- [x] Session glossary: automatic only for exact multi-word spoken forms, suggestions for single words and sound-alikes, corrections learned and automatic after two confirmations; benchmark on Windows recogniser output with a held-out voice.
+- [ ] Whisper and Vietnamese/code-switch corpus (consented or synthetic speakers); the held-out English result misses the 20% error gate (6%).
+- [ ] Compare with Handy/OpenWispr using the same glossary (needs owner approval to install); measure correction time with users.
+- [x] Saved glossaries (plain .txt, learned corrections kept, never overwrites other files).
+- [ ] Microphone with consent, target-safe insertion with focus-change tests.

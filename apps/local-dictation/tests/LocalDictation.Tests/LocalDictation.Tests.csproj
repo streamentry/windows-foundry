@@ -6,4 +6,9 @@
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <ProjectReference Include="../../src/LocalDictation.Core/LocalDictation.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Fixtures/asr-corpus.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures/whisper-corpus.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures/heldout-whisper.tsv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

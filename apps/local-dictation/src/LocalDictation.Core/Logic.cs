@@ -12,8 +12,26 @@ public static class Transcription
         if(options.Language is not ("auto" or "en" or "vi") || options.Prompt.Length>500 || options.Prompt.Any(char.IsControl))
             throw new ArgumentException("Choose auto/en/vi and a vocabulary prompt up to 500 printable characters.");
         var args=new List<string>{"-m",options.Model,"-f",options.Audio,"-l",options.Language,"-nt","-otxt","-of",outputBase};
-        if(options.Prompt.Length>0){args.Add("--prompt");args.Add(options.Prompt);}
+        string prompt=AsciiPrompt(options.Prompt);
+        if(prompt.Length>0){args.Add("--prompt");args.Add(prompt);}
         return args.AsReadOnly();
+    }
+    /// <summary>
+    /// whisper-cli on Windows reads its arguments in the ANSI code page, so Vietnamese letters such as ạ, ố or ả arrive
+    /// as "?" and whisper then writes "Ph?m Qu?c B?o" (measured 2026-12-17, build b5907). The prompt is therefore sent
+    /// without diacritics ("Pham Quoc Bao"); the glossary turns that spoken form back into the written name.
+    /// Characters that have no ASCII base letter are dropped.
+    /// </summary>
+    public static string AsciiPrompt(string prompt)
+    {
+        var sb=new StringBuilder(prompt.Length);
+        foreach(char c in prompt.Normalize(NormalizationForm.FormD))
+        {
+            if(System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c)==System.Globalization.UnicodeCategory.NonSpacingMark)continue;
+            char a=c switch{'đ'=>'d','Đ'=>'D',_=>c};
+            if(a<128)sb.Append(a);
+        }
+        return string.Join(' ',sb.ToString().Split(' ',StringSplitOptions.RemoveEmptyEntries));
     }
     private static string ValidateFile(string value,string extension,long max)
     {
