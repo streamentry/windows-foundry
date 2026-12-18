@@ -1,6 +1,6 @@
 # 18. Marketplace Delivery Converter
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: batch-converter.
+State: contract + verified delivery slice implemented and measured on synthetic fixtures 2026-12-15 (see apps/batch-converter/PRODUCT.md); incumbent comparison not done. Reviewed 2026-12-12. Original product identity: batch-converter.
 
 ## Target customer
 E-commerce sellers and catalog agencies

@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="src/ScreenClip.App/ScreenClip.App.csproj" />
   <Project Path="src/ScreenClip.Core/ScreenClip.Core.csproj" />
+  <Project Path="src/ScreenClip.Windows/ScreenClip.Windows.csproj" />
   <Project Path="tests/ScreenClip.Tests/ScreenClip.Tests.csproj" />
+  <Project Path="tests/ScreenClip.WindowsTests/ScreenClip.WindowsTests.csproj" />
 </Solution>

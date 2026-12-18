@@ -1,7 +1,10 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
+import struct
+import sys
 import tempfile
 import unittest
 
@@ -66,10 +69,61 @@ class FoundryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.validate(self.root)
 
+    def test_design_doc_required(self):
+        p=self.root/"apps/reference-counter/DESIGN.md"
+        text=p.read_text(encoding="utf-8")
+        p.write_text(text.replace("## Signature element","## Other"),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Signature element"):
+            f.validate(self.root)
+        p.unlink()
+        with self.assertRaisesRegex(ValueError,"Missing DESIGN.md"):
+            f.validate(self.root)
+
+    def test_unfinished_design_blocks_beta(self):
+        f.new_app(self.root,"second-app","Second")
+        p=self.root/"apps/second-app/app.foundry.json"
+        m=json.loads(p.read_text(encoding="utf-8"));m["status"]="beta"
+        p.write_text(json.dumps(m),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Unfinished DESIGN.md"):
+            f.validate(self.root)
+
     def test_no_root_solution(self):
         (self.root/"AllApps.sln").touch()
         with self.assertRaises(ValueError):
             f.validate(self.root)
+
+    def test_publish_requires_app_resources(self):
+        out=self.root/"out";out.mkdir()
+        with self.assertRaisesRegex(ValueError,"missing executable"):
+            f.published_exe(out,"Sample.App")
+        (out/"Sample.App.exe").touch();(out/"Other.pri").touch()
+        with self.assertRaisesRegex(ValueError,"missing UI resources"):
+            f.published_exe(out,"Sample.App")
+        (out/"Sample.App.pri").touch()
+        self.assertEqual(out/"Sample.App.exe",f.published_exe(out,"Sample.App"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows only")
+    def test_launch_check_rejects_app_that_exits(self):
+        exe=Path(os.environ["SystemRoot"])/"System32"/"whoami.exe"
+        with self.assertRaisesRegex(ValueError,"exited at launch"):
+            f.launch_check(exe)
+
+    def test_app_icons_are_wired(self):
+        repo=Path(__file__).resolve().parents[2]
+        sizes={"StoreLogo":(50,50),"Square44x44Logo":(44,44),"Square150x150Logo":(150,150),"Wide310x150Logo":(310,150)}
+        icons=sorted(repo.glob("apps/*/assets/icon.ico"))
+        self.assertTrue(icons)
+        for icon in icons:
+            app=icon.parents[1]
+            with self.subTest(app=app.name):
+                raw=icon.read_bytes()
+                frames={raw[6+16*i] or 256 for i in range(struct.unpack("<H",raw[4:6])[0])}
+                self.assertLessEqual({16,24,32,48,256},frames)
+                source=next(app.glob("src/*.App/App.xaml.cs")).read_text(encoding="utf-8")
+                self.assertIn("Foundry.AppIcon.Apply(window)",source)
+                for name,size in sizes.items():
+                    png=(app/"store"/"assets"/(name+".png")).read_bytes()
+                    self.assertEqual(size,struct.unpack(">II",png[16:24]),name)
 
 if __name__=="__main__":
     unittest.main()

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="App icon">
+  <clipPath id="t"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+  <g clip-path="url(#t)">
+    <rect width="256" height="256" fill="#0A6666"/>
+    <path fill="#FAFAFA" d="M44 88 L184 44.0 L212 60.0 L212 80.0 L72 112.0 L44 98.0Z"/>
+    <path fill="#62D3CF" d="M58 144 L198 100.0 L226 116.0 L226 136.0 L86 168.0 L58 154.0Z"/>
+    <path fill="#FAFAFA" d="M44 200 L184 156.0 L212 172.0 L212 192.0 L72 224.0 L44 210.0Z"/>
+  </g>
+</svg>
