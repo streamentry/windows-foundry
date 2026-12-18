@@ -36,3 +36,23 @@ Inventory checked 2026-12-18 from all 19 `apps/*/app.foundry.json` manifests. Co
 | `workspace-restore` | Project Recovery | prototype | Not qualified; no identity or submission |
 
 When an app is approved for submission, update its row with its exact reserved name and package identity, package and installation evidence, submission ID, certification result and public listing URL. Copy identity values from Partner Center; never infer them from the app slug or `appId`. Keep credentials and recovery codes out of this tracker.
+
+## Branch reconciliation (2026-12-18)
+Main was at cdc4f7c with 29 unmerged branches on GitHub. Every product branch held app work main lacked; 19 did not merge cleanly.
+
+- **Merged into `integration/product-sync`** (each branch first brought up to date with main and pushed; then combined, validated, every affected app's tests run and its WinUI project built in Release with 0 warnings): Invoice Inbox (with platform localization), QuietBar, Bilingual Dictation, ClipBox, Desktop Reset, Explorer Doctor, Intentional Focus, Reliable Checklist Macro, Project Recovery, API Regression Capsule (dev-proxy), Document Change Evidence (local-ai-workbench). Conflicts were in shared progress docs (both sides kept) and two button labels where main had only added an accessible name to the old label. One build break found: main's WinUI icon helper was compiled into QuietBar's plain Win32 experiment; it is now limited to `UseWinUI` projects.
+- **Competing implementations, owner decision needed.** Main has since merged a separate PR for the same feature, so these are alternatives, not extensions. Test counts are `[Fact]`/`[Theory]` attributes in the app's tests.
+
+| Branch | App | Main's version | Branch tests / main tests | Only on the branch |
+| --- | --- | --- | --- | --- |
+| products/bug-capsule-redaction | screen-clip | PR 22 (bug-capsule) | 13 / 15 | separate window capture, redaction and area code |
+| products/command-doctor-resolution | path-lens | PR 19 (command-doctor) | 21 / 25 | CommandResolver, PowerShell built-ins; superseded by the resolver branch below |
+| products/command-doctor-resolver | path-lens | PR 19 (command-doctor) | 26 / 25 | Resolution and SessionReport, en-US resources, measured shell fixtures |
+| products/delivery-converter-verified | batch-converter | PR 21 (delivery-contract) | 8 / 20 | damaged-JPEG gate fixtures and drive script |
+| products/document-finder-scans | local-search | PR 23 (scanned-evidence) | 21 / 17 | DocumentIndex, IdMatcher, ScanReader |
+| products/photo-rescue-archive-tree | duplicate-finder | PR 24 (photo-import-review) | 13 / 13 | VisualSignature, edited-copy audit, Czkawka benchmark |
+| products/port-doctor-verdicts | port-lens | PR #17 (port-doctor-reservations) | 17 / 27 | measured scenario fixtures, TCPView/netstat comparison |
+
+For each: keep main's version and close the branch, or port the branch-only pieces onto main's version as a new small PR (one app at a time, with its own tests). No branch is deleted automatically.
+- **Docs and platform branches not reviewed here:** docs/long-tail-500-aso (clean), docs/offline-first-strategy and docs/user-study-kit (conflicts), platform/winui-publish-resources (conflicts in tools/foundry.py), plus PR #31 (platform/msix-install-smoke) and PR #30.
+
