@@ -93,8 +93,8 @@ jobs:
 
             $base = Join-Path $PWD "artifacts/$env:SLUG/$env:VERSION/msix-test/win-x64"
             $update = Join-Path $PWD "artifacts/$env:SLUG/$env:UPDATE_VERSION/msix-test/win-x64"
-            $basePackages = @(Get-ChildItem (Join-Path $base 'package') -Filter '*.msix' -File)
-            $updatePackages = @(Get-ChildItem (Join-Path $update 'package') -Filter '*.msix' -File)
+            $basePackages = @(Get-ChildItem $base -Recurse -Filter '*.msix' -File)
+            $updatePackages = @(Get-ChildItem $update -Recurse -Filter '*.msix' -File)
             if ($basePackages.Count -ne 1 -or $updatePackages.Count -ne 1) {
               throw "Expected one package per version; got $($basePackages.Count) and $($updatePackages.Count)."
             }
