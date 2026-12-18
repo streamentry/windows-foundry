@@ -1,7 +1,8 @@
 name: MSIX package
 # Builds Native AOT MSIX packages per architecture. The test flavor uses a local sideload identity and is never
-# uploadable. The store flavor fails closed unless the app has status beta/ready, 'msix' packaging, a Partner Center
-# identity and original artwork. Nothing is signed or submitted here; Microsoft signs Store packages after certification.
+# uploadable; CI signs it temporarily and smoke-tests x64 install, launch, update and uninstall. ARM64 remains
+# build-only. The store flavor fails closed unless the app has status beta/ready, 'msix' packaging, a Partner Center
+# identity and original artwork. Nothing is submitted here; Microsoft signs Store packages after certification.
 on:
   pull_request:
     paths:
@@ -61,15 +62,76 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/foundry.py msix $env:SLUG --rid $env:RID --version $env:VERSION --flavor $env:FLAVOR
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-ChildItem artifacts -Recurse -Include *.msix,*.msixupload | ForEach-Object {
-            "{0}  {1}  {2}" -f (Get-FileHash $_ -Algorithm SHA256).Hash, $_.Length, $_.Name
+      - name: Build x64 update package for lifecycle smoke
+        if: env.FLAVOR == 'test' && matrix.rid == 'win-x64'
+        shell: pwsh
+        run: |
+          $parts = $env:VERSION.Split('.')
+          if ($parts.Length -ne 3) { throw "Expected X.Y.Z version, got $env:VERSION" }
+          foreach ($part in $parts) { if ($part -notmatch '^\d+$') { throw "Invalid version: $env:VERSION" } }
+          $patch = [int]$parts[2]
+          if ($patch -ge 65535) { throw 'Cannot increment the MSIX patch version.' }
+          $parts[2] = [string]($patch + 1)
+          $env:UPDATE_VERSION = $parts -join '.'
+          Add-Content -Path $env:GITHUB_ENV -Value "UPDATE_VERSION=$env:UPDATE_VERSION" -Encoding utf8
+          python tools/foundry.py msix $env:SLUG --rid $env:RID --version $env:UPDATE_VERSION --flavor test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Sign and smoke test x64 package lifecycle
+        if: env.FLAVOR == 'test' && matrix.rid == 'win-x64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $certificatePath = Join-Path $env:USERPROFILE 'WindowsFoundryLocalTest.cer'
+          $thumbprint = $null
+          try {
+            & .\tools\msix-test-cert.ps1 -Action Create
+            if (-not (Test-Path $certificatePath)) { throw "Test certificate was not exported: $certificatePath" }
+            $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($certificatePath)
+            $thumbprint = $certificate.Thumbprint
+            $trusted = Import-Certificate -FilePath $certificatePath -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+            if (-not $trusted) { throw 'Could not trust the temporary MSIX test certificate.' }
+
+            $base = Join-Path $PWD "artifacts/$env:SLUG/$env:VERSION/msix-test/win-x64"
+            $update = Join-Path $PWD "artifacts/$env:SLUG/$env:UPDATE_VERSION/msix-test/win-x64"
+            $basePackages = @(Get-ChildItem (Join-Path $base 'package') -Filter '*.msix' -File)
+            $updatePackages = @(Get-ChildItem (Join-Path $update 'package') -Filter '*.msix' -File)
+            if ($basePackages.Count -ne 1 -or $updatePackages.Count -ne 1) {
+              throw "Expected one package per version; got $($basePackages.Count) and $($updatePackages.Count)."
+            }
+            foreach ($package in @($basePackages[0], $updatePackages[0])) {
+              & .\tools\msix-test-cert.ps1 -Action Sign -Package $package.FullName
+            }
+            $manifestPath = Join-Path $base 'stage/Package.appxmanifest'
+            [xml]$manifest = Get-Content -Raw $manifestPath
+            $identity = $manifest.SelectSingleNode("//*[local-name()='Identity']").GetAttribute('Name')
+            if (-not $identity) { throw "Could not read package identity from $manifestPath" }
+            $report = Join-Path $base 'msix-smoke.json'
+            & .\tools\msix-smoke.ps1 -Package $basePackages[0].FullName -Update $updatePackages[0].FullName `
+              -IdentityName $identity -Report $report
+          }
+          finally {
+            if ($thumbprint) {
+              Remove-Item "Cert:\LocalMachine\TrustedPeople\$thumbprint" -Force -ErrorAction SilentlyContinue
+              Remove-Item "Cert:\CurrentUser\My\$thumbprint" -Force -ErrorAction SilentlyContinue
+            }
+            Remove-Item $certificatePath -Force -ErrorAction SilentlyContinue
+          }
+      - name: Record final package hashes
+        shell: pwsh
+        run: |
+          $packages = @(Get-ChildItem artifacts -Recurse -File -Include *.msix,*.msixupload)
+          if ($packages.Count -eq 0) { throw 'No MSIX packages were produced.' }
+          $packages | ForEach-Object {
+            "{0}  {1}  {2}" -f (Get-FileHash $_ -Algorithm SHA256).Hash, $_.Length, $_.FullName.Substring($PWD.Path.Length + 1)
           } | Tee-Object -FilePath artifacts/SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
         with:
           name: msix-${{ env.FLAVOR }}-${{ env.SLUG }}-${{ env.VERSION }}-${{ matrix.rid }}
           path: |
             artifacts/**/package/**/*.msix
             artifacts/**/package/**/*.msixupload
+            artifacts/**/msix-smoke.json
             artifacts/SHA256SUMS.txt
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 14
