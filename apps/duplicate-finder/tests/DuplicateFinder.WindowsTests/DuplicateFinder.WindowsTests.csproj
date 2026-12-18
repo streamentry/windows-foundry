@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <IsTestProject>true</IsTestProject>
+    <!-- Test-only: System.Drawing renders synthetic photos. Not referenced by the app. -->
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <ProjectReference Include="../../src/DuplicateFinder.Core/DuplicateFinder.Core.csproj" />
+    <ProjectReference Include="../../src/DuplicateFinder.Windows/DuplicateFinder.Windows.csproj" />
+  </ItemGroup>
+</Project>
