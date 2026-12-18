@@ -14,6 +14,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $steps = [System.Collections.Generic.List[object]]::new()
+$launchedProcesses = [System.Collections.Generic.List[object]]::new()
+$testPackageCouldBeInstalled = $false
 function Add-Step($name, $ok, $detail) {
   $steps.Add([ordered]@{ step = $name; ok = [bool]$ok; detail = "$detail" })
   "{0,-5} {1}: {2}" -f ($(if ($ok) { 'PASS' } else { 'FAIL' })), $name, $detail
@@ -32,10 +34,16 @@ function Test-Launch($label) {
       Where-Object { $_.Id -notin $before -and $_.Path -like "$($pkg.InstallLocation)*" -and $_.MainWindowHandle -ne 0 } |
       Select-Object -First 1
   }
+  if ($proc) {
+    $launchedProcesses.Add([ordered]@{
+      id = $proc.Id; path = $proc.Path; started = $proc.StartTime.ToUniversalTime()
+    })
+  }
   Add-Step "launch $label" $proc "pid=$($proc.Id) title='$($proc.MainWindowTitle)' path=$($proc.Path)"
   Start-Sleep -Seconds 2
   $proc.Refresh()
-  Add-Step "still running after 2s ($label)" (-not $proc.HasExited) "responding=$($proc.Responding)"
+  $responsive = -not $proc.HasExited -and $proc.Responding
+  Add-Step "still responsive after 2s ($label)" $responsive "running=$(-not $proc.HasExited) responding=$($proc.Responding)"
   Stop-Process -Id $proc.Id
 }
 
@@ -50,6 +58,8 @@ try {
     $sig = Get-AuthenticodeSignature $p
     Add-Step "signature $(Split-Path $p -Leaf)" ($sig.Status -eq 'Valid') "$($sig.Status) $($sig.SignerCertificate.Subject) sha256=$((Get-FileHash $p).Hash)"
   }
+  # Set this before install so the finally block can remove a partially registered package too.
+  $testPackageCouldBeInstalled = $true
   Add-AppxPackage -Path $Package
   $v1 = Get-Installed
   Add-Step 'install' $v1 "$($v1.PackageFullName) status=$($v1.Status)"
@@ -60,10 +70,37 @@ try {
   Test-Launch $v2.Version
   Remove-AppxPackage $v2.PackageFullName
   Add-Step 'uninstall' (-not (Get-Installed)) 'package no longer registered for this user'
+  $testPackageCouldBeInstalled = $false
   $result = 'pass'
 } catch {
   if ($steps.Count -eq 0 -or $steps[-1].ok) { $steps.Add([ordered]@{ step = 'error'; ok = $false; detail = "$_" }); "FAIL  error: $_" }
 } finally {
+  foreach ($launched in $launchedProcesses) {
+    try {
+      $current = Get-Process -Id $launched.id -ErrorAction SilentlyContinue
+      if ($current -and -not $current.HasExited -and $current.Path -eq $launched.path -and
+          $current.StartTime.ToUniversalTime() -eq $launched.started) {
+        Stop-Process -Id $current.Id -Force
+      }
+    } catch {
+      $result = 'fail'
+      $steps.Add([ordered]@{ step = 'cleanup launched process'; ok = $false; detail = "$_" })
+      "FAIL  cleanup launched process: $_"
+    }
+  }
+  if ($testPackageCouldBeInstalled) {
+    try {
+      $remaining = Get-Installed
+      if ($remaining) { Remove-AppxPackage $remaining.PackageFullName }
+      $remaining = Get-Installed
+      if ($remaining) { throw 'Test package remained registered after cleanup.' }
+      $steps.Add([ordered]@{ step = 'cleanup after failure'; ok = $true; detail = 'test package removed' })
+    } catch {
+      $result = 'fail'
+      $steps.Add([ordered]@{ step = 'cleanup after failure'; ok = $false; detail = "$_" })
+      "FAIL  cleanup after failure: $_"
+    }
+  }
   $os = Get-CimInstance Win32_OperatingSystem
   [ordered]@{
     result = $result; identity = $IdentityName; utc = (Get-Date).ToUniversalTime().ToString('o')
