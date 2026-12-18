@@ -169,8 +169,70 @@ What it does: after "Invoice review", each file opens in a confirm form next to 
 
 ### Not done or not verified
 - The Enter-key accelerator was not exercised: the drive's window was not in the foreground, so the button was invoked instead.
-- Supplier memory: a supplier confirmed once is not yet suggested for the next document from the same sender.
 - Recovery of anything older than the latest batch.
 - Real invoices.
 - A timed comparison with File Juggler or File Arbor plus a spreadsheet.
 - Bookkeeper observation.
+
+## Invoice Inbox: supplier memory (2026-12-18)
+Suppliers whose name is only letterhead are never guessed from the document, so they had to be typed on every invoice. That was 3 of the 4 corrections in the five-file drive.
+
+**How it works.** The document's sender details are read as keys:
+- email addresses;
+- website domains;
+- tax/VAT IDs (VAT, Tax ID, TIN, ABN, EIN, GST, USt-IdNr, UID);
+- IBANs.
+
+The buyer's block is left out: a row starting "Bill to", "Ship to", "Sold to", "Invoice to" or "Deliver to", or "Customer:", "Client:" or "Recipient:", plus the three rows after it. For scans, a key counts only if both OCR passes read it identically.
+
+When the user confirms an invoice, the confirmed supplier is stored against those keys. The memory is a local tab-separated file in `%LOCALAPPDATA%\WindowsFoundry\file-organizer\supplier-memory.tsv`, written through a temporary file and capped at 5,000 keys. Nothing is uploaded.
+
+The next document gets a pre-filled supplier only when every sender key on it is known and all point to the same supplier. A key ever confirmed with two different suppliers, such as the buyer's own VAT number printed outside the buyer block, is marked shared and ignored from then on. The source panel says why the supplier was suggested ("…because you confirmed it before for billing@northwind.example; confirm."). It is still only a pre-fill: nothing is filed until the user confirms it.
+
+**Benchmark** (`SupplierMemoryTests`, synthetic, generator written with this change): 240 invoices in session order from 12 recurring suppliers, all with letterhead-only names, read through the real extractor.
+- The sender details vary:
+  - email, website, VAT and IBAN;
+  - two freelancers on the same mail provider with different addresses;
+  - one supplier with no sender details;
+  - one that changes its billing address half-way;
+  - the buyer's own VAT number printed outside the buyer block on half of the invoices.
+- Results:
+  - supplier pre-filled correctly 209 of 240 times;
+  - **0 wrong suggestions**;
+  - 31 not pre-filled: first invoices, the supplier with no details, and the changed address;
+  - supplier characters typed fell from 4,227 to 425 (90% fewer).
+
+**Negative result found by the tests.** The first buyer-block rule matched "customer" anywhere in a row, so `accounts@customer.example` kept extending the block and hid the supplier's IBAN further down. It now needs the label at the start of the row, with a colon for "Customer", "Client" or "Recipient", and does not re-trigger inside a block (regression test).
+
+**Known risk, by design.** Before a buyer key has been seen with two suppliers, an invoice whose only sender detail is that key would get the first supplier pre-filled (covered by a test that documents it). In the benchmark this did not happen, because suppliers with their own details are not suggested while any detail is unknown.
+
+**Checks.** Core tests 76/76 (9 new); WindowsTests 19/19; `foundry check file-organizer` 0 warnings.
+
+**Window drive (2026-12-18, Release x64, UI Automation, two launches).** Synthetic PDFs read through Windows OCR (two passes).
+- Launch 1, empty memory: `northwind-march.pdf` (letterhead-only supplier, email and VAT number) showed an empty supplier. The supplier was typed and the invoice confirmed. The memory file then held both keys.
+- Launch 2, a fresh process on a new inbox:
+  - `northwind-april.pdf` (same sender details) opened with "Northwind Traders Ltd" pre-filled. The source panel read "suggested because you confirmed it before for billing@northwind.example, GB123456789; confirm."
+  - `wideworld-april.pdf` (unknown sender) stayed empty.
+- Found and fixed: the panel also showed "not labeled… enter it during review" next to the suggestion. That line is now hidden when memory supplies the supplier.
+- The drive backed up and restored any existing memory file.
+
+**Not verified.**
+- Real invoices.
+- A way to view or clear the memory in the app. Today the file can be deleted by hand.
+
+## Invoice Inbox: rotated scans (2026-12-18)
+Synthetic test (`RotatedScanTests`): 12 invoices rendered as 150 dpi scans and saved as JPEGs, turned 90°, 180° or 270°. Each turn was tried two ways: with the pixels rotated, and with the pixels turned plus an EXIF orientation tag (as camera photos store it). Measured on this PC's Windows OCR (en-US).
+
+| | Upright | EXIF-tagged turns | Rotated pixels, before | Rotated pixels, after |
+|---|---|---|---|---|
+| Values pre-filled correctly | 26/26 | 26/26 at each angle | **0** at each angle | 26/26 at each angle |
+
+- **Negative result:** Windows OCR does not turn a sideways or upside-down page. A rotated scan gave no field at all, so every value had to be typed.
+- **Fix:** if the upright read finds fewer than two distinct invoice label words (invoice, date, total, VAT, due …, plus a few German, French, Italian and Spanish ones), the reader tries the other three turns and keeps the one with the most labels. Ties keep the upright read. Both OCR passes do this on their own, so they still have to agree.
+- **Cost:** rotated scans take about 2.3× longer, because up to four reads are made. Upright documents take the same path as before.
+- **Regression:** upright documents are unchanged. The 18 OCR sets still give 1,304/1,310 correct pre-filled values, the same as recorded.
+- **Not verified:**
+  - real phone photos (skew, curl, shadows);
+  - pages turned by a small angle;
+  - pages with almost no label words. A non-invoice page stays upright, and nothing is ever accepted without confirmation.
+
