@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value><comment>Window title bar and taskbar.</comment></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value><comment>Page heading.</comment></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Folder</value><comment>Label of the folder path box.</comment></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value><comment>Example path shown in the empty folder box.</comment></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numeric dates like 03/04/2026</value><comment>Label of the date order choice. Keep the example date as written: it is ambiguous on purpose.</comment></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Ask me (review)</value><comment>Ambiguous dates go to review.</comment></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Day first (03 April)</value><comment>03/04 means 3 April.</comment></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Month first (March 4)</value><comment>03/04 means March 4.</comment></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Invoice review</value><comment>Reads the folder's invoices for confirmation.</comment></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>File confirmed</value><comment>Renames confirmed invoices into the Filed folder.</comment></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Export handoff CSV</value><comment>Saves the monthly handoff CSV.</comment></data>
+  <data name="Export.Label" xml:space="preserve"><value>Export CSV</value><comment>Saves the review list as CSV.</comment></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Preview</value><comment>Shows what would move; changes nothing.</comment></data>
+  <data name="Move.Label" xml:space="preserve"><value>Move</value><comment>Moves the previewed files.</comment></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Undo batches</value><comment>Restores earlier batches, newest first.</comment></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Results</value><comment>Screen reader name of the file list.</comment></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Check each value against the source row below. Enter confirms and opens the next invoice.</value><comment>Instructions above the confirm form.</comment></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Supplier</value><comment>Confirm form field label.</comment></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Invoice ID</value><comment>Confirm form field label.</comment></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Invoice date (YYYY-MM-DD)</value><comment>Keep YYYY-MM-DD: the box expects that format.</comment></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Currency (EUR, USD…)</value><comment>Keep the ISO currency codes.</comment></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Total (1190.00; negative for credit notes)</value><comment>Keep the example number with a dot decimal: the box expects that format.</comment></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Confirm and next</value><comment>Confirms the values (also Enter) and opens the next invoice.</comment></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Skip (do not file)</value><comment>Leaves this invoice where it is.</comment></data>
+  <data name="Status.Text" xml:space="preserve"><value>Choose a folder. Preview does not change files.</value><comment>Status line at first launch.</comment></data>
+  <data name="RowFiled" xml:space="preserve"><value>Filed as {0}</value><comment>List row state. {0} is the new file name.</comment></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Confirmed: {0} · {1} · {2} · {3} {4}</value><comment>List row state. {0} date, {1} supplier, {2} invoice ID, {3} currency, {4} total.</comment></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Cannot be filed: {0}</value><comment>List row state. {0} is the reason.</comment></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>To confirm: {0}</value><comment>List row state. {0} lists what to check.</comment></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>To confirm</value><comment>List row state.</comment></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value><comment>List row. {0} file name, {1} state.</comment></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Scanning...</value><comment>Status while previewing a folder.</comment></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value><comment>Preview row. {0} file, {1} destination.</comment></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (conflict)</value><comment>Preview row whose destination already exists.</comment></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} eligible; {1:N0} conflicts. Preview only.</value><comment>{0} files that can move, {1} conflicts.</comment></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Scanning invoice inbox locally...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Reading document {0:N0} locally with Windows OCR (two passes)…</value><comment>{0} is the document number.</comment></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} files · {1:N0} to confirm · {2:N0} byte copies · {3:N0} same invoice in another file · {4:N0} identity conflicts · {5:F1} s.</value><comment>Scan summary. {5} is seconds.</comment></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Values were read locally and pre-filled; confirm each with Enter. Nothing uploaded, no files moved.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>No Windows OCR language installed: PDFs and images are fingerprinted only; enter values by hand. No files moved.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Supplier: '{0}' suggested because you confirmed it before for {1}; confirm.</value><comment>{0} supplier name, {1} the sender details (emails, VAT numbers...).</comment></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Page {0}, row {1} — {2}: {3}</value><comment>Evidence line. {0} page, {1} row, {2} field name, {3} value read.</comment></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>row {0} — {1}: {2}</value><comment>Evidence line. {0} row, {1} field name, {2} value read.</comment></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (source: "{0}")</value><comment>Appended to an evidence line. {0} is the document text the value came from.</comment></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Supplier</value><comment>Field name in evidence lines.</comment></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Invoice ID</value><comment>Field name in evidence lines.</comment></data>
+  <data name="FieldDate" xml:space="preserve"><value>Date</value><comment>Field name in evidence lines.</comment></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Currency</value><comment>Field name in evidence lines.</comment></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Total</value><comment>Field name in evidence lines.</comment></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Not confirmed: {0}</value><comment>{0} lists the problems.</comment></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Supplier memory could not be saved: {0}</value><comment>{0} is the system error.</comment></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Confirmed {0}. {1:N0} confirmed, {2:N0} left to confirm.</value><comment>{0} file name.</comment></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Confirmed {0} (with your corrections). {1:N0} confirmed, {2:N0} left to confirm.</value><comment>{0} file name.</comment></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Use File confirmed to rename them into Filed.</value><comment>Keep 'File confirmed' and 'Filed' matching the button and folder names.</comment></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} will not be filed; it stays where it is.</value><comment>{0} file name.</comment></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Skipped {0}; it stays where it is.</value><comment>{0} file name.</comment></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Folder changed. Run Invoice review again.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value><comment>{0} file, {1} new name.</comment></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Held back: {0} — {1}</value><comment>{0} file, {1} reason.</comment></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>File {0:N0} confirmed invoice?</value><comment>Dialog title, one invoice.</comment></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>File {0:N0} confirmed invoices?</value><comment>Dialog title, several invoices.</comment></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Each file is renamed to its date, supplier and invoice ID inside {0}\YYYY-MM in this folder. Nothing is overwritten, and Undo batches restores the original names, newest batch first.</value><comment>{0} is the folder name 'Filed'. Keep YYYY-MM and 'Undo batches'.</comment></data>
+  <data name="FileButton" xml:space="preserve"><value>File</value><comment>Dialog button that files the invoices.</comment></data>
+  <data name="CancelButton" xml:space="preserve"><value>Cancel</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Nothing can be filed: {0}</value><comment>{0} lists file: reason pairs.</comment></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Recording recovery information and filing…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Filed {0:N0} invoice; {1:N0} held back. Undo batches undoes this. Export handoff CSV lists every file.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Filed {0:N0} invoices; {1:N0} held back. Undo batches undoes this. Export handoff CSV lists every file.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Review the last batch before continuing.</value><comment>{0} is the system error.</comment></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>New CSV file path</value><comment>Accessible name and label; UI tests look for it.</comment></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Save new CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Export handoff CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>One row per file: confirmed values, original and filed names, SHA-256, and why any file was not confirmed or filed. For review; not an approved accounting import.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Saved handoff for {0:N0} files ({1:N0} confirmed, {2:N0} filed) to {3}</value><comment>{3} is the CSV path.</comment></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Folder changed. Scan invoices again.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Export review snapshot</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Includes filenames, proposed invoice fields, line evidence and review reasons. Choose a trusted local destination. Not an approved accounting import.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Exported {0:N0} snapshot rows to {1}</value><comment>{1} is the CSV path.</comment></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Folder changed. Preview again.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Move files?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Move up to {0:N0} files inside {1}. Existing files will not be overwritten. The latest batch can be reviewed and recovered if files remain unchanged.</value><comment>{1} is the folder.</comment></data>
+  <data name="MoveButton" xml:space="preserve"><value>Move</value><comment>Dialog button.</comment></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Recording recovery information and moving files...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Moved to {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Skipped: {1}</value><comment>{1} is the reason.</comment></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} moved; {1:N0} skipped. Undo batches to inspect or undo.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value><comment>Recovery list row. {0} file, {1} state, {2} path, {3} detail.</comment></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Batch: {0:N0} recoverable; {1:N0} need manual review.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Interrupted batch: {0:N0} recoverable; {1:N0} need manual review.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>No recorded batch for this folder.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Undo this batch?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Recover interrupted batch?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Restore {0:N0} unchanged files to their original paths. {1:N0} ambiguous files will be left untouched. Existing files are never overwritten. Undo again afterwards to step back to the batch before it.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Recover</value><comment>Dialog button; UI tests look for it.</comment></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Recovering verified files...</value></data>
+</root>

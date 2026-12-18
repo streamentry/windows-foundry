@@ -1,51 +1,50 @@
-<Window x:Class="FileOrganizer.App.MainWindow"
+﻿<Window x:Class="FileOrganizer.App.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="File Organizer">
+>
     <Grid x:Name="Root" Padding="24" RowSpacing="12">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <TextBlock Text="File Organizer" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock x:Uid="Heading" Style="{StaticResource TitleTextBlockStyle}" />
         <Grid Grid.Row="1" ColumnSpacing="8">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-            <TextBox x:Name="Folder" Header="Folder" PlaceholderText="C:\Users\You\Downloads" />
-            <ComboBox x:Name="DateOrder" Grid.Column="1" Header="Numeric dates like 03/04/2026" SelectedIndex="0" MinWidth="220">
-                <ComboBoxItem Content="Ask me (review)" />
-                <ComboBoxItem Content="Day first (03 April)" />
-                <ComboBoxItem Content="Month first (March 4)" />
+            <TextBox x:Name="Folder" x:Uid="Folder" />
+            <ComboBox x:Name="DateOrder" x:Uid="DateOrder" Grid.Column="1" SelectedIndex="0" MinWidth="220">
+                <ComboBoxItem x:Uid="DateAsk" />
+                <ComboBoxItem x:Uid="DateDayFirst" />
+                <ComboBoxItem x:Uid="DateMonthFirst" />
             </ComboBox>
         </Grid>
         <CommandBar Grid.Row="2" DefaultLabelPosition="Right" IsOpen="False">
-            <AppBarButton x:Name="Invoices" Icon="Document" Label="Invoice review" Click="InvoicesClicked" />
-            <AppBarButton x:Name="FileInvoices" Icon="MoveToFolder" Label="File confirmed" IsEnabled="False" Click="FileInvoicesClicked" />
-            <AppBarButton x:Name="Handoff" Icon="Save" Label="Export handoff CSV" IsEnabled="False" Click="HandoffClicked" />
-            <AppBarButton x:Name="Export" Icon="Save" Label="Export CSV" IsEnabled="False" Click="ExportClicked" />
-            <AppBarButton x:Name="Scan" Icon="Find" Label="Preview" Click="ScanClicked" />
-            <AppBarButton x:Name="Move" Icon="MoveToFolder" Label="Move" IsEnabled="False" Click="MoveClicked" />
-            <AppBarButton x:Name="Recovery" Icon="Undo" Label="Undo batches" Click="RecoveryClicked" />
+            <AppBarButton x:Name="Invoices" x:Uid="Invoices" Icon="Document" Click="InvoicesClicked" />
+            <AppBarButton x:Name="FileInvoices" x:Uid="FileInvoices" Icon="MoveToFolder" IsEnabled="False" Click="FileInvoicesClicked" />
+            <AppBarButton x:Name="Handoff" x:Uid="Handoff" Icon="Save" IsEnabled="False" Click="HandoffClicked" />
+            <AppBarButton x:Name="Export" x:Uid="Export" Icon="Save" IsEnabled="False" Click="ExportClicked" />
+            <AppBarButton x:Name="Scan" x:Uid="Scan" Icon="Find" Click="ScanClicked" />
+            <AppBarButton x:Name="Move" x:Uid="Move" Icon="MoveToFolder" IsEnabled="False" Click="MoveClicked" />
+            <AppBarButton x:Name="Recovery" x:Uid="Recovery" Icon="Undo" Click="RecoveryClicked" />
         </CommandBar>
         <Grid Grid.Row="3" ColumnSpacing="16">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="ConfirmColumn" Width="0" /></Grid.ColumnDefinitions>
-            <ListView x:Name="Results" SelectionMode="None" SelectionChanged="ResultsSelectionChanged" AutomationProperties.Name="Results" />
+            <ListView x:Name="Results" x:Uid="Results" SelectionMode="None" SelectionChanged="ResultsSelectionChanged" />
             <ScrollViewer x:Name="ConfirmPanel" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                 <StackPanel Spacing="8" Padding="0,0,12,0">
                     <TextBlock x:Name="ConfirmTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.AutomationId="ConfirmTitle" />
-                    <TextBlock Text="Check each value against the source row below. Enter confirms and opens the next invoice." TextWrapping="Wrap" />
-                    <TextBox x:Name="SupplierBox" Header="Supplier" />
-                    <TextBox x:Name="IdBox" Header="Invoice ID" />
-                    <TextBox x:Name="DateBox" Header="Invoice date (YYYY-MM-DD)" />
-                    <TextBox x:Name="CurrencyBox" Header="Currency (EUR, USD…)" />
-                    <TextBox x:Name="TotalBox" Header="Total (1190.00; negative for credit notes)" />
+                    <TextBlock x:Uid="ConfirmHelp" TextWrapping="Wrap" />
+                    <TextBox x:Name="SupplierBox" x:Uid="SupplierBox" />
+                    <TextBox x:Name="IdBox" x:Uid="IdBox" />
+                    <TextBox x:Name="DateBox" x:Uid="DateBox" />
+                    <TextBox x:Name="CurrencyBox" x:Uid="CurrencyBox" />
+                    <TextBox x:Name="TotalBox" x:Uid="TotalBox" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="ConfirmButton" Style="{StaticResource AccentButtonStyle}" Click="ConfirmClicked">
-                            Confirm and next
+                        <Button x:Name="ConfirmButton" x:Uid="ConfirmButton" Style="{StaticResource AccentButtonStyle}" Click="ConfirmClicked">
                             <Button.KeyboardAccelerators><KeyboardAccelerator Key="Enter" /></Button.KeyboardAccelerators>
                         </Button>
-                        <Button x:Name="SkipButton" Click="SkipClicked">Skip (do not file)</Button>
+                        <Button x:Name="SkipButton" x:Uid="SkipButton" Click="SkipClicked" />
                     </StackPanel>
                     <TextBlock x:Name="SourceText" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.AutomationId="SourceText" />
                 </StackPanel>
             </ScrollViewer>
         </Grid>
-        <TextBlock x:Name="Status" Grid.Row="4" Text="Choose a folder. Preview does not change files." TextWrapping="Wrap" AutomationProperties.AutomationId="Status" AutomationProperties.LiveSetting="Polite" />
+        <TextBlock x:Name="Status" x:Uid="Status" Grid.Row="4" TextWrapping="Wrap" AutomationProperties.AutomationId="Status" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </Window>

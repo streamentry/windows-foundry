@@ -236,3 +236,12 @@ Synthetic test (`RotatedScanTests`): 12 invoices rendered as 150 dpi scans and s
   - pages turned by a small angle;
   - pages with almost no label words. A non-invoice page stays upright, and nothing is ever accepted without confirmation.
 
+## Localization, stage 1: window text (2026-12-18)
+All text owned by the window (title, buttons, field labels, list rows, dialogs, status lines, evidence lines and accessible names; 95 keys) now comes from `src/FileOrganizer.App/Strings/en-US/Resources.resw`, with translator comments on every key that has placeholders or must keep a format (YYYY-MM-DD, ISO currency codes, the dot-decimal example). Counts use the current culture's number format; singular and plural titles are separate keys. `Strings/qps-ploc` is the QA pseudo-locale, not a shipped language.
+
+Verified on this PC (Windows 11, x64) with the Native AOT build (`foundry.py publish file-organizer --rid win-x64 --version 0.1.1`, synthetic inbox):
+- English: the full UI Automation drive passed (review, confirm, file, skip, refile, handoff CSV, two undos restoring every file), exit 0, with the same values as before the change.
+- `FOUNDRY_UI_LANGUAGE=qps-ploc`: every string the window owns switched to the pseudo-locale.
+
+Still English, stage 2: the review reasons and validation messages produced by `FileOrganizer.Core` (for example "was read by OCR and cannot be checked from its structure"), which also appear in the handoff CSV. They need message codes in the core, rather than resource lookups there, so the core stays testable without Windows. WinUI's own "More options"/"See more" follow Windows. No real translation yet; supported locales: en-US only. Not checked: ARM64, MSIX, right-to-left, CJK, text clipping at 200% scale.
+

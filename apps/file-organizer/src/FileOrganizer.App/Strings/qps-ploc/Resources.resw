@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>[Fîlé Öŕgàñîzéŕ !!]</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>[Fîlé Öŕgàñîzéŕ !!]</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>[Földéŕ !!]</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>[Ç:\Ûšéŕš\Ýöû\Döwñlöàdš !!]</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>[Ñûméŕîç dàtéš lîké 03/04/2026 !!!]</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>[Àšk mé (ŕévîéw) !!]</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>[Dàý fîŕšt (03 Àpŕîl) !!]</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>[Möñth fîŕšt (Màŕçh 4) !!]</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>[Îñvöîçé ŕévîéw !!]</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>[Fîlé çöñfîŕméd !!]</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>[Éxpöŕt hàñdöff CSV !!]</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>[Éxpöŕt CSV !!]</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>[Pŕévîéw !!]</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>[Mövé !!]</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>[Ûñdö bàtçhéš !!]</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>[Ŕéšûltš !!]</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>[Çhéçk éàçh vàlûé àgàîñšt thé šöûŕçé ŕöw bélöw. Éñtéŕ çöñfîŕmš àñd öpéñš thé ñéxt îñvöîçé. !!!!!!!!!!!]</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>[Šûpplîéŕ !!]</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>[Îñvöîçé ÎD !!]</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>[Îñvöîçé dàté (YYYY-MM-DD) !!!]</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>[Çûŕŕéñçý (EUR, USD…) !!]</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>[Tötàl (1190.00; ñégàtîvé föŕ çŕédît ñötéš) !!!!!]</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>[Çöñfîŕm àñd ñéxt !!]</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>[Škîp (dö ñöt fîlé) !!]</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>[Çhööšé à földéŕ. Pŕévîéw döéš ñöt çhàñgé fîléš. !!!!!]</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>[Fîléd àš {0} !!]</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>[Çöñfîŕméd: {0} · {1} · {2} · {3} {4} !!!!]</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>[Çàññöt bé fîléd: {0} !!]</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>[Tö çöñfîŕm: {0} !!]</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>[Tö çöñfîŕm !!]</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>[{0} — {1} !!]</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>[Šçàññîñg... !!]</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>[{0}  →  {1} !!]</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>[{0}  →  {1} (çöñflîçt) !!]</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>[{0:N0} élîgîblé; {1:N0} çöñflîçtš. Pŕévîéw öñlý. !!!!!!]</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>[Šçàññîñg îñvöîçé îñböx löçàllý... !!!!]</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>[Ŕéàdîñg döçûméñt {0:N0} löçàllý wîth Wîñdöwš OCR (twö pàššéš)… !!!!!!!]</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>[{0:N0} fîléš · {1:N0} tö çöñfîŕm · {2:N0} býté çöpîéš · {3:N0} šàmé îñvöîçé îñ àñöthéŕ fîlé · {4:N0} îdéñtîtý çöñflîçtš · {5:F1} š. !!!!!!!!!!!!!!!!]</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>[Vàlûéš wéŕé ŕéàd löçàllý àñd pŕé-fîlléd; çöñfîŕm éàçh wîth Éñtéŕ. Ñöthîñg ûplöàdéd, ñö fîléš mövéd. !!!!!!!!!!!!]</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>[Ñö Wîñdöwš OCR làñgûàgé îñštàlléd: PDFš àñd îmàgéš àŕé fîñgéŕpŕîñtéd öñlý; éñtéŕ vàlûéš bý hàñd. Ñö fîléš mövéd. !!!!!!!!!!!!!!]</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>[Šûpplîéŕ: '{0}' šûggéštéd béçàûšé ýöû çöñfîŕméd ît béföŕé föŕ {1}; çöñfîŕm. !!!!!!!!!]</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>[Pàgé {0}, ŕöw {1} — {2}: {3} !!!]</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>[ŕöw {0} — {1}: {2} !!]</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>[  (šöûŕçé: "{0}") !!]</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>[Šûpplîéŕ !!]</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>[Îñvöîçé ÎD !!]</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>[Dàté !!]</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>[Çûŕŕéñçý !!]</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>[Tötàl !!]</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>[Ñöt çöñfîŕméd: {0} !!]</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>[Šûpplîéŕ mémöŕý çöûld ñöt bé šàvéd: {0} !!!!]</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>[Çöñfîŕméd {0}. {1:N0} çöñfîŕméd, {2:N0} léft tö çöñfîŕm. !!!!!!!]</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>[Çöñfîŕméd {0} (wîth ýöûŕ çöŕŕéçtîöñš). {1:N0} çöñfîŕméd, {2:N0} léft tö çöñfîŕm. !!!!!!!!!!]</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>[Ûšé Fîlé çöñfîŕméd tö ŕéñàmé thém îñtö Fîléd. !!!!!]</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>[{0} wîll ñöt bé fîléd; ît štàýš whéŕé ît îš. !!!!!]</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>[Škîppéd {0}; ît štàýš whéŕé ît îš. !!!!]</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>[Földéŕ çhàñgéd. Ŕûñ Îñvöîçé ŕévîéw àgàîñ. !!!!!]</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>[{0} → {1} !!]</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>[Héld bàçk: {0} — {1} !!]</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>[Fîlé {0:N0} çöñfîŕméd îñvöîçé? !!!]</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>[Fîlé {0:N0} çöñfîŕméd îñvöîçéš? !!!]</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>[Éàçh fîlé îš ŕéñàméd tö îtš dàté, šûpplîéŕ àñd îñvöîçé ÎD îñšîdé {0}\YYYY-MM îñ thîš földéŕ. Ñöthîñg îš övéŕwŕîttéñ, àñd Ûñdö bàtçhéš ŕéštöŕéš thé öŕîgîñàl ñàméš, ñéwéšt bàtçh fîŕšt. !!!!!!!!!!!!!!!!!!!!!!]</value></data>
+  <data name="FileButton" xml:space="preserve"><value>[Fîlé !!]</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>[Çàñçél !!]</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>[Ñöthîñg çàñ bé fîléd: {0} !!!]</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>[Ŕéçöŕdîñg ŕéçövéŕý îñföŕmàtîöñ àñd fîlîñg… !!!!!]</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>[Fîléd {0:N0} îñvöîçé; {1:N0} héld bàçk. Ûñdö bàtçhéš ûñdöéš thîš. Éxpöŕt hàñdöff CSV lîštš évéŕý fîlé. !!!!!!!!!!!!]</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>[Fîléd {0:N0} îñvöîçéš; {1:N0} héld bàçk. Ûñdö bàtçhéš ûñdöéš thîš. Éxpöŕt hàñdöff CSV lîštš évéŕý fîlé. !!!!!!!!!!!!]</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>[{0} Ŕévîéw thé làšt bàtçh béföŕé çöñtîñûîñg. !!!!!]</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>[Ñéw CSV fîlé pàth !!]</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>[Šàvé ñéw CSV !!]</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>[Éxpöŕt hàñdöff CSV !!]</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>[Öñé ŕöw péŕ fîlé: çöñfîŕméd vàlûéš, öŕîgîñàl àñd fîléd ñàméš, SHA-256, àñd whý àñý fîlé wàš ñöt çöñfîŕméd öŕ fîléd. Föŕ ŕévîéw; ñöt àñ àppŕövéd àççöûñtîñg împöŕt. !!!!!!!!!!!!!!!!!!!!]</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>[Šàvéd hàñdöff föŕ {0:N0} fîléš ({1:N0} çöñfîŕméd, {2:N0} fîléd) tö {3} !!!!!!!!]</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>[Földéŕ çhàñgéd. Šçàñ îñvöîçéš àgàîñ. !!!!]</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>[Éxpöŕt ŕévîéw šñàpšhöt !!]</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>[Îñçlûdéš fîléñàméš, pŕöpöšéd îñvöîçé fîéldš, lîñé évîdéñçé àñd ŕévîéw ŕéàšöñš. Çhööšé à tŕûštéd löçàl déštîñàtîöñ. Ñöt àñ àppŕövéd àççöûñtîñg împöŕt. !!!!!!!!!!!!!!!!!!]</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>[Éxpöŕtéd {0:N0} šñàpšhöt ŕöwš tö {1} !!!!]</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>[Földéŕ çhàñgéd. Pŕévîéw àgàîñ. !!!]</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>[Mövé fîléš? !!]</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>[Mövé ûp tö {0:N0} fîléš îñšîdé {1}. Éxîštîñg fîléš wîll ñöt bé övéŕwŕîttéñ. Thé làtéšt bàtçh çàñ bé ŕévîéwéd àñd ŕéçövéŕéd îf fîléš ŕémàîñ ûñçhàñgéd. !!!!!!!!!!!!!!!!!!]</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>[Mövé !!]</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>[Ŕéçöŕdîñg ŕéçövéŕý îñföŕmàtîöñ àñd mövîñg fîléš... !!!!!!]</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>[{0} — Mövéd tö {1} !!]</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>[{0} — Škîppéd: {1} !!]</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>[{0:N0} mövéd; {1:N0} škîppéd. Ûñdö bàtçhéš tö îñšpéçt öŕ ûñdö. !!!!!!!]</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>[{0} — {1}
+{2}: {3} !!]</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>[Bàtçh: {0:N0} ŕéçövéŕàblé; {1:N0} ñééd màñûàl ŕévîéw. !!!!!!]</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>[Îñtéŕŕûptéd bàtçh: {0:N0} ŕéçövéŕàblé; {1:N0} ñééd màñûàl ŕévîéw. !!!!!!!!]</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>[Ñö ŕéçöŕdéd bàtçh föŕ thîš földéŕ. !!!!]</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>[Ûñdö thîš bàtçh? !!]</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>[Ŕéçövéŕ îñtéŕŕûptéd bàtçh? !!!]</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>[Ŕéštöŕé {0:N0} ûñçhàñgéd fîléš tö théîŕ öŕîgîñàl pàthš. {1:N0} àmbîgûöûš fîléš wîll bé léft ûñtöûçhéd. Éxîštîñg fîléš àŕé ñévéŕ övéŕwŕîttéñ. Ûñdö àgàîñ àftéŕwàŕdš tö štép bàçk tö thé bàtçh béföŕé ît. !!!!!!!!!!!!!!!!!!!!!!!!]</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>[Ŕéçövéŕ !!]</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>[Ŕéçövéŕîñg véŕîfîéd fîléš... !!!]</value></data>
+</root>
