@@ -1,6 +1,6 @@
 # 6. Document Finder for Scanned Archives
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: local-search.
+State: prototype slice (2026-12-15). Scanned PDF/TIFF/image ID search uses Windows OCR word boxes: an exact tier and a labelled OCR-tolerant tier, a page highlight, a citation CSV with SHA-256, per-page coverage, cloud files skipped, and a hash-keyed OCR cache. Synthetic benchmark, 100 tasks: recall@10 is 99 on the development seed and 97 on the held-out seed (the first run was 94, below the gate); 0 hits on near-misses. Incumbent comparison and the real 500-PDF corpus are pending; see apps/local-search/PRODUCT.md. Reviewed 2026-12-12. Original product identity: local-search.
 
 ## Target customer
 Office staff retrieving evidence from scanned contracts and manuals
