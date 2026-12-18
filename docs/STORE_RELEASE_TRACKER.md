@@ -11,6 +11,20 @@ Inventory checked 2026-12-18 from all 19 `apps/*/app.foundry.json` manifests. Co
 - `reference-counter` is internal and `theme-schedule` is on commercial HOLD. They remain visible in this tracker; neither is currently eligible for a public Store submission.
 - Follow the product-first release sequence in [the roadmap](ROADMAP.md): qualify the platform canary, then Invoice Inbox, then consider further products against their individual gates. Do not reserve names more than three months before a near-term submission.
 
+## Packaging readiness audit (main `cdc4f7c`, 2026-12-18)
+
+Checked from the repository tree against the Store-flavor gate in `tools/foundry_msix.py` and the language rules in `AGENTS.md`. A row passes the packaging gate only when every item below is present; none does yet.
+
+| Requirement | Apps meeting it on main | Gap |
+| --- | --- | --- |
+| Manifest status `beta` or `ready` | 0 / 19 | 17 are `prototype`, `reference-counter` is `internal`. Promotion follows each app's product gates, not packaging. |
+| `msix` in the manifest packaging list | 0 / 19 | All select `velopack` only. Add `msix` per app when it qualifies. |
+| Partner Center identity (`store/identity.json`) | 0 / 19 | Needs owner enrollment, then values copied from Partner Center. |
+| Store tile artwork (`store/assets`, 4 PNGs) | 18 / 19 | `theme-schedule` has none (commercial HOLD). The art is present in the tree; its review at real sizes is recorded per app in `assets/README.md`. |
+| User-visible text in localization resources | 0 / 19 | No app has `.resw`/`.resx` resources; strings are in code and XAML. Needs a shared AOT-safe resource approach (its own platform PR) and then per-app migration toward the 31-locale target. |
+
+Unmerged product branches hold later work for several apps; this audit counts only `main`.
+
 ## App-by-app status
 
 | App slug | Display name | Manifest status | Store state |
