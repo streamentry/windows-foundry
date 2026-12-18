@@ -13,6 +13,8 @@ public sealed partial class MainWindow : Window
     private readonly Checklist checklist=new();
     private WindowTarget? target;
     private bool busy;
+    private UiSelector? click;
+    private bool clickReady;
     public MainWindow()=>InitializeComponent();
     private static unsafe WindowTarget? Observe()
     {
@@ -37,6 +39,9 @@ public sealed partial class MainWindow : Window
         Add.IsEnabled=!busy&&target is not null;
         Verify.IsEnabled=!busy&&checklist.Current is not null;
         Complete.IsEnabled=!busy&&checklist.Verified;
+        RecordClick.IsEnabled=!busy;
+        CheckClick.IsEnabled=!busy&&click is not null;
+        RunClick.IsEnabled=!busy&&click is not null&&clickReady;
     }
     private async Task<WindowTarget?> DelayedObservation()
     {
@@ -73,4 +78,34 @@ public sealed partial class MainWindow : Window
     {Status.Text=checklist.Complete()?"Manual step marked done.":"Verification required.";Refresh();}
     private void ResetClicked(object sender,RoutedEventArgs e){checklist.Reset();Status.Text="Restarted. Verify each step again.";Refresh();}
     private void ClearClicked(object sender,RoutedEventArgs e){checklist.Clear();target=null;Target.Text="No target captured";Instruction.Text="";Status.Text="Session cleared.";Refresh();}
+    private async void RecordClickClicked(object sender,RoutedEventArgs e)
+    {
+        if(busy)return;
+        busy=true;clickReady=false;Refresh();
+        try
+        {
+            for(int i=3;i>0;i--){Status.Text=$"Point at the control in the other window now ({i})...";await Task.Delay(1000);}
+            click=await Task.Run(UiAutomation.RecordUnderPointer);
+            ClickStep.Text=click is null?"No click recorded":$"Press \"{click.Name}\" in \"{click.WindowTitle}\" ({click.ProcessName}{(click.AutomationId.Length>0?", id "+click.AutomationId:"")})";
+            Status.Text=click is null?"Nothing usable was under the pointer. Point at a named control in another app's window.":"Click recorded for this session. Check it before pressing.";
+        }
+        catch(Exception ex)when(ex is COMException or InvalidOperationException){click=null;Status.Text="UI Automation could not read that control.";}
+        finally{busy=false;Refresh();}
+    }
+    private async Task ReplayClick(bool press)
+    {
+        if(busy||click is null)return;
+        var step=click;
+        busy=true;Refresh();
+        try
+        {
+            var plan=await Task.Run(()=>UiAutomation.Run(step,press));
+            clickReady=!press&&plan.Ready;
+            Status.Text=plan.Ready?plan.Explanation:plan.Explanation.Contains("Nothing was pressed",StringComparison.Ordinal)?$"Stopped: {plan.Explanation}":$"Stopped: {plan.Explanation} Nothing was pressed.";
+        }
+        catch(Exception ex)when(ex is COMException or InvalidOperationException){clickReady=false;Status.Text="UI Automation failed. Nothing was pressed.";}
+        finally{busy=false;Refresh();}
+    }
+    private async void CheckClickClicked(object sender,RoutedEventArgs e)=>await ReplayClick(false);
+    private async void RunClickClicked(object sender,RoutedEventArgs e)=>await ReplayClick(true);
 }
