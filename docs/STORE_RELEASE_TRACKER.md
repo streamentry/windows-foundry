@@ -20,7 +20,7 @@ Checked from the repository tree against the Store-flavor gate in `tools/foundry
 | Manifest status `beta` or `ready` | 0 / 19 | 17 are `prototype`, `reference-counter` is `internal`. Promotion follows each app's product gates, not packaging. |
 | `msix` in the manifest packaging list | 0 / 19 | All select `velopack` only. Add `msix` per app when it qualifies. |
 | Partner Center identity (`store/identity.json`) | 0 / 19 | Needs owner enrollment, then values copied from Partner Center. |
-| Store tile artwork (`store/assets`, 4 PNGs) | 18 / 19 | `theme-schedule` has none (commercial HOLD). The art is present in the tree; its review at real sizes is recorded per app in `assets/README.md`. |
+| Store tile artwork (`store/assets`, 4 PNGs) | 18 / 19 | `theme-schedule` has none (commercial HOLD). The files exist; this audit did not check their review record or similarity check in each `assets/README.md`. |
 | User-visible text in localization resources | 0 / 19 | No app has `.resw`/`.resx` resources; strings are in code and XAML. Needs a shared AOT-safe resource approach (its own platform PR) and then per-app migration toward the 31-locale target. |
 
 Unmerged product branches hold later work for several apps; this audit counts only `main`.
