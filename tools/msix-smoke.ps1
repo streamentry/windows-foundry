@@ -1,0 +1,74 @@
+<#
+.SYNOPSIS
+  Install -> launch -> update -> launch -> uninstall smoke test for signed test-flavor MSIX packages.
+.DESCRIPTION
+  Writes a JSON report. Only processes this script launches are stopped. Fails if the identity is already installed
+  unless -ReplaceExisting is passed. This is packaging evidence only, not a UI, accessibility or workflow test.
+#>
+param(
+  [Parameter(Mandatory)][string]$Package,
+  [Parameter(Mandatory)][string]$Update,
+  [Parameter(Mandatory)][string]$IdentityName,
+  [Parameter(Mandatory)][string]$Report,
+  [switch]$ReplaceExisting
+)
+$ErrorActionPreference = 'Stop'
+$steps = [System.Collections.Generic.List[object]]::new()
+function Add-Step($name, $ok, $detail) {
+  $steps.Add([ordered]@{ step = $name; ok = [bool]$ok; detail = "$detail" })
+  "{0,-5} {1}: {2}" -f ($(if ($ok) { 'PASS' } else { 'FAIL' })), $name, $detail
+  if (-not $ok) { throw "$name failed: $detail" }
+}
+function Get-Installed { Get-AppxPackage -Name $IdentityName }
+function Test-Launch($label) {
+  $pkg = Get-Installed
+  $exe = (Get-AppxPackageManifest $pkg).Package.Applications.Application.Executable
+  $before = @(Get-Process | ForEach-Object Id)
+  Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!App"
+  $proc = $null
+  for ($i = 0; $i -lt 40 -and -not $proc; $i++) {
+    Start-Sleep -Milliseconds 500
+    $proc = Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($exe)) -ErrorAction SilentlyContinue |
+      Where-Object { $_.Id -notin $before -and $_.Path -like "$($pkg.InstallLocation)*" -and $_.MainWindowHandle -ne 0 } |
+      Select-Object -First 1
+  }
+  Add-Step "launch $label" $proc "pid=$($proc.Id) title='$($proc.MainWindowTitle)' path=$($proc.Path)"
+  Start-Sleep -Seconds 2
+  $proc.Refresh()
+  Add-Step "still running after 2s ($label)" (-not $proc.HasExited) "responding=$($proc.Responding)"
+  Stop-Process -Id $proc.Id
+}
+
+$result = 'fail'
+try {
+  $existing = Get-Installed
+  if ($existing) {
+    if (-not $ReplaceExisting) { throw "$IdentityName is already installed; pass -ReplaceExisting to remove it first." }
+    Remove-AppxPackage $existing.PackageFullName
+  }
+  foreach ($p in $Package, $Update) {
+    $sig = Get-AuthenticodeSignature $p
+    Add-Step "signature $(Split-Path $p -Leaf)" ($sig.Status -eq 'Valid') "$($sig.Status) $($sig.SignerCertificate.Subject) sha256=$((Get-FileHash $p).Hash)"
+  }
+  Add-AppxPackage -Path $Package
+  $v1 = Get-Installed
+  Add-Step 'install' $v1 "$($v1.PackageFullName) status=$($v1.Status)"
+  Test-Launch $v1.Version
+  Add-AppxPackage -Path $Update
+  $v2 = Get-Installed
+  Add-Step 'update in place' ($v2 -and [version]$v2.Version -gt [version]$v1.Version -and $v2.PackageFamilyName -eq $v1.PackageFamilyName) "$($v1.Version) -> $($v2.Version) family=$($v2.PackageFamilyName)"
+  Test-Launch $v2.Version
+  Remove-AppxPackage $v2.PackageFullName
+  Add-Step 'uninstall' (-not (Get-Installed)) 'package no longer registered for this user'
+  $result = 'pass'
+} catch {
+  if ($steps.Count -eq 0 -or $steps[-1].ok) { $steps.Add([ordered]@{ step = 'error'; ok = $false; detail = "$_" }); "FAIL  error: $_" }
+} finally {
+  $os = Get-CimInstance Win32_OperatingSystem
+  [ordered]@{
+    result = $result; identity = $IdentityName; utc = (Get-Date).ToUniversalTime().ToString('o')
+    os = "$($os.Caption) $($os.Version)"; arch = $env:PROCESSOR_ARCHITECTURE; steps = $steps
+  } | ConvertTo-Json -Depth 4 | Set-Content -Path $Report -Encoding utf8
+  "Report: $Report ($result)"
+}
+if ($result -ne 'pass') { exit 1 }

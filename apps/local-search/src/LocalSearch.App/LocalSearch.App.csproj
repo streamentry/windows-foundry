@@ -14,5 +14,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <ProjectReference Include="../LocalSearch.Core/LocalSearch.Core.csproj" />
+    <ProjectReference Include="../LocalSearch.Windows/LocalSearch.Windows.csproj" />
   </ItemGroup>
 </Project>

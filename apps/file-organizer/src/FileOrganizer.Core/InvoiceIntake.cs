@@ -3,10 +3,14 @@ using System.Text;
 
 namespace FileOrganizer.Core;
 
-public sealed record FieldEvidence(string Field, string Value, int Line);
+/// <summary>Page is 0 for plain text files; Source is the document row the value came from (PDF/scan text).</summary>
+public sealed record FieldEvidence(string Field, string Value, int Line, int Page = 0, string? Source = null);
 public sealed record InvoiceReview(string File, IReadOnlyList<FieldEvidence> Evidence, IReadOnlyList<string> Problems)
 {
     public bool RequiresReview => Problems.Count > 0;
+    /// <summary>The proposed value, or else the single distinct unconfirmed candidate. Only for review prompts such as duplicate flags, never as a proposal.</summary>
+    public string? CandidateOf(string field) => ValueOf(field) ??
+        (Evidence.Where(x => x.Field == field + " (candidate)").Select(x => x.Value).Distinct(StringComparer.OrdinalIgnoreCase).Take(2).ToArray() is { Length: 1 } c ? c[0] : null);
     public string? ValueOf(string field) => Evidence.Where(x => x.Field == field).Select(x => x.Value).Distinct(StringComparer.Ordinal).Take(2).ToArray() is { Length: 1 } values ? values[0] : null;
 }
 

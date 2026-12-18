@@ -1,17 +1,29 @@
 # 5. Invoice Inbox
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: file-organizer.
+State: local PDF/scan extraction slice implemented and measured on synthetic fixtures 2026-12-15; confirm, journaled filing and handoff CSV added the same day (see apps/file-organizer/PRODUCT.md); real-invoice and incumbent benchmarks not done. Desk research refreshed 2026-12-18. Original product identity: file-organizer.
 
 ## Target customer
 Bookkeepers and small businesses with recurring PDF inboxes
 
-## Verified baseline
-File Juggler extracts document dates; File Arbor already handles content-based PDF renaming, including OCR according to its vendor guide, and offers history/undo. A free Download Organizer also claims previews, undo and cloud-only handling.
+## Published competitor claims (desk research 2026-12-18)
+These are current vendor/project claims, not installed-product results. Recheck versions and run the same task and fixture before making a superiority claim.
+
+- File Juggler's vendor news lists version 3.1.10, released 2026-12-05. Its documentation describes rules that monitor selected folders and use document contents. The vendor offers a full-feature 30-day trial and says a license includes future upgrades; its purchase page sends buyers to FastSpring, so record the live checkout price during the hands-on comparison.
+- File Arbor's vendor pages describe text and value rules for PDFs, Word documents and scans, generated folder/name patterns, file previews before a run, and history with per-item undo. The site displays version 1.4. The free tier is limited to one watched folder, two rules, 100 files on day one then 20 a day; Pro is listed at $24.99 once and adds document values and scans. This covers much of the proposed generic organizing and extraction work.
+- Download Organizer's latest GitHub release is v0.2.0 (released 2026-11-14). Its release notes describe preview, conflict review, skip/keep rules and safe undo; v0.2.0 adds File Explorer folder entry points and searchable history. This raises the bar for a free, review-first general organizer.
+- DropIt remains a free, portable alternative. Its official site lists v8.5.1 and shows last update `10/02/2018` (date order not stated), with filters for names, properties, contents and regular expressions plus 21 actions. Its age and behavior need an installed check before excluding it from the benchmark.
+
+The invoice-specific hypothesis has to win through a monthly reconciliation handoff: field-level source evidence, exact duplicate grouping, conflicting invoice-identity review and a CSV containing unreadable/skipped items. None of those advantages is yet demonstrated against the competitors. Current code handles labeled UTF-8 text only and does not implement the complete PDF/OCR workflow below.
 
 Sources (official docs/project/vendor claims or explicitly labeled community reports; check installed versions):
 - https://www.filejuggler.com/organize-documents-by-their-content/use-dates-in-documents-to-move-and-rename-files/
+- https://www.filejuggler.com/news/
+- https://www.filejuggler.com/faq/trial-and-licensing/
 - https://filearbor.com/blog/rename-pdf-files-based-on-content
 - https://filearbor.com/
+- https://filearbor.com/docs
+- https://github.com/thonyydev/DownloadOrganizer/releases
+- https://www.dropitproject.com/index.php
 - https://www.reddit.com/r/windowsapps/comments/1xqygtj/i_made_a_free_open_source_app_that_organizes_your/
 
 ## Job and proposed advantage

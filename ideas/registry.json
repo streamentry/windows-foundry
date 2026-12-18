@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "registry_name": "offline-first-product-ideas",
+  "registry_owner": "windows-foundry",
+  "updated_at": "2026-12-17",
+  "source": {
+    "type": "user-submitted",
+    "captured_at": "2026-12-17",
+    "description": "Twenty offline-first product ideas supplied by the founder, grouped into desktop software, field and trade workflows, and high-value mobile apps."
+  },
+  "evidence_note": "These are unvalidated product hypotheses. The submitted price points are hypotheses, not tested willingness to pay. The submitted claims about indie-app monthly revenue, the share of builders focused on browser SaaS, and App Store critical-review percentages arrived without supporting sources. They are retained as unverified context and must not be used as market facts, scores, forecasts or release claims.",
+  "ideas": [
+    {
+      "id": "OFL-01",
+      "source_order": 1,
+      "slug": "windows-airgapped-meeting-recorder",
+      "title": "Windows-Native Air-Gapped Meeting Recorder & Summarizer",
+      "category": "local-ai-privacy",
+      "platforms": [
+        "Windows"
+      ],
+      "target_foundries": [
+        "windows-foundry"
+      ],
+      "primary_buyer": "Law firms and SMB teams handling confidential meetings",
+      "job_to_be_done": "Record a meeting locally, transcribe it and extract reviewable action items without meeting bots or cloud uploads.",
+      "offline_value": "Audio, transcript and summaries stay on the device and remain available without connectivity.",
+      "price_hypothesis": "$19–$29/month or $149/year per seat",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [],
+      "next_test": "Test a signed local prototype with privacy-sensitive meeting professionals; compare it with current recording practice and offer a paid pilot.",
+      "stop_condition": "Stop if buyers do not need local processing or cannot adopt recording under their consent and retention policies.",
+      "risks": [
+        "Recording-consent laws and workplace policies vary.",
+        "Local transcription quality, diarization and battery use need device tests.",
+        "The claimed Windows market gap needs current verification."
+      ]
+    },
+    {
+      "id": "OFL-02",
+      "source_order": 2,
+      "slug": "local-pii-contract-redactor",
+      "title": "Local PII & Contract Redactor",
+      "category": "local-ai-privacy",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "target_foundries": [
+        "windows-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "Small legal, finance and consulting teams sharing sensitive PDFs",
+      "job_to_be_done": "Review detected personal and financial information, approve redactions and verify a redacted copy before sharing.",
+      "offline_value": "Files remain local during detection and redaction.",
+      "price_hypothesis": "$29/month or $199 lifetime team license",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [],
+      "next_test": "Test detection and irreversible removal on a labeled synthetic corpus, then observe professionals handling false positives and output review.",
+      "stop_condition": "Stop if redactions cannot be independently verified or users require legal and compliance claims the app cannot support.",
+      "risks": [
+        "A missed or reversible redaction can cause serious harm.",
+        "Human approval and output verification are mandatory.",
+        "The price and team licensing model are hypotheses."
+      ]
+    },
+    {
+      "id": "OFL-03",
+      "source_order": 3,
+      "slug": "zero-cloud-folder-rag",
+      "title": "Zero-Cloud Local Folder RAG",
+      "category": "local-ai-privacy",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "target_foundries": [
+        "windows-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "Professionals searching large private folders of invoices, scans and PDFs",
+      "job_to_be_done": "Ask questions across selected local files and receive answers linked to exact document pages.",
+      "offline_value": "Selected files, OCR and indexes remain local; no account or upload is required.",
+      "price_hypothesis": "$19–$39/month",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "Windows Foundry: docs/products/competitive-specs.json (spec 6, local-search)",
+        "Windows Foundry: docs/products/competitive-specs.json (spec 14, local-ai-workbench)",
+        "Mac Foundry: strategy/opportunities.json (id ocr-searchable-pdf)"
+      ],
+      "next_test": "Benchmark a bounded mixed PDF corpus on target hardware; verify citations, indexing time, memory and stale-file handling.",
+      "stop_condition": "Stop or narrow if existing local search tools deliver the same task with less setup and better evidence.",
+      "risks": [
+        "A 50 GB corpus may exceed ordinary device resources.",
+        "OCR and generated answers can be incomplete or wrong.",
+        "The proposed performance and buyer willingness are unverified."
+      ]
+    },
+    {
+      "id": "OFL-04",
+      "source_order": 4,
+      "slug": "windows-offline-hotkey-dictation",
+      "title": "Native Windows Offline Hotkey Dictation",
+      "category": "local-ai-privacy",
+      "platforms": [
+        "Windows"
+      ],
+      "target_foundries": [
+        "windows-foundry"
+      ],
+      "primary_buyer": "Windows professionals dictating into email, documents and work apps",
+      "job_to_be_done": "Press a hotkey, speak and insert editable text locally into the active field.",
+      "offline_value": "Dictation works without a network after model setup.",
+      "price_hypothesis": "$49–$79 one-time plus optional updates",
+      "disposition": "existing-work-extension",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "Windows Foundry: docs/products/competitive-specs.json (spec 10, local-dictation)"
+      ],
+      "next_test": "Compare insertion latency and corrected-word error rate with built-in Windows dictation and the existing Private Dictation concept on the same devices.",
+      "stop_condition": "Do not start a separate product if Private Dictation can serve the workflow.",
+      "risks": [
+        "Speech quality varies by language, accent, noise and hardware.",
+        "Model downloads need clear size and recovery behavior."
+      ]
+    },
+    {
+      "id": "OFL-05",
+      "source_order": 5,
+      "slug": "local-agent-trace-eval-workbench",
+      "title": "Local AI Agent Trace & Prompt-Eval Workbench",
+      "category": "local-ai-privacy",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "target_foundries": [
+        "windows-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "Developers building local or API-backed AI agent workflows",
+      "job_to_be_done": "Inspect JSONL traces, diff prompt runs, estimate chosen-provider spend and compare local fallback behavior.",
+      "offline_value": "Trace files and comparisons stay local; any external model call is explicit and provider-controlled.",
+      "price_hypothesis": "$79–$129/year",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [],
+      "next_test": "Interview agent developers and test real redacted JSONL traces; check whether an IDE or observability tool already solves the task.",
+      "stop_condition": "Stop if developers only need occasional log viewing or will not pay for local comparison and replay.",
+      "risks": [
+        "API spend estimates may be inaccurate without provider-specific data.",
+        "External model fallbacks can expose proprietary prompts if poorly surfaced."
+      ]
+    },
+    {
+      "id": "OFL-06",
+      "source_order": 6,
+      "slug": "windows-screen-recorder-autozoom",
+      "title": "Native Windows Screen Recorder with Auto-Zoom",
+      "category": "desktop-utility",
+      "platforms": [
+        "Windows"
+      ],
+      "target_foundries": [
+        "windows-foundry"
+      ],
+      "primary_buyer": "Windows course creators, SaaS founders and sales engineers",
+      "job_to_be_done": "Record a polished software walkthrough with cursor focus and automatic zoom, then export a shareable video locally.",
+      "offline_value": "Recording and editing work without uploading source footage.",
+      "price_hypothesis": "$89–$129/year",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "Windows Foundry: docs/products/competitive-specs.json (spec 17, screen-clip)"
+      ],
+      "next_test": "Benchmark capture quality, edit time, export quality and resource use against OBS and the closest commercial Windows tools on the same task.",
+      "stop_condition": "Stop if target users cannot identify a clear time or output-quality advantage over available tools.",
+      "risks": [
+        "Capture and GPU performance vary by device.",
+        "A feature-rich editor could exceed solo-builder maintenance capacity.",
+        "The Mac revenue comparison in the source note is unverified."
+      ]
+    },
+    {
+      "id": "OFL-07",
+      "source_order": 7,
+      "slug": "offline-batch-media-compressor",
+      "title": "Offline Batch Media Compressor & Resizer",
+      "category": "desktop-utility",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "target_foundries": [
+        "windows-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "E-commerce sellers, agencies and property photographers processing many media files",
+      "job_to_be_done": "Resize and compress image and video folders to a selected client or platform target while preserving originals.",
+      "offline_value": "Large local media batches process without cloud upload.",
+      "price_hypothesis": "$29–$49 one-time",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "Windows Foundry: docs/products/competitive-specs.json (spec 18, batch-converter)",
+        "Mac Foundry: strategy/opportunities.json (id batch-image-export)",
+        "Mac Foundry: strategy/opportunities.json (id video-transcode-proxy)"
+      ],
+      "next_test": "Test repeated delivery jobs against current desktop tools; compare time, output constraints, quality and recovery.",
+      "stop_condition": "Do not build another general converter unless users show a repeated workflow incumbents handle poorly.",
+      "risks": [
+        "Compression quality and speed trade off.",
+        "A broad format matrix creates ongoing compatibility work."
+      ]
+    },
+    {
+      "id": "OFL-08",
+      "source_order": 8,
+      "slug": "duckdb-giant-csv-parquet-cleaner",
+      "title": "DuckDB-Powered Giant CSV & Parquet Cleaner",
+      "category": "desktop-utility",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "target_foundries": [
+        "windows-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "Operations and data analysts working with large confidential tables",
+      "job_to_be_done": "Filter, deduplicate and join large CSV or Parquet files visually, then export a checked result.",
+      "offline_value": "Data stays on the machine and works without cloud converters or accounts.",
+      "price_hypothesis": "$99/year",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [],
+      "next_test": "Benchmark representative files on target hardware and compare task time, query correctness and memory with spreadsheets and desktop data tools.",
+      "stop_condition": "Stop if target users prefer scripts or existing tools and cannot name a repeated workflow worth licensing.",
+      "risks": [
+        "Claims such as opening 5 GB files instantly require measurement.",
+        "Incorrect joins or type inference can silently corrupt results."
+      ]
+    },
+    {
+      "id": "OFL-09",
+      "source_order": 9,
+      "slug": "offline-pdf-workbench",
+      "title": "No-Subscription Operational PDF Workbench",
+      "category": "desktop-utility",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "target_foundries": [
+        "windows-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "Small legal, real-estate and logistics offices processing batches of PDFs",
+      "job_to_be_done": "Merge, stamp, number, redact and sign selected PDFs through a dependable local workflow.",
+      "offline_value": "Documents and outputs stay local and remain usable without a subscription service or network.",
+      "price_hypothesis": "$59–$99 one-time",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "Windows Foundry: docs/products/competitive-specs.json (spec 5, file-organizer)",
+        "Mac Foundry: strategy/opportunities.json (id bates-exhibit-binder)",
+        "Mac Foundry: strategy/opportunities.json (id pdf-redaction)"
+      ],
+      "next_test": "Pick one narrow recurring office task; compare the full input-to-verified-output workflow against current PDF software and validate paid demand.",
+      "stop_condition": "Stop if buyers need a broad Acrobat replacement or legal e-signature guarantees beyond supported scope.",
+      "risks": [
+        "Permanent redaction must be verified separately.",
+        "Signing requirements and legal effect vary by workflow and jurisdiction.",
+        "The all-in-one scope risks broad maintenance."
+      ]
+    },
+    {
+      "id": "OFL-10",
+      "source_order": 10,
+      "slug": "local-api-webhook-sandbox",
+      "title": "Local-First API & Webhook Sandbox",
+      "category": "desktop-utility",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "target_foundries": [
+        "windows-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "Developers testing APIs and webhooks locally",
+      "job_to_be_done": "Capture an explicitly selected local webhook, replay payloads and generate mock responses in a versionable collection.",
+      "offline_value": "Fixtures remain local and can be committed as ordinary files; replay works offline.",
+      "price_hypothesis": "$49–$99/year",
+      "disposition": "existing-work-extension",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "Windows Foundry: docs/products/competitive-specs.json (spec 16, dev-proxy)"
+      ],
+      "next_test": "Test the complete capture-to-replay loop against the existing API Fixture Studio concept and interview developers about remaining gaps.",
+      "stop_condition": "Do not create a second API testing app if API Fixture Studio already covers the workflow.",
+      "risks": [
+        "Captured payloads may contain credentials or personal data.",
+        "Local-network exposure needs explicit bind and access controls."
+      ]
+    }
+  ]
+}
