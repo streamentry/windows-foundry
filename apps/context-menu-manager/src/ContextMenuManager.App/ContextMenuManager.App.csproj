@@ -14,5 +14,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <ProjectReference Include="../ContextMenuManager.Core/ContextMenuManager.Core.csproj" />
+    <!-- Timing helper: third-party menu handlers load in its process, never in the app. -->
+    <ProjectReference Include="../ContextMenuManager.MenuTimer/ContextMenuManager.MenuTimer.csproj" />
   </ItemGroup>
 </Project>

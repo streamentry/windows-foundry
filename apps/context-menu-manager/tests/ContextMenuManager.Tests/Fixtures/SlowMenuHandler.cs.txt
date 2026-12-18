@@ -1,0 +1,40 @@
+// Synthetic test fixture: four context-menu handlers whose delay is set per handler in
+// HKCU\Software\WindowsFoundryFixture\<CLSID> (DWORD DelayMs, default 0). Registered per user for the
+// made-up ".wfslowtest" file type only, so no real right-click menu is affected.
+using System;
+using System.Runtime.InteropServices;
+using System.Threading;
+using Microsoft.Win32;
+
+namespace WfFixture
+{
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown), Guid("000214e8-0000-0000-c000-000000000046")]
+    public interface IShellExtInit { [PreserveSig] int Initialize(IntPtr pidlFolder, IntPtr pDataObj, IntPtr hKeyProgID); }
+
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown), Guid("000214e4-0000-0000-c000-000000000046")]
+    public interface IContextMenu
+    {
+        [PreserveSig] int QueryContextMenu(IntPtr hMenu, uint iMenu, uint idCmdFirst, uint idCmdLast, uint uFlags);
+        [PreserveSig] int InvokeCommand(IntPtr pici);
+        [PreserveSig] int GetCommandString(UIntPtr idCmd, uint uFlags, IntPtr pReserved, IntPtr pszName, uint cchMax);
+    }
+
+    public abstract class FixtureHandler : IShellExtInit, IContextMenu
+    {
+        int DelayMs()
+        {
+            string clsid = "{" + GetType().GUID.ToString().ToUpperInvariant() + "}";
+            using (var k = Registry.CurrentUser.OpenSubKey(@"Software\WindowsFoundryFixture\" + clsid))
+            { object v = k == null ? null : k.GetValue("DelayMs"); return v is int ? (int)v : 0; }
+        }
+        public int Initialize(IntPtr pidlFolder, IntPtr pDataObj, IntPtr hKeyProgID) { int d = DelayMs(); if (d > 0) Thread.Sleep(d); return 0; }
+        public int QueryContextMenu(IntPtr hMenu, uint iMenu, uint idCmdFirst, uint idCmdLast, uint uFlags) { return 0; }
+        public int InvokeCommand(IntPtr pici) { return unchecked((int)0x80004001); }
+        public int GetCommandString(UIntPtr idCmd, uint uFlags, IntPtr pReserved, IntPtr pszName, uint cchMax) { return unchecked((int)0x80004001); }
+    }
+
+    [ComVisible(true), Guid("6F1B4C2A-3D5E-4B7A-9C11-57A1E0F0D001"), ClassInterface(ClassInterfaceType.None)] public class FixtureA : FixtureHandler { }
+    [ComVisible(true), Guid("6F1B4C2A-3D5E-4B7A-9C11-57A1E0F0D002"), ClassInterface(ClassInterfaceType.None)] public class FixtureB : FixtureHandler { }
+    [ComVisible(true), Guid("6F1B4C2A-3D5E-4B7A-9C11-57A1E0F0D003"), ClassInterface(ClassInterfaceType.None)] public class FixtureC : FixtureHandler { }
+    [ComVisible(true), Guid("6F1B4C2A-3D5E-4B7A-9C11-57A1E0F0D004"), ClassInterface(ClassInterfaceType.None)] public class FixtureD : FixtureHandler { }
+}
