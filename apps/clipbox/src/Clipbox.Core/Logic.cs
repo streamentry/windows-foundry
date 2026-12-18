@@ -17,4 +17,16 @@ public sealed class SnippetShelf
     { Prune(now);return items.Where(x=>x.Title.Contains(query,StringComparison.OrdinalIgnoreCase)||x.Body.Contains(query,StringComparison.OrdinalIgnoreCase)).Reverse().ToArray(); }
     public Snippet? Get(Guid id,DateTimeOffset now){Prune(now);return items.FirstOrDefault(x=>x.Id==id);}
     public void Clear()=>items.Clear();
+    public int Count(DateTimeOffset now){Prune(now);return items.Count;}
+    /// <summary>Keeps captured text under an automatic name. A repeat of the same text replaces the older copy;
+    /// at the 100-item limit the oldest captured item is dropped.</summary>
+    public Snippet AddCaptured(string body,string source,int minutes,DateTimeOffset now)
+    {
+        Prune(now);
+        items.RemoveAll(x=>x.Body==body);
+        if(items.Count>=100)items.RemoveAt(0);
+        var firstLine=body.Trim().Split('\n')[0].Trim();
+        var title=$"{Path.GetFileNameWithoutExtension(source)}: {(firstLine.Length>60?firstLine[..60]+"…":firstLine)}";
+        return Add(title.Length>80?title[..80]:title,body,minutes,now);
+    }
 }
