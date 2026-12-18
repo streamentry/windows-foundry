@@ -1,8 +1,7 @@
+using System.Globalization;
 using BatchConverter.Core;
+using BatchConverter.Windows;
 using Microsoft.UI.Xaml;
-using Windows.Graphics.Imaging;
-using Windows.Storage;
-using Windows.Storage.Streams;
 
 namespace BatchConverter.App;
 
@@ -16,62 +15,65 @@ public sealed partial class MainWindow : Window
     }
     private void CancelClicked(object sender, RoutedEventArgs e) => operation?.Cancel();
 
-    private static async Task<string> ConvertOne(string source, string output, DeliveryContract contract, CancellationToken token)
+    private DeliveryContract ReadContract()
     {
-        token.ThrowIfCancellationRequested();
-        var info = new FileInfo(source);
-        if ((info.Attributes & (System.IO.FileAttributes.ReparsePoint | System.IO.FileAttributes.Hidden | System.IO.FileAttributes.System)) != 0 || info.Length > 40_000_000)
-            return "Skipped: linked, hidden, system or oversized file.";
-        var file = await StorageFile.GetFileFromPathAsync(source);
-        using var input = await file.OpenReadAsync();
-        var decoder = await BitmapDecoder.CreateAsync(input);
-        if (decoder.DecoderInformation.CodecId != BitmapDecoder.JpegDecoderId ||
-            (ulong)decoder.PixelWidth * decoder.PixelHeight > 30_000_000)
-            return "Skipped: not JPEG or image exceeds 30 megapixels.";
-        using var bitmap = await decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore,
-            new BitmapTransform(), ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb);
-        var size = contract.Fit((uint)bitmap.PixelWidth, (uint)bitmap.PixelHeight);
-        foreach (float quality in new[] { .95f, .90f, .85f, .80f, .75f, .70f, .65f, .60f, .55f, .50f, .45f })
+        if (!int.TryParse(Width.Text, NumberStyles.None, CultureInfo.InvariantCulture, out int width) ||
+            !int.TryParse(Height.Text, NumberStyles.None, CultureInfo.InvariantCulture, out int height) ||
+            !int.TryParse(MinSide.Text, NumberStyles.None, CultureInfo.InvariantCulture, out int min) ||
+            !long.TryParse(Kilobytes.Text, NumberStyles.None, CultureInfo.InvariantCulture, out long kb) || kb is < 1 or > 50000)
+            throw new ArgumentException("Enter whole numbers for width, height, minimum side and size.");
+        var contract = new DeliveryContract(width, height, kb * 1000)
         {
-            token.ThrowIfCancellationRequested();
-            using var memory = new InMemoryRandomAccessStream();
-            var settings = new BitmapPropertySet { { "ImageQuality", new BitmapTypedValue(quality, Windows.Foundation.PropertyType.Single) } };
-            var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.JpegEncoderId, memory, settings);
-            encoder.SetSoftwareBitmap(bitmap);
-            encoder.BitmapTransform.ScaledWidth = size.Width;
-            encoder.BitmapTransform.ScaledHeight = size.Height;
-            encoder.BitmapTransform.InterpolationMode = BitmapInterpolationMode.Fant;
-            await encoder.FlushAsync();
-            token.ThrowIfCancellationRequested();
-            if (memory.Size > (ulong)contract.MaxBytes) continue;
-            memory.Seek(0);
-            var verify = await BitmapDecoder.CreateAsync(memory);
-            if (!contract.Pass(verify.OrientedPixelWidth, verify.OrientedPixelHeight, memory.Size))
-                continue;
-            memory.Seek(0);
-            using var reader = new DataReader(memory.GetInputStreamAt(0));
-            uint expected = checked((uint)memory.Size);
-            if (await reader.LoadAsync(expected) != expected) throw new IOException("Incomplete encoded output.");
-            byte[] bytes = new byte[expected];
-            reader.ReadBytes(bytes);
-            token.ThrowIfCancellationRequested();
-            string target = Path.Combine(output, Path.GetFileName(source));
-            bool created = false;
-            try
-            {
-                using var stream = new FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-                created = true;
-                stream.Write(bytes);
-                stream.Flush(true);
-            }
-            catch
-            {
-                if (created) try { File.Delete(target); } catch (IOException) { } catch (UnauthorizedAccessException) { }
-                throw;
-            }
-            return $"PASS — {verify.OrientedPixelWidth}×{verify.OrientedPixelHeight}, {bytes.Length:N0} bytes, quality {quality:F2}";
+            Name = ContractName.Text.Trim(),
+            Canvas = CanvasMode.SelectedIndex == 1 ? Core.CanvasMode.Pad : Core.CanvasMode.Fit,
+            MinLongestSide = min,
+            Background = Background.Text.Trim().ToUpperInvariant(),
+            NamePattern = NamePattern.Text.Trim(),
+        };
+        contract.Validate();
+        return contract;
+    }
+
+    private void ShowContract(DeliveryContract c)
+    {
+        ContractName.Text = c.Name;
+        CanvasMode.SelectedIndex = c.Canvas == Core.CanvasMode.Pad ? 1 : 0;
+        Width.Text = c.MaxWidth.ToString(CultureInfo.InvariantCulture);
+        Height.Text = c.MaxHeight.ToString(CultureInfo.InvariantCulture);
+        MinSide.Text = c.MinLongestSide.ToString(CultureInfo.InvariantCulture);
+        Kilobytes.Text = (c.MaxBytes / 1000).ToString(CultureInfo.InvariantCulture);
+        Background.Text = c.Background;
+        NamePattern.Text = c.NamePattern;
+    }
+
+    private void LoadClicked(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var c = ContractFile.Load(ContractPath.Text.Trim());
+            if (c.MaxBytes % 1000 != 0) throw new ArgumentException("This contract's byte limit is not a whole number of KB; edit the file to use one.");
+            if (Math.Abs(c.QualityFloor - 0.45) > 1e-9) throw new ArgumentException("This app uses quality floor 0.45; edit the contract file to match.");
+            ShowContract(c);
+            Status.Text = $"Loaded contract '{c.Name}', revision {c.Revision}.";
         }
-        return "FAIL — size limit not met at supported quality floor; no output written.";
+        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)
+        { Status.Text = ex.Message; }
+    }
+
+    private void SaveClicked(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            string path = ContractPath.Text.Trim();
+            if (!Path.IsPathFullyQualified(path) || !path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("Enter a full path ending in .json.");
+            var contract = ReadContract();
+            int revision = File.Exists(path) ? ContractFile.Load(path).Revision + 1 : 1;
+            ContractFile.Save(path, contract with { Revision = revision });
+            Status.Text = $"Saved contract '{contract.Name}', revision {revision}.";
+        }
+        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)
+        { Status.Text = ex.Message; }
     }
 
     private async void RunClicked(object sender, RoutedEventArgs e)
@@ -82,40 +84,46 @@ public sealed partial class MainWindow : Window
         Run.IsEnabled = false; Cancel.IsEnabled = true;
         Output.Text = ""; Status.Text = "Preparing batch...";
         var lines = new List<string>();
+        var rows = new List<DeliveryRow>();
         string? output = null;
+        DeliveryContract? contract = null;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         try
         {
-            if (!int.TryParse(Width.Text, out int width) || !int.TryParse(Height.Text, out int height) ||
-                !long.TryParse(Kilobytes.Text, out long kb) || kb is < 1 or > 50000)
-                throw new ArgumentException("Enter valid whole-number constraints.");
-            var contract = new DeliveryContract(width, height, kb * 1000);
-            contract.Validate();
+            contract = ReadContract();
             string source = DeliveryPaths.LocalFolder(Source.Text.Trim());
             string parent = Destination.Text.Trim();
-            var files = Directory.EnumerateFiles(source)
-                .Where(p => Path.GetExtension(p).Equals(".jpg", StringComparison.OrdinalIgnoreCase) || Path.GetExtension(p).Equals(".jpeg", StringComparison.OrdinalIgnoreCase))
-                .Take(251).ToArray();
-            if (files.Length == 0) throw new ArgumentException("No JPEG files found in the top-level source folder.");
-            if (files.Length > 250) throw new ArgumentException("Choose at most 250 JPEGs per batch.");
+            var files = Directory.EnumerateFiles(source).Where(DeliveryRunner.Supports).Order(StringComparer.OrdinalIgnoreCase).Take(251).ToArray();
+            if (files.Length == 0) throw new ArgumentException("No supported images found in the top-level source folder.");
+            if (files.Length > 250) throw new ArgumentException("Choose at most 250 images per batch.");
             output = DeliveryPaths.CreateOutput(source, parent);
             lines.Add("Output: " + output);
-            foreach (string file in files)
+            for (int i = 0; i < files.Length; i++)
             {
                 cts.Token.ThrowIfCancellationRequested();
-                string outcome;
-                try { outcome = await ConvertOne(file, output, contract, cts.Token); }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or System.Runtime.InteropServices.COMException)
-                { outcome = "FAIL — " + ex.Message; }
-                lines.Add(Path.GetFileName(file) + " | " + outcome);
+                Status.Text = $"Converting {i + 1} of {files.Length}…";
+                var row = await DeliveryRunner.ConvertAsync(files[i], output, i + 1, contract, cts.Token);
+                rows.Add(row);
+                lines.Add(row.Result == "PASS"
+                    ? $"{row.SourceFile} | PASS → {row.OutputFile}, {row.Width}×{row.Height}, {row.Bytes:N0} bytes, quality {row.Quality:0.00}" +
+                      (row.Reasons is { Count: > 0 } n ? " — " + string.Join(" ", n) : "")
+                    : $"{row.SourceFile} | {row.Result} — {string.Join(" ", row.Reasons ?? [])}");
                 Output.Text = string.Join(Environment.NewLine, lines);
             }
-            Status.Text = "Batch finished. Inspect results and output folder; failed items were not accepted.";
+            Status.Text = $"{rows.Count(r => r.Result == "PASS")} passed, {rows.Count(r => r.Result == "FAIL")} failed, {rows.Count(r => r.Result == "INFEASIBLE")} infeasible, " +
+                $"{rows.Count(r => r.Result == "SKIPPED")} skipped in {clock.Elapsed.TotalSeconds:F1} s. Manifest: {DeliveryManifest.FileName}. " +
+                "Checked against your contract only; a marketplace may have other rules.";
         }
-        catch (OperationCanceledException) { Status.Text = "Cancelled. Already completed output files remain."; }
+        catch (OperationCanceledException) { Status.Text = "Cancelled. Completed outputs remain and are listed in the manifest."; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Runtime.InteropServices.COMException)
         { Status.Text = ex.Message; }
         finally
         {
+            if (output is not null && contract is not null && rows.Count > 0)
+            {
+                try { DeliveryManifest.Write(output, contract, rows); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Status.Text += " Manifest could not be written: " + ex.Message; }
+            }
             Output.Text = string.Join(Environment.NewLine, lines);
             operation = null; Run.IsEnabled = true; Cancel.IsEnabled = false;
         }
