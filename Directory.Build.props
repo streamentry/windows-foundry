@@ -11,4 +11,13 @@
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
   </PropertyGroup>
+  <!-- WinUI entry projects (<Name>.App). These must be set before NuGet targets load, so not in Directory.Build.targets.
+       EnableMsixTooling makes publish include the app's own .pri and .xbf files; it does not package the app. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.App'))">
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <!-- CsWinRT generates the Native AOT code behind ItemsSource lists only when unsafe blocks are allowed. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CsWinRTAotWarningLevel>2</CsWinRTAotWarningLevel>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)shared/app.manifest</ApplicationManifest>
+  </PropertyGroup>
 </Project>

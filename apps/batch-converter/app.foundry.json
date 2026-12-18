@@ -7,7 +7,8 @@
   "solution": "BatchConverter.slnx",
   "entryProject": "src/BatchConverter.App/BatchConverter.App.csproj",
   "testProjects": [
-    "tests/BatchConverter.Tests/BatchConverter.Tests.csproj"
+    "tests/BatchConverter.Tests/BatchConverter.Tests.csproj",
+    "tests/BatchConverter.WindowsTests/BatchConverter.WindowsTests.csproj"
   ],
   "architectures": [
     "win-x64",

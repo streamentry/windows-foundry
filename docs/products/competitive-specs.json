@@ -159,8 +159,12 @@
       "competitors": "File Juggler; DropIt; File Arbor",
       "sources": [
         "https://www.filejuggler.com/",
+        "https://www.filejuggler.com/news/",
+        "https://www.filejuggler.com/faq/trial-and-licensing/",
         "https://www.dropitproject.com/",
-        "https://filearbor.com/"
+        "https://filearbor.com/",
+        "https://filearbor.com/docs",
+        "https://github.com/thonyydev/DownloadOrganizer/releases"
       ],
       "job": "Turn a messy recurring document inbox into a predictable workflow without fear of losing files.",
       "wedge": "Visual rules with sample matching; staged dry run with reasons and collisions; crash-recoverable write-ahead journal; reversible move; wait for stable downloads; optional local PDF text rules; explain every action.",
@@ -168,16 +172,21 @@
       "pro": "Watched folders, advanced conditions, reusable document workflows",
       "gate": "1000-file synthetic corpus with conflicts, junctions and crash injection: zero lost/overwritten files; 100% recoverable committed moves in supported cases; median rule setup <=3 min.",
       "priority": "P0",
-      "evidenceStatus": "hypothesis; competitor hands-on and user benchmark not yet run",
+      "evidenceStatus": "published vendor/project claims refreshed 2026-12-18; competitor hands-on and user benchmark not yet run",
       "v2": {
         "id": 5,
         "name": "Invoice Inbox",
         "audience": "Bookkeepers and small businesses with recurring PDF inboxes",
-        "verifiedBaseline": "File Juggler extracts document dates; File Arbor already handles content-based PDF renaming, including OCR according to its vendor guide, and offers history/undo. A free Download Organizer also claims previews, undo and cloud-only handling.",
+        "verifiedBaseline": "Published vendor/project claims checked 2026-12-18 (not installed): File Juggler 3.1.10 documents folder monitoring and document-content rules; File Arbor vendor pages describe PDF/Word/scan value extraction, previews and per-item undo, with a $24.99 one-time Pro tier; Download Organizer v0.2.0 describes preview, conflict review and safe undo; DropIt v8.5.1 remains a portable rule-based alternative, with its official page showing last update 10/02/2018 (date order not stated).",
         "sources": [
           "https://www.filejuggler.com/organize-documents-by-their-content/use-dates-in-documents-to-move-and-rename-files/",
+          "https://www.filejuggler.com/news/",
+          "https://www.filejuggler.com/faq/trial-and-licensing/",
           "https://filearbor.com/blog/rename-pdf-files-based-on-content",
           "https://filearbor.com/",
+          "https://filearbor.com/docs",
+          "https://github.com/thonyydev/DownloadOrganizer/releases",
+          "https://www.dropitproject.com/index.php",
           "https://www.reddit.com/r/windowsapps/comments/1xqygtj/i_made_a_free_open_source_app_that_organizes_your/"
         ],
         "job": "Turn an invoice inbox into a reconciled, reviewable monthly handoff, not just sorted folders.",
@@ -190,7 +199,7 @@
           "invoice document reconciliation"
         ],
         "stopCondition": "Kill invoice-specific wedge if five bookkeepers have no repeatable inbox pain or competitors match the handoff.",
-        "evidenceStatus": "desk research; superiority and paid demand unverified"
+        "evidenceStatus": "published vendor/project claims checked 2026-12-18; installed comparison, user benchmark, superiority and paid demand unverified"
       },
       "brief": "docs/products/briefs/05-file-organizer.md"
     },

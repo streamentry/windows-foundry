@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="src/LocalSearch.App/LocalSearch.App.csproj" />
   <Project Path="src/LocalSearch.Core/LocalSearch.Core.csproj" />
+  <Project Path="src/LocalSearch.Windows/LocalSearch.Windows.csproj" />
   <Project Path="tests/LocalSearch.Tests/LocalSearch.Tests.csproj" />
+  <Project Path="tests/LocalSearch.WindowsTests/LocalSearch.WindowsTests.csproj" />
 </Solution>

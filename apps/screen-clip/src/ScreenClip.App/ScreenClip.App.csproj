@@ -14,5 +14,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <ProjectReference Include="../ScreenClip.Core/ScreenClip.Core.csproj" />
+    <ProjectReference Include="../ScreenClip.Windows/ScreenClip.Windows.csproj" />
   </ItemGroup>
 </Project>
