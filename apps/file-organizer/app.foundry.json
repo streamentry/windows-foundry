@@ -7,7 +7,8 @@
   "solution": "FileOrganizer.slnx",
   "entryProject": "src/FileOrganizer.App/FileOrganizer.App.csproj",
   "testProjects": [
-    "tests/FileOrganizer.Tests/FileOrganizer.Tests.csproj"
+    "tests/FileOrganizer.Tests/FileOrganizer.Tests.csproj",
+    "tests/FileOrganizer.WindowsTests/FileOrganizer.WindowsTests.csproj"
   ],
   "architectures": [
     "win-x64",

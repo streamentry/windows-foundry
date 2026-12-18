@@ -6,7 +6,7 @@
 - Central package updates are coordinated but not automatically deployed: every affected app must pass validation and canary tests. Stable APIs, additive evolution, explicit migration PRs, no mass release tags.
 - AOT executables are self-contained; WinAppSDK also self-contained. Disk size may rise, so measure startup and installed footprint rather than promise gains.
 - Build and test locally in JIT. Native publish is per architecture on Windows. Build shards contain at most ceil(affected/200) apps; max-parallel 12 initially. This bounds job cardinality, not total CPU work. Root changes still require real broad checks.
-- Keep release artifacts outside Git. For developer machines, sparse checkout selected app + libs + tools + root policy, but run graph validation in a full checkout. Git LFS only with a documented asset budget.
+- Keep release artifacts outside Git. For developer machines, sparse checkout selected app + libs + shared + tools + root policy, but run graph validation in a full checkout. Git LFS only with a documented asset budget.
 
 ## Platform layering
 UI -> app core -> optional shared libraries. Core must be testable without Windows GUI. System integrations use minimal permission. Win32 hooks and tray behavior need explicit consent and UX. Store app data under LocalAppData/WindowsFoundry/<slug> (unpackaged); package identity may change data location, so migrations are a separate feature.
