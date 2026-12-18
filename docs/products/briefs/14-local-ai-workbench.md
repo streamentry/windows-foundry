@@ -1,6 +1,6 @@
 # 14. Document Change Evidence
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: local-ai-workbench.
+State: clause-level text comparison implemented; 100 synthetic contract pairs 50/50 material edits cited at the right clause, 0/50 false alarms vs WinMerge 50/50 and git diff --word-diff 40/50 (apps/local-ai-workbench/PRODUCT.md, 2026-12-16). No PDF extraction, Open WebUI or Word comparison, or timed tasks. Reviewed 2026-12-12. Original product identity: local-ai-workbench.
 
 ## Target customer
 Contract/admin teams comparing revised document packs

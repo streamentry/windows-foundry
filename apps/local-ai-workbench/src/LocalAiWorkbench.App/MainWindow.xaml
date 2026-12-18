@@ -12,7 +12,7 @@
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
             <TextBlock Text="Document Change Evidence" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Compare two text versions locally. Review exact lines before drawing conclusions." TextWrapping="Wrap" />
+            <TextBlock Text="Compare two versions of a contract or policy clause by clause. Moved, renumbered and re-wrapped clauses are set aside; every changed word, number, obligation or negation is cited in both versions. Everything stays on this PC." TextWrapping="Wrap" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="8">
@@ -21,8 +21,8 @@
             </StackPanel>
         </ScrollViewer>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Compare versions"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare versions" /></StackPanel></Button>
-            <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False">Cancel</Button>
+            <Button x:Name="Run" Click="RunClicked" AutomationProperties.Name="Compare clauses"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Find" /><TextBlock Text="Compare clauses" /></StackPanel></Button>
+            <Button x:Name="Cancel" Click="CancelClicked" IsEnabled="False" AutomationProperties.Name="Cancel">Cancel</Button>
         </StackPanel>
         <TextBox x:Name="Output" Grid.Row="3" Header="Results" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />
         <TextBlock x:Name="Status" Grid.Row="4" Text="Ready. Nothing has been changed." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
