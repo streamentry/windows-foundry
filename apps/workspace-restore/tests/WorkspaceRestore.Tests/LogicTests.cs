@@ -31,4 +31,10 @@ public class LogicTests
         try { Assert.Throws<IOException>(() => ProjectCheckpoint.SaveNew(path, ProjectCheckpoint.Create("A", "", []))); Assert.Equal("original", File.ReadAllText(path)); }
         finally { File.Delete(path); }
     }
+    [Fact]
+    public void AcceptsLinesSeparatedTheWayWinUITextBoxesSeparateThem()
+    {
+        var c = ProjectCheckpoint.Create("A", "", ProjectCheckpoint.SplitLines("C:\\p\\a\rC:\\p\\b\r\nC:\\p\\c\n"));
+        Assert.Equal(["C:\\p\\a", "C:\\p\\b", "C:\\p\\c"], c.Resources);
+    }
 }

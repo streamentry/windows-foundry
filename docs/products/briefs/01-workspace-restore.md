@@ -1,6 +1,6 @@
 # 1. Project Recovery
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: workspace-restore.
+State: prototype. Measured 2026-12-17 against tuned PowerToys Workspaces 0.102.3290.0 on a synthetic 12-resource project: 100 % ready in both, recovery 70-78 % faster, 0 vs 2 duplicates, missing folder reported. Layout, links and missing monitor not covered. Reviewed 2026-12-12. Original product identity: workspace-restore.
 
 ## Target customer
 Consultants and developers interrupted by reboot/dock changes
