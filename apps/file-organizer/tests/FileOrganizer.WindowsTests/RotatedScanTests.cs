@@ -45,7 +45,18 @@ public sealed class RotatedScanTests(ITestOutputHelper output) : IDisposable
         return jpg;
     }
 
-    private InvoiceCorpus.Score Measure(int degrees, bool exif)
+    private InvoiceCorpus.Score Measure(int degrees, bool exif) => Measure(root, degrees, exif, output);
+
+    // The upright read on this machine is the baseline: Windows OCR builds differ (the GitHub runner pre-fills fewer values
+    // than a desktop PC from the same scans), so a fixed count would test the OCR build rather than the rotation handling.
+    private static readonly Lazy<InvoiceCorpus.Score> Upright = new(() =>
+    {
+        string dir = Directory.CreateTempSubdirectory("invoice-rot-base-").FullName;
+        try { return Measure(dir, 0, false, null); }
+        finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
+    });
+
+    private static InvoiceCorpus.Score Measure(string root, int degrees, bool exif, ITestOutputHelper? output)
     {
         var docs = InvoiceCorpus.Generate(12, seed: 9090);
         var reviews = new List<InvoiceReview>();
@@ -58,7 +69,7 @@ public sealed class RotatedScanTests(ITestOutputHelper output) : IDisposable
             reviews.Add(InvoiceTextExtractor.Agree(InvoiceTextExtractor.Extract(d.Name, a, fromOcr: true), InvoiceTextExtractor.Extract(d.Name, b, fromOcr: true)));
         }
         var s = InvoiceCorpus.Evaluate(docs.Select(d => d.ForOcr()).ToArray(), reviews);
-        output.WriteLine($"rotated {degrees}{(exif ? " with EXIF tag" : " pixels")}: prefilled={s.Proposed} correct={s.Correct} accuracy={s.Precision:P1} notPrefilled={s.Missed}");
+        output?.WriteLine($"rotated {degrees}{(exif ? " with EXIF tag" : " pixels")}: prefilled={s.Proposed} correct={s.Correct} accuracy={s.Precision:P1} notPrefilled={s.Missed}");
         return s;
     }
 
@@ -73,7 +84,11 @@ public sealed class RotatedScanTests(ITestOutputHelper output) : IDisposable
     public void RotatedScansReadLikeUprightOnes(int degrees, bool exif)
     {
         var s = Measure(degrees, exif);
-        Assert.True(s.Proposed >= 20, $"only {s.Proposed} values pre-filled"); // upright: 26 of the 47 fields
+        var upright = Upright.Value;
+        output.WriteLine($"upright baseline on this machine: prefilled={upright.Proposed}");
+        // Before the fix rotated pixels pre-filled 0 values. Upright pre-fills 26 of 47 fields on the dev PC, 19 on the runner.
+        Assert.True(upright.Proposed >= 10, $"upright baseline only {upright.Proposed} values pre-filled");
+        Assert.True(s.Proposed >= upright.Proposed * 0.9, $"only {s.Proposed} values pre-filled; upright read {upright.Proposed}");
         Assert.True(s.Precision >= 0.95, $"pre-fill accuracy {s.Precision:P1}");
     }
 }
