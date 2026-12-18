@@ -54,5 +54,9 @@ Main was at cdc4f7c with 29 unmerged branches on GitHub. Every product branch he
 | products/port-doctor-verdicts | port-lens | PR #17 (port-doctor-reservations) | 17 / 27 | measured scenario fixtures, TCPView/netstat comparison |
 
 For each: keep main's version and close the branch, or port the branch-only pieces onto main's version as a new small PR (one app at a time, with its own tests). No branch is deleted automatically.
-- **Docs and platform branches not reviewed here:** docs/long-tail-500-aso (clean), docs/offline-first-strategy and docs/user-study-kit (conflicts), platform/winui-publish-resources (conflicts in tools/foundry.py), plus PR #31 (platform/msix-install-smoke) and PR #30.
+- **Docs and platform branches:**
+  - docs/user-study-kit: brought up to date and merged here.
+  - platform/winui-publish-resources: superseded. Main's 94bd270 fixes the same launch crash (publishes each app's .pri/.xbf and launch-checks the build); the branch can be closed.
+  - docs/long-tail-500-aso and docs/offline-first-strategy: both rewrite AGENTS.md (the agent contract) and are left for the owner; the second also adds an idea registry under ideas/ and conflicts with main.
+  - PR #31 (platform/msix-install-smoke) and PR #30 (products/invoice-inbox-release-readiness) remain open on their own.
 
