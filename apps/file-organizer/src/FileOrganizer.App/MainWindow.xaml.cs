@@ -19,8 +19,8 @@ public sealed partial class MainWindow : Window
         {
             string state = Filed is not null ? L("RowFiled", Filed)
                 : Confirmed is not null ? L("RowConfirmed", Confirmed.Date, Confirmed.Supplier, Confirmed.InvoiceId, Confirmed.Currency, Confirmed.Total)
-                : !CanConfirm ? L("RowCannotFile", string.Join(" ", Document.Issues().Take(1)))
-                : Document.RequiresReview ? L("RowToConfirmBecause", string.Join(" ", Document.Issues().Take(2))) : L("RowToConfirm");
+                : !CanConfirm ? L("RowCannotFile", string.Join(" ", Document.Issues().Take(1).Select(Review)))
+                : Document.RequiresReview ? L("RowToConfirmBecause", string.Join(" ", Document.Issues().Take(2).Select(Review))) : L("RowToConfirm");
             return L("RowFormat", File, state);
         }
     }
@@ -35,8 +35,9 @@ public sealed partial class MainWindow : Window
     private static readonly string MemoryPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WindowsFoundry", "file-organizer", "supplier-memory.tsv");
     private readonly SupplierMemory memory = LoadMemory();
-    // User-visible text comes from Strings/<language>/Resources.resw (en-US fallback). Messages produced by
-    // FileOrganizer.Core are still English; localizing them is the next stage (see PRODUCT.md).
+    // User-visible text comes from Strings/<language>/Resources.resw (en-US fallback). Review reasons and filing
+    // problems from FileOrganizer.Core are English text built from ReviewText templates; Review() shows them in the
+    // UI language. Core exception messages and recovery details are still English (see PRODUCT.md).
     private static readonly ResourceLoader Strings = new();
     private static string L(string key, params object?[] args) =>
         args.Length == 0 ? Strings.GetString(key) : string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.GetString(key), args);
@@ -151,6 +152,20 @@ public sealed partial class MainWindow : Window
         finally { Busy(false); }
     }
 
+    /// <summary>Shows a core review message in the UI language; text that no template matches is shown as is.</summary>
+    private static string Review(string message)
+    {
+        if (!ReviewText.TryParse(message, out string key, out string[] args)) return message;
+        string format;
+        try { format = Strings.GetString("Review" + key); }
+        catch (Exception) { return message; } // A key missing from every resource file: keep the English text.
+        if (format.Length == 0) return message;
+        object[] values = args.Select((a, i) => (object)(i != 0 ? a
+            : ReviewText.FieldFirst.Contains(key) ? FieldLabel(a)
+            : ReviewText.Nested.Contains(key) ? Review(a) : a)).ToArray();
+        return string.Format(System.Globalization.CultureInfo.CurrentCulture, format, values);
+    }
+
     /// <summary>Localized name of a review field ("Supplier", "Invoice ID" ...), keeping "(candidate)" evidence readable.</summary>
     private static string FieldLabel(string field)
     {
@@ -179,7 +194,7 @@ public sealed partial class MainWindow : Window
         for (int i = 0; i < Boxes.Length; i++) Boxes[i].Text = values[i] ?? "";
         string? why = MemoryReason(doc);
         SourceText.Text = string.Join("\n", doc.Review.Evidence.Select(v => (v.Page > 0 ? L("EvidencePageRow", v.Page, v.Line, FieldLabel(v.Field), v.Value) : L("EvidenceRow", v.Line, FieldLabel(v.Field), v.Value)) + (v.Source is { } s && s != v.Value ? L("EvidenceSource", s) : ""))
-            .Concat(doc.Issues().Where(p => why is null || !p.StartsWith("Supplier: not labeled", StringComparison.Ordinal)).Select(p => "• " + p))
+            .Concat(doc.Issues().Where(p => why is null || !p.StartsWith("Supplier: not labeled", StringComparison.Ordinal)).Select(p => "• " + Review(p)))
             .Concat(why is not null ? [why] : []));
         Busy(false);
         if (current.CanConfirm) Boxes.FirstOrDefault(b => b.Text.Length == 0)?.Focus(FocusState.Programmatic);
@@ -193,7 +208,7 @@ public sealed partial class MainWindow : Window
         var problems = InvoiceFiling.Validate(values[0], values[1], values[2], values[3], values[4]);
         if (problems.Count > 0)
         {
-            Status.Text = L("StatusNotConfirmed", string.Join(" ", problems));
+            Status.Text = L("StatusNotConfirmed", string.Join(" ", problems.Select(Review)));
             int bad = Array.FindIndex(FieldNames, f => problems[0].StartsWith(f + ":", StringComparison.Ordinal));
             Boxes[Math.Max(0, bad)].Focus(FocusState.Programmatic);
             return;
@@ -243,7 +258,7 @@ public sealed partial class MainWindow : Window
             var filing = await Task.Run(() => InvoiceFiling.Plan(batch.Root, toFile));
             var ready = filing.Moves.Items.Where(i => !i.Conflict).ToArray();
             var lines = ready.Take(8).Select(i => L("FilingRow", Path.GetFileName(i.Source), Path.GetRelativePath(batch.Root, i.Destination)))
-                .Concat(filing.Problems.Take(8).Select(p => L("FilingHeldBack", p.Key, p.Value)));
+                .Concat(filing.Problems.Take(8).Select(p => L("FilingHeldBack", p.Key, Review(p.Value))));
             var confirm = new ContentDialog
             {
                 XamlRoot = Root.XamlRoot, Title = L(ready.Length == 1 ? "FileDialogTitleOne" : "FileDialogTitleOther", ready.Length),
@@ -258,7 +273,7 @@ public sealed partial class MainWindow : Window
                 },
                 PrimaryButtonText = L("FileButton"), CloseButtonText = L("CancelButton"), DefaultButton = ContentDialogButton.Close
             };
-            if (ready.Length == 0) { Status.Text = L("StatusNothingToFile", string.Join(" ", filing.Problems.Select(p => $"{p.Key}: {p.Value}"))); filingProblems = filing.Problems; return; }
+            if (ready.Length == 0) { Status.Text = L("StatusNothingToFile", string.Join(" ", filing.Problems.Select(p => $"{p.Key}: {Review(p.Value)}"))); filingProblems = filing.Problems; return; }
             if (await confirm.ShowAsync() != ContentDialogResult.Primary) return;
             Status.Text = L("StatusFiling");
             var results = await Task.Run(() => Journal().Apply(filing.Moves));

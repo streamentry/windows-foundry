@@ -94,7 +94,7 @@ public static partial class InvoiceTextExtractor
                             // A token that stops at an unexpected character was probably cut by OCR; never propose the fragment.
                             bool cut = id.Length < value.Length && !char.IsWhiteSpace(value[id.Length]) && value[id.Length] is not (',' or ';' or ')')
                             || SplitId().IsMatch(value[id.Length..]); // measured: Courier-Oblique OCR split "A16-7375" into "A1 6-7375"
-                            hits.Add(new(field, id.Groups["v"].Value.TrimEnd('.', '-', '/'), row, cut ? $"Invoice ID: '{value.Split(' ')[0]}' may be cut or misread; confirm." : null));
+                            hits.Add(new(field, id.Groups["v"].Value.TrimEnd('.', '-', '/'), row, cut ? ReviewText.Format("IdMayBeCut", value.Split(' ')[0]) : null));
                         }
                         break;
                     case "Date":
@@ -111,9 +111,9 @@ public static partial class InvoiceTextExtractor
                         if (amount.Value.Currency is { } cur)
                         {
                             if (fromOcr && amount.Value.FromSymbol && cur != "$" && cur != "¥")
-                                hits.Add(new("Currency", cur, row, $"Currency: {cur} was read from a currency symbol by OCR, which can confuse £, € and E; confirm."));
+                                hits.Add(new("Currency", cur, row, ReviewText.Format("CurrencyFromSymbol", cur)));
                             else if (cur == "$") bareDollarSeen = value;
-                            else if (cur == "¥") hits.Add(new("Currency", "¥", row, "Currency: ¥ is used for both JPY and CNY; confirm."));
+                            else if (cur == "¥") hits.Add(new("Currency", "¥", row, ReviewText.Format("CurrencyYen")));
                             else hits.Add(new("Currency", cur, row));
                         }
                         break;
@@ -137,13 +137,13 @@ public static partial class InvoiceTextExtractor
             // A symbol ($, ¥, €, £) or code on the amount itself decides; otherwise the document's single currency code.
             string? cur = h.AmountCurrency ?? (docCodes.Count == 1 ? docCodes[0] : null);
             bool grouping = cur is not null && !ThreeDecimalCurrencies.Contains(cur);
-            return h with { Problem = grouping ? null : $"Total: '{h.Row.Text.Trim()}' could be a thousands group or a three-decimal amount; confirm the currency and amount." };
+            return h with { Problem = grouping ? null : ReviewText.Format("TotalThreeDecimals", h.Row.Text.Trim()) };
         }).ToList();
 
         // Measured: Courier OCR lost the minus sign of a credit note. A credit/refund document never gets an automatic total.
         if (rows.FirstOrDefault(r => CreditDocument().IsMatch(r.Text)) is { } credit)
             hits = hits.Select(h => h.Field == "Total" && h.Problem is null
-                ? h with { Problem = $"Total: the document says '{CreditDocument().Match(credit.Text).Value}'; confirm the sign and amount." } : h).ToList();
+                ? h with { Problem = ReviewText.Format("TotalCreditDocument", CreditDocument().Match(credit.Text).Value) } : h).ToList();
 
         // Measured: at low resolution Windows OCR dropped ",81" from "EUR 461,81". Currencies with minor units print
         // decimals, so an OCR total without them is not trusted. Zero-decimal currencies (ISO 4217) and ¥ are exempt.
@@ -153,7 +153,7 @@ public static partial class InvoiceTextExtractor
                 if (h.Field != "Total" || h.Problem is not null || HasDecimals().IsMatch(h.Row.Text)) return h;
                 string? cur = h.AmountCurrency ?? (docCodes.Count == 1 ? docCodes[0] : null);
                 return cur is "¥" || cur is not null && ZeroDecimalCurrencies.Contains(cur) ? h
-                    : h with { Problem = $"Total: '{h.Row.Text.Trim()}' has no decimals as read by OCR, which can drop them; confirm." };
+                    : h with { Problem = ReviewText.Format("TotalNoDecimals", h.Row.Text.Trim()) };
             }).ToList();
 
         // Measured: Helvetica-Oblique OCR read "£245.44" as "2245.44" in both passes. When the document states one
@@ -166,7 +166,7 @@ public static partial class InvoiceTextExtractor
             decimal.TryParse(taxes[0].Value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal tax) &&
             decimal.TryParse(totals[0], NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal sum) && sub + tax != sum)
             hits = hits.Select(h => h.Field == "Total" && h.Problem is null
-                ? h with { Problem = $"Total: subtotal {subs[0]} + tax {taxes[0].Value} = {(sub + tax).ToString("0.00", CultureInfo.InvariantCulture)}, not {totals[0]}; confirm." } : h).ToList();
+                ? h with { Problem = ReviewText.Format("TotalSumMismatch", subs[0], taxes[0].Value, (sub + tax).ToString("0.00", CultureInfo.InvariantCulture), totals[0]) } : h).ToList();
         hits = hits.Where(h => h.Field is not ("Subtotal" or "Tax")).ToList();
 
         var evidence = new List<FieldEvidence>();
@@ -174,7 +174,7 @@ public static partial class InvoiceTextExtractor
         bool currencyFromDollar = false;
         if (!hits.Any(h => h.Field == "Currency") && bareDollarSeen is not null)
         {
-            problems.Add("Currency: '$' alone is used by USD, CAD, AUD and others; confirm.");
+            problems.Add(ReviewText.Format("CurrencyBareDollar"));
             currencyFromDollar = true;
         }
         foreach (string field in new[] { "Supplier", "Invoice ID", "Date", "Currency", "Total" })
@@ -184,14 +184,14 @@ public static partial class InvoiceTextExtractor
             var bad = found.Where(h => h.Problem is not null).Select(h => h.Problem!).Distinct().ToList();
             var values = found.Where(h => h.Problem is null).Select(h => h.Value).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (bad.Count > 0) problems.AddRange(bad);
-            else if (values.Count > 1) problems.Add($"{field}: {values.Count} different values ({string.Join(", ", values)}); confirm which applies.");
+            else if (values.Count > 1) problems.Add(ReviewText.Format("FieldManyValues", field, values.Count, string.Join(", ", values)));
             else if (values.Count == 0 && !(field == "Currency" && currencyFromDollar))
-                problems.Add(field == "Supplier" ? "Supplier: not labeled in the document; enter it during review." : $"{field}: not found with a recognised label.");
+                problems.Add(field == "Supplier" ? ReviewText.Format("SupplierNotLabeled") : ReviewText.Format("FieldNotFound", field));
             // Measured on the GitHub Windows Server runner's OCR build: "A81-3813" read as "ABI-3813" and "Litware Consulting"
             // as "Li tware Consul ting", identically in both passes. Dates, totals and currencies can be validated from their
             // structure (calendar, decimals, subtotal + tax, ISO list); IDs and names cannot, so from OCR they are only candidates.
             else if (fromOcr && field is "Supplier" or "Invoice ID")
-                problems.Add($"{field}: '{values[0]}' was read by OCR and cannot be checked from its structure; confirm.");
+                problems.Add(ReviewText.Format("FieldOcrUnverified", field, values[0]));
         }
         // Only a single, problem-free value is proposed; everything else stays evidence for review.
         var proposed = evidence.Where(e => !problems.Any(p => p.StartsWith(e.Field + ":", StringComparison.Ordinal))).ToList();
@@ -216,8 +216,8 @@ public static partial class InvoiceTextExtractor
             evidence.AddRange(own.Select(e => e with { Field = field + " (candidate)" }));
             if (a is not null || b is not null)
                 problems.Add(a is not null && b is not null
-                    ? $"{field}: two OCR passes read different values ({a} / {b}); confirm."
-                    : $"{field}: only one of two OCR passes read a value ({a ?? b}); confirm.");
+                    ? ReviewText.Format("PassesDisagree", field, a, b)
+                    : ReviewText.Format("OnePassOnly", field, a ?? b));
             else
             {
                 var reasons = first.Problems.Where(p => p.StartsWith(field + ":", StringComparison.Ordinal)).ToList();
@@ -239,7 +239,7 @@ public static partial class InvoiceTextExtractor
     {
         var accepted = ocr.Evidence.Where(e => !e.Field.EndsWith(" (candidate)", StringComparison.Ordinal)).ToList();
         var problems = ocr.Problems.Concat(accepted.Select(e => e.Field).Distinct()
-            .Select(f => $"{f}: '{ocr.ValueOf(f)}' pre-filled from OCR (both passes agree); confirm.")).ToArray();
+            .Select(f => ReviewText.Format("FieldPrefilled", f, ocr.ValueOf(f)))).ToArray();
         var evidence = ocr.Evidence.Select(e => accepted.Contains(e) ? e with { Field = e.Field + " (candidate)" } : e).ToArray();
         return new(ocr.File, evidence, problems) { SenderKeys = ocr.SenderKeys };
     }
@@ -260,7 +260,7 @@ public static partial class InvoiceTextExtractor
         }
         else if ((m = NumericDate().Match(value)).Success)
         {
-            if (m.Groups["y"].Value.Length != 4) return (null, "Date: two-digit year; confirm the date.");
+            if (m.Groups["y"].Value.Length != 4) return (null, ReviewText.Format("DateTwoDigitYear"));
             int a = int.Parse(m.Groups["a"].Value, CultureInfo.InvariantCulture), b = int.Parse(m.Groups["b"].Value, CultureInfo.InvariantCulture);
             y = int.Parse(m.Groups["y"].Value, CultureInfo.InvariantCulture);
             if (a > 12 && b <= 12) (d, mo) = (a, b);
@@ -268,11 +268,11 @@ public static partial class InvoiceTextExtractor
             else if (a == b) (d, mo) = (a, b);
             else if (convention == DateConvention.DayFirst) (d, mo) = (a, b);
             else if (convention == DateConvention.MonthFirst) (mo, d) = (a, b);
-            else return (null, $"Date: '{m.Value}' could be day-first or month-first; confirm or set the date convention.");
+            else return (null, ReviewText.Format("DateAmbiguous", m.Value));
         }
         else return (null, null);
         if (y is < 1990 or > 2100 || mo is < 1 or > 12 || d < 1 || d > DateTime.DaysInMonth(y, mo))
-            return (null, $"Date: '{m.Value}' is not a valid calendar date.");
+            return (null, ReviewText.Format("DateInvalid", m.Value));
         return (new DateOnly(y, mo, d).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), null);
     }
 
@@ -290,21 +290,21 @@ public static partial class InvoiceTextExtractor
         if (!m.Success || !m.Groups["num"].Success) return null;
         // OCR splits numbers ("$1 ,040.83"); reading only the first part would be a confident wrong total.
         if (SplitNumber().IsMatch(value[(m.Groups["num"].Index + m.Groups["num"].Length)..]))
-            return (null, null, $"Total: '{value.Trim()}' looks split by OCR; confirm the amount.", false);
+            return (null, null, ReviewText.Format("TotalSplit", value.Trim()), false);
         string pre = m.Groups["pre"].Value, post = m.Groups["post"].Value;
         if (pre.Length == 3 && pre != "US$" && !Codes.Contains(pre)) return null;
         // An explicit ISO code beats a shared symbol: "$1,234.56 USD" is USD.
         string? code = new[] { pre, post }.FirstOrDefault(Codes.Contains);
         string? currency = code ?? Symbol(pre) ?? Symbol(post);
         bool fromSymbol = code is null && currency is not null;
-        if (m.Groups["neg"].Success) return (null, currency, "Total: negative amount (credit note?); confirm.", fromSymbol);
+        if (m.Groups["neg"].Success) return (null, currency, ReviewText.Format("TotalNegative"), fromSymbol);
         string raw = m.Groups["num"].Value.Replace("'", "").Replace(" ", "").Replace(" ", "").Replace(" ", "");
         // Measured: Courier OCR read "£930.01" as "030.01". Amounts are not printed with leading zeros.
         if (raw.Length > 1 && raw[0] == '0' && char.IsAsciiDigit(raw[1]))
-            return (null, currency, $"Total: '{value.Trim()}' has a leading zero, likely a misread currency symbol; confirm.", fromSymbol);
+            return (null, currency, ReviewText.Format("TotalLeadingZero", value.Trim()), fromSymbol);
         string? number = NormalizeNumber(raw, out string? problem);
         if (number is null && ThreeDigitGroup(raw) is { } grouped) return (grouped, currency, Ambiguous3, fromSymbol);
-        return (number, currency, problem is null ? null : $"Total: {problem}", fromSymbol);
+        return (number, currency, problem is null ? null : ReviewText.Format("TotalNumber", problem), fromSymbol);
     }
 
     private const string Ambiguous3 = "\u0000ambiguous-3";
@@ -351,9 +351,9 @@ public static partial class InvoiceTextExtractor
         {
             char dec = lastDot > lastComma ? '.' : ',', group = dec == '.' ? ',' : '.';
             int at = raw.LastIndexOf(dec);
-            if (raw.IndexOf(dec) != at) { problem = $"'{raw}' has an unclear number format; confirm."; return null; }
+            if (raw.IndexOf(dec) != at) { problem = ReviewText.Format("NumberUnclear", raw); return null; }
             integer = raw[..at]; fraction = raw[(at + 1)..];
-            if (!Grouped(integer, group)) { problem = $"'{raw}' has an unclear number format; confirm."; return null; }
+            if (!Grouped(integer, group)) { problem = ReviewText.Format("NumberUnclear", raw); return null; }
             integer = integer.Replace(group.ToString(), "");
         }
         else if (lastDot >= 0 || lastComma >= 0)
@@ -363,16 +363,16 @@ public static partial class InvoiceTextExtractor
             string after = raw[(raw.LastIndexOf(sep) + 1)..];
             if (count > 1)
             {
-                if (!Grouped(raw, sep)) { problem = $"'{raw}' has an unclear number format; confirm."; return null; }
+                if (!Grouped(raw, sep)) { problem = ReviewText.Format("NumberUnclear", raw); return null; }
                 integer = raw.Replace(sep.ToString(), "");
             }
             else if (after.Length is 1 or 2) { integer = raw[..raw.IndexOf(sep)]; fraction = after; }
-            else if (after.Length == 3) { problem = $"'{raw}' could mean {raw.Replace(sep.ToString(), "")} or {raw.Replace(sep, '.')}; confirm."; return null; }
-            else { problem = $"'{raw}' has an unclear number format; confirm."; return null; }
+            else if (after.Length == 3) { problem = ReviewText.Format("NumberEitherOr", raw, raw.Replace(sep.ToString(), ""), raw.Replace(sep, '.')); return null; }
+            else { problem = ReviewText.Format("NumberUnclear", raw); return null; }
         }
         else integer = raw;
         if (integer.Length == 0 || !integer.All(char.IsAsciiDigit) || !fraction.All(char.IsAsciiDigit) || integer.Length > 12)
-        { problem = $"'{raw}' is not a supported amount; confirm."; return null; }
+        { problem = ReviewText.Format("NumberUnsupported", raw); return null; }
         string normalized = integer.TrimStart('0');
         if (normalized.Length == 0) normalized = "0";
         return fraction.Length == 0 ? normalized + ".00" : normalized + "." + fraction.PadRight(2, '0');

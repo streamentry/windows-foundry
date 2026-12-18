@@ -100,4 +100,59 @@
   <data name="UndoDialogBody" xml:space="preserve"><value>[Ŕéštöŕé {0:N0} ûñçhàñgéd fîléš tö théîŕ öŕîgîñàl pàthš. {1:N0} àmbîgûöûš fîléš wîll bé léft ûñtöûçhéd. Éxîštîñg fîléš àŕé ñévéŕ övéŕwŕîttéñ. Ûñdö àgàîñ àftéŕwàŕdš tö štép bàçk tö thé bàtçh béföŕé ît. !!!!!!!!!!!!!!!!!!!!!!!!]</value></data>
   <data name="RecoverButton" xml:space="preserve"><value>[Ŕéçövéŕ !!]</value></data>
   <data name="StatusRecovering" xml:space="preserve"><value>[Ŕéçövéŕîñg véŕîfîéd fîléš... !!!]</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>[{0}: îñvàlîd vàlûé àt lîñé {1} !!!]</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>[{0}: mîššîñg !!]</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>[{0}: çöñflîçtîñg vàlûéš !!]</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>[Dàté: ûšé àñ ûñàmbîgûöûš YYYY-MM-DD dàté !!!!!]</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>[Çûŕŕéñçý: éxpéçtéd à thŕéé-léttéŕ ûppéŕçàšé çödé; véŕîfý àçtûàl çûŕŕéñçý !!!!!!!!!]</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>[Tötàl: éxpéçtéd à ñöññégàtîvé déçîmàl wîth ñö gŕöûpîñg öŕ çûŕŕéñçý šýmbölš !!!!!!!!!]</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>[Ŕépéàtéd šûpplîéŕ àñd îñvöîçé ÎD; çömpàŕé šöûŕçé döçûméñtš màñûàllý. !!!!!!!!]</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>[Ûñŕéàdàblé öŕ ûñšûppöŕtéd: {0} !!!]</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>[Îñvöîçé ÎD: '{0}' màý bé çût öŕ mîšŕéàd; çöñfîŕm. !!!!!!]</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>[Çûŕŕéñçý: {0} wàš ŕéàd fŕöm à çûŕŕéñçý šýmböl bý OCR, whîçh çàñ çöñfûšé £, € àñd É; çöñfîŕm. !!!!!!!!!!!]</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>[Çûŕŕéñçý: ¥ îš ûšéd föŕ böth JPY àñd CNY; çöñfîŕm. !!!!!!]</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>[Çûŕŕéñçý: '$' àlöñé îš ûšéd bý USD, CAD, AUD àñd öthéŕš; çöñfîŕm. !!!!!!!!]</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>[Tötàl: '{0}' çöûld bé à thöûšàñdš gŕöûp öŕ à thŕéé-déçîmàl àmöûñt; çöñfîŕm thé çûŕŕéñçý àñd àmöûñt. !!!!!!!!!!!!]</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>[Tötàl: thé döçûméñt šàýš '{0}'; çöñfîŕm thé šîgñ àñd àmöûñt. !!!!!!!]</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>[Tötàl: '{0}' hàš ñö déçîmàlš àš ŕéàd bý OCR, whîçh çàñ dŕöp thém; çöñfîŕm. !!!!!!!!!]</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>[Tötàl: šûbtötàl {0} + tàx {1} = {2}, ñöt {3}; çöñfîŕm. !!!!!!]</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>[Tötàl: '{0}' löökš šplît bý OCR; çöñfîŕm thé àmöûñt. !!!!!!]</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>[Tötàl: ñégàtîvé àmöûñt (çŕédît ñöté?); çöñfîŕm. !!!!!]</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>[Tötàl: '{0}' hàš à léàdîñg zéŕö, lîkélý à mîšŕéàd çûŕŕéñçý šýmböl; çöñfîŕm. !!!!!!!!!]</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>[Tötàl: {0} !!]</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>['{0}' hàš àñ ûñçléàŕ ñûmbéŕ föŕmàt; çöñfîŕm. !!!!!]</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>['{0}' çöûld méàñ {1} öŕ {2}; çöñfîŕm. !!!!]</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>['{0}' îš ñöt à šûppöŕtéd àmöûñt; çöñfîŕm. !!!!!]</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>[{0}: {1} dîfféŕéñt vàlûéš ({2}); çöñfîŕm whîçh àpplîéš. !!!!!!]</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>[Šûpplîéŕ: ñöt làbéléd îñ thé döçûméñt; éñtéŕ ît dûŕîñg ŕévîéw. !!!!!!!]</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>[{0}: ñöt föûñd wîth à ŕéçögñîšéd làbél. !!!!]</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>[{0}: '{1}' wàš ŕéàd bý OCR àñd çàññöt bé çhéçkéd fŕöm îtš štŕûçtûŕé; çöñfîŕm. !!!!!!!!!]</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>[{0}: '{1}' pŕé-fîlléd fŕöm OCR (böth pàššéš àgŕéé); çöñfîŕm. !!!!!!!]</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>[{0}: twö OCR pàššéš ŕéàd dîfféŕéñt vàlûéš ({1} / {2}); çöñfîŕm. !!!!!!!]</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>[{0}: öñlý öñé öf twö OCR pàššéš ŕéàd à vàlûé ({1}); çöñfîŕm. !!!!!!!]</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>[Dàté: twö-dîgît ýéàŕ; çöñfîŕm thé dàté. !!!!]</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>[Dàté: '{0}' çöûld bé dàý-fîŕšt öŕ möñth-fîŕšt; çöñfîŕm öŕ šét thé dàté çöñvéñtîöñ. !!!!!!!!!!]</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>[Dàté: '{0}' îš ñöt à vàlîd çàléñdàŕ dàté. !!!!!]</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>[Ŕépéàtéd býté fîñgéŕpŕîñt; véŕîfý çöpîéš. Ñö fîlé îš šéléçtéd föŕ délétîöñ. !!!!!!!!!]</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>[Ŕépéàtéd šûpplîéŕ àñd îñvöîçé ÎD wîth dîfféŕéñt fîñgéŕpŕîñtš. !!!!!!!]</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>[Šàmé îñvöîçé ÎD, dàté àñd tötàl àš àñöthéŕ fîlé wîth dîfféŕéñt býtéš (föŕ éxàmplé thé PDF àñd à šçàñ öf ît); kéép öñé. !!!!!!!!!!!!!!]</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>[Škîppéd lîñkéd, hîddéñ, šýštém öŕ öfflîñé fîlé. !!!!!]</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>[Ûñšûppöŕtéd fîlé týpé; ñöt ŕéàd. !!!!]</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>[Fîlé éxçéédš 64 MiB fîñgéŕpŕîñt lîmît. !!!!]</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>[Bàtçh ŕéàd bûdgét éxhàûštéd; ñöt ŕéàd. !!!!]</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>[Döçûméñt téxt ûñŕéàdàblé: {0} !!!]</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>[Fîlé çhàñgéd whîlé îtš téxt wàš ŕéàd; šçàñ àgàîñ. !!!!!!]</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>[Téxt éxçéédš pàŕšéŕ lîmît; fîñgéŕpŕîñt öñlý. !!!!!]</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>[PDF/îmàgé éxtŕàçtîöñ ñöt šûppöŕtéd ýét; fîñgéŕpŕîñt öñlý. !!!!!!!]</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>[Îñvàlîd UTF-8 öŕ téxt éxçéédš pàŕšéŕ lîmît; fîñgéŕpŕîñt öñlý. !!!!!!!]</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>[Ûñŕéàdàblé öŕ çhàñgéd dûŕîñg šçàñ: {0} !!!!]</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>[Šûpplîéŕ: éñtéŕ thé šûpplîéŕ ñàmé (ûp tö 120 çhàŕàçtéŕš). !!!!!!!]</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>[Îñvöîçé ÎD: éñtéŕ thé îñvöîçé ñûmbéŕ (ûp tö 60 çhàŕàçtéŕš). !!!!!!!]</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>[Dàté: ûšé YYYY-MM-DD, föŕ éxàmplé 2026-03-04. !!!!!]</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>[Çûŕŕéñçý: ûšé à thŕéé-léttéŕ çödé šûçh àš EUR öŕ USD. !!!!!!]</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>[Tötàl: ûšé dîgîtš wîth à döt föŕ déçîmàlš àñd ñö gŕöûpîñg, föŕ éxàmplé 1190.00 (ñégàtîvé föŕ çŕédît ñötéš). !!!!!!!!!!!!!]</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>[Thé fîlé îš ñö löñgéŕ îñ thé földéŕ. !!!!]</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>[Thé fîlé çhàñgéd àftéŕ ît wàš ŕéàd; šçàñ àgàîñ. !!!!!]</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>[Šàmé ñàmé àš {0}: pŕöbàblý thé šàmé îñvöîçé twîçé. Kéép öñé; ñöthîñg îš fîléd föŕ théšé. !!!!!!!!!!!]</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>[À fîlé wîth thîš ñàmé îš àlŕéàdý fîléd. !!!!]</value></data>
 </root>

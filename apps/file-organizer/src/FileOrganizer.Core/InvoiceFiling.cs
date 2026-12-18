@@ -24,14 +24,14 @@ public static partial class InvoiceFiling
     {
         var problems = new List<string>();
         static bool Bad(string s) => s.Any(char.IsControl);
-        if (string.IsNullOrWhiteSpace(supplier) || supplier.Trim().Length > 120 || Bad(supplier)) problems.Add("Supplier: enter the supplier name (up to 120 characters).");
-        if (string.IsNullOrWhiteSpace(invoiceId) || invoiceId.Trim().Length > 60 || Bad(invoiceId)) problems.Add("Invoice ID: enter the invoice number (up to 60 characters).");
+        if (string.IsNullOrWhiteSpace(supplier) || supplier.Trim().Length > 120 || Bad(supplier)) problems.Add(ReviewText.Format("ValidateSupplier"));
+        if (string.IsNullOrWhiteSpace(invoiceId) || invoiceId.Trim().Length > 60 || Bad(invoiceId)) problems.Add(ReviewText.Format("ValidateInvoiceId"));
         if (!DateOnly.TryParseExact(date.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed) || parsed.Year is < 1990 or > 2100)
-            problems.Add("Date: use YYYY-MM-DD, for example 2026-03-04.");
+            problems.Add(ReviewText.Format("ValidateDate"));
         string code = currency.Trim();
-        if (code.Length != 3 || code.Any(c => c is < 'A' or > 'Z')) problems.Add("Currency: use a three-letter code such as EUR or USD.");
+        if (code.Length != 3 || code.Any(c => c is < 'A' or > 'Z')) problems.Add(ReviewText.Format("ValidateCurrency"));
         if (!decimal.TryParse(total.Trim(), NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _))
-            problems.Add("Total: use digits with a dot for decimals and no grouping, for example 1190.00 (negative for credit notes).");
+            problems.Add(ReviewText.Format("ValidateTotal"));
         return problems;
     }
 
@@ -117,11 +117,11 @@ public static partial class InvoiceFiling
             string source = Path.Combine(root, invoice.File);
             var info = new FileInfo(source);
             string? reason = null;
-            if (!info.Exists || (info.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0) reason = "The file is no longer in the folder.";
-            else if (!Hash(source).Equals(invoice.Sha256, StringComparison.OrdinalIgnoreCase)) reason = "The file changed after it was read; scan again.";
+            if (!info.Exists || (info.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0) reason = ReviewText.Format("FilingGone");
+            else if (!Hash(source).Equals(invoice.Sha256, StringComparison.OrdinalIgnoreCase)) reason = ReviewText.Format("FilingChanged");
             else if (taken.TryGetValue(Path.ChangeExtension(destination, null), out var others))
-                reason = $"Same name as {string.Join(", ", others.Where(o => o != invoice.File))}: probably the same invoice twice. Keep one; nothing is filed for these.";
-            else if (File.Exists(destination) || Directory.Exists(destination)) reason = "A file with this name is already filed.";
+                reason = ReviewText.Format("FilingSameName", string.Join(", ", others.Where(o => o != invoice.File)));
+            else if (File.Exists(destination) || Directory.Exists(destination)) reason = ReviewText.Format("FilingAlreadyFiled");
             if (reason is not null) problems[invoice.File] = reason;
             items.Add(new(source, destination, info.Exists ? info.Length : 0, info.Exists ? info.LastWriteTimeUtc : default, reason is not null));
         }

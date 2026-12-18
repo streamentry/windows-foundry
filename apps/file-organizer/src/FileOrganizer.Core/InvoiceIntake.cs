@@ -39,21 +39,21 @@ public static class InvoiceIntake
             if (field is null) continue;
             string value = row[(colon+1)..].Trim();
             if (value.Length is 0 or > 256 || value.Any(char.IsControl))
-            { problems.Add(field + ": invalid value at line " + line); continue; }
+            { problems.Add(ReviewText.Format("IntakeInvalidLine", field, line)); continue; }
             evidence.Add(new(field, value, line));
         }
         foreach (string field in Required)
         {
             var values = evidence.Where(e => e.Field == field).Select(e => e.Value).Distinct(StringComparer.Ordinal).ToArray();
             if (values.Length != 1)
-            { problems.Add(field + (values.Length == 0 ? ": missing" : ": conflicting values")); continue; }
+            { problems.Add(ReviewText.Format(values.Length == 0 ? "IntakeMissing" : "IntakeConflicting", field)); continue; }
             string value = values[0];
             if (field == "Date" && !DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
-                problems.Add("Date: use an unambiguous YYYY-MM-DD date");
+                problems.Add(ReviewText.Format("IntakeDate"));
             if (field == "Currency" && (value.Length != 3 || value.Any(c => c is < 'A' or > 'Z')))
-                problems.Add("Currency: expected a three-letter uppercase code; verify actual currency");
+                problems.Add(ReviewText.Format("IntakeCurrency"));
             if (field == "Total" && (!decimal.TryParse(value, NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out decimal total) || total < 0))
-                problems.Add("Total: expected a nonnegative decimal with no grouping or currency symbols");
+                problems.Add(ReviewText.Format("IntakeTotal"));
         }
         return new(name, evidence.AsReadOnly(), problems.AsReadOnly());
     }
@@ -65,7 +65,7 @@ public static class InvoiceIntake
             .GroupBy(x => (x.ValueOf("Supplier")!.ToUpperInvariant(), x.ValueOf("Invoice ID")!.ToUpperInvariant()))
             .Where(g => g.Count() > 1).SelectMany(g => g).ToHashSet();
         return rows.Select(x => repeated.Contains(x)
-            ? x with { Problems = x.Problems.Append("Repeated supplier and invoice ID; compare source documents manually.").ToArray() }
+            ? x with { Problems = x.Problems.Append(ReviewText.Format("IntakeRepeated")).ToArray() }
             : x).ToArray();
     }
 
@@ -98,7 +98,7 @@ public static class InvoiceIntake
                 results.Add(Parse(name, StrictUtf8.GetString(bytes).TrimStart('\uFEFF')));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DecoderFallbackException or ArgumentException)
-            { results.Add(new(name, [], ["Unreadable or unsupported: " + ex.Message])); }
+            { results.Add(new(name, [], [ReviewText.Format("IntakeUnreadable", ex.Message)])); }
         }
         return FlagConflicts(results);
     }

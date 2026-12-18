@@ -12,9 +12,9 @@ public sealed record InvoiceDocument(InvoiceReview Review, long? Length, string?
     public IEnumerable<string> Issues()
     {
         foreach (string problem in Review.Problems) yield return problem;
-        if (ExactDuplicate) yield return "Repeated byte fingerprint; verify copies. No file is selected for deletion.";
-        if (IdentityConflict) yield return "Repeated supplier and invoice ID with different fingerprints.";
-        if (SameInvoiceOtherFile) yield return "Same invoice ID, date and total as another file with different bytes (for example the PDF and a scan of it); keep one.";
+        if (ExactDuplicate) yield return ReviewText.Format("DocExactDuplicate");
+        if (IdentityConflict) yield return ReviewText.Format("DocIdentityConflict");
+        if (SameInvoiceOtherFile) yield return ReviewText.Format("DocSameInvoice");
     }
 }
 
@@ -90,16 +90,16 @@ public static class InvoiceReconciliation
         {
             var info = new FileInfo(path);
             if ((info.Attributes & (Organizer.Excluded | FileAttributes.Offline | FileAttributes.Directory)) != 0)
-                return Problem(name, "Skipped linked, hidden, system or offline file.");
+                return Problem(name, ReviewText.Format("DocSkippedSpecial"));
             length = info.Length;
             DateTime modified = info.LastWriteTimeUtc;
             string extension = Path.GetExtension(name);
             if (!FingerprintExtensions.Contains(extension))
-                return Problem(name, "Unsupported file type; not read.", length);
+                return Problem(name, ReviewText.Format("DocUnsupportedType"), length);
             if (length.Value > MaxFileBytes)
-                return Problem(name, "File exceeds 64 MiB fingerprint limit.", length);
+                return Problem(name, ReviewText.Format("DocTooLarge"), length);
             if (length.Value > remaining)
-                return Problem(name, "Batch read budget exhausted; not read.", length);
+                return Problem(name, ReviewText.Format("DocBudgetExhausted"), length);
             // Charge attempted reads too; partial failures cannot bypass the budget.
             remaining -= length.Value;
             bool parseText = extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) && length.Value <= MaxTextBytes;
@@ -128,28 +128,28 @@ public static class InvoiceReconciliation
             {
                 InvoiceReview review;
                 try { review = readDocument(path, token) with { File = name }; }
-                catch (IOException ex) { return Problem(name, "Document text unreadable: " + ex.Message, length, fingerprint); }
+                catch (IOException ex) { return Problem(name, ReviewText.Format("DocTextUnreadable", ex.Message), length, fingerprint); }
                 info.Refresh();
                 if (!info.Exists || info.Length != length.Value || info.LastWriteTimeUtc != modified)
-                    return Problem(name, "File changed while its text was read; scan again.", length, fingerprint);
+                    return Problem(name, ReviewText.Format("DocChangedWhileReading"), length, fingerprint);
                 return new(review, length, fingerprint);
             }
             if (text is null)
                 return Problem(name, extension.Equals(".txt", StringComparison.OrdinalIgnoreCase)
-                    ? "Text exceeds parser limit; fingerprint only."
-                    : "PDF/image extraction not supported yet; fingerprint only.", length, fingerprint);
+                    ? ReviewText.Format("DocTextTooLong")
+                    : ReviewText.Format("DocNoExtraction"), length, fingerprint);
             try
             {
                 return new(InvoiceIntake.Parse(name, StrictUtf8.GetString(text).TrimStart('\uFEFF')), length, fingerprint);
             }
             catch (ArgumentException)
             {
-                return Problem(name, "Invalid UTF-8 or text exceeds parser limit; fingerprint only.", length, fingerprint);
+                return Problem(name, ReviewText.Format("DocInvalidText"), length, fingerprint);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
-            return Problem(name, "Unreadable or changed during scan: " + ex.GetType().Name, length);
+            return Problem(name, ReviewText.Format("DocUnreadableOrChanged", ex.GetType().Name), length);
         }
     }
 }
