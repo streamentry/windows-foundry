@@ -1,16 +1,27 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.Windows.ApplicationModel.Resources;
 using ReferenceCounter.Core;
 
 namespace ReferenceCounter.App;
 
 public sealed partial class MainWindow : Window
 {
-    public MainWindow() => InitializeComponent();
+    // Strings come from Strings/<language>/Resources.resw, chosen by the Windows display language with en-US fallback.
+    private static readonly ResourceLoader Strings = new();
 
-    private void InputChanged(object sender, TextChangedEventArgs args)
+    public MainWindow()
+    {
+        InitializeComponent();
+        Title = Strings.GetString("WindowTitle");
+        ShowCount();
+    }
+
+    private void InputChanged(object sender, TextChangedEventArgs args) => ShowCount();
+
+    private void ShowCount()
     {
         if (Result is not null)
-            Result.Text = $"{TextCounter.Count(Input.Text):N0} characters";
+            Result.Text = string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.GetString("ResultFormat"), TextCounter.Count(Input?.Text ?? ""));
     }
 }

@@ -150,6 +150,12 @@ def closure(edges, seeds):
         visit(seed)
     return seen
 
+def _l10n():
+    import importlib.util
+    spec=importlib.util.spec_from_file_location("foundry_l10n",Path(__file__).with_name("foundry_l10n.py"))
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
 def validate(root=ROOT):
     root=root.resolve()
     require(not list(root.glob("*.sln")) and not list(root.glob("*.slnx")), "No root solution")
@@ -171,6 +177,8 @@ def validate(root=ROOT):
             listed.add(inside(root,solution.parent/value.replace("\\","/")))
         require(listed==deps, f"Solution must contain exactly the app dependency closure: {solution}")
         owners[slug]={scope(root,p) for p in deps if scope(root,p)[0]=="libs"}
+        problems=_l10n().check(base)
+        require(not problems, f"Localization resources in {slug}: "+"; ".join(problems))
     return apps,owners
 
 def affected(root, paths):
