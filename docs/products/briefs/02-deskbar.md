@@ -1,6 +1,6 @@
 # 2. QuietBar Travel
 
-State: research hypothesis, not implemented or benchmarked. Reviewed 2026-12-12. Original product identity: deskbar.
+State: event-driven slice implemented; own CPU time 93 % (visible) and 98 % (minimized) lower than the previous build in 5-minute runs (apps/deskbar/PRODUCT.md, 2026-12-16). YASB skipped by owner. Against TrafficMonitor 1.86 Lite defaults (2026-12-17, one 5+5 min run): CPU 66 % lower visible and 99 % lower minimized (matched 3 s run: 58 % and 95 %; Native AOT: 55 % and 96 %), but working set 3-4.5x higher (AOT 109 vs 37 MB; private 70 vs 9 MB, structural to WinUI). AOT publish output is missing app .pri/.xbf and crashes at launch (platform fix pending). Battery traces and user setup task not run. Reviewed 2026-12-12. Original product identity: deskbar.
 
 ## Target customer
 Laptop users who dock and undock daily

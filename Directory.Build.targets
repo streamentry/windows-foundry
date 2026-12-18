@@ -10,7 +10,8 @@
   <PropertyGroup Condition="'$(FoundryApplication)' == 'true' and '$(ApplicationIcon)' == '' and Exists('$(MSBuildProjectDirectory)/../../assets/icon.ico')">
     <ApplicationIcon>$(MSBuildProjectDirectory)/../../assets/icon.ico</ApplicationIcon>
   </PropertyGroup>
-  <ItemGroup Condition="'$(FoundryApplication)' == 'true'">
+  <!-- AppIcon.cs is a WinUI helper; a Foundry app without WinUI (for example a plain Win32 exe) still gets the exe icon above. -->
+  <ItemGroup Condition="'$(FoundryApplication)' == 'true' and '$(UseWinUI)' == 'true'">
     <Compile Include="$(MSBuildThisFileDirectory)shared/AppIcon.cs" Link="AppIcon.cs" />
   </ItemGroup>
   <ItemGroup Condition="'$(FoundryApplication)' == 'true' and Exists('$(MSBuildProjectDirectory)/../../assets/icon.ico')">
