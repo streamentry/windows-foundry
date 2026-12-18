@@ -22,15 +22,15 @@ public static class Organizer
     internal static string ValidRoot(string input)
     {
         if (string.IsNullOrWhiteSpace(input) || !Path.IsPathFullyQualified(input))
-            throw new ArgumentException("Enter a complete folder path.");
+            throw new ArgumentException(ReviewText.Format("ErrEnterACompleteFolderPath"));
         var info = new DirectoryInfo(Path.TrimEndingDirectorySeparator(Path.GetFullPath(input)));
         if (OperatingSystem.IsWindows() && (input.StartsWith(@"\\", StringComparison.Ordinal) || new DriveInfo(info.Root.FullName).DriveType != DriveType.Fixed))
-            throw new ArgumentException("Choose a local fixed-drive folder.");
+            throw new ArgumentException(ReviewText.Format("ErrChooseALocalFixedDriveFolder"));
         if (!info.Exists || info.Parent is null)
-            throw new ArgumentException("Choose an existing folder, not a drive root.");
+            throw new ArgumentException(ReviewText.Format("ErrChooseAnExistingFolderNotA"));
         for (DirectoryInfo? current = info; current is not null; current = current.Parent)
             if ((current.Attributes & FileAttributes.ReparsePoint) != 0)
-                throw new IOException("Junctions and symbolic links are not supported.");
+                throw new IOException(ReviewText.Format("ErrJunctionsAndSymbolicLinksAreNot"));
         return info.FullName;
     }
 

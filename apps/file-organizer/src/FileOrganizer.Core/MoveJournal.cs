@@ -31,7 +31,7 @@ public sealed class MoveJournal
     private readonly Action<JournalBoundary>? checkpoint;
     public MoveJournal(string journalDirectory, Action<JournalBoundary>? checkpoint = null)
     {
-        if (!Path.IsPathFullyQualified(journalDirectory)) throw new ArgumentException("Journal requires an absolute path.");
+        if (!Path.IsPathFullyQualified(journalDirectory)) throw new ArgumentException(ReviewText.Format("ErrJournalRequiresAnAbsolutePath"));
         storage = Path.GetFullPath(journalDirectory);
         this.checkpoint = checkpoint;
     }
@@ -46,7 +46,7 @@ public sealed class MoveJournal
         if (directory.Equals(root, Organizer.PathComparison) ||
             root.StartsWith(Path.TrimEndingDirectorySeparator(storage) + Path.DirectorySeparatorChar, Organizer.PathComparison) ||
             storage.Equals(root, Organizer.PathComparison))
-            throw new ArgumentException("Do not organize the application journal.");
+            throw new ArgumentException(ReviewText.Format("ErrDoNotOrganizeTheApplicationJournal"));
         Directory.CreateDirectory(directory);
         return Organizer.ValidRoot(directory);
     }
@@ -55,7 +55,7 @@ public sealed class MoveJournal
     {
         string path = Path.Combine(store, ".lock");
         if (File.Exists(path) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
-            throw new IOException("Linked journal lock.");
+            throw new IOException(ReviewText.Format("ErrLinkedJournalLock"));
         return new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
     }
 
@@ -68,7 +68,7 @@ public sealed class MoveJournal
             if (id.Length != 52 || id[19] != '-' ||
                 !long.TryParse(id.AsSpan(0, 19), NumberStyles.None, CultureInfo.InvariantCulture, out _) ||
                 !Guid.TryParseExact(id[20..], "N", out _))
-                throw new IOException("Unrecognized journal folder; inspect manually.");
+                throw new IOException(ReviewText.Format("ErrUnrecognizedJournalFolderInspectManually"));
             Organizer.ValidRoot(batch);
         }
         return batches.FirstOrDefault();
@@ -107,18 +107,18 @@ public sealed class MoveJournal
         var file = new FileInfo(path);
         if (!file.Exists || (file.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0 ||
             file.Length != length || file.LastWriteTimeUtc != lastWriteUtc)
-            throw new IOException("File changed, is inaccessible, or is not a regular supported file.");
+            throw new IOException(ReviewText.Format("ErrFileChangedIsInaccessibleOrIs"));
         string hash;
         using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
         {
-            if (stream.Length != length) throw new IOException("File changed during read.");
+            if (stream.Length != length) throw new IOException(ReviewText.Format("ErrFileChangedDuringRead"));
             hash = Convert.ToHexString(SHA256.HashData(stream));
-            if (stream.Length != length) throw new IOException("File changed during read.");
+            if (stream.Length != length) throw new IOException(ReviewText.Format("ErrFileChangedDuringRead"));
         }
         file.Refresh();
         if (!file.Exists || file.Length != length || file.LastWriteTimeUtc != lastWriteUtc ||
             (file.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0)
-            throw new IOException("File changed during read.");
+            throw new IOException(ReviewText.Format("ErrFileChangedDuringRead"));
         return hash;
     }
 
@@ -131,27 +131,27 @@ public sealed class MoveJournal
             Organizer.Category(intent.Name) is not { } category || category != intent.Category ||
             intent.Length < 0 || intent.Sha256 is null || intent.Sha256.Length != 64 ||
             !intent.Sha256.All(Uri.IsHexDigit))
-            throw new IOException("Invalid journal entry.");
+            throw new IOException(ReviewText.Format("ErrInvalidJournalEntry"));
         if (intent.Target is { } target)
             return (Path.Combine(root, intent.Name), InvoiceFiling.TargetPath(root, target, intent.Name));
         string directory = Path.Combine(root, category);
-        if (Organizer.UnsafeDirectory(directory)) throw new IOException("Unsafe destination folder.");
+        if (Organizer.UnsafeDirectory(directory)) throw new IOException(ReviewText.Format("ErrUnsafeDestinationFolder"));
         return (Path.Combine(root, intent.Name), Path.Combine(directory, intent.Name));
     }
 
     private static MoveIntent Prepare(string root, PlannedMove item)
     {
-        if (item.Conflict) throw new IOException("Conflict in preview; skipped.");
+        if (item.Conflict) throw new IOException(ReviewText.Format("ErrConflictInPreviewSkipped"));
         string name = Path.GetFileName(item.Source);
-        string category = Organizer.Category(name) ?? throw new IOException("Unsupported file type.");
+        string category = Organizer.Category(name) ?? throw new IOException(ReviewText.Format("ErrUnsupportedFileType"));
         string relative = Path.GetRelativePath(root, Path.GetFullPath(item.Destination));
         string? target = relative.Equals(Path.Combine(category, name), Organizer.PathComparison) ? null : relative;
         var intent = new MoveIntent(root, name, category, item.Length, item.LastWriteUtc, new string('0', 64), target);
         var paths = Paths(root, intent);
         if (!paths.Source.Equals(Path.GetFullPath(item.Source), Organizer.PathComparison) ||
             !paths.Destination.Equals(Path.GetFullPath(item.Destination), Organizer.PathComparison))
-            throw new IOException("Move is outside selected folder or category.");
-        if (Exists(paths.Destination)) throw new IOException("Destination already exists.");
+            throw new IOException(ReviewText.Format("ErrMoveIsOutsideSelectedFolderOr"));
+        if (Exists(paths.Destination)) throw new IOException(ReviewText.Format("ErrDestinationAlreadyExists"));
         return intent with { Sha256 = Fingerprint(paths.Source, item.Length, item.LastWriteUtc) };
     }
 
@@ -165,10 +165,10 @@ public sealed class MoveJournal
         using var gate = Lock(store);
         string? latest = Latest(store);
         if (latest is not null && !Finished(latest))
-            throw new IOException("An interrupted batch needs recovery. Review the last batch before organizing more files.");
+            throw new IOException(ReviewText.Format("ErrAnInterruptedBatchNeedsRecoveryReview"));
         string id = DateTime.UtcNow.Ticks.ToString("D19", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N");
         if (latest is not null && string.CompareOrdinal(id, Path.GetFileName(latest)) <= 0)
-            throw new IOException("System clock moved backwards. Review journal history before continuing.");
+            throw new IOException(ReviewText.Format("ErrSystemClockMovedBackwardsReviewJournal"));
         string batch = Path.Combine(store, id);
         Directory.CreateDirectory(batch);
         Organizer.ValidRoot(batch);
@@ -197,7 +197,7 @@ public sealed class MoveJournal
                 Directory.CreateDirectory(Path.GetDirectoryName(paths.Destination)!);
                 paths = Paths(root, intent);
                 if (Exists(paths.Destination) || !Matches(paths.Source, intent))
-                    throw new IOException("File or destination changed after preview.");
+                    throw new IOException(ReviewText.Format("ErrFileOrDestinationChangedAfterPreview"));
                 File.Move(paths.Source, paths.Destination, overwrite: false);
             }
             catch (Exception ex) when (ExpectedFailure(ex))
@@ -215,16 +215,16 @@ public sealed class MoveJournal
         foreach (string path in Directory.EnumerateFiles(batch, "*.json").OrderBy(p => p, StringComparer.Ordinal))
         {
             if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
-                throw new IOException("Linked journal entry.");
+                throw new IOException(ReviewText.Format("ErrLinkedJournalEntry"));
             using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            if (stream.Length > 64_000) throw new IOException("Journal entry exceeds limit.");
+            if (stream.Length > 64_000) throw new IOException(ReviewText.Format("ErrJournalEntryExceedsLimit"));
             try
             {
                 var intent = JsonSerializer.Deserialize(stream, JournalJsonContext.Default.MoveIntent)
-                    ?? throw new IOException("Empty journal entry.");
+                    ?? throw new IOException(ReviewText.Format("ErrEmptyJournalEntry"));
                 entries.Add(intent);
             }
-            catch (JsonException ex) { throw new IOException("Corrupt journal. No recovery files changed.", ex); }
+            catch (JsonException ex) { throw new IOException(ReviewText.Format("ErrCorruptJournalNoRecoveryFilesChanged"), ex); }
         }
         return entries.AsReadOnly();
     }
@@ -238,11 +238,11 @@ public sealed class MoveJournal
             bool source = Exists(paths.Source), destination = Exists(paths.Destination);
             string relative = Path.GetRelativePath(root, paths.Destination);
             if (source && !destination && Matches(paths.Source, intent))
-                return new(intent.Name, relative, RecoveryState.OriginalPresent, "Original is present and verified.");
+                return new(intent.Name, relative, RecoveryState.OriginalPresent, ReviewText.Format("RecoveryOriginalIsPresentAndVerified"));
             if (!source && destination && Matches(paths.Destination, intent))
-                return new(intent.Name, relative, RecoveryState.Moved, "Destination matches journal; original path is free.");
+                return new(intent.Name, relative, RecoveryState.Moved, ReviewText.Format("RecoveryDestinationMatchesJournalOriginalPathIs"));
             return new(intent.Name, relative, RecoveryState.NeedsReview,
-                source && destination ? "Both paths exist; nothing will be overwritten." : "Missing or changed file; review manually.");
+                source && destination ? ReviewText.Format("RecoveryBothPathsExistNothingWillBe") : ReviewText.Format("RecoveryMissingOrChangedFileReviewManually"));
         }
         catch (Exception ex) when (ExpectedFailure(ex))
         { return new(intent.Name, intent.Category, RecoveryState.NeedsReview, ex.Message); }
@@ -301,10 +301,10 @@ public sealed class MoveJournal
         using var gate = Lock(store);
         var batches = Batches(store);
         int at = Array.FindIndex(batches, b => string.Equals(Path.GetFileName(b), approvedBatchId, StringComparison.Ordinal));
-        if (at < 0 || at >= RecoverableHistory) throw new IOException("Journal changed. Inspect recovery again.");
+        if (at < 0 || at >= RecoverableHistory) throw new IOException(ReviewText.Format("ErrJournalChangedInspectRecoveryAgain"));
         foreach (string newer in batches.Take(at))
             if (!Finished(newer) || Review(root, newer, ReadIntents(newer)).CanRestore > 0)
-                throw new IOException("A newer batch still has files to restore. Undo batches newest first.");
+                throw new IOException(ReviewText.Format("ErrANewerBatchStillHasFiles"));
         return Restore(root, batches[at]);
     }
 
@@ -313,9 +313,9 @@ public sealed class MoveJournal
         string root = Organizer.ValidRoot(folder);
         string store = Store(root);
         using var gate = Lock(store);
-        string batch = Latest(store) ?? throw new IOException("No batch to recover.");
+        string batch = Latest(store) ?? throw new IOException(ReviewText.Format("ErrNoBatchToRecover"));
         if (!string.Equals(Path.GetFileName(batch), approvedBatchId, StringComparison.Ordinal))
-            throw new IOException("Journal changed. Inspect the latest batch again.");
+            throw new IOException(ReviewText.Format("ErrJournalChangedInspectTheLatestBatch"));
         return Restore(root, batch);
     }
 

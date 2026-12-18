@@ -84,11 +84,11 @@ public static partial class InvoiceFiling
             parts[2].Length is 0 or > 200 || parts[2].IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || parts[2].Contains(':') ||
             parts[2].EndsWith(' ') || parts[2].EndsWith('.') ||
             !Path.GetExtension(parts[2]).Equals(Path.GetExtension(sourceName), StringComparison.OrdinalIgnoreCase))
-            throw new IOException("Invalid filing target.");
+            throw new IOException(ReviewText.Format("ErrInvalidFilingTarget"));
         string folder = Path.Combine(root, parts[0]), month = Path.Combine(folder, parts[1]);
-        if (Organizer.UnsafeDirectory(folder) || Organizer.UnsafeDirectory(month)) throw new IOException("Unsafe destination folder.");
+        if (Organizer.UnsafeDirectory(folder) || Organizer.UnsafeDirectory(month)) throw new IOException(ReviewText.Format("ErrUnsafeDestinationFolder"));
         string full = Path.GetFullPath(Path.Combine(month, parts[2]));
-        if (!full.StartsWith(month + Path.DirectorySeparatorChar, Organizer.PathComparison)) throw new IOException("Invalid filing target.");
+        if (!full.StartsWith(month + Path.DirectorySeparatorChar, Organizer.PathComparison)) throw new IOException(ReviewText.Format("ErrInvalidFilingTarget"));
         return full;
     }
 

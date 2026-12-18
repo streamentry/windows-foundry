@@ -50,7 +50,7 @@ public static class InvoiceReconciliation
         string root = Organizer.ValidRoot(folder);
         DateTimeOffset captured = DateTimeOffset.UtcNow;
         string[] files = Directory.EnumerateFiles(root).Take(MaxFiles + 1).ToArray();
-        if (files.Length > MaxFiles) throw new ArgumentException($"Choose at most {MaxFiles} top-level files per batch.");
+        if (files.Length > MaxFiles) throw new ArgumentException(ReviewText.Format("ErrChooseAtMostFiles", MaxFiles));
         var documents = new List<InvoiceDocument>(files.Length);
         long remaining = MaxBatchBytes;
         foreach (string path in files.OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ThenBy(x => x, StringComparer.Ordinal))
@@ -104,7 +104,7 @@ public static class InvoiceReconciliation
             remaining -= length.Value;
             bool parseText = extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) && length.Value <= MaxTextBytes;
             using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            if (stream.Length != length.Value) throw new IOException("File changed before read.");
+            if (stream.Length != length.Value) throw new IOException(ReviewText.Format("ErrFileChangedBeforeRead"));
             using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             byte[] buffer = new byte[64 * 1024];
             byte[]? text = parseText ? new byte[checked((int)length.Value)] : null;
@@ -113,16 +113,16 @@ public static class InvoiceReconciliation
             {
                 token.ThrowIfCancellationRequested();
                 int count = stream.Read(buffer, 0, (int)Math.Min(buffer.Length, length.Value - read));
-                if (count == 0) throw new IOException("File changed during read.");
+                if (count == 0) throw new IOException(ReviewText.Format("ErrFileChangedDuringRead"));
                 hash.AppendData(buffer, 0, count);
                 if (text is not null) Buffer.BlockCopy(buffer, 0, text, checked((int)read), count);
                 read += count;
             }
-            if (stream.ReadByte() != -1) throw new IOException("File grew during read.");
+            if (stream.ReadByte() != -1) throw new IOException(ReviewText.Format("ErrFileGrewDuringRead"));
             info.Refresh();
             if (!info.Exists || info.Length != length.Value || info.LastWriteTimeUtc != modified ||
                 (info.Attributes & (Organizer.Excluded | FileAttributes.Offline | FileAttributes.Directory)) != 0)
-                throw new IOException("File metadata changed during read.");
+                throw new IOException(ReviewText.Format("ErrFileMetadataChangedDuringRead"));
             string fingerprint = Convert.ToHexString(hash.GetHashAndReset());
             if (text is null && readDocument is not null && !extension.Equals(".txt", StringComparison.OrdinalIgnoreCase))
             {
@@ -208,14 +208,14 @@ public static class ReconciliationCsv
     {
         if (!Path.IsPathFullyQualified(destination) ||
             !Path.GetExtension(destination).Equals(".csv", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("Enter a complete path ending in .csv.");
+            throw new ArgumentException(ReviewText.Format("ErrEnterACompletePathEndingIn"));
         string output = Path.GetFullPath(destination);
         string folder = Organizer.ValidRoot(Path.GetDirectoryName(output)!);
         string name = Path.GetFileName(output);
         if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || name.Contains(':'))
-            throw new ArgumentException("Invalid output filename.");
+            throw new ArgumentException(ReviewText.Format("ErrInvalidOutputFilename"));
         output = Path.Combine(folder, name);
-        if (File.Exists(output) || Directory.Exists(output)) throw new IOException("Report already exists. Choose a new filename.");
+        if (File.Exists(output) || Directory.Exists(output)) throw new IOException(ReviewText.Format("ErrReportAlreadyExistsChooseANew"));
         string temporary = Path.Combine(folder, ".invoice-report-" + Guid.NewGuid().ToString("N") + ".tmp");
         bool created = false;
         try

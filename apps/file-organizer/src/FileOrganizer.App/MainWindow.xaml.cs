@@ -37,7 +37,7 @@ public sealed partial class MainWindow : Window
     private readonly SupplierMemory memory = LoadMemory();
     // User-visible text comes from Strings/<language>/Resources.resw (en-US fallback). Review reasons and filing
     // problems from FileOrganizer.Core are English text built from ReviewText templates; Review() shows them in the
-    // UI language. Core exception messages and recovery details are still English (see PRODUCT.md).
+    // UI language, as are the core's error messages and recovery details. The handoff CSV stays English.
     private static readonly ResourceLoader Strings = new();
     private static string L(string key, params object?[] args) =>
         args.Length == 0 ? Strings.GetString(key) : string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.GetString(key), args);
@@ -106,7 +106,7 @@ public sealed partial class MainWindow : Window
             int count = snapshot.Items.Count(x => !x.Conflict);
             Status.Text = L("StatusPreview", count, snapshot.Items.Count - count);
         }
-        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
         finally { Busy(false); }
     }
 
@@ -148,7 +148,7 @@ public sealed partial class MainWindow : Window
             Status.Text = L("StatusInvoiceSummary", batch.Documents.Count, rows.Count(r => r.CanConfirm), batch.DuplicateCount, same, batch.ConflictCount, clock.Elapsed.TotalSeconds) + " " +
                 L(ocr ? "StatusOcrReady" : "StatusNoOcr");
         }
-        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
         finally { Busy(false); }
     }
 
@@ -218,7 +218,7 @@ public sealed partial class MainWindow : Window
         if (memory.Learn(row.Document.Review.SenderKeys, values[0]))
         {
             try { memory.Save(MemoryPath); }
-            catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = L("StatusMemoryNotSaved", ex.Message); }
+            catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = L("StatusMemoryNotSaved", Review(ex.Message)); }
         }
         var next = rows.Skip(rows.IndexOf(row) + 1).Concat(rows).FirstOrDefault(r => r.CanConfirm && r.Confirmed is null);
         RefreshRows(next ?? row);
@@ -285,7 +285,7 @@ public sealed partial class MainWindow : Window
             int moved = results.Count(r => r.Moved);
             Status.Text = L(moved == 1 ? "StatusFiledOne" : "StatusFiledOther", moved, toFile.Length - moved);
         }
-        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = L("StatusErrorReviewBatch", ex.Message); }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = L("StatusErrorReviewBatch", Review(ex.Message)); }
         finally { Busy(false); }
     }
 
@@ -317,7 +317,7 @@ public sealed partial class MainWindow : Window
             string saved = await Task.Run(() => InvoiceFiling.SaveHandoff(batch, confirmed, results, problems, destination));
             Status.Text = L("StatusHandoffSaved", batch.Documents.Count, confirmed.Length, rows.Count(r => r.Filed is not null), saved);
         }
-        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
         finally { Busy(false); }
     }
 
@@ -340,7 +340,7 @@ public sealed partial class MainWindow : Window
             string saved = await Task.Run(() => ReconciliationCsv.SaveNew(batch, destination));
             Status.Text = L("StatusSnapshotSaved", batch.Documents.Count, saved);
         }
-        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
         finally { Busy(false); }
     }
 
@@ -363,18 +363,18 @@ public sealed partial class MainWindow : Window
             plan = null;
             Status.Text = L("StatusMoving");
             var outcomes = await Task.Run(() => Journal().Apply(snapshot));
-            Results.ItemsSource = outcomes.Select(x => L(x.Moved ? "MoveRowMoved" : "MoveRowSkipped", x.File, x.Message)).ToArray();
+            Results.ItemsSource = outcomes.Select(x => x.Moved ? L("MoveRowMoved", x.File, x.Message) : L("MoveRowSkipped", x.File, Review(x.Message))).ToArray();
             Status.Text = L("StatusMoved", outcomes.Count(x => x.Moved), outcomes.Count(x => !x.Moved));
         }
         catch (Exception ex) when (ExpectedFailure(ex))
-        { plan = null; Status.Text = L("StatusErrorReviewBatch", ex.Message); }
+        { plan = null; Status.Text = L("StatusErrorReviewBatch", Review(ex.Message)); }
         finally { Busy(false); }
     }
 
     private void ShowRecovery(RecoveryBatch report)
     {
         Results.ItemsSource = report.Entries.Select(x =>
-            L("RecoveryRow", x.File, x.State, x.Destination, x.Detail)).ToArray();
+            L("RecoveryRow", x.File, L("RecoveryState" + x.State), x.Destination, Review(x.Detail))).ToArray();
         Status.Text = L(report.Finished ? "StatusBatch" : "StatusInterruptedBatch", report.CanRestore, report.NeedsReview);
     }
 
@@ -403,7 +403,7 @@ public sealed partial class MainWindow : Window
             var recovered = await Task.Run(() => Journal().UndoBatch(path, report.Id));
             ShowRecovery(recovered);
         }
-        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = ex.Message; }
+        catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
         finally { Busy(false); }
     }
 }

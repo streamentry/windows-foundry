@@ -19,7 +19,7 @@ public static class ReviewText
     };
 
     /// <summary>Keys whose first argument is itself a message to translate.</summary>
-    public static readonly IReadOnlySet<string> Nested = new HashSet<string>(StringComparer.Ordinal) { "TotalNumber" };
+    public static readonly IReadOnlySet<string> Nested = new HashSet<string>(StringComparer.Ordinal) { "TotalNumber", "IntakeUnreadable", "DocTextUnreadable" };
 
     public static readonly IReadOnlyDictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
     {
@@ -82,6 +82,58 @@ public static class ReviewText
         ["FilingChanged"] = "The file changed after it was read; scan again.",
         ["FilingSameName"] = "Same name as {0}: probably the same invoice twice. Keep one; nothing is filed for these.",
         ["FilingAlreadyFiled"] = "A file with this name is already filed.",
+        // Errors the core raises, and recovery details (MoveJournal, Logic, filing, scanning, Windows document text).
+        ["ErrANewerBatchStillHasFiles"] = "A newer batch still has files to restore. Undo batches newest first.",
+        ["ErrAnInterruptedBatchNeedsRecoveryReview"] = "An interrupted batch needs recovery. Review the last batch before organizing more files.",
+        ["ErrChooseALocalFixedDriveFolder"] = "Choose a local fixed-drive folder.",
+        ["ErrChooseAnExistingFolderNotA"] = "Choose an existing folder, not a drive root.",
+        ["ErrChooseAnExistingNonRootFolder"] = "Choose an existing non-root folder.",
+        ["ErrChooseAtMostFiles"] = "Choose at most {0} top-level files per batch.",
+        ["ErrConflictInPreviewSkipped"] = "Conflict in preview; skipped.",
+        ["ErrCorruptJournalNoRecoveryFilesChanged"] = "Corrupt journal. No recovery files changed.",
+        ["ErrCouldNotReadText"] = "Could not read document text: {0}",
+        ["ErrDestinationAlreadyExists"] = "Destination already exists.",
+        ["ErrDoNotOrganizeTheApplicationJournal"] = "Do not organize the application journal.",
+        ["ErrDocumentTextExceedsSupportedSize"] = "Document text exceeds supported size.",
+        ["ErrEmptyJournalEntry"] = "Empty journal entry.",
+        ["ErrEnterACompleteFolderPath"] = "Enter a complete folder path.",
+        ["ErrEnterACompleteLocalFolderPath"] = "Enter a complete local folder path.",
+        ["ErrEnterACompletePathEndingIn"] = "Enter a complete path ending in .csv.",
+        ["ErrFileChangedBeforeRead"] = "File changed before read.",
+        ["ErrFileChangedDuringRead"] = "File changed during read.",
+        ["ErrFileChangedIsInaccessibleOrIs"] = "File changed, is inaccessible, or is not a regular supported file.",
+        ["ErrFileGrewDuringRead"] = "File grew during read.",
+        ["ErrFileMetadataChangedDuringRead"] = "File metadata changed during read.",
+        ["ErrFileOrDestinationChangedAfterPreview"] = "File or destination changed after preview.",
+        ["ErrInvalidFilingTarget"] = "Invalid filing target.",
+        ["ErrInvalidJournalEntry"] = "Invalid journal entry.",
+        ["ErrInvalidOutputFilename"] = "Invalid output filename.",
+        ["ErrJournalChangedInspectRecoveryAgain"] = "Journal changed. Inspect recovery again.",
+        ["ErrJournalChangedInspectTheLatestBatch"] = "Journal changed. Inspect the latest batch again.",
+        ["ErrJournalEntryExceedsLimit"] = "Journal entry exceeds limit.",
+        ["ErrJournalRequiresAnAbsolutePath"] = "Journal requires an absolute path.",
+        ["ErrJunctionsAndSymbolicLinksAreNot"] = "Junctions and symbolic links are not supported.",
+        ["ErrLinkedFoldersAreUnsupported"] = "Linked folders are unsupported.",
+        ["ErrLinkedHiddenOrSystemFile"] = "Linked, hidden or system file.",
+        ["ErrLinkedJournalEntry"] = "Linked journal entry.",
+        ["ErrLinkedJournalLock"] = "Linked journal lock.",
+        ["ErrMoveIsOutsideSelectedFolderOr"] = "Move is outside selected folder or category.",
+        ["ErrNetworkFoldersAreUnsupported"] = "Network folders are unsupported.",
+        ["ErrNoBatchToRecover"] = "No batch to recover.",
+        ["ErrNoWindowsOCRLanguageIsInstalled"] = "No Windows OCR language is installed.",
+        ["ErrPasswordProtectedPDF"] = "Password-protected PDF.",
+        ["ErrReportAlreadyExistsChooseANew"] = "Report already exists. Choose a new filename.",
+        ["ErrReviewAtMost300TopLevel"] = "Review at most 300 top-level text files per batch.",
+        ["ErrSystemClockMovedBackwardsReviewJournal"] = "System clock moved backwards. Review journal history before continuing.",
+        ["ErrTextExceedsSupportedSize"] = "Text exceeds supported size.",
+        ["ErrTextFileExceedsByteLimit"] = "Text file exceeds byte limit.",
+        ["ErrUnrecognizedJournalFolderInspectManually"] = "Unrecognized journal folder; inspect manually.",
+        ["ErrUnsafeDestinationFolder"] = "Unsafe destination folder.",
+        ["ErrUnsupportedFileType"] = "Unsupported file type.",
+        ["RecoveryBothPathsExistNothingWillBe"] = "Both paths exist; nothing will be overwritten.",
+        ["RecoveryDestinationMatchesJournalOriginalPathIs"] = "Destination matches journal; original path is free.",
+        ["RecoveryMissingOrChangedFileReviewManually"] = "Missing or changed file; review manually.",
+        ["RecoveryOriginalIsPresentAndVerified"] = "Original is present and verified.",
     };
 
     public static string Format(string key, params object?[] args) =>

@@ -155,4 +155,58 @@
   <data name="ReviewFilingChanged" xml:space="preserve"><value>[Thé fîlé çhàñgéd àftéŕ ît wàš ŕéàd; šçàñ àgàîñ. !!!!!]</value></data>
   <data name="ReviewFilingSameName" xml:space="preserve"><value>[Šàmé ñàmé àš {0}: pŕöbàblý thé šàmé îñvöîçé twîçé. Kéép öñé; ñöthîñg îš fîléd föŕ théšé. !!!!!!!!!!!]</value></data>
   <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>[À fîlé wîth thîš ñàmé îš àlŕéàdý fîléd. !!!!]</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>[À ñéwéŕ bàtçh štîll hàš fîléš tö ŕéštöŕé. Ûñdö bàtçhéš ñéwéšt fîŕšt. !!!!!!!!]</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>[Àñ îñtéŕŕûptéd bàtçh ñéédš ŕéçövéŕý. Ŕévîéw thé làšt bàtçh béföŕé öŕgàñîzîñg möŕé fîléš. !!!!!!!!!!!]</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>[Çhööšé à löçàl fîxéd-dŕîvé földéŕ. !!!!]</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>[Çhööšé àñ éxîštîñg földéŕ, ñöt à dŕîvé ŕööt. !!!!!]</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>[Çhööšé àñ éxîštîñg ñöñ-ŕööt földéŕ. !!!!]</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>[Çhööšé àt möšt {0} töp-lévél fîléš péŕ bàtçh. !!!!!]</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>[Çöñflîçt îñ pŕévîéw; škîppéd. !!!]</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>[Çöŕŕûpt jöûŕñàl. Ñö ŕéçövéŕý fîléš çhàñgéd. !!!!!]</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>[Çöûld ñöt ŕéàd döçûméñt téxt: {0} !!!!]</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>[Déštîñàtîöñ àlŕéàdý éxîštš. !!!]</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>[Dö ñöt öŕgàñîzé thé àpplîçàtîöñ jöûŕñàl. !!!!!]</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>[Döçûméñt téxt éxçéédš šûppöŕtéd šîzé. !!!!]</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>[Émptý jöûŕñàl éñtŕý. !!]</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>[Éñtéŕ à çömplété földéŕ pàth. !!!]</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>[Éñtéŕ à çömplété löçàl földéŕ pàth. !!!!]</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>[Éñtéŕ à çömplété pàth éñdîñg îñ .çšv. !!!!]</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>[Fîlé çhàñgéd béföŕé ŕéàd. !!!]</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>[Fîlé çhàñgéd dûŕîñg ŕéàd. !!!]</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>[Fîlé çhàñgéd, îš îñàççéššîblé, öŕ îš ñöt à ŕégûlàŕ šûppöŕtéd fîlé. !!!!!!!!]</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>[Fîlé gŕéw dûŕîñg ŕéàd. !!]</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>[Fîlé métàdàtà çhàñgéd dûŕîñg ŕéàd. !!!!]</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>[Fîlé öŕ déštîñàtîöñ çhàñgéd àftéŕ pŕévîéw. !!!!!]</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>[Îñvàlîd fîlîñg tàŕgét. !!]</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>[Îñvàlîd jöûŕñàl éñtŕý. !!]</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>[Îñvàlîd öûtpût fîléñàmé. !!!]</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>[Jöûŕñàl çhàñgéd. Îñšpéçt ŕéçövéŕý àgàîñ. !!!!!]</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>[Jöûŕñàl çhàñgéd. Îñšpéçt thé làtéšt bàtçh àgàîñ. !!!!!!]</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>[Jöûŕñàl éñtŕý éxçéédš lîmît. !!!]</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>[Jöûŕñàl ŕéqûîŕéš àñ àbšölûté pàth. !!!!]</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>[Jûñçtîöñš àñd šýmbölîç lîñkš àŕé ñöt šûppöŕtéd. !!!!!]</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>[Lîñkéd földéŕš àŕé ûñšûppöŕtéd. !!!]</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>[Lîñkéd, hîddéñ öŕ šýštém fîlé. !!!]</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>[Lîñkéd jöûŕñàl éñtŕý. !!]</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>[Lîñkéd jöûŕñàl löçk. !!]</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>[Mövé îš öûtšîdé šéléçtéd földéŕ öŕ çàtégöŕý. !!!!!]</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>[Ñétwöŕk földéŕš àŕé ûñšûppöŕtéd. !!!!]</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>[Ñö bàtçh tö ŕéçövéŕ. !!]</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>[Ñö Wîñdöwš OCR làñgûàgé îš îñštàlléd. !!!!]</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>[Pàššwöŕd-pŕötéçtéd PDF. !!]</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>[Ŕépöŕt àlŕéàdý éxîštš. Çhööšé à ñéw fîléñàmé. !!!!!]</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>[Ŕévîéw àt möšt 300 töp-lévél téxt fîléš péŕ bàtçh. !!!!!!]</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>[Šýštém çlöçk mövéd bàçkwàŕdš. Ŕévîéw jöûŕñàl hîštöŕý béföŕé çöñtîñûîñg. !!!!!!!!]</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>[Téxt éxçéédš šûppöŕtéd šîzé. !!!]</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>[Téxt fîlé éxçéédš býté lîmît. !!!]</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>[Ûñŕéçögñîzéd jöûŕñàl földéŕ; îñšpéçt màñûàllý. !!!!!]</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>[Ûñšàfé déštîñàtîöñ földéŕ. !!!]</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>[Ûñšûppöŕtéd fîlé týpé. !!]</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>[Böth pàthš éxîšt; ñöthîñg wîll bé övéŕwŕîttéñ. !!!!!]</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>[Déštîñàtîöñ màtçhéš jöûŕñàl; öŕîgîñàl pàth îš fŕéé. !!!!!!]</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>[Mîššîñg öŕ çhàñgéd fîlé; ŕévîéw màñûàllý. !!!!!]</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>[Öŕîgîñàl îš pŕéšéñt àñd véŕîfîéd. !!!!]</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>[Àt îtš öŕîgîñàl pàth !!]</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>[Mövéd; çàñ bé ŕéštöŕéd !!]</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>[Ñéédš ýöûŕ ŕévîéw !!]</value></data>
 </root>

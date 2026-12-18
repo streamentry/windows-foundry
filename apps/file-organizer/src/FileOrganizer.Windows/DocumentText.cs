@@ -35,7 +35,7 @@ public static class DocumentText
 
     private static IReadOnlyList<TextRow> Read(string path, CancellationToken token, double dpi, double imageScale)
     {
-        var engine = OcrEngine.TryCreateFromUserProfileLanguages() ?? throw new IOException("No Windows OCR language is installed.");
+        var engine = OcrEngine.TryCreateFromUserProfileLanguages() ?? throw new IOException(ReviewText.Format("ErrNoWindowsOCRLanguageIsInstalled"));
         try
         {
             var file = StorageFile.GetFileFromPathAsync(path).AsTask(token).GetAwaiter().GetResult();
@@ -43,7 +43,7 @@ public static class DocumentText
             if (Path.GetExtension(path).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
             {
                 var pdf = PdfDocument.LoadFromFileAsync(file).AsTask(token).GetAwaiter().GetResult();
-                if (pdf.IsPasswordProtected) throw new IOException("Password-protected PDF.");
+                if (pdf.IsPasswordProtected) throw new IOException(ReviewText.Format("ErrPasswordProtectedPDF"));
                 for (uint i = 0; i < Math.Min(pdf.PageCount, (uint)MaxPages); i++)
                 {
                     token.ThrowIfCancellationRequested();
@@ -64,7 +64,7 @@ public static class DocumentText
         }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
         {
-            throw new IOException("Could not read document text: " + ex.GetType().Name, ex);
+            throw new IOException(ReviewText.Format("ErrCouldNotReadText", ex.GetType().Name), ex);
         }
     }
 

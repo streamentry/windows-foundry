@@ -24,7 +24,7 @@ public static class InvoiceIntake
     // Deliberately accepts only explicit labels. No guessing from arbitrary dates or amounts.
     public static InvoiceReview Parse(string name, string text)
     {
-        if (text.Length > 100_000) throw new ArgumentException("Text exceeds supported size.");
+        if (text.Length > 100_000) throw new ArgumentException(ReviewText.Format("ErrTextExceedsSupportedSize"));
         var evidence = new List<FieldEvidence>();
         var problems = new List<string>();
         using var reader = new StringReader(text);
@@ -71,15 +71,15 @@ public static class InvoiceIntake
 
     public static IReadOnlyList<InvoiceReview> ReviewFolder(string folder, CancellationToken token = default)
     {
-        if (!Path.IsPathFullyQualified(folder)) throw new ArgumentException("Enter a complete local folder path.");
-        if (OperatingSystem.IsWindows() && folder.StartsWith(@"\\", StringComparison.Ordinal)) throw new ArgumentException("Network folders are unsupported.");
+        if (!Path.IsPathFullyQualified(folder)) throw new ArgumentException(ReviewText.Format("ErrEnterACompleteLocalFolderPath"));
+        if (OperatingSystem.IsWindows() && folder.StartsWith(@"\\", StringComparison.Ordinal)) throw new ArgumentException(ReviewText.Format("ErrNetworkFoldersAreUnsupported"));
         var root = new DirectoryInfo(Path.GetFullPath(folder));
-        if (!root.Exists || root.Parent is null) throw new ArgumentException("Choose an existing non-root folder.");
+        if (!root.Exists || root.Parent is null) throw new ArgumentException(ReviewText.Format("ErrChooseAnExistingNonRootFolder"));
         for (DirectoryInfo? current = root; current is not null; current = current.Parent)
-            if ((current.Attributes & FileAttributes.ReparsePoint) != 0) throw new IOException("Linked folders are unsupported.");
+            if ((current.Attributes & FileAttributes.ReparsePoint) != 0) throw new IOException(ReviewText.Format("ErrLinkedFoldersAreUnsupported"));
         var files = Directory.EnumerateFiles(root.FullName)
             .Where(x => Path.GetExtension(x).Equals(".txt", StringComparison.OrdinalIgnoreCase)).Take(301).ToArray();
-        if (files.Length > 300) throw new ArgumentException("Review at most 300 top-level text files per batch.");
+        if (files.Length > 300) throw new ArgumentException(ReviewText.Format("ErrReviewAtMost300TopLevel"));
         var results = new List<InvoiceReview>();
         foreach (string file in files.OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
         {
@@ -89,12 +89,12 @@ public static class InvoiceIntake
             {
                 var info = new FileInfo(file);
                 if ((info.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System)) != 0)
-                    throw new IOException("Linked, hidden or system file.");
+                    throw new IOException(ReviewText.Format("ErrLinkedHiddenOrSystemFile"));
                 using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read);
-                if (stream.Length > 400_000) throw new IOException("Text file exceeds byte limit.");
+                if (stream.Length > 400_000) throw new IOException(ReviewText.Format("ErrTextFileExceedsByteLimit"));
                 var bytes = new byte[checked((int)stream.Length)];
                 stream.ReadExactly(bytes);
-                if (stream.ReadByte() != -1) throw new IOException("File changed during read.");
+                if (stream.ReadByte() != -1) throw new IOException(ReviewText.Format("ErrFileChangedDuringRead"));
                 results.Add(Parse(name, StrictUtf8.GetString(bytes).TrimStart('\uFEFF')));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DecoderFallbackException or ArgumentException)

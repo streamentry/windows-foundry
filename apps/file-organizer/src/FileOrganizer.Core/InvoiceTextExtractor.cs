@@ -67,7 +67,7 @@ public static partial class InvoiceTextExtractor
     /// <param name="fromOcr">Text came from OCR. Currency symbols are then not trusted on their own (measured: Windows OCR read £ as E or €).</param>
     public static InvoiceReview Extract(string file, IReadOnlyList<TextRow> rows, DateConvention convention = DateConvention.Unknown, bool fromOcr = false)
     {
-        if (rows.Count > 20_000) throw new ArgumentException("Document text exceeds supported size.");
+        if (rows.Count > 20_000) throw new ArgumentException(ReviewText.Format("ErrDocumentTextExceedsSupportedSize"));
         var hits = new List<Hit>();
         string? bareDollarSeen = null;
         foreach (var row in rows)
