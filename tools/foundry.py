@@ -5,9 +5,11 @@ import math
 import os
 from pathlib import Path
 import re
+import platform
 import shutil
 import subprocess
 import sys
+import time
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +17,7 @@ SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
 ID = re.compile(r"WindowsFoundry\.[A-Za-z][A-Za-z0-9]*")
 KEYS = {"schemaVersion","slug","displayName","appId","wingetId","solution","entryProject","testProjects","architectures","packaging","nativeCrates","status"}
+DESIGN_SECTIONS = {"Concept","Signature element","Color","Layout and type","States and motion","Voice","Logo and art","Avoid","Design acceptance"}
 IGNORED = {"bin","obj",".vs",".idea","target","__pycache__"}
 ROOT_POLICY = {"README.md","AGENTS.md","LICENSE",".gitignore",".gitattributes",".editorconfig"}
 RIDS = {"win-x64","win-arm64"}
@@ -49,6 +52,13 @@ def unique_list(value, allowed=None, nonempty=False):
     require(len(set(value))==len(value) and (not nonempty or value), "Duplicate or empty array")
     require(allowed is None or set(value)<=allowed, f"Unsupported values: {value}")
 
+def design_ok(path,status):
+    require(path.is_file(), f"Missing DESIGN.md: {path.parent}")
+    text=path.read_text(encoding="utf-8")
+    missing=DESIGN_SECTIONS-{line[3:].strip() for line in text.splitlines() if line.startswith("## ")}
+    require(not missing, f"DESIGN.md missing sections {sorted(missing)}: {path.parent}")
+    require(status not in {"beta","ready"} or "TBD(design)" not in text, f"Unfinished DESIGN.md: {path.parent}")
+
 def manifests(root=ROOT):
     result = {}
     identities = set()
@@ -76,6 +86,7 @@ def manifests(root=ROOT):
         for test in m["testProjects"]:
             relative_file(folder,test,".csproj")
         require((folder/"PRODUCT.md").is_file(), f"Missing PRODUCT.md: {folder}")
+        design_ok(folder/"DESIGN.md",m["status"])
         result[folder.name]=m
     return result
 
@@ -139,6 +150,12 @@ def closure(edges, seeds):
         visit(seed)
     return seen
 
+def _l10n():
+    import importlib.util
+    spec=importlib.util.spec_from_file_location("foundry_l10n",Path(__file__).with_name("foundry_l10n.py"))
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
 def validate(root=ROOT):
     root=root.resolve()
     require(not list(root.glob("*.sln")) and not list(root.glob("*.slnx")), "No root solution")
@@ -160,6 +177,8 @@ def validate(root=ROOT):
             listed.add(inside(root,solution.parent/value.replace("\\","/")))
         require(listed==deps, f"Solution must contain exactly the app dependency closure: {solution}")
         owners[slug]={scope(root,p) for p in deps if scope(root,p)[0]=="libs"}
+        problems=_l10n().check(base)
+        require(not problems, f"Localization resources in {slug}: "+"; ".join(problems))
     return apps,owners
 
 def affected(root, paths):
@@ -228,6 +247,50 @@ def check(root,slug):
     for test in m["testProjects"]:
         run("dotnet","test",folder/test,"-c","Release","--logger","trx",cwd=root)
 
+def host_rid():
+    return "win-arm64" if platform.machine().lower()=="arm64" else "win-x64"
+
+def published_exe(out,name):
+    exe=out/(name+".exe")
+    require(exe.is_file(),"Publish output missing executable")
+    require((out/(name+".pri")).is_file(),f"Publish output missing UI resources: {name}.pri")
+    return exe
+
+def has_app_window(pid):
+    """True when the process shows a WinUI window; error dialogs do not count."""
+    import ctypes
+    from ctypes import wintypes
+    user32=ctypes.windll.user32
+    found=[]
+    @ctypes.WINFUNCTYPE(wintypes.BOOL,wintypes.HWND,wintypes.LPARAM)
+    def visit(hwnd,_):
+        owner=wintypes.DWORD()
+        user32.GetWindowThreadProcessId(wintypes.HWND(hwnd),ctypes.byref(owner))
+        if owner.value==pid and user32.IsWindowVisible(wintypes.HWND(hwnd)):
+            name=ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(wintypes.HWND(hwnd),name,256)
+            found.append(name.value=="WinUIDesktopWin32WindowClass")
+        return True
+    user32.EnumWindows(visit,0)
+    return any(found)
+
+def launch_check(exe,timeout=30,settle=2):
+    """Start the app, require its window and that it stays running, then stop it."""
+    process=subprocess.Popen([str(exe)],cwd=exe.parent)
+    try:
+        deadline=time.monotonic()+timeout
+        while not has_app_window(process.pid):
+            require(process.poll() is None,f"App exited at launch with code {process.returncode}: {exe}")
+            require(time.monotonic()<deadline,f"App showed no window within {timeout} s: {exe}")
+            time.sleep(0.25)
+        time.sleep(settle)
+        require(process.poll() is None,f"App exited after launch with code {process.returncode}: {exe}")
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+    print(f"Launch check passed: {exe.name}")
+
 def publish(root,slug,rid,version):
     apps,_=validate(root)
     m=apps[slug]
@@ -237,7 +300,30 @@ def publish(root,slug,rid,version):
     out=root/"artifacts"/slug/version/rid
     require(not out.exists(),f"Refusing to overwrite: {out}")
     run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),"-p:FoundryNativePublish=true","-p:PublishAot=true","-p:Version="+version,"--self-contained","true","-o",out,cwd=root)
-    require(any(out.glob("*.exe")), "Publish output missing executable")
+    exe=published_exe(out,Path(m["entryProject"]).stem)
+    if sys.platform=="win32" and rid==host_rid():
+        launch_check(exe)
+    else:
+        print(f"NOT launch-checked: {rid} cannot run on this host")
+
+def msix(root,slug,rid,version,flavor,aot=True):
+    import foundry_msix
+    apps,_=validate(root)
+    m=apps[slug]
+    require(rid in m["architectures"] and VERSION.fullmatch(version),"Invalid architecture or version")
+    require(aot or flavor=="test","Store MSIX packages must be Native AOT")
+    require(not m["nativeCrates"],"Native DLL integration not qualified yet")
+    require(flavor=="test" or "msix" in m["packaging"],"Store MSIX requires 'msix' in the app manifest packaging list")
+    base=root/"artifacts"/slug/version/("msix-"+flavor+("" if aot else "-jit"))/rid
+    require(not base.exists(),f"Refusing to overwrite: {base}")
+    stage_dir,out=base/"stage",base/"package"
+    identity=foundry_msix.stage(root,m,flavor,version,stage_dir)
+    mode=["-p:FoundryNativePublish=true","-p:PublishAot=true"] if aot else ["-p:PublishAot=false"]
+    run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),*mode,"--self-contained","true",*foundry_msix.msbuild_properties(flavor,rid,version,stage_dir.resolve(),out.resolve()),cwd=root)
+    packages=sorted(p for p in out.rglob("*") if p.suffix in {".msix",".msixupload"})
+    require(packages,"Packaging produced no .msix or .msixupload")
+    print(json.dumps({"identity":identity["identityName"],"packages":[str(p.relative_to(root)) for p in packages]},separators=(",",":")))
+    return packages
 
 def main():
     parser=argparse.ArgumentParser()
@@ -247,6 +333,7 @@ def main():
     a=sub.add_parser("affected"); a.add_argument("--base"); a.add_argument("--head",default="HEAD"); a.add_argument("--all",action="store_true"); a.add_argument("--matrix",action="store_true")
     c=sub.add_parser("check"); c.add_argument("slugs",nargs="+")
     p=sub.add_parser("publish"); p.add_argument("slug"); p.add_argument("--rid",required=True); p.add_argument("--version",required=True)
+    x=sub.add_parser("msix"); x.add_argument("slug"); x.add_argument("--rid",required=True); x.add_argument("--version",required=True); x.add_argument("--flavor",choices=["test","store"],required=True); x.add_argument("--jit",action="store_true",help="test flavor only: skip Native AOT where the MSVC linker is unavailable")
     r=sub.add_parser("release-plan"); r.add_argument("--tag",required=True)
     args=parser.parse_args()
     if args.command=="validate":
@@ -266,6 +353,8 @@ def main():
             check(ROOT,slug)
     elif args.command=="publish":
         publish(ROOT,args.slug,args.rid,args.version)
+    elif args.command=="msix":
+        msix(ROOT,args.slug,args.rid,args.version,args.flavor,aot=not args.jit)
     else:
         match=re.fullmatch(r"([a-z][a-z0-9-]*)/v("+VERSION.pattern+r")",args.tag)
         require(match,"Expected <slug>/vX.Y.Z")
