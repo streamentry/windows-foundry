@@ -9,7 +9,9 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        Foundry.UsageStatistics.Start("windowsfoundry.pathlens", "path-lens");
         window = new MainWindow();
+        window.Closed += (_, _) => Foundry.UsageStatistics.Stop();
         Foundry.AppIcon.Apply(window);
         window.Activate();
     }

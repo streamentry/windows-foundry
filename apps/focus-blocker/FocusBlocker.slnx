@@ -2,4 +2,6 @@
   <Project Path="src/FocusBlocker.App/FocusBlocker.App.csproj" />
   <Project Path="src/FocusBlocker.Core/FocusBlocker.Core.csproj" />
   <Project Path="tests/FocusBlocker.Tests/FocusBlocker.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

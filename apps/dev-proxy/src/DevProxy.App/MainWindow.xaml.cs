@@ -12,6 +12,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Foundry.UsageStatistics.Bind(ShareUsageToggle);
         Closed += (_, _) => operation?.Cancel();
     }
 

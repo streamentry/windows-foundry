@@ -30,6 +30,8 @@
     </Application>
   </Applications>
   <Capabilities>
+    <!-- Anonymous usage statistics to our own server (docs/agents/telemetry.md). Foundation capabilities come first. -->
+    <Capability Name="internetClient" />
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
 </Package>

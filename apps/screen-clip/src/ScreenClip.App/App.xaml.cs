@@ -8,7 +8,9 @@ public partial class App : Application
     public App() => InitializeComponent();
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        Foundry.UsageStatistics.Start("windowsfoundry.screenclip", "screen-clip");
         window = new MainWindow();
+        window.Closed += (_, _) => Foundry.UsageStatistics.Stop();
         Foundry.AppIcon.Apply(window);
         window.Activate();
     }

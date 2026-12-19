@@ -36,6 +36,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Foundry.UsageStatistics.Bind(ShareUsageToggle);
         var queue = DispatcherQueue.GetForCurrentThread();
         clockTimer = queue.CreateTimer(); clockTimer.IsRepeating = false; clockTimer.Tick += (_, _) => { ShowClock(); ScheduleClock(); };
         sampleTimer = queue.CreateTimer(); sampleTimer.IsRepeating = true; sampleTimer.Tick += (_, _) => Sample();

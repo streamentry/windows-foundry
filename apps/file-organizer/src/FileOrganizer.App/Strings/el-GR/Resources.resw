@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Μετακινήθηκε· μπορεί να επαναφερθεί</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Χρειάζεται τον έλεγχό σας</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>Κοινοποίηση ανώνυμων στατιστικών χρήσης</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>Στέλνει ανώνυμα στατιστικά χρήσης (ανοίγματα της εφαρμογής, διάρκεια συνεδρίας) στον δικό μας διακομιστή. Δεν συνδέονται με εσάς, δεν χρησιμοποιούνται για παρακολούθηση και δεν περιέχουν ποτέ τα αρχεία, τα κείμενα ή άλλο περιεχόμενό σας.</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>Πολιτική απορρήτου</value></data>
 </root>

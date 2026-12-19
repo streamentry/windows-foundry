@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>已移動；可還原</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>需要您複核</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>設定</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>分享匿名使用統計資料</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>將匿名使用統計資料 (應用程式開啟次數、工作階段長度) 傳送到我們自己的伺服器。這些資料不會與您連結，不會用於追蹤，也絕不包含您的檔案、文字或其他內容。</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>隱私權政策</value></data>
 </root>

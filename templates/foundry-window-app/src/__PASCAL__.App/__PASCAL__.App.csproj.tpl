@@ -13,6 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <ProjectReference Include="../../../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
     <ProjectReference Include="../__PASCAL__.Core/__PASCAL__.Core.csproj" />
     <ProjectReference Include="../../../../libs/Foundry.Storage/Foundry.Storage.csproj" />
   </ItemGroup>

@@ -3,7 +3,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Desktop Reset">
     <Grid x:Name="Root" Padding="24" RowSpacing="12">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <StackPanel><TextBlock Text="Desktop Reset" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Back up or restore your own shortcut files without overwriting. When targets moved (new PC, new user name, OneDrive, Program Files (x86), drive letter or app version), restored copies point to the one place the target now is. Originals are never changed." TextWrapping="Wrap" /></StackPanel>
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Text="Desktop Reset" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Back up or restore your own shortcut files without overwriting. When targets moved (new PC, new user name, OneDrive, Program Files (x86), drive letter or app version), restored copies point to the one place the target now is. Originals are never changed." TextWrapping="Wrap" /></StackPanel>
+            <Button x:Name="SettingsButton" Grid.Column="1" VerticalAlignment="Top" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings">
+                <Button.Flyout>
+                    <Flyout>
+                        <StackPanel MaxWidth="360" Spacing="8">
+                            <ToggleSwitch x:Name="ShareUsageToggle" Header="Share anonymous usage statistics" />
+                            <TextBlock Text="Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking, and never includes your files, text or other content." TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <HyperlinkButton Content="Privacy policy" NavigateUri="https://runlumi.app/windows/privacy/" Padding="0" />
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+                <SymbolIcon Symbol="Setting" />
+            </Button>
+        </Grid>
         <StackPanel Grid.Row="1" Spacing="8"><TextBox x:Name="Source" Header="Source folder" /><TextBox x:Name="Destination" Header="Existing destination folder" /><TextBox x:Name="OldHome" Header="Old home folder (filled in from the shortcuts; correct it if needed)" /><TextBox x:Name="NewHome" Header="New home folder" /></StackPanel>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="Preview" Click="PreviewClicked" AutomationProperties.Name="Preview">Preview</Button><Button x:Name="Copy" Click="CopyClicked" IsEnabled="False" AutomationProperties.Name="Copy and repair shortcuts">Copy and repair shortcuts</Button></StackPanel>
         <ListView Grid.Row="3" x:Name="Results" SelectionMode="None" AutomationProperties.Name="Results" />

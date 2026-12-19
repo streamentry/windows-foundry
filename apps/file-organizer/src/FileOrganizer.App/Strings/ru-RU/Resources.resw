@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Перемещён; можно восстановить</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Требуется ваша проверка</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Параметры</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Параметры</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>Отправлять анонимную статистику использования</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>Отправляет анонимную статистику использования (запуски приложения, длительность сеанса) на наш собственный сервер. Она не связана с вами, не используется для отслеживания и никогда не содержит ваших файлов, текстов или другого содержимого.</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>Политика конфиденциальности</value></data>
 </root>

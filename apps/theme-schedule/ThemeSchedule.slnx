@@ -2,4 +2,6 @@
   <Project Path="src/ThemeSchedule.App/ThemeSchedule.App.csproj" />
   <Project Path="src/ThemeSchedule.Core/ThemeSchedule.Core.csproj" />
   <Project Path="tests/ThemeSchedule.Tests/ThemeSchedule.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

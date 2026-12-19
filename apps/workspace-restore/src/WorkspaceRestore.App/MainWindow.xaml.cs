@@ -8,7 +8,7 @@ namespace WorkspaceRestore.App;
 public sealed partial class MainWindow : Window
 {
     private ResourceState[] rows = [];
-    public MainWindow() => InitializeComponent();
+    public MainWindow() { InitializeComponent(); Foundry.UsageStatistics.Bind(ShareUsageToggle); }
     private Checkpoint ReadCheckpoint() => ProjectCheckpoint.Create(ProjectName.Text, NextAction.Text, ProjectCheckpoint.SplitLines(Resources.Text));
     private void SaveClicked(object sender, RoutedEventArgs e)
     {

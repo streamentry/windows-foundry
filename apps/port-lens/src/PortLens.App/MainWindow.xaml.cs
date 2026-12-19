@@ -16,7 +16,7 @@ public sealed partial class MainWindow : Window
     private Dictionary<int, string> names = [];
     private DateTimeOffset? observedAt;
     private string report = "";
-    public MainWindow() => InitializeComponent();
+    public MainWindow() { InitializeComponent(); Foundry.UsageStatistics.Bind(ShareUsageToggle); }
 
     private static string ProcessName(int pid)
     {

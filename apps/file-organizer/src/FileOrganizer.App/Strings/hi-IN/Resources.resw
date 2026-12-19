@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>ले जाई गई; पुनर्स्थापित की जा सकती है</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>आपकी समीक्षा आवश्यक है</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सेटिंग्स</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>सेटिंग्स</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>अनाम उपयोग आँकड़े साझा करें</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>अनाम उपयोग आँकड़े (ऐप खोलने की संख्या, सत्र की अवधि) हमारे अपने सर्वर पर भेजता है। ये आपसे जुड़े नहीं होते, ट्रैकिंग के लिए उपयोग नहीं होते और इनमें आपकी फ़ाइलें, टेक्स्ट या कोई अन्य सामग्री कभी शामिल नहीं होती।</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>गोपनीयता नीति</value></data>
 </root>

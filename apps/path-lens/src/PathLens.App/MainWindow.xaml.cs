@@ -18,6 +18,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Foundry.UsageStatistics.Bind(ShareUsageToggle);
         WorkingFolder.Text = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     }
 

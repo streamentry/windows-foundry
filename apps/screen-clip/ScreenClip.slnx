@@ -4,4 +4,6 @@
   <Project Path="src/ScreenClip.Windows/ScreenClip.Windows.csproj" />
   <Project Path="tests/ScreenClip.Tests/ScreenClip.Tests.csproj" />
   <Project Path="tests/ScreenClip.WindowsTests/ScreenClip.WindowsTests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

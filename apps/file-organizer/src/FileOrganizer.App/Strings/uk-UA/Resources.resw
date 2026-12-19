@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Переміщено; можна відновити</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Потрібна ваша перевірка</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Параметри</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Параметри</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>Надсилати анонімну статистику використання</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>Надсилає анонімну статистику використання (запуски застосунку, тривалість сеансу) на наш власний сервер. Вона не пов'язана з вами, не використовується для стеження й ніколи не містить ваших файлів, текстів чи іншого вмісту.</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>Політика конфіденційності</value></data>
 </root>

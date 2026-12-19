@@ -198,6 +198,44 @@ def agent_guides_ok(root):
         for target in re.findall(r"\]\(([^)#:]+)(?:#[^)]*)?\)", doc.read_text(encoding="utf-8")):
             require((doc.parent/target).exists(), f"Broken link in {doc.relative_to(root)}: {target}")
 
+TELEMETRY_LIB="libs/Foundry.Telemetry/Foundry.Telemetry.csproj"
+PRIVACY_URL="https://runlumi.app/windows/privacy/"
+ANALYTICS_SDKS=("microsoft.appcenter","microsoft.applicationinsights","segment","mixpanel","amplitude","googleanalytics","firebase","posthog","countly","aptabase","sentry")
+
+def telemetry_ok(root,slug,m,edges):
+    """Every app ships first-party usage statistics wired the same way (AGENTS.md, docs/agents/telemetry.md):
+    the library, Start/Stop in App.xaml.cs with the manifest's app id, a labelled Settings switch bound to it, and a
+    privacy link. A missing piece fails validation, so a new or edited app cannot drop it silently."""
+    base=root/"apps"/slug
+    entry=relative_file(base,m["entryProject"],".csproj")
+    require((root/TELEMETRY_LIB).resolve() in edges[entry], f"{slug}: entry project must reference {TELEMETRY_LIB}")
+    folder=entry.parent
+    def text(pattern):
+        return "\n".join(x.read_text(encoding="utf-8-sig") for x in sorted(folder.rglob(pattern)) if not IGNORED & set(x.relative_to(folder).parts))
+    app_cs=folder/"App.xaml.cs"
+    code=app_cs.read_text(encoding="utf-8-sig") if app_cs.is_file() else ""
+    start=f'Foundry.UsageStatistics.Start("{m["appId"].lower()}", "{slug}");'
+    require(start in code, f"{slug}: App.xaml.cs must call {start}")
+    require("Foundry.UsageStatistics.Stop()" in code, f"{slug}: App.xaml.cs must call Foundry.UsageStatistics.Stop() when the window closes")
+    xaml=text("*.xaml")
+    toggle=re.search(r"<ToggleSwitch\b[^>]*\bx:Name=\"ShareUsageToggle\"[^>]*>",xaml)
+    require(toggle, f"{slug}: needs a ToggleSwitch x:Name=\"ShareUsageToggle\" in its Settings flyout")
+    labelled='Header="Share anonymous usage statistics"' in toggle.group(0) or ('x:Uid="ShareUsageToggle"' in toggle.group(0) and "ShareUsageToggle.Header" in text("Resources.resw"))
+    require(labelled, f"{slug}: the ShareUsageToggle switch needs the header \"Share anonymous usage statistics\"")
+    require(PRIVACY_URL in xaml, f"{slug}: the Settings flyout must link the privacy policy {PRIVACY_URL}")
+    require("UsageStatistics.Bind(ShareUsageToggle)" in text("*.cs"), f"{slug}: bind the switch with Foundry.UsageStatistics.Bind(ShareUsageToggle)")
+
+def telemetry_policy_ok(root):
+    """The MSIX manifest declares the network capability the statistics need, and no third-party analytics SDK is used."""
+    manifest=root/"templates"/"msix"/"Package.appxmanifest.tpl"
+    if manifest.is_file():
+        require('<Capability Name="internetClient" />' in manifest.read_text(encoding="utf-8"), "MSIX template must declare the internetClient capability (usage statistics)")
+    packages=root/"Directory.Packages.props"
+    if packages.is_file():
+        for node in ET.parse(packages).iter():
+            name=node.get("Include","").lower()
+            require(not name.startswith(ANALYTICS_SDKS), f"Third-party analytics SDK not allowed: {node.get('Include')}")
+
 def validate(root=ROOT):
     root=root.resolve()
     require(not list(root.glob("*.sln")) and not list(root.glob("*.slnx")), "No root solution")
@@ -222,6 +260,8 @@ def validate(root=ROOT):
         owners[slug]={scope(root,p) for p in deps if scope(root,p)[0]=="libs"}
         problems=_l10n().check(base)
         require(not problems, f"Localization resources in {slug}: "+"; ".join(problems))
+        telemetry_ok(root,slug,m,edges)
+    telemetry_policy_ok(root)
     return apps,owners
 
 def affected(root, paths):
@@ -265,7 +305,7 @@ def new_app(root,slug,name):
         require(m["appId"].casefold()!=("WindowsFoundry."+pascal).casefold(),"App ID collision")
     template=root/"templates"/"foundry-window-app"
     import html
-    values={"__SLUG__":slug,"__NAME_JSON__":json.dumps(name,ensure_ascii=False),"__NAME_CSHARP__":json.dumps(name,ensure_ascii=False),"__NAME_XML__":html.escape(name,quote=True),"__PASCAL__":pascal}
+    values={"__SLUG__":slug,"__NAME_JSON__":json.dumps(name,ensure_ascii=False),"__NAME_CSHARP__":json.dumps(name,ensure_ascii=False),"__NAME_XML__":html.escape(name,quote=True),"__PASCAL__":pascal,"__TELEMETRY_APP__":("WindowsFoundry."+pascal).lower()}
     try:
         dest.mkdir()
         for source in sorted(template.rglob("*.tpl")):

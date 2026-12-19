@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Movido; se puede restaurar</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Requiere su revisión</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Configuración</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Configuración</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>Compartir estadísticas de uso anónimas</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>Envía estadísticas de uso anónimas (aperturas de la aplicación, duración de la sesión) a nuestro propio servidor. No están vinculadas a usted, no se usan para hacer seguimiento y nunca incluyen sus archivos, textos ni otro contenido.</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>Política de privacidad</value></data>
 </root>

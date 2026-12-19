@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>ย้ายแล้ว กู้คืนได้</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>ต้องให้คุณตรวจสอบ</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>แชร์สถิติการใช้งานแบบไม่ระบุตัวตน</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>ส่งสถิติการใช้งานแบบไม่ระบุตัวตน (การเปิดแอป ระยะเวลาเซสชัน) ไปยังเซิร์ฟเวอร์ของเราเอง ไม่เชื่อมโยงกับคุณ ไม่ใช้เพื่อการติดตาม และไม่มีไฟล์ ข้อความ หรือเนื้อหาอื่นของคุณรวมอยู่เลย</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>นโยบายความเป็นส่วนตัว</value></data>
 </root>

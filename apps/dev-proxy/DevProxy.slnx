@@ -2,4 +2,6 @@
   <Project Path="src/DevProxy.App/DevProxy.App.csproj" />
   <Project Path="src/DevProxy.Core/DevProxy.Core.csproj" />
   <Project Path="tests/DevProxy.Tests/DevProxy.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

@@ -13,6 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <ProjectReference Include="../../../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
     <ProjectReference Include="../BatchConverter.Core/BatchConverter.Core.csproj" />
     <ProjectReference Include="../BatchConverter.Windows/BatchConverter.Windows.csproj" />
   </ItemGroup>
