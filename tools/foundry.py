@@ -156,9 +156,24 @@ def _l10n():
     module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     return module
 
+def agent_guides_ok(root):
+    """AGENTS.md is the always-loaded core; docs/agents/*.md are loaded on demand.
+    Every guide must be listed in AGENTS.md, and every relative link in the contract must resolve."""
+    core=root/"AGENTS.md"
+    if not core.is_file():
+        return
+    text=core.read_text(encoding="utf-8")
+    guides=sorted((root/"docs"/"agents").glob("*.md"))
+    for g in guides:
+        require(f"(docs/agents/{g.name})" in text, f"Agent guide not listed in AGENTS.md: {g.name}")
+    for doc in (core,*guides):
+        for target in re.findall(r"\]\(([^)#:]+)(?:#[^)]*)?\)", doc.read_text(encoding="utf-8")):
+            require((doc.parent/target).exists(), f"Broken link in {doc.relative_to(root)}: {target}")
+
 def validate(root=ROOT):
     root=root.resolve()
     require(not list(root.glob("*.sln")) and not list(root.glob("*.slnx")), "No root solution")
+    agent_guides_ok(root)
     apps=manifests(root)
     edges=graph(root)
     closure(edges,edges)

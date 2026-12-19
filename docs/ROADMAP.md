@@ -17,7 +17,7 @@ Revisit the mix at **100, 250 and 500** maintained experiences. Start with 60% o
 
 - [ ] Week 1. Inventory each listing, audience, closest sibling, distinct interaction, release owner and annual upkeep. Classify as standalone, suite candidate, existing feature or hold. Review the highest-overlap group first.
 - [ ] Week 2. Prototype a shared search and document preview experience for Evidence Search and Private Document Desk. Preserve live listings while evaluating the alternative.
-- [ ] Before every release. Attach the [design, artwork and review evidence](../AGENTS.md#product-specific-design-and-store-art) to the release record. Require a product-specific design brief, comparison captures, localized asset review and a working native review flow or documented channel exception. Mark gaps pending and block release until resolved.
+- [ ] Before every release. Attach the [design, artwork and review evidence](agents/design-and-art.md#product-specific-design-and-store-art) to the release record. Require a product-specific design brief, comparison captures, localized asset review and a working native review flow or documented channel exception. Mark gaps pending and block release until resolved.
 - [ ] Monthly. Track hours per binary, store submissions and rejections, repeat use, organic acquisition, ratings and revenue after support costs. Compare both activity-level engagement and listing-level reach. Do not count the same person twice when reporting unique MAU. If deduplication is unavailable, report summed title MAU explicitly.
 
 ### First ASO experiments
