@@ -71,6 +71,41 @@ public sealed class PhotoReviewTests : IDisposable
     }
 
     [Fact]
+    public void LightCropMissedByTheHashIsFoundByTheFinerCheckAndStillDecidedByMetadata()
+    {
+        var original = VisualSignatureTests.Sign(VisualSignatureTests.Scene(1));
+        var crop = VisualSignatureTests.Sign(VisualSignatureTests.Crop(VisualSignatureTests.Scene(1)));
+        var archive = new[] { Photo(@"a\IMG_1.JPG") with { Visual = original } };
+
+        // No capture time: linked to its original, but copied to be safe.
+        var stripped = Run([Photo(@"i\crop.jpg", length: 90, time: null, sub: null, camera: null, w: 576, h: 432, sig: ~Picture) with { Visual = crop }], archive);
+        Assert.Equal((PhotoClass.PossibleEdit, true, "IMG_1.JPG"), (stripped[0].Class, stripped[0].CopyByDefault, stripped[0].Match));
+        Assert.Contains("finer picture check", stripped[0].Reason, StringComparison.Ordinal);
+
+        // Same camera and capture instant: the same rule as any other edit.
+        var kept = Run([Photo(@"i\crop.jpg", length: 90, w: 576, h: 432, sig: ~Picture) with { Visual = crop }], archive);
+        Assert.Equal((PhotoClass.EditedCopy, false), (kept[0].Class, kept[0].CopyByDefault));
+
+        // A different moment stays a separate original.
+        var later = Run([Photo(@"i\crop.jpg", length: 90, time: "2024:05:01 10:00:02", w: 576, h: 432, sig: ~Picture) with { Visual = crop }], archive);
+        Assert.Equal((PhotoClass.SimilarShot, true), (later[0].Class, later[0].CopyByDefault));
+    }
+
+    [Fact]
+    public void FinerCheckNeedsACloseMatchOfTheSameShape()
+    {
+        var archive = new[] { Photo(@"a\IMG_1.JPG") with { Visual = VisualSignatureTests.Sign(VisualSignatureTests.Scene(1)) } };
+        var other = Run([Photo(@"i\other.jpg", length: 90, sig: ~Picture) with { Visual = VisualSignatureTests.Sign(VisualSignatureTests.Scene(2)) }], archive);
+        Assert.Equal((PhotoClass.Missing, true), (other[0].Class, other[0].CopyByDefault));
+        var portrait = Run([Photo(@"i\tall.jpg", length: 90, w: 480, h: 640, sig: ~Picture) with { Visual = VisualSignatureTests.Sign(VisualSignatureTests.Scene(1)) }], archive);
+        Assert.Equal(PhotoClass.Missing, portrait[0].Class);
+        // When the hash already matches, the finer check is not consulted.
+        var hashed = Run([Photo(@"i\resave.jpg", length: 90, time: null) with { Visual = VisualSignatureTests.Sign(VisualSignatureTests.Scene(2)) }], archive);
+        Assert.Equal(PhotoClass.PossibleEdit, hashed[0].Class);
+        Assert.DoesNotContain("finer picture check", hashed[0].Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void RawPartnerIsASeparateOriginalAndUnreadableIsNeverCopied()
     {
         var raw = Run([new PhotoFacts(@"i\IMG_1.CR2", 5000)], [Photo(@"a\2024\IMG_1.JPG")]);

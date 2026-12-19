@@ -48,17 +48,43 @@ public static class PhotoReader
             }
             catch (Exception ex) when (ex is not OperationCanceledException) { /* no camera tags */ }
 
-            var transform = new BitmapTransform { ScaledWidth = 9, ScaledHeight = 8, InterpolationMode = BitmapInterpolationMode.Fant };
+            // Scaling applies to the stored pixels and the EXIF rotation after it: for a 90° rotation, ask for 8×9 so the
+            // oriented result is 9×8. (Reading an 8×9 result as 9×8 made a tagged photo miss its rotated re-save.)
+            bool rotated = frame.OrientedPixelWidth != frame.PixelWidth;
+            var transform = new BitmapTransform { ScaledWidth = rotated ? 8u : 9u, ScaledHeight = rotated ? 9u : 8u, InterpolationMode = BitmapInterpolationMode.Fant };
             var data = await frame.GetPixelDataAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore, transform, ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb).AsTask(token).ConfigureAwait(false);
             var bgra = data.DetachPixelData();
             var grey = new byte[72];
             for (int i = 0; i < 72; i++) grey[i] = (byte)((bgra[i * 4 + 2] * 299 + bgra[i * 4 + 1] * 587 + bgra[i * 4] * 114) / 1000);
-            return new(path, length, time?.Trim(), sub?.Trim(), camera, (int)frame.OrientedPixelWidth, (int)frame.OrientedPixelHeight, PhotoReview.Signature(grey));
+            var visual = await Visual(frame, token).ConfigureAwait(false);
+            return new(path, length, time?.Trim(), sub?.Trim(), camera, (int)frame.OrientedPixelWidth, (int)frame.OrientedPixelHeight, PhotoReview.Signature(grey), Visual: visual);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             return new(path, length, ReadNote: string.IsNullOrWhiteSpace(ex.Message) ? $"not decoded (0x{ex.HResult:X8})" : "not decoded: " + ex.Message.Trim());
         }
+    }
+
+    /// <summary>A grey view with a short side of at most 128 pixels, for <see cref="VisualSignature"/>. Null if too small.</summary>
+    private static async Task<VisualSignature?> Visual(BitmapFrame frame, CancellationToken token)
+    {
+        const double Target = 128;
+        if (frame.PixelWidth < VisualSignature.Grid || frame.PixelHeight < VisualSignature.Grid) return null;
+        double scale = Math.Min(1.0, Target / Math.Min(frame.PixelWidth, frame.PixelHeight));
+        var transform = new BitmapTransform
+        {
+            ScaledWidth = Math.Max(1, (uint)(frame.PixelWidth * scale)),
+            ScaledHeight = Math.Max(1, (uint)(frame.PixelHeight * scale)),
+            InterpolationMode = BitmapInterpolationMode.Fant,
+        };
+        var data = await frame.GetPixelDataAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore, transform, ExifOrientationMode.RespectExifOrientation, ColorManagementMode.ColorManageToSRgb).AsTask(token).ConfigureAwait(false);
+        var bgra = data.DetachPixelData();
+        bool rotated = frame.OrientedPixelWidth != frame.PixelWidth;
+        int width = (int)(rotated ? transform.ScaledHeight : transform.ScaledWidth), height = (int)(rotated ? transform.ScaledWidth : transform.ScaledHeight);
+        if (width < VisualSignature.Grid || height < VisualSignature.Grid || bgra.Length < width * height * 4) return null;
+        var grey = new byte[width * height];
+        for (int i = 0; i < grey.Length; i++) grey[i] = (byte)((bgra[i * 4 + 2] * 299 + bgra[i * 4 + 1] * 587 + bgra[i * 4] * 114) / 1000);
+        return VisualSignature.FromGray(grey, width, height);
     }
 
     private static async Task<string?> Query(BitmapFrame frame, string[] queries)
