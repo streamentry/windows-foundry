@@ -26,7 +26,7 @@ These are design targets. Current prototypes mostly use default WinUI styling; n
 Sentence case. Verbs on buttons, with the number or object when known (`Copy 14 shortcuts`). Errors say what happened, what was left unchanged and what to do next. All strings, including examples in the app files, live in localization resources; translate for meaning.
 
 ## Logo and art
-Follow the generation and provenance rules in [AGENTS.md](../AGENTS.md). In addition:
+Follow the generation and provenance rules in [the design and art guide](agents/design-and-art.md). In addition:
 - One idea, one silhouette, at most three colors. The silhouette must be recognizable in solid black at 16 px.
 - Draw 16 and 24 px versions separately when detail is lost; do not only scale down.
 - Icons have no text, gloss or long shadow, and no generic AI look such as purple gradients, glowing orbs or sparkles.

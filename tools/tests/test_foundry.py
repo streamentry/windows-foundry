@@ -38,6 +38,18 @@ class FoundryTests(unittest.TestCase):
         self.assertEqual([],f.affected(self.root,["docs/QUALITY.md"]))
         self.assertEqual([],f.affected(self.root,["site/src/pages/index.astro"]))
 
+    def test_agent_guides_listed_and_linked(self):
+        (self.root/"docs"/"agents").mkdir(parents=True)
+        (self.root/"docs"/"agents"/"a.md").write_text("[core](../../AGENTS.md)\n",encoding="utf-8")
+        (self.root/"AGENTS.md").write_text("| [a.md](docs/agents/a.md) | x |\n",encoding="utf-8")
+        f.agent_guides_ok(self.root)
+        (self.root/"docs"/"agents"/"b.md").write_text("x\n",encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"not listed"):
+            f.agent_guides_ok(self.root)
+        (self.root/"AGENTS.md").write_text("[a.md](docs/agents/a.md) [b.md](docs/agents/b.md) [gone](docs/missing.md)\n",encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Broken link"):
+            f.agent_guides_ok(self.root)
+
     def test_shard_1000(self):
         slugs=[f"app-{i}" for i in range(1000)]
         result=f.shards(slugs)["include"]
