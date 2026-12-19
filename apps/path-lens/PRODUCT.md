@@ -12,7 +12,7 @@ Inspect the raw Windows PATH, highlight duplicates/empty entries and copy a revi
 - Paid hypothesis: profiles and diff/history across projects, not basic safe editing or recovery.
 
 ## Release evidence
-Pending Windows x64/ARM64 build and real UI, Narrator, DPI, AOT, icon, localization, installer, signing, updates and customer validation. Unit test source exists; execution must be verified in CI. No telemetry, account, backend, entitlement, or public release.
+Pending Windows x64/ARM64 build and real UI, Narrator, DPI, AOT, icon, localization, installer, signing, updates and customer validation. Unit test source exists; execution must be verified in CI. No account, entitlement or public release, and no backend beyond anonymous usage statistics (on by default, off in Settings).
 
 ## Next competitive milestone (not implemented)
 Baseline: PowerToys Environment Variables; Rapid Environment Editor.

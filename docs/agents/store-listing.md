@@ -39,7 +39,7 @@ For each product and locale, choose **2–4 relevant modifiers** below around on
 | offline, no wifi, no internet, works offline | From a fresh install with radios off, cold-start, complete every core flow, save, relaunch, restore and export without an account. Separately disclose and test optional downloads. Label LAN dependencies explicitly. |
 | no subscription, one time purchase, no account, buy once | Keep basic local work free of recurring cloud gates. Where paid access is authorized, prefer a transparent one-time unlock and test continued offline use. |
 | no ads, ad free, minimal, no bloat, fast | Open directly into a usable action in under 3 seconds on the slowest supported device. No onboarding carousel, login wall or forced interstitial. Verify ad-free claims across the promised scope. |
-| private, local only, no cloud, encrypted, on device | Store locally by default. Exclude third-party ad tracking. Check traffic, logs, backup destinations and encryption boundaries. |
+| private, local only, no cloud, encrypted, on device | Store locally by default. Exclude third-party ad tracking. Check traffic, logs, backup destinations and encryption boundaries. Say that anonymous usage statistics are sent and can be turned off; never "no telemetry" or "nothing leaves your PC" ([telemetry](telemetry.md)). |
 | offline ai, local ai, on device ai, private ai | Test inference disconnected and inspect traffic when connected. No silent remote fallback. Measure model size, latency, memory and unsupported-device behavior. |
 | log, tracker, inspector, calculator, offline report | Complete a real field task and generate a usable local PDF or CSV where records are needed. |
 | large print, for seniors, big buttons, high contrast, simple | Offer a preset with body text at least 18 pt or platform equivalent, generous targets and a mode meeting WCAG AAA text contrast. Check scaling and clipping. |
@@ -48,3 +48,12 @@ For each product and locale, choose **2–4 relevant modifiers** below around on
 | two player, 2 player, same device, pass and play | Start a local round without signup or a lobby. Test private handoff and resume for both players. |
 
 For every product with saved user data or progress, ship offline backup, tested restore and human-readable export (CSV, JSON, PDF or Markdown). Protect sensitive backups and require explicit user action for readable exports. Never dump secrets by default. Record when a stateless tool has nothing to export.
+
+## Privacy declaration and usage statistics
+
+Every app sends anonymous usage statistics ([telemetry](telemetry.md)). In each Store listing:
+
+- Link the privacy policy `https://runlumi.app/windows/privacy/` in the privacy policy URL field.
+- In the data collection questions, declare usage data (product interaction: app opens, session length, app version, Windows version, language, country) that is not linked to the user's identity and not used for tracking or advertising. Declare no other data.
+- Keep the `internetClient` capability; it exists only for these statistics.
+- Description text may say: "Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings." Keep the true promises: no ads, no account, your files and text are never uploaded, works offline.

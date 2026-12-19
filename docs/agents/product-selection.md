@@ -45,7 +45,7 @@ Choose recurring jobs where working locally removes a real obstacle such as an u
 
 - Keep launch, the core task, saving, reopening and applicable export or recovery usable without connectivity, a service account or a live license check after documented setup. Disclose any initial activation or asset download before users commit. Test first launch separately.
 - Prefer deterministic local code, then on-device inference where it improves outcomes. Document device limits, model size and recovery from interrupted downloads. Never silently switch to remote processing.
-- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Preserve the telemetry-free baseline. A timeout, revoked permission or unavailable service must leave local work intact.
+- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Apart from the mandatory anonymous usage statistics ([telemetry](telemetry.md)), nothing is sent by default. A timeout, revoked permission or unavailable service must leave local work intact.
 - Before release, run the [offline checks](../ROADMAP.md#offline-release-checks) on the shipping build. Record missing evidence as unverified. Block release for a broken core path, data loss or undisclosed transmission. Limit public claims to the tested scope.
 
 ## Idea intake registry
