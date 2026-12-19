@@ -20,6 +20,7 @@ Also read, when relevant: app `PRODUCT.md` and `DESIGN.md`, [ARCHITECTURE](docs/
 
 ## Non-negotiables (always apply, summarized from the guides)
 
+- **One release at a time.** Until the focus app ships, other apps get only fixes and evidence work; see [product-selection](docs/agents/product-selection.md#one-release-at-a-time).
 - **Much better or not released.** An app must beat the best free and paid alternatives at its core job (at least 30% lower median task time on the same task and machine, or a verified outcome they cannot reach). Until measured, an advantage is a hypothesis.
 - **Honest claims only.** Never state or publish a capability, result, offline/privacy promise, release, signature or test that lacks recorded evidence. Mark missing evidence as unverified.
 - **User data is safe by default.** Preview before change; never overwrite or delete user files silently; no automatic network upload of user data; no telemetry, ads or required account; no silent remote fallback.
@@ -30,6 +31,7 @@ Also read, when relevant: app `PRODUCT.md` and `DESIGN.md`, [ARCHITECTURE](docs/
 ## Working rules
 Read app metadata, PRODUCT.md, DESIGN.md, docs/ARCHITECTURE.md and docs/QUALITY.md before modifying an app.
 - Work in one app boundary at a time unless a platform change is explicitly required. Create independent branches and small PRs. Use the generator; do not copy random older apps.
+- Start from the latest `main` (`git pull` first) in your own branch, and use a separate git worktree when another agent may be working in the repo. Rebase before opening the PR. Merge once the required `Foundry required` check is green; do not leave app branches unmerged for more than a few days, because diverging branches have had to be reconciled by hand before.
 - Root package pins and build policy are the only source of truth. Never make a global solution, cross-app reference, unreviewed global dependency, runtime code generation in AOT code, or automatic network upload of user data.
 - Prefer native controls, keyboard-first navigation, accessible names, DPI scaling, system theme, localization-ready strings, minimal copy, obvious feedback and local-first behavior.
 - Write regression tests for real behavior; avoid assertion-free tests and coverage gaming. Use synthetic fixtures. Run foundry validate, check and affected. For release, require both AOT architectures as applicable, real installer/update/rollback tests, accessibility and security evidence.

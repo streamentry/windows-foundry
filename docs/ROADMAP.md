@@ -37,6 +37,10 @@ These are proposals for review. Confirm current listings before editing. Localiz
 
 At each checkpoint report mean and median daily organic first downloads per title in days 15–30 (16 days), by release cohort, store and category. Below 0.3 on average, pause that category and diagnose visibility. From 0.3 to under 1, improve listings. From 1 to under 3, continue limited trials. At 3 or more across two mature cohorts, consider expansion if the median also improves and expected contribution covers upkeep. At 5 or more, prioritize proven titles. Check for displaced installs in sibling products. Judge low-volume professional tools by paid demand and contribution as well. At 500, review what to maintain, combine or retire.
 
+## Release focus
+
+One release at a time: Invoice Inbox (`file-organizer`) is the focus app. Work through [its release checklist](releases/file-organizer.md) in order. Other apps get fixes and evidence work only; see the [focus rule](agents/product-selection.md#one-release-at-a-time).
+
 ## Offline-first priorities
 
 Use File Organizer / Invoice Inbox as the first product test. Keep each app independently installable and runnable. A shared service outage must never block local file operations. Defer additional products until both the platform canary and the existing product evidence gates pass.

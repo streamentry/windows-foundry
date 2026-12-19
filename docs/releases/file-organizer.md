@@ -1,0 +1,40 @@
+# Invoice Inbox (`file-organizer`): first release checklist
+
+The focus app (see [one release at a time](../agents/product-selection.md#one-release-at-a-time)). Status on 2026-12-19: prototype, 0 releases. Tick an item only with linked evidence; see [the release checklist rules](README.md).
+
+## 1. Product gate: much better, measured
+- [ ] Observe five real bookkeepers or small-office users on their own monthly handoff ([USER_STUDY_KIT](../products/USER_STUDY_KIT.md)); record task time, errors and blockers.
+- [ ] Benchmark the same synthetic inbox against Explorer plus a spreadsheet and a popular organizer: ≥30% less median handoff time, zero lost or overwritten files ([brief](../products/briefs/05-file-organizer.md)).
+- [ ] Record negative results and the accepted trade-offs in PRODUCT.md.
+
+## 2. Data safety and recovery
+- [ ] Windows CI green on the release commit for x64 and ARM64 Native AOT ([ROADMAP P0](../ROADMAP.md#product-p0--file-organizer--invoice-inbox)).
+- [ ] Kill the process at each journal boundary (intent, rename, finish, restore) on a real install; restart, undo and compare hashes and paths.
+- [ ] Disk full, permission denied, junction and cloud-placeholder cases behave as documented.
+
+## 3. Offline and privacy (required before any offline or privacy claim)
+- [ ] [Offline release checks](../ROADMAP.md#offline-release-checks) on the signed package: fresh install with networking blocked, standard user, cold start, full flow, restart, recovery and export.
+- [ ] Outbound-traffic capture during launch, use and recovery shows no unexpected endpoint; record it in PRODUCT.md.
+
+## 4. Accessibility and design
+- [ ] Keyboard-only core task, visible focus, Narrator order, light/dark/high contrast at 100/150/200% ([DESIGN_SYSTEM acceptance](../DESIGN_SYSTEM.md)).
+- [ ] Every state (empty, running, partial, failed, finished) captured from the real build.
+- [x] Original icon and package logos in `apps/file-organizer/assets` and `store/assets` ([assets README](../../apps/file-organizer/assets/README.md)); owner review of the icon still open.
+
+## 5. Localization
+- [x] UI resources for 31 locales with key, placeholder and direction tests ([PRODUCT.md](../../apps/file-organizer/PRODUCT.md#draft-locales-31-languages-2026-12-19--unreviewed-ai-drafts)). These are unreviewed AI drafts.
+- [ ] Choose the launch locales (en-US plus the markets with search demand); human-review those and check RTL, CJK and long text in the real UI. Ship other drafts only once reviewed ([localization](../agents/localization.md)).
+
+## 6. Store package and listing
+- [ ] Owner completes Company Partner Center enrollment and verification ([STORE_ACCOUNT_SETUP](../STORE_ACCOUNT_SETUP.md)). This has the longest lead time; start it now.
+- [ ] Reserve the name only when items 1 to 4 are nearly done; record identity values in `apps/file-organizer/store/identity.json`.
+- [ ] Set manifest status `beta` and packaging `msix`; build the store flavor for x64 and ARM64.
+- [ ] Windows App Certification Kit passes on the store package (the `msix-package.yml` workflow runs it; [RELEASE](../RELEASE.md)).
+- [ ] Install, launch, update over the previous identity and uninstall on real x64 and ARM64 machines.
+- [x] Store review request implemented for Store-signed installs with a persisted budget and 11 unit tests ([PRODUCT.md](../../apps/file-organizer/PRODUCT.md#store-review-request-2026-12-19)); still unverified in a Store-installed build.
+- [ ] Listing: one primary search phrase per launch locale, description, screenshots from the shipping build, age rating, markets, privacy and support URLs ([store-listing](../agents/store-listing.md)).
+
+## 7. Website and launch
+- [ ] Update the site entry, add the Store link and change the status guard in the same PR as the release ([website](../agents/website.md)).
+- [ ] Submit through Partner Center with owner authorization; record submission ID, certification result and listing URL in the [release tracker](../STORE_RELEASE_TRACKER.md).
+- [ ] After launch, follow the 90-day checkpoints in the [ROADMAP](../ROADMAP.md#first-90-days-and-checkpoint-decisions).
