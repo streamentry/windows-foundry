@@ -11,8 +11,8 @@ Status: prototype. No signed installer, release approval, incumbent benchmark or
 - **Reading:** the file is read once with shared access and hashed (SHA-256). Each page is rendered at 250 dpi (PDF) or decoded (images; EXIF orientation respected) and read by the OCR built into Windows, keeping every word's box. Nothing leaves the PC.
 - **Matching:** identifiers match regardless of case, spaces and punctuation (`INV-2025-990611` = `inv 2025 990611` = `INV2025990611`). A match must start and end at a word or punctuation boundary, so an ID is not found inside a longer one. There are two clearly labelled tiers:
   - **Exact.**
-  - **OCR-tolerant**, ranked after exact. It covers look-alike characters (O/0, I/l/1, S/5, B/8, Z/2, G/6), and, for IDs of 6+ characters, one known OCR slip: K read as IC or I<, H as I-I, m as rn, w as vv, d as cl, or one missing or extra thin stroke (I, l, 1).
-  - A different digit or letter that OCR does not confuse never matches.
+  - **OCR-tolerant**, ranked after exact. It covers look-alike characters (O/Ø/0, I/l/1, S/5, B/8, Z/2, G/6, and the letter S for 8), a zero read as `()` inside an ID, and, for IDs of 6+ characters, one known OCR slip: K read as IC or I<, H as I-I, m as rn, w as vv, d as cl, or one missing or extra thin stroke (I, l, 1). Where the typed ID has a separator, a thin stroke read in its place (t, f, j, l, i, or a 1 joined to the previous character: `CTRj94/115`, `CTR/40,t802`, `CTR140/802`) is also accepted.
+  - A different digit or letter that OCR does not confuse never matches. A printed digit 5 never matches 8 and a printed 8 never matches 5; only the letter S may stand for either.
   - Known trade-off: an ID that differs only by a missing I/l/1 is shown as OCR-tolerant, because it looks exactly like an OCR dropout. The user decides from the page image.
 - **Evidence:** each match shows the page image with the matched words highlighted, the file hash prefix, and an Open document button. "Export citations" writes a new CSV (never overwrites; formulas neutralised) with query, tier, file, page, SHA-256, the box relative to the page, what OCR read, and every coverage gap.
 - **Coverage:** every document gets per-page states: read, no recognisable text, or failed with a reason. Unreadable documents also get a reason; Windows errors without a message fall back to their error code. The summary says "Every page was searched." only when that is true; otherwise "Results cover only the pages read."
@@ -51,10 +51,53 @@ Status: prototype. No signed installer, release approval, incumbent benchmark or
 - "Clear saved page text" removed 2 entries.
 - **Not verified:** the on-screen highlight. The PC was locked during the drive, so no screenshot was possible. The box values were checked numerically.
 
-**Checks:** `foundry check local-search` reports 0 warnings, Core 29/29, WindowsTests 3/3 (both benchmark seeds).
+**Checks (2026-12-15):** `foundry check local-search` reported 0 warnings, Core 29/29, WindowsTests 3/3 (both benchmark seeds).
+
+## Ported from the unmerged scanned-PDF branch (2026-12-19)
+The `products/document-finder-scans` branch built a second index and matcher for the same job. Main keeps its own design (page boxes, coverage, citations, OCR cache). Only these parts were brought over:
+- **Everything comparison, recorded result (branch's run, 2026-12-15, not re-run here).** Everything 1.4.1.1032 found **0 / 100** IDs on the branch's tuning seed 7 with `content:` scoped to the right file. It was also 0 / 100 as typed and 0 / 100 folder-wide; all 300 searches were applied and read.
+  - Positive control: a text file holding the ID was found, and a wrong ID gave 0.
+  - Everything's `content:` reads raw file bytes and has no OCR, so image-only pages are invisible to it. It found all 40 scans by name, but a title word printed on every page in none of them.
+  - Branch hardware: Intel Core i5-13420H, 32 GB RAM, SSD, Windows 11 Pro 26200.
+  - Scripts: `tests/LocalSearch.Tests/Fixtures/make-scan-fixture.ps1 -Root <new folder> -Seed <n>` builds that fixture: 40 image-only PDFs, one labelled ID per page plus two near-miss decoys one digit apart on the same page, queries as printed, lower case or without separators. `everything-baseline.ps1 -Fixture <folder>` drives an already installed Everything; it installs nothing. The personal path in the branch's probe list was replaced with the Documents folder.
+- **Measured OCR readings as regression tests** (`MeasuredReadingsTests`, 28 cases). The branch recorded these Windows OCR readings; they are replayed against main's matcher, with near-miss guards. Four main lacked were added to the OCR-tolerant tier:
+  - Ø for 0;
+  - `()` for 0;
+  - the letter S for 8;
+  - a separator read as t/f/j/l/i or a joined 1.
+  The last two are the branch's v4 rules; the first two came from its v2. U read as IJ, and zeros read as `e`, are recorded as unmatched gaps, not tuned for.
+- **Measured with main's own reader** (this PC, Windows 11 build 26300, Windows OCR en-US, 2026-12-19):
+
+| Recall@10, branch fixture | Main before | Main after port |
+|---|---|---|
+| Seed 7 (branch tuning seed) | 85 / 100 | 97 / 100 |
+| Seeds 17 + 19 (the branch's v4 held-out seeds; the ported rules predate them) | 174 / 190 (91.6%) | 186 / 190 (97.9%) |
+| Seeds 23 + 29 (generated here after the rules were frozen) | 173 / 193 (89.6%) | **184 / 193 (95.3%)** |
+| Wrong document or page ranked first, all seeds | 0 | 0 |
+
+  On main's own benchmark, before and after are the same: seed 60006 gives 99 / 100 and seed 61234 gives 98 / 100. Two fresh seeds, 62001 and 62002, give 96 and 98 after. Across all four seeds there were 0 hits on printed near-misses, 0 wrong-place hits, and 0 hits for 393 unprinted near-miss queries.
+  - The earlier 97 / 100 on seed 61234 is now read as 98 / 100 on this PC, unchanged code: Windows OCR output varies between runs and builds.
+  - Branch's own figures for comparison, its run on 2026-12-16: v4 188 / 190 on seeds 17 + 19 with two OCR passes per page.
+- **Not ported: page consensus** (the branch's v4 combination of one-character-off readings). It needs several readings of the same print. Main reads each page once, so a second OCR pass (200 dpi, or 0.8× for images, boxes mapped into the first pass) was prototyped in a test harness on main's benchmark. With consensus, readings of one print had to overlap and be wrong at different places.
+
+| Main benchmark, recall@10 | One reading (shipped) | + second reading | + second reading + consensus |
+|---|---|---|---|
+| Seeds 60006 / 61234 / 62001 / 62002 | 99 / 98 / 96 / 98 (391 / 400) | 100 / 98 / 99 / 98 (395 / 400) | 395 / 400; **0 IDs found only by consensus** |
+| Wrong or near-miss hits | 0 | 0 | 0 |
+
+  - Consensus added nothing, so it is left out.
+  - The second reading found 4 more IDs out of 400 but cost about 70% more OCR time on the first search (about 62 s more per 100 pages). It is not adopted here: that trade-off is a product decision for a separate change.
+- **Also not ported:**
+  - The branch's `DocumentIndex` line index and `ScanReader`: a second search engine, which main already covers with page boxes and the OCR cache.
+  - Its three-tier `IdMatcher` ("same ID" as its own tier). Main treats separator and case differences as exact.
+  - Its guard that a 1 after a real separator is a digit. Main keeps its documented trade-off of showing such IDs as OCR-tolerant.
+  - Its UI changes.
+
+**Checks (2026-12-19):** `foundry validate` passed (19 apps). `foundry check local-search` reported 0 warnings, Core 57/57 (was 29), WindowsTests 3/3; the benchmark gave seed 60006 99/100 and seed 61234 98/100, with 0 near-miss hits. x64 Native AOT publish reported 0 warnings and its launch check passed. ARM64 was not built.
 
 ## Not done
-- **Incumbent comparison:** Kensaku, Dowse and Everything on the same corpus. Installing them needs owner approval.
+- **Incumbent comparison:** Kensaku and Dowse on the same corpus; Everything re-run on main's own benchmark corpus. Installing them needs owner approval. The only recorded incumbent result is the branch's Everything run above.
+- **Largest remaining OCR gap seen:** U read as IJ or 1J (4 of the 13 misses after the port on seeds 17, 19, 23 and 29). Lines OCR did not return at all cannot be found by any matcher.
 - **Real archive:** 500 real scanned PDFs and 100 labelled tasks, plus median retrieval-time comparison.
 - **Search features:** duplicate and version grouping beyond hash ordering; fuzzy text search (non-ID phrases in OCR text).
 - **Indexing:** background or incremental queue; OCR languages other than the user profile's.
