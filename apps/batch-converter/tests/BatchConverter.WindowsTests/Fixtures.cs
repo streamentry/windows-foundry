@@ -48,6 +48,22 @@ public static class Fixtures
         return list;
     }
 
+    /// <summary>Writes one image of a chosen kind and displayed size; the stored pixels are rotated so that
+    /// <paramref name="orientation"/> (1, 3, 6 or 8) displays them upright. The extension picks the encoder, not the name.</summary>
+    public static async Task<Fixture> CreateAsync(string path, Kind kind, int w, int h, ushort orientation = 1, string? encodeAs = null, int seed = 1)
+    {
+        byte[] display = Paint(kind, w, h, new Random(seed));
+        var (stored, sw, sh) = orientation switch
+        {
+            3 => (Rotate180(display, w, h), w, h),
+            6 => (RotateCcw(display, w, h), h, w),
+            8 => (RotateCw(display, w, h), h, w),
+            _ => (display, w, h),
+        };
+        await WriteAsync(path, stored, sw, sh, encodeAs ?? System.IO.Path.GetExtension(path), orientation, quality: 0.92);
+        return new(path, kind, w, h, orientation);
+    }
+
     /// <summary>Straight-alpha BGRA. Every image except noise has a red top-left quadrant marker and blue bottom-right.</summary>
     private static byte[] Paint(Kind kind, int w, int h, Random rng)
     {

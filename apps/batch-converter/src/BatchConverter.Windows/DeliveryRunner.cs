@@ -36,6 +36,10 @@ public static class DeliveryRunner
             read.ReadExactly(original);
         }
         string sourceHash = Convert.ToHexString(SHA256.HashData(original));
+        // Windows imaging decodes a truncated JPEG without an error and fills the missing rows, so a damaged photo would
+        // otherwise be delivered as compliant. JPEG contents (whatever the file name) are checked structurally first.
+        if (original.Length > 1 && original[0] == 0xFF && original[1] == 0xD8 && SourceJpegProblem(original) is { } damaged)
+            return DeliveryRow.Failed(index, name, sourceHash, "FAIL", $"Source JPEG is damaged or incomplete ({damaged}). No output written.");
         try
         {
             var (pixels, width, height) = await DecodeAsync(original, token);
@@ -95,6 +99,13 @@ public static class DeliveryRunner
         {
             return DeliveryRow.Failed(index, name, sourceHash, "FAIL", "Could not read or convert the image: " + ex.Message);
         }
+    }
+
+    /// <summary>Null when the source JPEG is structurally complete (frame, scan data and end marker), else the reason.</summary>
+    internal static string? SourceJpegProblem(byte[] data)
+    {
+        var info = JpegInspector.Inspect(data);
+        return info.Error ?? (info.HasEndMarker ? null : "no end-of-image marker");
     }
 
     /// <summary>Decodes to premultiplied BGRA in display orientation (EXIF applied) and sRGB.</summary>
