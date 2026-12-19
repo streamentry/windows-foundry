@@ -25,6 +25,8 @@ $overall = $xml.REPORT.OVERALL_RESULT
 foreach ($test in $xml.SelectNodes('//TEST')) {
   $result = $test.RESULT.'#cdata-section'
   if (-not $result) { $result = $test.RESULT.InnerText }
-  if ($result -and $result.Trim() -ne 'PASS') { "  $($result.Trim()): $($test.NAME)" }
+  # Optional tests do not affect the overall result; on WinUI apps they flag Windows App SDK framework files.
+  $kind = if ($test.OPTIONAL -eq 'TRUE') { 'optional ' } else { '' }
+  if ($result -and $result.Trim() -ne 'PASS') { "  $kind$($result.Trim()): $($test.NAME)" }
 }
 if ($overall -ne 'PASS') { exit 1 }
