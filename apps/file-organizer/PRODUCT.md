@@ -252,3 +252,27 @@ UI resources for German, Arabic and Japanese (204 keys each) were drafted by an 
 
 Right-to-left: the root grid takes `Root.FlowDirection` from resources (RightToLeft in ar-SA) and every dialog copies it. Checked in the real Native AOT x64 UI (0.1.4/0.1.5, synthetic inbox, window captured with PrintWindow): German and Japanese render without overlapping or clipped labels at 100% scale; Arabic mirrors the layout (heading, labels, command bar, confirm panel). That check found a real defect: long list rows in Arabic were clipped at the start, hiding the file name. Rows now trim with an ellipsis at the end of the line in every language (accessible names keep the full text); the English drive still passes (exit 0, same results). Remaining: mixed Arabic/Latin rows start with the Latin file name, so the bidi order of the first row reads unevenly; 200% scale (not changed on this PC: it is a Windows display setting) and the Store listing text are not checked. An Arabic dialog (Export CSV) was captured on 0.1.5: title, text and path box align right and the buttons mirror. The listing text waits on one owner decision: the Store name (the window and tracker say "File Organizer", the design system and research say "Invoice Inbox"), which sets the title, primary search phrase and every localized title.
 
+
+## Store review request (2026-12-19)
+Trigger (completion event): a saved invoice handoff CSV, the end of the monthly job. The app asks Windows for the Microsoft Store's own rating dialog (`StoreContext.RequestRateAndReviewAppAsync`, initialized with the main window) only when all of these hold:
+- at least 3 saved handoffs on at least 3 distinct local days since the last attempt;
+- no earlier attempt in this app version, and at least 120 days since the last attempt;
+- the window has been idle for 4 seconds after the save: no batch running, no dialog or flyout open. Starting another command first cancels the request and spends nothing.
+
+The attempt is written to disk before the Store call (`ReviewBudget.TryReserve`), so a dismissal, failure, an offline PC or an invisible prompt is never retried. After an attempt the counters restart, so the next one needs fresh qualifying sessions after both limits expire. The state file `%LOCALAPPDATA%\WindowsFoundry\file-organizer\review-budget.txt` stores only day count, last counted day, completion count, last attempt date and version. It is written under an exclusive handle, so two windows cannot both reserve, and an unreadable file fails closed (treated as an attempt today). Never during moves, filing, recovery, dialogs or errors; no custom rating dialog, screening, rewards or notifications.
+
+Channel exception: only Store-signed MSIX installs (`Package.SignatureKind == Store`) ask. Direct downloads (Velopack, unpackaged) and test-signed packages record nothing and never call the API; they have no Store listing to rate. No in-app feedback link yet.
+
+Verified: 11 unit tests (`ReviewBudgetTests`): fresh install, one-day repeats, three distinct days, duplicate events, being busy when the app could ask, update before 120 days, same version after a year, clock moved backwards, corrupt state, file contents, concurrent windows. App builds; Native AOT x64 0.1.6 publishes and passes its launch check. **Not verified:** the real Store dialog. It needs a Store-signed install, which needs the Partner Center account. Not verified on ARM64.
+
+## Draft locales: 31 languages (2026-12-19) — UNREVIEWED AI DRAFTS
+UI resources now exist for 31 locales including en-US: ar-SA, cs-CZ, da-DK, de-DE, el-GR, en-US, es-ES, es-MX, fi-FI, fr-FR, he-IL, hi-IN, hu-HU, id-ID, it-IT, ja-JP, ko-KR, nb-NO, nl-NL, pl-PL, pt-BR, pt-PT, ro-RO, ru-RU, sv-SE, th-TH, tr-TR, uk-UA, vi-VN, zh-CN, zh-TW (plus the qps-ploc QA pseudo-locale). The 27 new ones were drafted by an AI model (Claude Sonnet) from the en-US source and its translator comments. **No native speaker has reviewed any of them, so none counts as a supported locale yet.** No Store listing text exists for any locale; it waits on the Store name decision.
+
+Choices to review:
+- The product name stays "File Organizer" in every new locale until the Store name is decided. The "Filed" folder name stays literal because the code creates it.
+- Counts inside sentences use count-neutral wording in languages with several plural forms (pl, cs, ru, uk and others), because the resources only have one/other keys.
+- The example path keeps the real folder name `Downloads`; only the user name part may be localized.
+- es-MX is close to a copy of es-ES (Enter/ingrese only) and needs its own review. pt-BR uses "fatura", not "nota fiscal".
+- Terms each drafter was unsure of: "handoff", "batch" (undo batches), "file" as a verb, "journal", "fingerprint" (hash), "held back", and the day-first/month-first options.
+
+Checks: new `LocaleResourceTests` (63 tests) checks that at least 31 languages ship, every locale has exactly the en-US keys and the same `{n}` placeholders, no empty value, every value formats without throwing, and the reading direction matches the script (RightToLeft for ar and he). de-DE and ja-JP gained the missing `Root.FlowDirection` key. In the Native AOT x64 0.1.6 build, captured at this PC's scale: he-IL mirrors the layout like ar-SA; hi-IN, th-TH and el-GR render without clipped labels, and in hi-IN two commands move into the overflow menu. Not checked: the other 23 new locales in the real UI, 200% scale, dialogs and list rows in the new locales.

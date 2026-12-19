@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Mapp</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Du\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numeriska datum som 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Fråga mig (granskning)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Dag först (3 april)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Månad först (4 mars)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Fakturagranskning</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Arkivera bekräftade</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Exportera överlämnings-CSV</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Exportera CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Förhandsgranska</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Flytta</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Ångra omgångar</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultat</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Kontrollera varje värde mot källraden nedan. Enter bekräftar och öppnar nästa faktura.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Leverantör</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Fakturanummer</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Fakturadatum (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Valuta (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Totalt (1190.00; negativt för kreditnotor)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Bekräfta och nästa</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Hoppa över (arkivera inte)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Välj en mapp. Förhandsgranskning ändrar inga filer.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Arkiverad som {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Bekräftad: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Kan inte arkiveras: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Att bekräfta: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Att bekräfta</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Söker...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (konflikt)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} kan flyttas; {1:N0} konflikter. Endast förhandsgranskning.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Söker igenom fakturainkorgen lokalt...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Läser dokument {0:N0} lokalt med Windows OCR (två genomgångar)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} filer · {1:N0} att bekräfta · {2:N0} bytekopior · {3:N0} samma faktura i en annan fil · {4:N0} identitetskonflikter · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Värdena lästes lokalt och fylldes i; bekräfta var och en med Enter. Inget har laddats upp och inga filer har flyttats.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Inget Windows OCR-språk är installerat: PDF-filer och bilder får bara ett fingeravtryck; ange värdena manuellt. Inga filer har flyttats.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Leverantör: '{0}' föreslås eftersom du har bekräftat den tidigare för {1}; bekräfta.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Sida {0}, rad {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>rad {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (källa: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Leverantör</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Fakturanummer</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Totalt</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Inte bekräftad: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Leverantörsminnet kunde inte sparas: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Bekräftade {0}. {1:N0} bekräftade, {2:N0} kvar att bekräfta.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Bekräftade {0} (med dina ändringar). {1:N0} bekräftade, {2:N0} kvar att bekräfta.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Använd Arkivera bekräftade för att byta namn på dem och lägga dem i mappen Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} kommer inte att arkiveras; den ligger kvar där den är.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Hoppade över {0}; den ligger kvar där den är.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Mappen har ändrats. Kör Fakturagranskning igen.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Hölls tillbaka: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Arkivera {0:N0} bekräftad faktura?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Arkivera {0:N0} bekräftade fakturor?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Varje fil får nytt namn efter datum, leverantör och fakturanummer i {0}\YYYY-MM i den här mappen. Inget skrivs över, och med Ångra omgångar återställs de ursprungliga namnen, den senaste omgången först.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Arkivera</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Inget kan arkiveras: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Sparar återställningsinformation och arkiverar…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Arkiverade {0:N0} faktura; {1:N0} hölls tillbaka. Ångra omgångar ångrar detta. Exportera överlämnings-CSV listar varje fil.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Arkiverade {0:N0} fakturor; {1:N0} hölls tillbaka. Ångra omgångar ångrar detta. Exportera överlämnings-CSV listar varje fil.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Granska den senaste omgången innan du fortsätter.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Sökväg till ny CSV-fil</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Spara ny CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Exportera överlämnings-CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>En rad per fil: bekräftade värden, ursprungliga och arkiverade namn, SHA-256 samt varför en fil inte bekräftades eller arkiverades. För granskning; inte en godkänd import till bokföringen.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Sparade överlämning för {0:N0} filer ({1:N0} bekräftade, {2:N0} arkiverade) i {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Mappen har ändrats. Sök igenom fakturorna igen.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Exportera granskningsögonblicksbild</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Innehåller filnamn, föreslagna fakturafält, radunderlag och granskningsorsaker. Välj en betrodd lokal plats. Inte en godkänd import till bokföringen.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Exporterade {0:N0} rader i ögonblicksbilden till {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Mappen har ändrats. Förhandsgranska igen.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Flytta filer?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Flytta upp till {0:N0} filer i {1}. Befintliga filer skrivs inte över. Den senaste omgången kan granskas och återställas om filerna är oförändrade.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Flytta</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Sparar återställningsinformation och flyttar filer...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Flyttad till {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Hoppades över: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} flyttade; {1:N0} hoppades över. Använd Ångra omgångar för att granska eller ångra.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Omgång: {0:N0} kan återställas; {1:N0} kräver manuell granskning.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Avbruten omgång: {0:N0} kan återställas; {1:N0} kräver manuell granskning.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Ingen registrerad omgång för den här mappen.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Ångra den här omgången?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Återställ avbruten omgång?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Återställ {0:N0} oförändrade filer till sina ursprungliga sökvägar. {1:N0} osäkra filer lämnas orörda. Befintliga filer skrivs aldrig över. Ångra igen efteråt för att gå tillbaka till omgången före.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Återställ</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Återställer verifierade filer...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: ogiltigt värde på rad {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: saknas</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: motstridiga värden</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Datum: använd ett entydigt datum i formatet YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Valuta: förväntade en kod med tre versaler; kontrollera den faktiska valutan</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Totalt: förväntade ett icke-negativt decimaltal utan tusentalsavgränsare eller valutasymboler</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Upprepad leverantör och fakturanummer; jämför källdokumenten manuellt.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Oläsbar eller inte stödd: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Fakturanummer: '{0}' kan vara avskuret eller feltolkat; bekräfta.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Valuta: {0} lästes från en valutasymbol av OCR, som kan förväxla £, € och E; bekräfta.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Valuta: ¥ används för både JPY och CNY; bekräfta.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Valuta: enbart '$' används för USD, CAD, AUD och andra; bekräfta.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Totalt: '{0}' kan vara en tusentalsgrupp eller ett belopp med tre decimaler; bekräfta valuta och belopp.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Totalt: dokumentet anger '{0}'; bekräfta tecken och belopp.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Totalt: '{0}' saknar decimaler enligt OCR, som kan missa dem; bekräfta.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Totalt: delsumma {0} + moms {1} = {2}, inte {3}; bekräfta.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Totalt: '{0}' verkar ha delats upp av OCR; bekräfta beloppet.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Totalt: negativt belopp (kreditnota?); bekräfta.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Totalt: '{0}' har en inledande nolla, troligen en feltolkad valutasymbol; bekräfta.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Totalt: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' har ett oklart talformat; bekräfta.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' kan betyda {1} eller {2}; bekräfta.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' är inte ett belopp som stöds; bekräfta.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} olika värden ({2}); bekräfta vilket som gäller.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Leverantör: inte angiven i dokumentet; ange den under granskningen.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: hittades inte med en igenkänd etikett.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' lästes av OCR och kan inte kontrolleras utifrån sin struktur; bekräfta.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' förifyllt från OCR (båda genomgångarna stämmer överens); bekräfta.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: två OCR-genomgångar läste olika värden ({1} / {2}); bekräfta.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: bara en av två OCR-genomgångar läste ett värde ({1}); bekräfta.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Datum: tvåsiffrigt år; bekräfta datumet.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Datum: '{0}' kan vara dag först eller månad först; bekräfta eller ange datumformat.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Datum: '{0}' är inte ett giltigt kalenderdatum.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Upprepat bytefingeravtryck; kontrollera kopiorna. Ingen fil är vald för borttagning.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Upprepad leverantör och upprepat fakturanummer med olika fingeravtryck.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Samma fakturanummer, datum och totalbelopp som en annan fil med andra byte (till exempel PDF-filen och en skanning av den); behåll en.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Hoppade över länkad, dold, system- eller offlinefil.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Filtypen stöds inte; inte läst.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Filen överskrider gränsen på 64 MiB för fingeravtryck.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Omgångens läsbudget är slut; inte läst.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Dokumenttexten går inte att läsa: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Filen ändrades medan texten lästes; sök igen.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Texten överskrider tolkens gräns; endast fingeravtryck.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Textextrahering från PDF/bild stöds ännu inte; endast fingeravtryck.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Ogiltig UTF-8 eller text som överskrider tolkens gräns; endast fingeravtryck.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Oläsbar eller ändrad under sökningen: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Leverantör: ange leverantörens namn (högst 120 tecken).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Fakturanummer: ange fakturanumret (högst 60 tecken).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Datum: använd YYYY-MM-DD, till exempel 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Valuta: använd en kod med tre bokstäver, till exempel EUR eller USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Totalt: använd siffror med punkt som decimaltecken och utan tusentalsavgränsare, till exempel 1190.00 (negativt för kreditnotor).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Filen finns inte längre i mappen.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Filen ändrades efter att den lästes; sök igen.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Samma namn som {0}: förmodligen samma faktura två gånger. Behåll en; inget arkiveras för dessa.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>En fil med det här namnet är redan arkiverad.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>En nyare omgång har fortfarande filer att återställa. Ångra omgångarna med den senaste först.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>En avbruten omgång behöver återställas. Granska den senaste omgången innan du organiserar fler filer.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Välj en mapp på en lokal fast enhet.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Välj en befintlig mapp, inte roten på en enhet.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Välj en befintlig mapp som inte är en rotmapp.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Välj högst {0} filer på översta nivån per omgång.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Konflikt i förhandsgranskningen; hoppades över.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Skadad journal. Inga återställningsfiler har ändrats.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Det gick inte att läsa dokumenttexten: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Målet finns redan.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Organisera inte programmets journal.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Dokumenttexten överskrider den storlek som stöds.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Tom journalpost.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Ange en fullständig mappsökväg.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Ange en fullständig lokal mappsökväg.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Ange en fullständig sökväg som slutar på .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Filen ändrades före läsning.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Filen ändrades under läsning.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Filen har ändrats, är inte åtkomlig eller är inte en vanlig fil som stöds.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Filen växte under läsning.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Filens metadata ändrades under läsning.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Filen eller målet ändrades efter förhandsgranskningen.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Ogiltigt arkiveringsmål.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Ogiltig journalpost.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Ogiltigt filnamn för utdata.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Journalen har ändrats. Granska återställningen igen.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Journalen har ändrats. Granska den senaste omgången igen.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Journalposten överskrider gränsen.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Journalen kräver en absolut sökväg.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Knutpunkter och symboliska länkar stöds inte.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Länkade mappar stöds inte.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Länkad, dold fil eller systemfil.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Länkad journalpost.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Länkad journallåsning.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Flytten ligger utanför den valda mappen eller kategorin.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Nätverksmappar stöds inte.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Ingen omgång att återställa.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Inget Windows OCR-språk är installerat.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Lösenordsskyddad PDF.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Rapporten finns redan. Välj ett nytt filnamn.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Granska högst 300 textfiler på översta nivån per omgång.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Systemklockan har gått bakåt. Granska journalhistoriken innan du fortsätter.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Texten överskrider den storlek som stöds.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Textfilen överskrider bytegränsen.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Okänd journalmapp; granska manuellt.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Osäker målmapp.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Filtypen stöds inte.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Båda sökvägarna finns; inget skrivs över.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Målet stämmer med journalen; den ursprungliga sökvägen är ledig.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Filen saknas eller har ändrats; granska manuellt.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Originalet finns och är verifierat.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>På sin ursprungliga sökväg</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Flyttad; kan återställas</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Behöver din granskning</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

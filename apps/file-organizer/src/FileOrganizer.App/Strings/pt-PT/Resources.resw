@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Pasta</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Você\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Datas numéricas como 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Perguntar (revisão)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Dia primeiro (03 de abril)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Mês primeiro (4 de março)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Revisão de faturas</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Arquivar confirmadas</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Exportar CSV de entrega</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Exportar CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Pré-visualizar</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Mover</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Anular lotes</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultados</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Compare cada valor com a linha de origem abaixo. Enter confirma e abre a fatura seguinte.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Fornecedor</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Número da fatura</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Data da fatura (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Moeda (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Total (1190.00; negativo para notas de crédito)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Confirmar e seguinte</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Ignorar (não arquivar)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Escolha uma pasta. A pré-visualização não altera ficheiros.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Arquivado como {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Confirmada: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Não pode ser arquivada: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Por confirmar: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Por confirmar</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>A analisar...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (conflito)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} elegíveis; {1:N0} conflitos. Apenas pré-visualização.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>A analisar localmente a caixa de entrada de faturas...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>A ler o documento {0:N0} localmente com o OCR do Windows (duas passagens)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} ficheiros · {1:N0} por confirmar · {2:N0} cópias idênticas · {3:N0} a mesma fatura noutro ficheiro · {4:N0} conflitos de identidade · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Os valores foram lidos localmente e preenchidos; confirme cada um com Enter. Nada foi carregado, nenhum ficheiro foi movido.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Nenhum idioma de OCR do Windows instalado: os PDF e as imagens só recebem impressão digital; introduza os valores manualmente. Nenhum ficheiro foi movido.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Fornecedor: '{0}' sugerido porque o confirmou anteriormente para {1}; confirme.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Página {0}, linha {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>linha {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (origem: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Fornecedor</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Número da fatura</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Data</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Moeda</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Não confirmada: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Não foi possível guardar a memória de fornecedores: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} confirmada. {1:N0} confirmadas, {2:N0} por confirmar.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} confirmada (com as suas correções). {1:N0} confirmadas, {2:N0} por confirmar.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Utilize "Arquivar confirmadas" para as mudar de nome e colocar em Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} não será arquivada; permanece onde está.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} ignorada; permanece onde está.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>A pasta foi alterada. Execute novamente Revisão de faturas.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Retida: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Arquivar {0:N0} fatura confirmada?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Arquivar {0:N0} faturas confirmadas?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Cada ficheiro é mudado de nome para a data, o fornecedor e o número da fatura dentro de {0}\YYYY-MM nesta pasta. Nada é substituído e Anular lotes repõe os nomes originais, começando pelo lote mais recente.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Arquivar</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Não é possível arquivar nada: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>A registar informações de recuperação e a arquivar…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>{0:N0} fatura arquivada; {1:N0} retidas. Anular lotes anula esta ação. Exportar CSV de entrega lista todos os ficheiros.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>{0:N0} faturas arquivadas; {1:N0} retidas. Anular lotes anula esta ação. Exportar CSV de entrega lista todos os ficheiros.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Reveja o último lote antes de continuar.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Caminho do novo ficheiro CSV</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Guardar novo CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Exportar CSV de entrega</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Uma linha por ficheiro: valores confirmados, nomes original e arquivado, SHA-256 e o motivo de qualquer ficheiro não confirmado ou não arquivado. Para revisão; não é uma importação contabilística aprovada.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Entrega guardada para {0:N0} ficheiros ({1:N0} confirmados, {2:N0} arquivados) em {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>A pasta foi alterada. Analise novamente as faturas.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Exportar instantâneo da revisão</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Inclui nomes de ficheiros, campos propostos das faturas, evidências das linhas e motivos de revisão. Escolha um destino local fiável. Não é uma importação contabilística aprovada.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>{0:N0} linhas do instantâneo exportadas para {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>A pasta foi alterada. Pré-visualize novamente.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Mover ficheiros?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Mover até {0:N0} ficheiros dentro de {1}. Os ficheiros existentes não serão substituídos. O último lote pode ser revisto e recuperado se os ficheiros permanecerem inalterados.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Mover</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>A registar informações de recuperação e a mover ficheiros...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Movido para {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Ignorado: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} movidos; {1:N0} ignorados. Utilize Anular lotes para inspecionar ou anular.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Lote: {0:N0} recuperáveis; {1:N0} requerem revisão manual.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Lote interrompido: {0:N0} recuperáveis; {1:N0} requerem revisão manual.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Nenhum lote registado para esta pasta.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Anular este lote?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Recuperar lote interrompido?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Repor {0:N0} ficheiros inalterados nos caminhos originais. {1:N0} ficheiros ambíguos serão deixados como estão. Os ficheiros existentes nunca são substituídos. Anule novamente depois para recuar ao lote anterior.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Recuperar</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>A recuperar ficheiros verificados...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: valor inválido na linha {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: em falta</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: valores em conflito</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Data: utilize uma data inequívoca no formato YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Moeda: esperado um código de três letras maiúsculas; verifique a moeda real</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Total: esperado um decimal não negativo, sem agrupamento nem símbolos de moeda</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Fornecedor e número da fatura repetidos; compare manualmente os documentos de origem.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Ilegível ou não suportado: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Número da fatura: '{0}' pode estar cortado ou mal lido; confirme.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Moeda: {0} foi lida de um símbolo monetário por OCR, que pode confundir £, € e E; confirme.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Moeda: ¥ é utilizado tanto para JPY como para CNY; confirme.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Moeda: '$' isolado é utilizado por USD, CAD, AUD e outras; confirme.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Total: '{0}' pode ser um agrupamento de milhares ou um valor com três casas decimais; confirme a moeda e o valor.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Total: o documento indica '{0}'; confirme o sinal e o valor.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Total: '{0}' não tem casas decimais conforme lido pelo OCR, que as pode omitir; confirme.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Total: subtotal {0} + imposto {1} = {2}, não {3}; confirme.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Total: '{0}' parece dividido pelo OCR; confirme o valor.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Total: valor negativo (nota de crédito?); confirme.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Total: '{0}' começa por zero, provavelmente um símbolo monetário mal lido; confirme.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Total: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' tem um formato numérico pouco claro; confirme.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' pode significar {1} ou {2}; confirme.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' não é um valor suportado; confirme.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} valores diferentes ({2}); confirme qual se aplica.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Fornecedor: sem etiqueta no documento; introduza-o durante a revisão.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: não encontrado com uma etiqueta reconhecida.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' foi lido por OCR e não pode ser verificado pela estrutura; confirme.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' preenchido a partir do OCR (as duas passagens coincidem); confirme.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: as duas passagens de OCR leram valores diferentes ({1} / {2}); confirme.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: apenas uma das duas passagens de OCR leu um valor ({1}); confirme.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Data: ano com dois dígitos; confirme a data.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Data: '{0}' pode ser dia primeiro ou mês primeiro; confirme ou defina a convenção de datas.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Data: '{0}' não é uma data de calendário válida.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Impressão digital de bytes repetida; verifique as cópias. Nenhum ficheiro foi selecionado para eliminação.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Fornecedor e número da fatura repetidos com impressões digitais diferentes.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Mesmo número, data e total de fatura que outro ficheiro com bytes diferentes (por exemplo, o PDF e uma digitalização do mesmo); mantenha um.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Ficheiro ligado, oculto, de sistema ou offline ignorado.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Tipo de ficheiro não suportado; não lido.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>O ficheiro excede o limite de 64 MiB para impressão digital.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Orçamento de leitura do lote esgotado; não lido.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Texto do documento ilegível: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>O ficheiro foi alterado durante a leitura do texto; analise novamente.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>O texto excede o limite do analisador; apenas impressão digital.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Extração de PDF/imagem ainda não suportada; apenas impressão digital.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 inválido ou texto acima do limite do analisador; apenas impressão digital.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Ilegível ou alterado durante a análise: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Fornecedor: introduza o nome do fornecedor (até 120 carateres).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Número da fatura: introduza o número da fatura (até 60 carateres).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Data: utilize YYYY-MM-DD, por exemplo 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Moeda: utilize um código de três letras, como EUR ou USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Total: utilize dígitos com ponto para as casas decimais e sem agrupamento, por exemplo 1190.00 (negativo para notas de crédito).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>O ficheiro já não está na pasta.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>O ficheiro foi alterado depois de lido; analise novamente.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Mesmo nome que {0}: provavelmente a mesma fatura duas vezes. Mantenha uma; nada será arquivado para estas.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Já existe um ficheiro arquivado com este nome.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Um lote mais recente ainda tem ficheiros por repor. Anule os lotes do mais recente para o mais antigo.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Um lote interrompido precisa de recuperação. Reveja o último lote antes de organizar mais ficheiros.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Escolha uma pasta local numa unidade fixa.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Escolha uma pasta existente, não a raiz de uma unidade.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Escolha uma pasta existente que não seja a raiz.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Escolha no máximo {0} ficheiros de nível superior por lote.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Conflito na pré-visualização; ignorado.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Diário danificado. Nenhum ficheiro de recuperação foi alterado.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Não foi possível ler o texto do documento: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>O destino já existe.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Não organize o diário da aplicação.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>O texto do documento excede o tamanho suportado.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Entrada de diário vazia.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Introduza um caminho de pasta completo.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Introduza um caminho de pasta local completo.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Introduza um caminho completo terminado em .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>O ficheiro foi alterado antes da leitura.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>O ficheiro foi alterado durante a leitura.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>O ficheiro foi alterado, está inacessível ou não é um ficheiro normal suportado.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>O ficheiro aumentou durante a leitura.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Os metadados do ficheiro foram alterados durante a leitura.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>O ficheiro ou o destino foi alterado após a pré-visualização.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Destino de arquivo inválido.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Entrada de diário inválida.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Nome de ficheiro de saída inválido.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>O diário foi alterado. Inspecione novamente a recuperação.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>O diário foi alterado. Inspecione novamente o último lote.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>A entrada do diário excede o limite.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>O diário requer um caminho absoluto.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Junções e ligações simbólicas não são suportadas.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>As pastas ligadas não são suportadas.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Ficheiro ligado, oculto ou de sistema.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Entrada de diário ligada.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Bloqueio de diário ligado.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>A movimentação está fora da pasta ou categoria selecionada.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>As pastas de rede não são suportadas.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Nenhum lote para recuperar.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Nenhum idioma de OCR do Windows está instalado.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF protegido por palavra-passe.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>O relatório já existe. Escolha um novo nome de ficheiro.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Reveja no máximo 300 ficheiros de texto de nível superior por lote.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>O relógio do sistema recuou. Reveja o histórico do diário antes de continuar.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>O texto excede o tamanho suportado.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>O ficheiro de texto excede o limite de bytes.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Pasta de diário não reconhecida; inspecione manualmente.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Pasta de destino não segura.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Tipo de ficheiro não suportado.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Ambos os caminhos existem; nada será substituído.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>O destino corresponde ao diário; o caminho original está livre.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Ficheiro em falta ou alterado; reveja manualmente.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>O original está presente e verificado.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>No caminho original</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Movido; pode ser reposto</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Requer a sua revisão</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

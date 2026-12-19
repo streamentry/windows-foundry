@@ -63,8 +63,16 @@ public sealed partial class MainWindow : Window
 
     private TextBox[] Boxes => [SupplierBox, IdBox, DateBox, CurrencyBox, TotalBox];
 
+    private bool busyNow;
+
+    // Idle for the Store review request: no batch running and no dialog or flyout open.
+    private bool IsIdle() => !busyNow && Root.XamlRoot is { } root
+        && Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Count == 0;
+
     private void Busy(bool busy)
     {
+        busyNow = busy;
+        if (busy) StoreReview.Cancel();
         Scan.IsEnabled = Folder.IsEnabled = Invoices.IsEnabled = Recovery.IsEnabled = !busy;
         Export.IsEnabled = !busy && invoiceBatch is not null && invoiceBatch.Documents.Count > 0;
         Move.IsEnabled = !busy && plan is not null && plan.Items.Any(x => !x.Conflict);
@@ -316,6 +324,7 @@ public sealed partial class MainWindow : Window
             var problems = filingProblems;
             string saved = await Task.Run(() => InvoiceFiling.SaveHandoff(batch, confirmed, results, problems, destination));
             Status.Text = L("StatusHandoffSaved", batch.Documents.Count, confirmed.Length, rows.Count(r => r.Filed is not null), saved);
+            StoreReview.HandoffSaved(this, IsIdle);
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
         finally { Busy(false); }

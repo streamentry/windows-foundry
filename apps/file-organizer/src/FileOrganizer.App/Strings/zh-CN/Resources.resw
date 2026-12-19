@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>文件夹</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>03/04/2026 这类数字日期</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>让我确认（复核）</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>日在前（4 月 3 日）</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>月在前（3 月 4 日）</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>发票复核</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>归档已确认项</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>导出交接 CSV</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>导出 CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>预览</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>移动</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>撤销批次</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>结果</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>请对照下方的源行核对每个值。按 Enter 确认并打开下一张发票。</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>供应商</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>发票号码</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>发票日期（YYYY-MM-DD）</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>币种（EUR、USD…）</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>合计（1190.00；贷项通知单填负数）</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>确认并继续</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>跳过（不归档）</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>请选择文件夹。预览不会更改文件。</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>已归档为 {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>已确认：{0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>无法归档：{0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>待确认：{0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>待确认</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>正在扫描...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1}（冲突）</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} 个可移动；{1:N0} 个冲突。仅预览。</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>正在本地扫描发票收件夹...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>正在使用 Windows OCR 在本地读取第 {0:N0} 份文档（两遍）…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} 个文件 · {1:N0} 个待确认 · {2:N0} 个字节相同的副本 · {3:N0} 个在其他文件中的同一发票 · {4:N0} 个身份冲突 · {5:F1} 秒。</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>已在本地读取并预填各值；请按 Enter 逐项确认。未上传任何内容，未移动任何文件。</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>未安装 Windows OCR 语言：PDF 和图像仅生成指纹，请手动输入各值。未移动任何文件。</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>供应商：建议使用“{0}”，因为你之前针对 {1} 确认过；请确认。</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>第 {0} 页，第 {1} 行 — {2}：{3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>第 {0} 行 — {1}：{2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  （来源：“{0}”）</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>供应商</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>发票号码</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>日期</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>币种</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>合计</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>未确认：{0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>无法保存供应商记忆：{0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>已确认 {0}。已确认 {1:N0} 个，还剩 {2:N0} 个待确认。</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>已确认 {0}（含你的更正）。已确认 {1:N0} 个，还剩 {2:N0} 个待确认。</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>使用“归档已确认项”可将其重命名并移入 Filed 文件夹。</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} 将不会归档，保留在原位置。</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>已跳过 {0}，保留在原位置。</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>文件夹已更改。请重新运行“发票复核”。</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>已暂缓：{0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>归档 {0:N0} 张已确认的发票？</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>归档 {0:N0} 张已确认的发票？</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>每个文件将按日期、供应商和发票号码重命名，并移入此文件夹内的 {0}\YYYY-MM。不会覆盖任何文件，“撤销批次”会按从新到旧的顺序恢复原文件名。</value></data>
+  <data name="FileButton" xml:space="preserve"><value>归档</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>取消</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>没有可归档的文件：{0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>正在记录恢复信息并归档…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>已归档 {0:N0} 张发票；{1:N0} 张已暂缓。“撤销批次”可撤销本次操作。“导出交接 CSV”会列出每个文件。</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>已归档 {0:N0} 张发票；{1:N0} 张已暂缓。“撤销批次”可撤销本次操作。“导出交接 CSV”会列出每个文件。</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} 请先检查上一个批次，再继续。</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>新 CSV 文件路径</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>保存新 CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>导出交接 CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>每个文件一行：已确认的值、原文件名和归档后的文件名、SHA-256，以及文件未确认或未归档的原因。仅供复核，不是经批准的会计导入文件。</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>已将 {0:N0} 个文件的交接记录（{1:N0} 个已确认，{2:N0} 个已归档）保存到 {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>文件夹已更改。请重新扫描发票。</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>导出复核快照</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>包含文件名、建议的发票字段、行级依据和复核原因。请选择可信的本地位置。不是经批准的会计导入文件。</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>已将 {0:N0} 行快照导出到 {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>文件夹已更改。请重新预览。</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>移动文件？</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>在 {1} 内最多移动 {0:N0} 个文件。不会覆盖现有文件。如果文件保持未更改，可复核并恢复最近一个批次。</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>移动</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>正在记录恢复信息并移动文件...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — 已移动到 {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — 已跳过：{1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>已移动 {0:N0} 个；已跳过 {1:N0} 个。使用“撤销批次”检查或撤销。</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}：{3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>批次：{0:N0} 个可恢复；{1:N0} 个需要手动复核。</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>已中断的批次：{0:N0} 个可恢复；{1:N0} 个需要手动复核。</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>此文件夹没有已记录的批次。</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>撤销此批次？</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>恢复已中断的批次？</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>将 {0:N0} 个未更改的文件恢复到原路径。{1:N0} 个存在歧义的文件将保持不变。绝不会覆盖现有文件。之后可再次撤销，回退到更早的批次。</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>恢复</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>正在恢复已验证的文件...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}：第 {1} 行的值无效</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}：缺失</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}：值相互冲突</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>日期：请使用无歧义的 YYYY-MM-DD 日期</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>币种：应为三个大写字母的代码；请核实实际币种</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>合计：应为非负小数，不含千位分隔符或货币符号</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>供应商和发票号码重复；请手动对照源文档。</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>无法读取或不受支持：{0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>发票号码：“{0}”可能被截断或识别有误；请确认。</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>币种：{0} 是 OCR 根据货币符号识别的，可能混淆 £、€ 和 E；请确认。</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>币种：¥ 同时用于 JPY 和 CNY；请确认。</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>币种：单独的“$”可能是 USD、CAD、AUD 等；请确认。</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>合计：“{0}”可能是千位分组，也可能是三位小数的金额；请确认币种和金额。</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>合计：文档显示为“{0}”；请确认正负号和金额。</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>合计：OCR 读到的“{0}”没有小数，可能漏读；请确认。</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>合计：小计 {0} + 税额 {1} = {2}，与 {3} 不符；请确认。</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>合计：“{0}”看起来被 OCR 拆分了；请确认金额。</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>合计：金额为负（贷项通知单？）；请确认。</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>合计：“{0}”以零开头，可能是货币符号识别有误；请确认。</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>合计：{0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>“{0}”的数字格式不明确；请确认。</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>“{0}”可能表示 {1} 或 {2}；请确认。</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>“{0}”不是受支持的金额；请确认。</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}：有 {1} 个不同的值（{2}）；请确认哪个适用。</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>供应商：文档中没有标注；请在复核时输入。</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}：未找到可识别的标签。</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}：“{1}”由 OCR 读取，无法通过结构校验；请确认。</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}：“{1}”已根据 OCR 预填（两遍结果一致）；请确认。</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}：两遍 OCR 读到的值不同（{1} / {2}）；请确认。</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}：两遍 OCR 中只有一遍读到了值（{1}）；请确认。</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>日期：年份为两位数；请确认日期。</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>日期：“{0}”可能是日在前，也可能是月在前；请确认或设置日期顺序。</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>日期：“{0}”不是有效的日历日期。</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>字节指纹重复；请核实副本。未选择删除任何文件。</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>供应商和发票号码重复，但指纹不同。</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>发票号码、日期和合计与另一个文件相同，但字节不同（例如 PDF 和它的扫描件）；请保留其一。</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>已跳过链接、隐藏、系统或脱机文件。</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>不支持的文件类型；未读取。</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>文件超过 64 MiB 的指纹上限。</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>批次读取额度已用尽；未读取。</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>无法读取文档文本：{0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>读取文本时文件已更改；请重新扫描。</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>文本超过解析器上限；仅生成指纹。</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>尚不支持提取 PDF/图像内容；仅生成指纹。</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 无效或文本超过解析器上限；仅生成指纹。</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>无法读取或在扫描期间已更改：{0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>供应商：请输入供应商名称（最多 120 个字符）。</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>发票号码：请输入发票号码（最多 60 个字符）。</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>日期：请使用 YYYY-MM-DD，例如 2026-03-04。</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>币种：请使用三个字母的代码，例如 EUR 或 USD。</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>合计：请使用数字，小数点用圆点，不加千位分隔符，例如 1190.00（贷项通知单填负数）。</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>该文件已不在文件夹中。</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>文件在读取后已更改；请重新扫描。</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>与 {0} 同名：很可能是同一张发票重复了。请保留其一；这些文件不会被归档。</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>已归档过同名文件。</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>较新的批次仍有文件待恢复。请按从新到旧的顺序撤销批次。</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>有已中断的批次需要恢复。请先检查上一个批次，再整理更多文件。</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>请选择本地固定驱动器上的文件夹。</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>请选择现有文件夹，而不是驱动器根目录。</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>请选择现有的非根目录文件夹。</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>每个批次最多选择 {0} 个顶层文件。</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>预览中存在冲突；已跳过。</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>日志已损坏。未更改任何恢复文件。</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>无法读取文档文本：{0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>目标已存在。</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>请勿整理应用程序日志。</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>文档文本超过支持的大小。</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>日志条目为空。</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>请输入完整的文件夹路径。</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>请输入完整的本地文件夹路径。</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>请输入以 .csv 结尾的完整路径。</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>文件在读取前已更改。</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>文件在读取期间已更改。</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>文件已更改、无法访问，或不是受支持的常规文件。</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>文件在读取期间变大了。</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>文件元数据在读取期间已更改。</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>预览之后文件或目标已更改。</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>归档目标无效。</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>日志条目无效。</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>输出文件名无效。</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>日志已更改。请重新检查恢复。</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>日志已更改。请重新检查最近的批次。</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>日志条目超过上限。</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>日志需要使用绝对路径。</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>不支持联接点和符号链接。</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>不支持链接的文件夹。</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>链接、隐藏或系统文件。</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>链接的日志条目。</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>链接的日志锁。</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>移动目标超出所选文件夹或类别。</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>不支持网络文件夹。</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>没有可恢复的批次。</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>未安装 Windows OCR 语言。</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>受密码保护的 PDF。</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>报表已存在。请选择新的文件名。</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>每个批次最多复核 300 个顶层文本文件。</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>系统时钟被回拨。请先检查日志历史记录，再继续。</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>文本超过支持的大小。</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>文本文件超过字节上限。</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>无法识别的日志文件夹；请手动检查。</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>目标文件夹不安全。</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>不支持的文件类型。</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>两个路径都存在；不会覆盖任何内容。</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>目标与日志相符；原路径可用。</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>文件缺失或已更改；请手动复核。</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>原文件存在并已验证。</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>在原路径</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>已移动；可恢复</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>需要你复核</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

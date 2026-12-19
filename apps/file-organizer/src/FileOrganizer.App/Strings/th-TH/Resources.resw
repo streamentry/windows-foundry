@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>โฟลเดอร์</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>วันที่แบบตัวเลข เช่น 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>ถามฉัน (ตรวจสอบ)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>วันก่อน (03 เมษายน)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>เดือนก่อน (4 มีนาคม)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>ตรวจสอบใบแจ้งหนี้</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>จัดเก็บรายการที่ยืนยันแล้ว</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>ส่งออก CSV สำหรับส่งมอบ</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>ส่งออก CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>แสดงตัวอย่าง</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>ย้าย</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>เลิกทำแบตช์</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ผลลัพธ์</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>ตรวจสอบแต่ละค่ากับแถวต้นฉบับด้านล่าง กด Enter เพื่อยืนยันและเปิดใบแจ้งหนี้ถัดไป</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>ผู้จัดจำหน่าย</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>เลขที่ใบแจ้งหนี้</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>วันที่ใบแจ้งหนี้ (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>สกุลเงิน (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>ยอดรวม (1190.00; ติดลบสำหรับใบลดหนี้)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>ยืนยันและถัดไป</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>ข้าม (ไม่จัดเก็บ)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>เลือกโฟลเดอร์ การแสดงตัวอย่างจะไม่เปลี่ยนแปลงไฟล์</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>จัดเก็บเป็น {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>ยืนยันแล้ว: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>จัดเก็บไม่ได้: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>รอการยืนยัน: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>รอการยืนยัน</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>กำลังสแกน...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (ขัดแย้ง)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>พร้อมย้าย {0:N0} ไฟล์ ขัดแย้ง {1:N0} ไฟล์ แสดงตัวอย่างเท่านั้น</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>กำลังสแกนกล่องใบแจ้งหนี้ในเครื่อง...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>กำลังอ่านเอกสาร {0:N0} ในเครื่องด้วย Windows OCR (สองรอบ)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} ไฟล์ · {1:N0} รอยืนยัน · {2:N0} สำเนาไบต์เหมือนกัน · {3:N0} ใบแจ้งหนี้เดียวกันในไฟล์อื่น · {4:N0} ข้อมูลระบุตัวตนขัดแย้ง · {5:F1} วินาที</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>อ่านค่าในเครื่องและกรอกไว้ให้แล้ว ยืนยันแต่ละรายการด้วย Enter ไม่มีการอัปโหลดและไม่มีการย้ายไฟล์</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>ไม่ได้ติดตั้งภาษา Windows OCR: PDF และรูปภาพจะสร้างลายนิ้วมือไฟล์เท่านั้น ให้ป้อนค่าด้วยตนเอง ไม่มีการย้ายไฟล์</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>ผู้จัดจำหน่าย: แนะนำ '{0}' เพราะคุณเคยยืนยันไว้สำหรับ {1} โปรดยืนยัน</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>หน้า {0} แถว {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>แถว {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (ต้นฉบับ: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>ผู้จัดจำหน่าย</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>เลขที่ใบแจ้งหนี้</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>วันที่</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>สกุลเงิน</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>ยอดรวม</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>ยังไม่ได้ยืนยัน: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>บันทึกความจำผู้จัดจำหน่ายไม่ได้: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>ยืนยัน {0} แล้ว ยืนยันแล้ว {1:N0} เหลือ {2:N0}</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>ยืนยัน {0} แล้ว (พร้อมการแก้ไขของคุณ) ยืนยันแล้ว {1:N0} เหลือ {2:N0}</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>ใช้ "จัดเก็บรายการที่ยืนยันแล้ว" เพื่อเปลี่ยนชื่อและย้ายไปไว้ใน Filed</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} จะไม่ถูกจัดเก็บ และจะอยู่ที่เดิม</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>ข้าม {0} แล้ว และจะอยู่ที่เดิม</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>โฟลเดอร์มีการเปลี่ยนแปลง ให้เรียกใช้ตรวจสอบใบแจ้งหนี้อีกครั้ง</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>ระงับไว้: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>จัดเก็บใบแจ้งหนี้ที่ยืนยันแล้ว {0:N0} รายการหรือไม่</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>จัดเก็บใบแจ้งหนี้ที่ยืนยันแล้ว {0:N0} รายการหรือไม่</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>ไฟล์แต่ละไฟล์จะถูกเปลี่ยนชื่อตามวันที่ ผู้จัดจำหน่าย และเลขที่ใบแจ้งหนี้ ภายใน {0}\YYYY-MM ในโฟลเดอร์นี้ ไฟล์จะไม่ถูกเขียนทับ และ "เลิกทำแบตช์" จะคืนชื่อเดิมโดยเริ่มจากแบตช์ล่าสุด</value></data>
+  <data name="FileButton" xml:space="preserve"><value>จัดเก็บ</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>ไม่มีรายการที่จัดเก็บได้: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>กำลังบันทึกข้อมูลการกู้คืนและจัดเก็บ…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>จัดเก็บใบแจ้งหนี้ {0:N0} รายการแล้ว ระงับไว้ {1:N0} รายการ ใช้ "เลิกทำแบตช์" เพื่อเลิกทำ "ส่งออก CSV สำหรับส่งมอบ" จะแสดงรายการไฟล์ทั้งหมด</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>จัดเก็บใบแจ้งหนี้ {0:N0} รายการแล้ว ระงับไว้ {1:N0} รายการ ใช้ "เลิกทำแบตช์" เพื่อเลิกทำ "ส่งออก CSV สำหรับส่งมอบ" จะแสดงรายการไฟล์ทั้งหมด</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} ตรวจสอบแบตช์ล่าสุดก่อนดำเนินการต่อ</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>เส้นทางไฟล์ CSV ใหม่</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>บันทึก CSV ใหม่</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>ส่งออก CSV สำหรับส่งมอบ</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>หนึ่งแถวต่อหนึ่งไฟล์: ค่าที่ยืนยันแล้ว ชื่อเดิมและชื่อที่จัดเก็บ SHA-256 และเหตุผลที่ไฟล์ไม่ได้รับการยืนยันหรือจัดเก็บ สำหรับการตรวจสอบ ไม่ใช่ไฟล์นำเข้าทางบัญชีที่ได้รับอนุมัติ</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>บันทึกข้อมูลส่งมอบของ {0:N0} ไฟล์ (ยืนยันแล้ว {1:N0} จัดเก็บแล้ว {2:N0}) ไปที่ {3} แล้ว</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>โฟลเดอร์มีการเปลี่ยนแปลง ให้สแกนใบแจ้งหนี้อีกครั้ง</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>ส่งออกสแนปช็อตการตรวจสอบ</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>ประกอบด้วยชื่อไฟล์ ฟิลด์ใบแจ้งหนี้ที่เสนอ หลักฐานรายบรรทัด และเหตุผลในการตรวจสอบ เลือกปลายทางในเครื่องที่เชื่อถือได้ ไม่ใช่ไฟล์นำเข้าทางบัญชีที่ได้รับอนุมัติ</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>ส่งออกสแนปช็อต {0:N0} แถวไปที่ {1} แล้ว</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>โฟลเดอร์มีการเปลี่ยนแปลง ให้แสดงตัวอย่างอีกครั้ง</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>ย้ายไฟล์หรือไม่</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>ย้ายไฟล์สูงสุด {0:N0} ไฟล์ใน {1} ไฟล์ที่มีอยู่จะไม่ถูกเขียนทับ หากไฟล์ไม่เปลี่ยนแปลง จะตรวจสอบและกู้คืนแบตช์ล่าสุดได้</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>ย้าย</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>กำลังบันทึกข้อมูลการกู้คืนและย้ายไฟล์...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — ย้ายไปที่ {1} แล้ว</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — ข้ามแล้ว: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>ย้ายแล้ว {0:N0} ข้าม {1:N0} ใช้ "เลิกทำแบตช์" เพื่อตรวจสอบหรือเลิกทำ</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>แบตช์: กู้คืนได้ {0:N0} ต้องตรวจสอบด้วยตนเอง {1:N0}</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>แบตช์ที่ถูกขัดจังหวะ: กู้คืนได้ {0:N0} ต้องตรวจสอบด้วยตนเอง {1:N0}</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>ไม่มีแบตช์ที่บันทึกไว้สำหรับโฟลเดอร์นี้</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>เลิกทำแบตช์นี้หรือไม่</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>กู้คืนแบตช์ที่ถูกขัดจังหวะหรือไม่</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>คืนไฟล์ที่ไม่เปลี่ยนแปลง {0:N0} ไฟล์ไปยังเส้นทางเดิม ไฟล์ที่ไม่ชัดเจน {1:N0} ไฟล์จะไม่ถูกแตะต้อง ไฟล์ที่มีอยู่จะไม่ถูกเขียนทับเลย เลิกทำอีกครั้งหลังจากนั้นเพื่อย้อนไปยังแบตช์ก่อนหน้า</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>กู้คืน</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>กำลังกู้คืนไฟล์ที่ตรวจสอบแล้ว...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: ค่าไม่ถูกต้องที่บรรทัด {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: ไม่มีค่า</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: ค่าขัดแย้งกัน</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>วันที่: ใช้วันที่รูปแบบ YYYY-MM-DD ที่ไม่กำกวม</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>สกุลเงิน: ต้องเป็นรหัสตัวพิมพ์ใหญ่สามตัวอักษร ตรวจสอบสกุลเงินจริง</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>ยอดรวม: ต้องเป็นทศนิยมที่ไม่ติดลบ โดยไม่มีตัวคั่นหลักพันหรือสัญลักษณ์สกุลเงิน</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>ผู้จัดจำหน่ายและเลขที่ใบแจ้งหนี้ซ้ำกัน ให้เปรียบเทียบเอกสารต้นฉบับด้วยตนเอง</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>อ่านไม่ได้หรือไม่รองรับ: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>เลขที่ใบแจ้งหนี้: '{0}' อาจถูกตัดหรืออ่านผิด โปรดยืนยัน</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>สกุลเงิน: OCR อ่าน {0} จากสัญลักษณ์สกุลเงิน ซึ่งอาจสับสนระหว่าง £ € และ E โปรดยืนยัน</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>สกุลเงิน: ¥ ใช้ทั้งกับ JPY และ CNY โปรดยืนยัน</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>สกุลเงิน: '$' เพียงอย่างเดียวใช้กับ USD, CAD, AUD และอื่น ๆ โปรดยืนยัน</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>ยอดรวม: '{0}' อาจเป็นตัวคั่นหลักพันหรือจำนวนที่มีทศนิยมสามตำแหน่ง โปรดยืนยันสกุลเงินและจำนวนเงิน</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>ยอดรวม: เอกสารระบุ '{0}' โปรดยืนยันเครื่องหมายและจำนวนเงิน</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>ยอดรวม: '{0}' ไม่มีทศนิยมตามที่ OCR อ่านได้ ซึ่งอาจตกหล่น โปรดยืนยัน</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>ยอดรวม: ยอดก่อนภาษี {0} + ภาษี {1} = {2} ไม่ใช่ {3} โปรดยืนยัน</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>ยอดรวม: '{0}' ดูเหมือนถูก OCR แยกออกจากกัน โปรดยืนยันจำนวนเงิน</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>ยอดรวม: จำนวนเงินติดลบ (ใบลดหนี้หรือไม่) โปรดยืนยัน</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>ยอดรวม: '{0}' ขึ้นต้นด้วยศูนย์ อาจเป็นการอ่านสัญลักษณ์สกุลเงินผิด โปรดยืนยัน</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>ยอดรวม: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' มีรูปแบบตัวเลขที่ไม่ชัดเจน โปรดยืนยัน</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' อาจหมายถึง {1} หรือ {2} โปรดยืนยัน</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' ไม่ใช่จำนวนเงินที่รองรับ โปรดยืนยัน</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: มี {1} ค่าที่ต่างกัน ({2}) โปรดยืนยันว่าค่าใดถูกต้อง</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>ผู้จัดจำหน่าย: ไม่มีป้ายกำกับในเอกสาร ให้ป้อนระหว่างการตรวจสอบ</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: ไม่พบพร้อมป้ายกำกับที่รู้จัก</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' อ่านโดย OCR และตรวจสอบจากโครงสร้างไม่ได้ โปรดยืนยัน</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' กรอกไว้ให้จาก OCR (ทั้งสองรอบตรงกัน) โปรดยืนยัน</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: OCR สองรอบอ่านได้ค่าต่างกัน ({1} / {2}) โปรดยืนยัน</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: OCR เพียงหนึ่งในสองรอบที่อ่านค่าได้ ({1}) โปรดยืนยัน</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>วันที่: ปีสองหลัก โปรดยืนยันวันที่</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>วันที่: '{0}' อาจเป็นวันก่อนหรือเดือนก่อน โปรดยืนยันหรือตั้งค่ารูปแบบวันที่</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>วันที่: '{0}' ไม่ใช่วันที่ในปฏิทินที่ถูกต้อง</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>ลายนิ้วมือไบต์ซ้ำกัน ตรวจสอบสำเนา ไม่มีไฟล์ใดถูกเลือกให้ลบ</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>ผู้จัดจำหน่ายและเลขที่ใบแจ้งหนี้ซ้ำกันแต่ลายนิ้วมือไฟล์ต่างกัน</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>เลขที่ใบแจ้งหนี้ วันที่ และยอดรวมเหมือนไฟล์อื่นแต่ไบต์ต่างกัน (เช่น PDF กับภาพสแกน) ให้เก็บไว้หนึ่งไฟล์</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>ข้ามไฟล์ที่เป็นลิงก์ ซ่อน ระบบ หรือออฟไลน์</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>ไม่รองรับชนิดไฟล์นี้ ไม่ได้อ่าน</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>ไฟล์เกินขีดจำกัดลายนิ้วมือไฟล์ 64 MiB</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>ใช้โควตาการอ่านของแบตช์หมดแล้ว ไม่ได้อ่าน</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>อ่านข้อความในเอกสารไม่ได้: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>ไฟล์เปลี่ยนแปลงระหว่างอ่านข้อความ ให้สแกนอีกครั้ง</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>ข้อความเกินขีดจำกัดของตัวแยกวิเคราะห์ สร้างเฉพาะลายนิ้วมือไฟล์</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>ยังไม่รองรับการดึงข้อความจาก PDF/รูปภาพ สร้างเฉพาะลายนิ้วมือไฟล์</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 ไม่ถูกต้องหรือข้อความเกินขีดจำกัดของตัวแยกวิเคราะห์ สร้างเฉพาะลายนิ้วมือไฟล์</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>อ่านไม่ได้หรือมีการเปลี่ยนแปลงระหว่างสแกน: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>ผู้จัดจำหน่าย: ป้อนชื่อผู้จัดจำหน่าย (ไม่เกิน 120 อักขระ)</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>เลขที่ใบแจ้งหนี้: ป้อนเลขที่ใบแจ้งหนี้ (ไม่เกิน 60 อักขระ)</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>วันที่: ใช้รูปแบบ YYYY-MM-DD เช่น 2026-03-04</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>สกุลเงิน: ใช้รหัสสามตัวอักษร เช่น EUR หรือ USD</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>ยอดรวม: ใช้ตัวเลขและจุดเป็นทศนิยม ไม่มีตัวคั่นหลักพัน เช่น 1190.00 (ติดลบสำหรับใบลดหนี้)</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>ไฟล์ไม่อยู่ในโฟลเดอร์แล้ว</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>ไฟล์เปลี่ยนแปลงหลังจากอ่าน ให้สแกนอีกครั้ง</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>ชื่อเดียวกับ {0}: น่าจะเป็นใบแจ้งหนี้เดียวกันสองครั้ง เก็บไว้หนึ่งไฟล์ จะไม่มีการจัดเก็บไฟล์เหล่านี้</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>มีไฟล์ชื่อนี้ที่จัดเก็บแล้ว</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>แบตช์ที่ใหม่กว่ายังมีไฟล์ที่ต้องกู้คืน ให้เลิกทำแบตช์โดยเริ่มจากล่าสุด</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>แบตช์ที่ถูกขัดจังหวะต้องกู้คืน ตรวจสอบแบตช์ล่าสุดก่อนจัดระเบียบไฟล์เพิ่ม</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>เลือกโฟลเดอร์บนไดรฟ์ถาวรในเครื่อง</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>เลือกโฟลเดอร์ที่มีอยู่ ไม่ใช่รากของไดรฟ์</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>เลือกโฟลเดอร์ที่มีอยู่และไม่ใช่โฟลเดอร์ราก</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>เลือกไฟล์ระดับบนสุดได้ไม่เกิน {0} ไฟล์ต่อแบตช์</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>ขัดแย้งในตัวอย่าง ข้ามแล้ว</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>สมุดบันทึกเสียหาย ไม่มีไฟล์กู้คืนใดเปลี่ยนแปลง</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>อ่านข้อความในเอกสารไม่ได้: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>มีปลายทางอยู่แล้ว</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>อย่าจัดระเบียบสมุดบันทึกของแอปพลิเคชัน</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>ข้อความในเอกสารเกินขนาดที่รองรับ</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>รายการสมุดบันทึกว่างเปล่า</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>ป้อนเส้นทางโฟลเดอร์แบบสมบูรณ์</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>ป้อนเส้นทางโฟลเดอร์ในเครื่องแบบสมบูรณ์</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>ป้อนเส้นทางแบบสมบูรณ์ที่ลงท้ายด้วย .csv</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>ไฟล์เปลี่ยนแปลงก่อนอ่าน</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>ไฟล์เปลี่ยนแปลงระหว่างอ่าน</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>ไฟล์เปลี่ยนแปลง เข้าถึงไม่ได้ หรือไม่ใช่ไฟล์ปกติที่รองรับ</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>ไฟล์ขยายใหญ่ขึ้นระหว่างอ่าน</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>เมทาดาทาของไฟล์เปลี่ยนแปลงระหว่างอ่าน</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>ไฟล์หรือปลายทางเปลี่ยนแปลงหลังแสดงตัวอย่าง</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>เป้าหมายการจัดเก็บไม่ถูกต้อง</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>รายการสมุดบันทึกไม่ถูกต้อง</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>ชื่อไฟล์เอาต์พุตไม่ถูกต้อง</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>สมุดบันทึกเปลี่ยนแปลง ให้ตรวจสอบการกู้คืนอีกครั้ง</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>สมุดบันทึกเปลี่ยนแปลง ให้ตรวจสอบแบตช์ล่าสุดอีกครั้ง</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>รายการสมุดบันทึกเกินขีดจำกัด</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>สมุดบันทึกต้องใช้เส้นทางแบบสมบูรณ์</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>ไม่รองรับ junction และ symbolic link</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>ไม่รองรับโฟลเดอร์ที่เป็นลิงก์</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>ไฟล์ลิงก์ ซ่อน หรือระบบ</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>รายการสมุดบันทึกที่เป็นลิงก์</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>ล็อกสมุดบันทึกที่เป็นลิงก์</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>การย้ายอยู่นอกโฟลเดอร์หรือหมวดหมู่ที่เลือก</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>ไม่รองรับโฟลเดอร์เครือข่าย</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>ไม่มีแบตช์ที่จะกู้คืน</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>ไม่ได้ติดตั้งภาษา Windows OCR</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF ที่ป้องกันด้วยรหัสผ่าน</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>มีรายงานอยู่แล้ว เลือกชื่อไฟล์ใหม่</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>ตรวจสอบไฟล์ข้อความระดับบนสุดได้ไม่เกิน 300 ไฟล์ต่อแบตช์</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>นาฬิการะบบย้อนกลับ ตรวจสอบประวัติสมุดบันทึกก่อนดำเนินการต่อ</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>ข้อความเกินขนาดที่รองรับ</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>ไฟล์ข้อความเกินขีดจำกัดไบต์</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>ไม่รู้จักโฟลเดอร์สมุดบันทึก ให้ตรวจสอบด้วยตนเอง</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>โฟลเดอร์ปลายทางไม่ปลอดภัย</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>ไม่รองรับชนิดไฟล์นี้</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>มีทั้งสองเส้นทาง จะไม่มีการเขียนทับ</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>ปลายทางตรงกับสมุดบันทึก และเส้นทางเดิมว่าง</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>ไฟล์หายไปหรือเปลี่ยนแปลง ให้ตรวจสอบด้วยตนเอง</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>ไฟล์เดิมอยู่ที่เดิมและตรวจสอบแล้ว</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>อยู่ที่เส้นทางเดิม</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>ย้ายแล้ว กู้คืนได้</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>ต้องให้คุณตรวจสอบ</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

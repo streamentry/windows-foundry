@@ -209,4 +209,5 @@
   <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>元のパスにあります</value></data>
   <data name="RecoveryStateMoved" xml:space="preserve"><value>移動済み。復元できます</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>確認が必要です</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
 </root>

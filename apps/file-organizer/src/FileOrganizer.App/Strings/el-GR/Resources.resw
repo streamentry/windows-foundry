@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Φάκελος</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Εσείς\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Αριθμητικές ημερομηνίες όπως 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Να ρωτάω (έλεγχος)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Πρώτα η ημέρα (3 Απριλίου)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Πρώτα ο μήνας (4 Μαρτίου)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Έλεγχος τιμολογίων</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Αρχειοθέτηση επιβεβαιωμένων</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Εξαγωγή CSV παράδοσης</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Εξαγωγή CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Προεπισκόπηση</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Μετακίνηση</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Αναίρεση παρτίδων</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Αποτελέσματα</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Ελέγξτε κάθε τιμή με την πηγαία γραμμή παρακάτω. Το Enter επιβεβαιώνει και ανοίγει το επόμενο τιμολόγιο.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Προμηθευτής</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Αριθμός τιμολογίου</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Ημερομηνία τιμολογίου (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Νόμισμα (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Σύνολο (1190.00· αρνητικό για πιστωτικά)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Επιβεβαίωση και επόμενο</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Παράλειψη (χωρίς αρχειοθέτηση)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Επιλέξτε φάκελο. Η προεπισκόπηση δεν αλλάζει αρχεία.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Αρχειοθετήθηκε ως {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Επιβεβαιώθηκε: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Δεν είναι δυνατή η αρχειοθέτηση: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Προς επιβεβαίωση: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Προς επιβεβαίωση</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Σάρωση...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (διένεξη)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>Κατάλληλα: {0:N0}· διενέξεις: {1:N0}. Μόνο προεπισκόπηση.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Τοπική σάρωση εισερχόμενων τιμολογίων...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Τοπική ανάγνωση εγγράφου {0:N0} με Windows OCR (δύο περάσματα)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>Αρχεία: {0:N0} · προς επιβεβαίωση: {1:N0} · αντίγραφα byte: {2:N0} · ίδιο τιμολόγιο σε άλλο αρχείο: {3:N0} · διενέξεις ταυτότητας: {4:N0} · {5:F1} δ.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Οι τιμές διαβάστηκαν τοπικά και συμπληρώθηκαν εκ των προτέρων· επιβεβαιώστε κάθε μία με Enter. Δεν ανέβηκε τίποτα, δεν μετακινήθηκαν αρχεία.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Δεν υπάρχει εγκατεστημένη γλώσσα Windows OCR: τα PDF και οι εικόνες λαμβάνουν μόνο αποτύπωμα· εισαγάγετε τις τιμές με το χέρι. Δεν μετακινήθηκαν αρχεία.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Προμηθευτής: προτάθηκε το «{0}» επειδή το επιβεβαιώσατε ξανά για {1}· επιβεβαιώστε.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Σελίδα {0}, γραμμή {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>γραμμή {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (πηγή: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Προμηθευτής</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Αριθμός τιμολογίου</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Ημερομηνία</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Νόμισμα</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Σύνολο</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Δεν επιβεβαιώθηκε: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της μνήμης προμηθευτών: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Επιβεβαιώθηκε το {0}. Επιβεβαιωμένα: {1:N0}, απομένουν: {2:N0}.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Επιβεβαιώθηκε το {0} (με τις διορθώσεις σας). Επιβεβαιωμένα: {1:N0}, απομένουν: {2:N0}.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Χρησιμοποιήστε το «Αρχειοθέτηση επιβεβαιωμένων» για να μετονομαστούν και να μπουν στο Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>Το {0} δεν θα αρχειοθετηθεί· παραμένει στη θέση του.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Παραλείφθηκε το {0}· παραμένει στη θέση του.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Ο φάκελος άλλαξε. Εκτελέστε ξανά τον Έλεγχο τιμολογίων.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Παρακρατήθηκε: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Αρχειοθέτηση επιβεβαιωμένων τιμολογίων (πλήθος: {0:N0});</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Αρχειοθέτηση επιβεβαιωμένων τιμολογίων (πλήθος: {0:N0});</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Κάθε αρχείο μετονομάζεται με την ημερομηνία, τον προμηθευτή και τον αριθμό τιμολογίου του μέσα στο {0}\YYYY-MM σε αυτόν τον φάκελο. Τίποτα δεν αντικαθίσταται και η Αναίρεση παρτίδων επαναφέρει τα αρχικά ονόματα, ξεκινώντας από την πιο πρόσφατη παρτίδα.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Αρχειοθέτηση</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Ακύρωση</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Δεν υπάρχει τίποτα για αρχειοθέτηση: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Καταγραφή πληροφοριών ανάκτησης και αρχειοθέτηση…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Αρχειοθετήθηκαν τιμολόγια: {0:N0}· παρακρατήθηκαν: {1:N0}. Η Αναίρεση παρτίδων το αναιρεί. Η Εξαγωγή CSV παράδοσης απαριθμεί όλα τα αρχεία.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Αρχειοθετήθηκαν τιμολόγια: {0:N0}· παρακρατήθηκαν: {1:N0}. Η Αναίρεση παρτίδων το αναιρεί. Η Εξαγωγή CSV παράδοσης απαριθμεί όλα τα αρχεία.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Ελέγξτε την τελευταία παρτίδα πριν συνεχίσετε.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Διαδρομή νέου αρχείου CSV</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Αποθήκευση νέου CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Εξαγωγή CSV παράδοσης</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Μία γραμμή ανά αρχείο: επιβεβαιωμένες τιμές, αρχικά και τελικά ονόματα, SHA-256 και ο λόγος για τον οποίο ένα αρχείο δεν επιβεβαιώθηκε ή δεν αρχειοθετήθηκε. Για έλεγχο· δεν αποτελεί εγκεκριμένη εισαγωγή λογιστικής.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Αποθηκεύτηκε η παράδοση για {0:N0} αρχεία (επιβεβαιωμένα: {1:N0}, αρχειοθετημένα: {2:N0}) στο {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Ο φάκελος άλλαξε. Σαρώστε ξανά τα τιμολόγια.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Εξαγωγή στιγμιότυπου ελέγχου</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Περιλαμβάνει ονόματα αρχείων, προτεινόμενα πεδία τιμολογίων, αποδείξεις γραμμών και λόγους ελέγχου. Επιλέξτε αξιόπιστο τοπικό προορισμό. Δεν αποτελεί εγκεκριμένη εισαγωγή λογιστικής.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Εξήχθησαν γραμμές στιγμιότυπου: {0:N0} στο {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Ο φάκελος άλλαξε. Κάντε ξανά προεπισκόπηση.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Μετακίνηση αρχείων;</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Μετακίνηση έως {0:N0} αρχείων μέσα στο {1}. Τα υπάρχοντα αρχεία δεν θα αντικατασταθούν. Η τελευταία παρτίδα μπορεί να ελεγχθεί και να ανακτηθεί αν τα αρχεία παραμείνουν αμετάβλητα.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Μετακίνηση</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Καταγραφή πληροφοριών ανάκτησης και μετακίνηση αρχείων...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Μετακινήθηκε στο {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Παραλείφθηκε: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>Μετακινήθηκαν: {0:N0}· παραλείφθηκαν: {1:N0}. Χρησιμοποιήστε την Αναίρεση παρτίδων για έλεγχο ή αναίρεση.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Παρτίδα: ανακτήσιμα {0:N0}· χρειάζονται χειροκίνητο έλεγχο {1:N0}.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Διακοπείσα παρτίδα: ανακτήσιμα {0:N0}· χρειάζονται χειροκίνητο έλεγχο {1:N0}.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Δεν υπάρχει καταγεγραμμένη παρτίδα για αυτόν τον φάκελο.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Αναίρεση αυτής της παρτίδας;</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Ανάκτηση διακοπείσας παρτίδας;</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Επαναφορά αμετάβλητων αρχείων ({0:N0}) στις αρχικές τους διαδρομές. Αρχεία με αμφισβητούμενη κατάσταση ({1:N0}) θα παραμείνουν ως έχουν. Τα υπάρχοντα αρχεία δεν αντικαθίστανται ποτέ. Αναιρέστε ξανά στη συνέχεια για να γυρίσετε στην προηγούμενη παρτίδα.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Ανάκτηση</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Ανάκτηση επαληθευμένων αρχείων...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: μη έγκυρη τιμή στη γραμμή {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: λείπει</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: αντικρουόμενες τιμές</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Ημερομηνία: χρησιμοποιήστε μονοσήμαντη ημερομηνία YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Νόμισμα: αναμενόταν κωδικός τριών κεφαλαίων γραμμάτων· επαληθεύστε το πραγματικό νόμισμα</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Σύνολο: αναμενόταν μη αρνητικός δεκαδικός χωρίς ομαδοποίηση ή σύμβολα νομίσματος</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Επαναλαμβανόμενος προμηθευτής και αριθμός τιμολογίου· συγκρίνετε χειροκίνητα τα πρωτότυπα έγγραφα.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Μη αναγνώσιμο ή μη υποστηριζόμενο: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Αριθμός τιμολογίου: το «{0}» μπορεί να είναι κομμένο ή λάθος αναγνωσμένο· επιβεβαιώστε.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Νόμισμα: το {0} διαβάστηκε από σύμβολο νομίσματος μέσω OCR, που μπορεί να μπερδέψει τα £, € και E· επιβεβαιώστε.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Νόμισμα: το ¥ χρησιμοποιείται τόσο για JPY όσο και για CNY· επιβεβαιώστε.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Νόμισμα: το «$» μόνο του χρησιμοποιείται για USD, CAD, AUD και άλλα· επιβεβαιώστε.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Σύνολο: το «{0}» μπορεί να είναι ομάδα χιλιάδων ή ποσό με τρία δεκαδικά· επιβεβαιώστε το νόμισμα και το ποσό.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Σύνολο: το έγγραφο γράφει «{0}»· επιβεβαιώστε το πρόσημο και το ποσό.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Σύνολο: το «{0}» δεν έχει δεκαδικά όπως διαβάστηκε από το OCR, που μπορεί να τα παραλείψει· επιβεβαιώστε.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Σύνολο: υποσύνολο {0} + φόρος {1} = {2}, όχι {3}· επιβεβαιώστε.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Σύνολο: το «{0}» φαίνεται να χωρίστηκε από το OCR· επιβεβαιώστε το ποσό.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Σύνολο: αρνητικό ποσό (πιστωτικό;)· επιβεβαιώστε.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Σύνολο: το «{0}» ξεκινά με μηδενικό, πιθανώς λάθος ανάγνωση συμβόλου νομίσματος· επιβεβαιώστε.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Σύνολο: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>Το «{0}» έχει ασαφή μορφή αριθμού· επιβεβαιώστε.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>Το «{0}» μπορεί να σημαίνει {1} ή {2}· επιβεβαιώστε.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>Το «{0}» δεν είναι υποστηριζόμενο ποσό· επιβεβαιώστε.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} διαφορετικές τιμές ({2})· επιβεβαιώστε ποια ισχύει.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Προμηθευτής: δεν φέρει ετικέτα στο έγγραφο· εισαγάγετέ τον κατά τον έλεγχο.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: δεν βρέθηκε με αναγνωρίσιμη ετικέτα.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: το «{1}» διαβάστηκε από OCR και δεν μπορεί να ελεγχθεί από τη δομή του· επιβεβαιώστε.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: το «{1}» συμπληρώθηκε εκ των προτέρων από OCR (και τα δύο περάσματα συμφωνούν)· επιβεβαιώστε.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: δύο περάσματα OCR διάβασαν διαφορετικές τιμές ({1} / {2})· επιβεβαιώστε.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: μόνο ένα από τα δύο περάσματα OCR διάβασε τιμή ({1})· επιβεβαιώστε.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Ημερομηνία: διψήφιο έτος· επιβεβαιώστε την ημερομηνία.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Ημερομηνία: το «{0}» μπορεί να είναι με πρώτη την ημέρα ή τον μήνα· επιβεβαιώστε ή ορίστε τη σύμβαση ημερομηνίας.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Ημερομηνία: το «{0}» δεν είναι έγκυρη ημερομηνία ημερολογίου.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Επαναλαμβανόμενο αποτύπωμα byte· επαληθεύστε τα αντίγραφα. Κανένα αρχείο δεν επιλέγεται για διαγραφή.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Επαναλαμβανόμενος προμηθευτής και αριθμός τιμολογίου με διαφορετικά αποτυπώματα.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Ίδιος αριθμός τιμολογίου, ημερομηνία και σύνολο με άλλο αρχείο με διαφορετικά byte (για παράδειγμα το PDF και μια σάρωσή του)· κρατήστε ένα.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Παραλείφθηκε αρχείο συνδέσμου, κρυφό, συστήματος ή εκτός σύνδεσης.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Μη υποστηριζόμενος τύπος αρχείου· δεν διαβάστηκε.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Το αρχείο υπερβαίνει το όριο αποτυπώματος των 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Εξαντλήθηκε ο προϋπολογισμός ανάγνωσης της παρτίδας· δεν διαβάστηκε.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Το κείμενο του εγγράφου δεν είναι αναγνώσιμο: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Το αρχείο άλλαξε ενώ διαβαζόταν το κείμενό του· σαρώστε ξανά.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Το κείμενο υπερβαίνει το όριο του αναλυτή· μόνο αποτύπωμα.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Η εξαγωγή από PDF/εικόνες δεν υποστηρίζεται ακόμη· μόνο αποτύπωμα.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Μη έγκυρο UTF-8 ή το κείμενο υπερβαίνει το όριο του αναλυτή· μόνο αποτύπωμα.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Μη αναγνώσιμο ή άλλαξε κατά τη σάρωση: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Προμηθευτής: εισαγάγετε την επωνυμία του προμηθευτή (έως 120 χαρακτήρες).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Αριθμός τιμολογίου: εισαγάγετε τον αριθμό τιμολογίου (έως 60 χαρακτήρες).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Ημερομηνία: χρησιμοποιήστε τη μορφή YYYY-MM-DD, για παράδειγμα 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Νόμισμα: χρησιμοποιήστε κωδικό τριών γραμμάτων, όπως EUR ή USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Σύνολο: χρησιμοποιήστε ψηφία με τελεία για τα δεκαδικά και χωρίς ομαδοποίηση, για παράδειγμα 1190.00 (αρνητικό για πιστωτικά).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Το αρχείο δεν βρίσκεται πλέον στον φάκελο.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Το αρχείο άλλαξε μετά την ανάγνωση· σαρώστε ξανά.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Ίδιο όνομα με το {0}: πιθανώς το ίδιο τιμολόγιο δύο φορές. Κρατήστε ένα· δεν αρχειοθετείται τίποτα γι' αυτά.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Υπάρχει ήδη αρχειοθετημένο αρχείο με αυτό το όνομα.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Μια νεότερη παρτίδα έχει ακόμη αρχεία προς επαναφορά. Αναιρέστε τις παρτίδες ξεκινώντας από την πιο πρόσφατη.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Μια διακοπείσα παρτίδα χρειάζεται ανάκτηση. Ελέγξτε την τελευταία παρτίδα πριν οργανώσετε περισσότερα αρχεία.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Επιλέξτε φάκελο σε τοπικό σταθερό δίσκο.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Επιλέξτε υπάρχοντα φάκελο, όχι ρίζα δίσκου.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Επιλέξτε υπάρχοντα φάκελο που δεν είναι ρίζα.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Επιλέξτε το πολύ {0} αρχεία ανώτατου επιπέδου ανά παρτίδα.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Διένεξη στην προεπισκόπηση· παραλείφθηκε.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Κατεστραμμένο ημερολόγιο. Δεν άλλαξε κανένα αρχείο ανάκτησης.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Δεν ήταν δυνατή η ανάγνωση του κειμένου του εγγράφου: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Ο προορισμός υπάρχει ήδη.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Μην οργανώνετε το ημερολόγιο της εφαρμογής.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Το κείμενο του εγγράφου υπερβαίνει το υποστηριζόμενο μέγεθος.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Κενή καταχώριση ημερολογίου.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Εισαγάγετε πλήρη διαδρομή φακέλου.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Εισαγάγετε πλήρη διαδρομή τοπικού φακέλου.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Εισαγάγετε πλήρη διαδρομή που τελειώνει σε .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Το αρχείο άλλαξε πριν από την ανάγνωση.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Το αρχείο άλλαξε κατά την ανάγνωση.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Το αρχείο άλλαξε, είναι μη προσβάσιμο ή δεν είναι κανονικό υποστηριζόμενο αρχείο.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Το αρχείο μεγάλωσε κατά την ανάγνωση.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Τα μεταδεδομένα του αρχείου άλλαξαν κατά την ανάγνωση.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Το αρχείο ή ο προορισμός άλλαξε μετά την προεπισκόπηση.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Μη έγκυρος στόχος αρχειοθέτησης.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Μη έγκυρη καταχώριση ημερολογίου.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Μη έγκυρο όνομα αρχείου εξόδου.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Το ημερολόγιο άλλαξε. Ελέγξτε ξανά την ανάκτηση.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Το ημερολόγιο άλλαξε. Ελέγξτε ξανά την τελευταία παρτίδα.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Η καταχώριση ημερολογίου υπερβαίνει το όριο.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Το ημερολόγιο απαιτεί απόλυτη διαδρομή.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Οι διασταυρώσεις και οι συμβολικοί σύνδεσμοι δεν υποστηρίζονται.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Οι φάκελοι-σύνδεσμοι δεν υποστηρίζονται.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Αρχείο συνδέσμου, κρυφό ή συστήματος.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Καταχώριση ημερολογίου-σύνδεσμος.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Κλείδωμα ημερολογίου-σύνδεσμος.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Η μετακίνηση είναι εκτός του επιλεγμένου φακέλου ή της κατηγορίας.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Οι φάκελοι δικτύου δεν υποστηρίζονται.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Δεν υπάρχει παρτίδα για ανάκτηση.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Δεν είναι εγκατεστημένη γλώσσα Windows OCR.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF προστατευμένο με κωδικό πρόσβασης.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Η αναφορά υπάρχει ήδη. Επιλέξτε νέο όνομα αρχείου.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Ελέγξτε το πολύ 300 αρχεία κειμένου ανώτατου επιπέδου ανά παρτίδα.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Το ρολόι του συστήματος πήγε πίσω. Ελέγξτε το ιστορικό του ημερολογίου πριν συνεχίσετε.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Το κείμενο υπερβαίνει το υποστηριζόμενο μέγεθος.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Το αρχείο κειμένου υπερβαίνει το όριο byte.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Μη αναγνωρισμένος φάκελος ημερολογίου· ελέγξτε χειροκίνητα.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Μη ασφαλής φάκελος προορισμού.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Μη υποστηριζόμενος τύπος αρχείου.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Και οι δύο διαδρομές υπάρχουν· τίποτα δεν θα αντικατασταθεί.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Ο προορισμός ταιριάζει με το ημερολόγιο· η αρχική διαδρομή είναι ελεύθερη.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Το αρχείο λείπει ή άλλαξε· ελέγξτε χειροκίνητα.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Το αρχικό αρχείο υπάρχει και επαληθεύτηκε.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Στην αρχική του διαδρομή</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Μετακινήθηκε· μπορεί να επαναφερθεί</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Χρειάζεται τον έλεγχό σας</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

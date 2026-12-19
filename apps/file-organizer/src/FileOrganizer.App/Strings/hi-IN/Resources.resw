@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>फ़ोल्डर</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>संख्यात्मक तिथियाँ, जैसे 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>मुझसे पूछें (समीक्षा)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>पहले दिन (03 अप्रैल)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>पहले महीना (4 मार्च)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>इनवॉइस समीक्षा</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>पुष्टि की गई फ़ाइलें दर्ज करें</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>हैंडऑफ़ CSV निर्यात करें</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>CSV निर्यात करें</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>पूर्वावलोकन</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>ले जाएँ</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>बैच पूर्ववत करें</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>परिणाम</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>नीचे दी गई स्रोत पंक्ति से हर मान जाँचें। Enter दबाने पर पुष्टि होती है और अगला इनवॉइस खुलता है।</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>आपूर्तिकर्ता</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>इनवॉइस आईडी</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>इनवॉइस तिथि (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>मुद्रा (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>कुल (1190.00; क्रेडिट नोट के लिए ऋणात्मक)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>पुष्टि करें और आगे बढ़ें</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>छोड़ें (दर्ज न करें)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>एक फ़ोल्डर चुनें। पूर्वावलोकन से फ़ाइलें नहीं बदलतीं।</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>{0} के रूप में दर्ज किया गया</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>पुष्टि हुई: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>दर्ज नहीं किया जा सकता: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>पुष्टि करना बाकी: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>पुष्टि करना बाकी</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>स्कैन हो रहा है...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (टकराव)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} पात्र; {1:N0} टकराव। केवल पूर्वावलोकन।</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>इनवॉइस इनबॉक्स को स्थानीय रूप से स्कैन किया जा रहा है...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>दस्तावेज़ {0:N0} को Windows OCR से स्थानीय रूप से पढ़ा जा रहा है (दो पास)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} फ़ाइलें · {1:N0} की पुष्टि बाकी · {2:N0} बाइट-समान प्रतियाँ · {3:N0} समान इनवॉइस दूसरी फ़ाइल में · {4:N0} पहचान टकराव · {5:F1} सेकंड।</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>मान स्थानीय रूप से पढ़कर पहले से भरे गए हैं; हर एक की पुष्टि Enter से करें। कुछ अपलोड नहीं हुआ, कोई फ़ाइल नहीं हिलाई गई।</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>कोई Windows OCR भाषा इंस्टॉल नहीं है: PDF और छवियों का केवल फ़िंगरप्रिंट बनता है; मान हाथ से दर्ज करें। कोई फ़ाइल नहीं हिलाई गई।</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>आपूर्तिकर्ता: '{0}' सुझाया गया है क्योंकि आपने इसे पहले {1} के लिए पुष्टि किया था; पुष्टि करें।</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>पृष्ठ {0}, पंक्ति {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>पंक्ति {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (स्रोत: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>आपूर्तिकर्ता</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>इनवॉइस आईडी</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>तिथि</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>मुद्रा</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>कुल</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>पुष्टि नहीं हुई: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>आपूर्तिकर्ता मेमोरी सहेजी नहीं जा सकी: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} की पुष्टि हुई। {1:N0} की पुष्टि हुई, {2:N0} बाकी।</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} की पुष्टि हुई (आपके सुधारों के साथ)। {1:N0} की पुष्टि हुई, {2:N0} बाकी।</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>इन्हें Filed में नाम बदलकर दर्ज करने के लिए पुष्टि की गई फ़ाइलें दर्ज करें का उपयोग करें।</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} दर्ज नहीं किया जाएगा; यह जहाँ है वहीं रहेगा।</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} छोड़ा गया; यह जहाँ है वहीं रहेगा।</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>फ़ोल्डर बदल गया है। इनवॉइस समीक्षा फिर चलाएँ।</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>रोका गया: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>क्या {0:N0} पुष्टि किया गया इनवॉइस दर्ज करें?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>क्या {0:N0} पुष्टि किए गए इनवॉइस दर्ज करें?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>इस फ़ोल्डर में {0}\YYYY-MM के अंदर हर फ़ाइल का नाम उसकी तिथि, आपूर्तिकर्ता और इनवॉइस आईडी के अनुसार बदला जाएगा। कुछ भी अधिलेखित नहीं होता, और बैच पूर्ववत करें से मूल नाम वापस आ जाते हैं, सबसे नए बैच से शुरू करके।</value></data>
+  <data name="FileButton" xml:space="preserve"><value>दर्ज करें</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>कुछ भी दर्ज नहीं किया जा सकता: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>पुनर्प्राप्ति जानकारी दर्ज की जा रही है और फ़ाइलें दर्ज हो रही हैं…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>{0:N0} इनवॉइस दर्ज किया गया; {1:N0} रोके गए। बैच पूर्ववत करें से इसे पूर्ववत किया जा सकता है। हैंडऑफ़ CSV निर्यात करें में हर फ़ाइल सूचीबद्ध है।</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>{0:N0} इनवॉइस दर्ज किए गए; {1:N0} रोके गए। बैच पूर्ववत करें से इसे पूर्ववत किया जा सकता है। हैंडऑफ़ CSV निर्यात करें में हर फ़ाइल सूचीबद्ध है।</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} आगे बढ़ने से पहले अंतिम बैच की समीक्षा करें।</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>नई CSV फ़ाइल का पथ</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>नई CSV सहेजें</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>हैंडऑफ़ CSV निर्यात करें</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>हर फ़ाइल के लिए एक पंक्ति: पुष्टि किए गए मान, मूल और दर्ज किए गए नाम, SHA-256, और कोई फ़ाइल पुष्टि या दर्ज क्यों नहीं हुई। यह समीक्षा के लिए है; मान्य लेखांकन आयात नहीं।</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>{0:N0} फ़ाइलों ({1:N0} पुष्टि की गई, {2:N0} दर्ज की गई) का हैंडऑफ़ {3} में सहेजा गया</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>फ़ोल्डर बदल गया है। इनवॉइस फिर से स्कैन करें।</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>समीक्षा स्नैपशॉट निर्यात करें</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>इसमें फ़ाइल नाम, प्रस्तावित इनवॉइस फ़ील्ड, पंक्ति प्रमाण और समीक्षा के कारण शामिल हैं। कोई विश्वसनीय स्थानीय गंतव्य चुनें। यह मान्य लेखांकन आयात नहीं है।</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>{0:N0} स्नैपशॉट पंक्तियाँ {1} में निर्यात की गईं</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>फ़ोल्डर बदल गया है। फिर से पूर्वावलोकन करें।</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>क्या फ़ाइलें ले जाएँ?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>{1} के अंदर अधिकतम {0:N0} फ़ाइलें ले जाई जाएँगी। मौजूदा फ़ाइलें अधिलेखित नहीं होंगी। फ़ाइलें अपरिवर्तित रहने पर नवीनतम बैच की समीक्षा और पुनर्प्राप्ति की जा सकती है।</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>ले जाएँ</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>पुनर्प्राप्ति जानकारी दर्ज की जा रही है और फ़ाइलें ले जाई जा रही हैं...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — {1} में ले जाया गया</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — छोड़ा गया: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} ले जाई गईं; {1:N0} छोड़ी गईं। जाँचने या पूर्ववत करने के लिए बैच पूर्ववत करें खोलें।</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>बैच: {0:N0} पुनर्प्राप्त करने योग्य; {1:N0} को मैन्युअल समीक्षा चाहिए।</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>बाधित बैच: {0:N0} पुनर्प्राप्त करने योग्य; {1:N0} को मैन्युअल समीक्षा चाहिए।</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>इस फ़ोल्डर के लिए कोई बैच दर्ज नहीं है।</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>क्या इस बैच को पूर्ववत करें?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>क्या बाधित बैच को पुनर्प्राप्त करें?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>{0:N0} अपरिवर्तित फ़ाइलें उनके मूल पथों पर वापस लाई जाएँगी। {1:N0} अस्पष्ट फ़ाइलें जैसी हैं वैसी रहेंगी। मौजूदा फ़ाइलें कभी अधिलेखित नहीं होतीं। इसके बाद फिर से पूर्ववत करने पर उससे पहले वाला बैच वापस आ जाता है।</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>पुनर्प्राप्त करें</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>सत्यापित फ़ाइलें पुनर्प्राप्त की जा रही हैं...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: पंक्ति {1} में अमान्य मान</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: अनुपस्थित</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: परस्पर विरोधी मान</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>तिथि: स्पष्ट YYYY-MM-DD तिथि का उपयोग करें</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>मुद्रा: तीन अक्षरों का बड़े अक्षरों वाला कोड अपेक्षित है; वास्तविक मुद्रा सत्यापित करें</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>कुल: समूह-विभाजक या मुद्रा चिह्न के बिना ऋणेतर दशमलव संख्या अपेक्षित है</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>आपूर्तिकर्ता और इनवॉइस आईडी दोहराए गए हैं; स्रोत दस्तावेज़ों की मैन्युअल तुलना करें।</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>अपठनीय या असमर्थित: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>इनवॉइस आईडी: '{0}' कटा हुआ या गलत पढ़ा गया हो सकता है; पुष्टि करें।</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>मुद्रा: {0} OCR ने मुद्रा चिह्न से पढ़ा है, जो £, € और E को आपस में भ्रमित कर सकता है; पुष्टि करें।</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>मुद्रा: ¥ का उपयोग JPY और CNY दोनों के लिए होता है; पुष्टि करें।</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>मुद्रा: अकेला '$' USD, CAD, AUD और अन्य के लिए उपयोग होता है; पुष्टि करें।</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>कुल: '{0}' हज़ार-समूह या तीन दशमलव वाली राशि हो सकती है; मुद्रा और राशि की पुष्टि करें।</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>कुल: दस्तावेज़ में '{0}' लिखा है; चिह्न और राशि की पुष्टि करें।</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>कुल: OCR से पढ़े गए '{0}' में दशमलव नहीं हैं, जो छूट सकते हैं; पुष्टि करें।</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>कुल: उप-योग {0} + कर {1} = {2}, न कि {3}; पुष्टि करें।</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>कुल: '{0}' OCR द्वारा बँटा हुआ लगता है; राशि की पुष्टि करें।</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>कुल: ऋणात्मक राशि (क्रेडिट नोट?); पुष्टि करें।</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>कुल: '{0}' में शुरुआती शून्य है, संभवतः मुद्रा चिह्न गलत पढ़ा गया; पुष्टि करें।</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>कुल: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' का संख्या प्रारूप अस्पष्ट है; पुष्टि करें।</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' का अर्थ {1} या {2} हो सकता है; पुष्टि करें।</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' समर्थित राशि नहीं है; पुष्टि करें।</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} अलग-अलग मान ({2}); पुष्टि करें कि कौन-सा सही है।</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>आपूर्तिकर्ता: दस्तावेज़ में लेबल नहीं है; समीक्षा के दौरान दर्ज करें।</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: पहचाने गए लेबल के साथ नहीं मिला।</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' OCR से पढ़ा गया है और इसकी संरचना से जाँचा नहीं जा सकता; पुष्टि करें।</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' OCR से पहले से भरा गया (दोनों पास सहमत हैं); पुष्टि करें।</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: दो OCR पास ने अलग-अलग मान पढ़े ({1} / {2}); पुष्टि करें।</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: दो में से केवल एक OCR पास ने मान पढ़ा ({1}); पुष्टि करें।</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>तिथि: दो अंकों का वर्ष; तिथि की पुष्टि करें।</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>तिथि: '{0}' दिन-पहले या महीना-पहले हो सकती है; पुष्टि करें या तिथि का क्रम सेट करें।</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>तिथि: '{0}' मान्य कैलेंडर तिथि नहीं है।</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>बाइट फ़िंगरप्रिंट दोहराया गया है; प्रतियाँ जाँचें। हटाने के लिए कोई फ़ाइल नहीं चुनी गई है।</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>आपूर्तिकर्ता और इनवॉइस आईडी दोहराए गए हैं, पर फ़िंगरप्रिंट अलग हैं।</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>इनवॉइस आईडी, तिथि और कुल किसी अन्य फ़ाइल जैसे ही हैं, पर बाइट अलग हैं (उदाहरण के लिए PDF और उसका स्कैन); एक रखें।</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>लिंक की गई, छिपी, सिस्टम या ऑफ़लाइन फ़ाइल छोड़ दी गई।</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>असमर्थित फ़ाइल प्रकार; पढ़ा नहीं गया।</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>फ़ाइल 64 MiB फ़िंगरप्रिंट सीमा से बड़ी है।</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>बैच की पढ़ने की सीमा समाप्त हो गई; पढ़ा नहीं गया।</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>दस्तावेज़ का पाठ अपठनीय: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>पाठ पढ़ते समय फ़ाइल बदल गई; फिर से स्कैन करें।</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>पाठ पार्सर की सीमा से अधिक है; केवल फ़िंगरप्रिंट।</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>PDF/छवि निष्कर्षण अभी समर्थित नहीं है; केवल फ़िंगरप्रिंट।</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>अमान्य UTF-8 या पाठ पार्सर की सीमा से अधिक है; केवल फ़िंगरप्रिंट।</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>अपठनीय या स्कैन के दौरान बदली: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>आपूर्तिकर्ता: आपूर्तिकर्ता का नाम दर्ज करें (अधिकतम 120 वर्ण)।</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>इनवॉइस आईडी: इनवॉइस क्रमांक दर्ज करें (अधिकतम 60 वर्ण)।</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>तिथि: YYYY-MM-DD प्रारूप का उपयोग करें, उदाहरण के लिए 2026-03-04।</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>मुद्रा: तीन अक्षरों का कोड उपयोग करें, जैसे EUR या USD।</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>कुल: अंकों का उपयोग करें, दशमलव के लिए बिंदु लगाएँ और समूह-विभाजक न लगाएँ, उदाहरण के लिए 1190.00 (क्रेडिट नोट के लिए ऋणात्मक)।</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>फ़ाइल अब फ़ोल्डर में नहीं है।</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>पढ़ने के बाद फ़ाइल बदल गई; फिर से स्कैन करें।</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>नाम {0} जैसा ही है: संभवतः एक ही इनवॉइस दो बार। एक रखें; इनके लिए कुछ दर्ज नहीं किया जाएगा।</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>इस नाम की फ़ाइल पहले से दर्ज है।</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>एक नए बैच में अब भी पुनर्स्थापित करने के लिए फ़ाइलें हैं। बैच पूर्ववत करें, सबसे नए से शुरू करें।</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>एक बाधित बैच को पुनर्प्राप्ति चाहिए। और फ़ाइलें व्यवस्थित करने से पहले अंतिम बैच की समीक्षा करें।</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>स्थानीय फ़िक्स्ड ड्राइव का फ़ोल्डर चुनें।</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>कोई मौजूदा फ़ोल्डर चुनें, ड्राइव का रूट नहीं।</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>कोई मौजूदा गैर-रूट फ़ोल्डर चुनें।</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>प्रति बैच अधिकतम {0} शीर्ष-स्तर फ़ाइलें चुनें।</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>पूर्वावलोकन में टकराव; छोड़ा गया।</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>जर्नल दूषित है। कोई पुनर्प्राप्ति फ़ाइल नहीं बदली गई।</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>दस्तावेज़ का पाठ नहीं पढ़ा जा सका: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>गंतव्य पहले से मौजूद है।</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>एप्लिकेशन जर्नल को व्यवस्थित न करें।</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>दस्तावेज़ का पाठ समर्थित आकार से बड़ा है।</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>जर्नल प्रविष्टि खाली है।</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>पूरा फ़ोल्डर पथ दर्ज करें।</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>पूरा स्थानीय फ़ोल्डर पथ दर्ज करें।</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>.csv पर समाप्त होने वाला पूरा पथ दर्ज करें।</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>पढ़ने से पहले फ़ाइल बदल गई।</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>पढ़ने के दौरान फ़ाइल बदल गई।</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>फ़ाइल बदल गई है, पहुँच से बाहर है, या समर्थित सामान्य फ़ाइल नहीं है।</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>पढ़ने के दौरान फ़ाइल का आकार बढ़ गया।</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>पढ़ने के दौरान फ़ाइल का मेटाडेटा बदल गया।</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>पूर्वावलोकन के बाद फ़ाइल या गंतव्य बदल गया।</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>अमान्य दर्ज करने का लक्ष्य।</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>अमान्य जर्नल प्रविष्टि।</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>अमान्य आउटपुट फ़ाइल नाम।</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>जर्नल बदल गया। पुनर्प्राप्ति फिर से जाँचें।</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>जर्नल बदल गया। नवीनतम बैच फिर से जाँचें।</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>जर्नल प्रविष्टि सीमा से बड़ी है।</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>जर्नल के लिए पूर्ण पथ आवश्यक है।</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>जंक्शन और सिम्बॉलिक लिंक समर्थित नहीं हैं।</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>लिंक किए गए फ़ोल्डर समर्थित नहीं हैं।</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>लिंक की गई, छिपी या सिस्टम फ़ाइल।</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>लिंक की गई जर्नल प्रविष्टि।</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>लिंक किया गया जर्नल लॉक।</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>चुने गए फ़ोल्डर या श्रेणी के बाहर स्थानांतरण।</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>नेटवर्क फ़ोल्डर समर्थित नहीं हैं।</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>पुनर्प्राप्त करने के लिए कोई बैच नहीं।</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>कोई Windows OCR भाषा इंस्टॉल नहीं है।</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>पासवर्ड-संरक्षित PDF।</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>रिपोर्ट पहले से मौजूद है। नया फ़ाइल नाम चुनें।</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>प्रति बैच अधिकतम 300 शीर्ष-स्तर पाठ फ़ाइलों की समीक्षा करें।</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>सिस्टम घड़ी पीछे चली गई। आगे बढ़ने से पहले जर्नल इतिहास की समीक्षा करें।</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>पाठ समर्थित आकार से बड़ा है।</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>पाठ फ़ाइल बाइट सीमा से बड़ी है।</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>अपरिचित जर्नल फ़ोल्डर; मैन्युअल रूप से जाँचें।</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>असुरक्षित गंतव्य फ़ोल्डर।</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>असमर्थित फ़ाइल प्रकार।</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>दोनों पथ मौजूद हैं; कुछ भी अधिलेखित नहीं होगा।</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>गंतव्य जर्नल से मेल खाता है; मूल पथ खाली है।</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>फ़ाइल अनुपस्थित या बदली हुई है; मैन्युअल रूप से जाँचें।</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>मूल फ़ाइल मौजूद है और सत्यापित है।</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>अपने मूल पथ पर</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>ले जाई गई; पुनर्स्थापित की जा सकती है</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>आपकी समीक्षा आवश्यक है</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

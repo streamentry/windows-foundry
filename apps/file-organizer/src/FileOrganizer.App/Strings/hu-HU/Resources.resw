@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Mappa</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Ön\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numerikus dátumok, pl. 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Rákérdezés (ellenőrzésre)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Először a nap (április 3.)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Először a hónap (március 4.)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Számlaellenőrzés</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Megerősítettek iktatása</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Átadási CSV exportálása</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>CSV exportálása</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Előnézet</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Áthelyezés</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Kötegek visszavonása</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eredmények</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Ellenőrizze az egyes értékeket az alábbi forrássorral. Az Enter megerősíti, és megnyitja a következő számlát.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Szállító</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Számlaszám</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Számla kelte (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Pénznem (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Összesen (1190.00; jóváírásnál negatív)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Megerősítés és tovább</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Kihagyás (nincs iktatás)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Válasszon mappát. Az előnézet nem módosít fájlokat.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Iktatva mint {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Megerősítve: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Nem iktatható: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Megerősítésre vár: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Megerősítésre vár</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Vizsgálat...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (ütközés)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>Megfelelő: {0:N0}; ütközés: {1:N0}. Csak előnézet.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Számlabeérkezett mappa helyi vizsgálata...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>A(z) {0:N0}. dokumentum helyi olvasása Windows OCR-rel (két menet)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>Fájlok: {0:N0} · megerősítendő: {1:N0} · bájtazonos másolat: {2:N0} · ugyanaz a számla másik fájlban: {3:N0} · azonosítóütközés: {4:N0} · {5:F1} mp.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Az értékeket helyben olvastuk be és előre kitöltöttük; mindegyiket erősítse meg az Enterrel. Semmi sem lett feltöltve, fájl nem lett áthelyezve.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Nincs telepítve Windows OCR nyelv: a PDF-ekről és képekről csak ujjlenyomat készül; adja meg kézzel az értékeket. Fájl nem lett áthelyezve.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Szállító: „{0}” javaslat, mert korábban megerősítette ehhez: {1}; erősítse meg.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>{0}. oldal, {1}. sor — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>{0}. sor — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (forrás: „{0}”)</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Szállító</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Számlaszám</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Dátum</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Pénznem</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Összesen</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Nincs megerősítve: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>A szállítómemória nem menthető: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Megerősítve: {0}. Megerősítve: {1:N0}, megerősítésre vár: {2:N0}.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Megerősítve: {0} (az Ön javításaival). Megerősítve: {1:N0}, megerősítésre vár: {2:N0}.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>A Megerősítettek iktatása gombbal átnevezheti őket a Filed mappába.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>A(z) {0} nem lesz iktatva; marad a helyén.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Kihagyva: {0}; marad a helyén.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>A mappa megváltozott. Futtassa újra a Számlaellenőrzést.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Visszatartva: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Megerősített számlák iktatása: {0:N0}?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Megerősített számlák iktatása: {0:N0}?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Minden fájl új neve a dátum, a szállító és a számlaszám lesz, és a mappán belüli {0}\YYYY-MM helyre kerül. Semmi sem íródik felül, a Kötegek visszavonása pedig visszaállítja az eredeti neveket, a legújabb köteggel kezdve.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Iktatás</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Mégse</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Semmi sem iktatható: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Helyreállítási adatok rögzítése és iktatás…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Iktatott számlák: {0:N0}; visszatartva: {1:N0}. A Kötegek visszavonása ezt visszavonja. Az Átadási CSV exportálása minden fájlt felsorol.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Iktatott számlák: {0:N0}; visszatartva: {1:N0}. A Kötegek visszavonása ezt visszavonja. Az Átadási CSV exportálása minden fájlt felsorol.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} A folytatás előtt ellenőrizze az utolsó köteget.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Új CSV-fájl elérési útja</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Új CSV mentése</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Átadási CSV exportálása</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Fájlonként egy sor: megerősített értékek, eredeti és iktatott nevek, SHA-256, valamint az ok, ha egy fájl nem lett megerősítve vagy iktatva. Ellenőrzéshez; nem jóváhagyott könyvelési import.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Átadás mentve, fájlok: {0:N0} (megerősítve: {1:N0}, iktatva: {2:N0}), ide: {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>A mappa megváltozott. Vizsgálja meg újra a számlákat.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Ellenőrzési pillanatkép exportálása</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Fájlneveket, javasolt számlamezőket, soronkénti bizonyítékot és ellenőrzési okokat tartalmaz. Válasszon megbízható helyi célt. Nem jóváhagyott könyvelési import.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Exportált pillanatkép-sorok: {0:N0}, ide: {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>A mappa megváltozott. Készítsen újra előnézetet.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Áthelyezi a fájlokat?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Legfeljebb {0:N0} fájl áthelyezése ebben: {1}. A meglévő fájlok nem íródnak felül. Az utolsó köteg áttekinthető és helyreállítható, ha a fájlok változatlanok maradnak.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Áthelyezés</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Helyreállítási adatok rögzítése és fájlok áthelyezése...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — áthelyezve ide: {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — kihagyva: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>Áthelyezve: {0:N0}; kihagyva: {1:N0}. A Kötegek visszavonásával megnézheti vagy visszavonhatja.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Köteg: helyreállítható: {0:N0}; kézi ellenőrzés kell: {1:N0}.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Megszakadt köteg: helyreállítható: {0:N0}; kézi ellenőrzés kell: {1:N0}.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Ehhez a mappához nincs rögzített köteg.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Visszavonja ezt a köteget?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Helyreállítja a megszakadt köteget?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Változatlan fájlok visszaállítása az eredeti helyükre: {0:N0}. Nem egyértelmű fájlok, amelyek érintetlenek maradnak: {1:N0}. A meglévő fájlok soha nem íródnak felül. Ismételt visszavonással az azt megelőző kötegre léphet vissza.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Helyreállítás</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Ellenőrzött fájlok helyreállítása...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: érvénytelen érték a(z) {1}. sorban</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: hiányzik</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: ütköző értékek</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Dátum: használjon egyértelmű, YYYY-MM-DD formátumú dátumot</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Pénznem: hárombetűs nagybetűs kód szükséges; ellenőrizze a tényleges pénznemet</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Összesen: nemnegatív tizedes szám szükséges ezreselválasztó és pénznemjel nélkül</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Ismétlődő szállító és számlaszám; hasonlítsa össze kézzel a forrásdokumentumokat.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Olvashatatlan vagy nem támogatott: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Számlaszám: a(z) „{0}” lehet, hogy csonka vagy rosszul olvasott; erősítse meg.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Pénznem: a(z) {0} értéket az OCR pénznemjelből olvasta ki, amely összetévesztheti a £, € és E jeleket; erősítse meg.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Pénznem: a ¥ a JPY és a CNY jele is; erősítse meg.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Pénznem: az önmagában álló „$” USD, CAD, AUD és más pénznemeket jelöl; erősítse meg.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Összesen: a(z) „{0}” lehet ezreselválasztós szám vagy háromtizedes összeg; erősítse meg a pénznemet és az összeget.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Összesen: a dokumentumban „{0}” szerepel; erősítse meg az előjelet és az összeget.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Összesen: a(z) „{0}” az OCR olvasata szerint nem tartalmaz tizedeseket, amelyeket az OCR kihagyhat; erősítse meg.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Összesen: részösszeg {0} + adó {1} = {2}, nem {3}; erősítse meg.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Összesen: a(z) „{0}” úgy tűnik, az OCR kettéosztotta; erősítse meg az összeget.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Összesen: negatív összeg (jóváírás?); erősítse meg.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Összesen: a(z) „{0}” vezető nullával kezdődik, valószínűleg rosszul olvasott pénznemjel; erősítse meg.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Összesen: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>A(z) „{0}” számformátuma nem egyértelmű; erősítse meg.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>A(z) „{0}” jelentheti ezt: {1}, vagy ezt: {2}; erősítse meg.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>A(z) „{0}” nem támogatott összeg; erősítse meg.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: különböző értékek száma: {1} ({2}); erősítse meg, melyik érvényes.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Szállító: nincs címkézve a dokumentumban; adja meg az ellenőrzés során.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: nem található felismert címkével.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: a(z) „{1}” értéket az OCR olvasta ki, és szerkezete alapján nem ellenőrizhető; erősítse meg.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: a(z) „{1}” érték OCR-ből előre kitöltve (mindkét menet egyezik); erősítse meg.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: a két OCR-menet eltérő értéket olvasott ({1} / {2}); erősítse meg.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: a két OCR-menet közül csak az egyik olvasott értéket ({1}); erősítse meg.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Dátum: kétjegyű évszám; erősítse meg a dátumot.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Dátum: a(z) „{0}” lehet nap-hónap vagy hónap-nap sorrendű; erősítse meg, vagy állítsa be a dátumkonvenciót.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Dátum: a(z) „{0}” nem érvényes naptári dátum.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Ismétlődő bájtujjlenyomat; ellenőrizze a másolatokat. Egyik fájl sincs törlésre kijelölve.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Ismétlődő szállító és számlaszám eltérő ujjlenyomatokkal.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Ugyanaz a számlaszám, dátum és összeg, mint egy másik, eltérő bájtú fájlban (például a PDF és annak beolvasása); tartson meg egyet.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Kihagyott hivatkozott, rejtett, rendszer- vagy offline fájl.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Nem támogatott fájltípus; nem olvasta be.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>A fájl meghaladja a 64 MiB-os ujjlenyomat-korlátot.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>A köteg olvasási kerete kimerült; nem olvasta be.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>A dokumentum szövege olvashatatlan: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>A fájl megváltozott a szöveg olvasása közben; vizsgálja meg újra.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>A szöveg meghaladja az elemző korlátját; csak ujjlenyomat.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>A PDF/kép szövegkinyerése még nem támogatott; csak ujjlenyomat.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Érvénytelen UTF-8, vagy a szöveg meghaladja az elemző korlátját; csak ujjlenyomat.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Olvashatatlan vagy megváltozott a vizsgálat közben: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Szállító: adja meg a szállító nevét (legfeljebb 120 karakter).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Számlaszám: adja meg a számla számát (legfeljebb 60 karakter).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Dátum: használja a YYYY-MM-DD formátumot, például 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Pénznem: használjon hárombetűs kódot, például EUR vagy USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Összesen: számjegyeket használjon tizedesponttal és ezreselválasztó nélkül, például 1190.00 (jóváírásnál negatív).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>A fájl már nincs a mappában.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>A fájl az olvasás után megváltozott; vizsgálja meg újra.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Azonos név, mint: {0}: valószínűleg kétszer ugyanaz a számla. Tartson meg egyet; ezekből semmi sem lesz iktatva.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Ilyen nevű fájl már iktatva van.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Egy újabb kötegben még vannak visszaállítandó fájlok. A kötegeket a legújabbtól kezdve vonja vissza.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Egy megszakadt köteg helyreállítást igényel. További fájlok rendezése előtt ellenőrizze az utolsó köteget.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Válasszon helyi, fix meghajtón lévő mappát.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Válasszon létező mappát, ne meghajtó gyökerét.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Válasszon létező, nem gyökérmappát.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Kötegenként legfeljebb {0} legfelső szintű fájlt válasszon.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Ütközés az előnézetben; kihagyva.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Sérült napló. Helyreállítási fájl nem változott.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>A dokumentum szövege nem olvasható: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>A cél már létezik.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Ne rendezze az alkalmazás naplóját.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>A dokumentum szövege meghaladja a támogatott méretet.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Üres naplóbejegyzés.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Adja meg a mappa teljes elérési útját.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Adja meg a helyi mappa teljes elérési útját.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Adja meg a .csv-re végződő teljes elérési utat.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>A fájl az olvasás előtt megváltozott.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>A fájl az olvasás közben megváltozott.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>A fájl megváltozott, nem érhető el, vagy nem támogatott szokásos fájl.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>A fájl az olvasás közben megnőtt.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>A fájl metaadatai az olvasás közben megváltoztak.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>A fájl vagy a cél az előnézet után megváltozott.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Érvénytelen iktatási cél.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Érvénytelen naplóbejegyzés.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Érvénytelen kimeneti fájlnév.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>A napló megváltozott. Ellenőrizze újra a helyreállítást.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>A napló megváltozott. Ellenőrizze újra a legutóbbi köteget.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>A naplóbejegyzés meghaladja a korlátot.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>A naplóhoz abszolút elérési út szükséges.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>A csomópontok és szimbolikus hivatkozások nem támogatottak.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>A hivatkozott mappák nem támogatottak.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Hivatkozott, rejtett vagy rendszerfájl.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Hivatkozott naplóbejegyzés.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Hivatkozott naplózár.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Az áthelyezés a kijelölt mappán vagy kategórián kívülre mutat.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>A hálózati mappák nem támogatottak.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Nincs helyreállítandó köteg.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Nincs telepítve Windows OCR nyelv.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Jelszóval védett PDF.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>A jelentés már létezik. Válasszon új fájlnevet.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Kötegenként legfeljebb 300 legfelső szintű szövegfájlt ellenőrizzen.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>A rendszeróra visszaugrott. A folytatás előtt ellenőrizze a napló előzményeit.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>A szöveg meghaladja a támogatott méretet.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>A szövegfájl meghaladja a bájtkorlátot.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Ismeretlen naplómappa; ellenőrizze kézzel.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Nem biztonságos célmappa.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Nem támogatott fájltípus.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Mindkét elérési út létezik; semmi sem íródik felül.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>A cél egyezik a naplóval; az eredeti elérési út szabad.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Hiányzó vagy megváltozott fájl; ellenőrizze kézzel.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Az eredeti megvan és ellenőrizve van.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Az eredeti elérési úton</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Áthelyezve; visszaállítható</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Az Ön ellenőrzésére vár</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

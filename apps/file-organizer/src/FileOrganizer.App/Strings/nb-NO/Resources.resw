@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Mappe</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Bruker\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numeriske datoer som 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Spør meg (gjennomgang)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Dag først (3. april)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Måned først (4. mars)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Fakturagjennomgang</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Arkiver bekreftede</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Eksporter overleverings-CSV</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Eksporter CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Forhåndsvis</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Flytt</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Angre grupper</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultater</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Kontroller hver verdi mot kilderaden nedenfor. Enter bekrefter og åpner neste faktura.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Leverandør</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Fakturanummer</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Fakturadato (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Valuta (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Totalt (1190.00; negativt for kreditnotaer)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Bekreft og neste</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Hopp over (ikke arkiver)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Velg en mappe. Forhåndsvisning endrer ingen filer.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Arkivert som {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Bekreftet: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Kan ikke arkiveres: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Må bekreftes: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Må bekreftes</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Søker...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (konflikt)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} kan flyttes; {1:N0} konflikter. Bare forhåndsvisning.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Søker gjennom fakturainnboksen lokalt...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Leser dokument {0:N0} lokalt med Windows OCR (to gjennomganger)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} filer · {1:N0} må bekreftes · {2:N0} bytekopier · {3:N0} samme faktura i en annen fil · {4:N0} identitetskonflikter · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Verdiene ble lest lokalt og forhåndsutfylt; bekreft hver enkelt med Enter. Ingenting er lastet opp, og ingen filer er flyttet.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Ingen Windows OCR-språk er installert: PDF-filer og bilder får bare et fingeravtrykk; skriv inn verdiene manuelt. Ingen filer er flyttet.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Leverandør: '{0}' foreslås fordi du har bekreftet den tidligere for {1}; bekreft.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Side {0}, rad {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>rad {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (kilde: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Leverandør</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Fakturanummer</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Dato</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Totalt</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Ikke bekreftet: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Leverandørminnet kunne ikke lagres: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Bekreftet {0}. {1:N0} bekreftet, {2:N0} gjenstår å bekrefte.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Bekreftet {0} (med dine rettelser). {1:N0} bekreftet, {2:N0} gjenstår å bekrefte.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Bruk Arkiver bekreftede for å gi dem nytt navn og legge dem i mappen Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} blir ikke arkivert; den blir liggende der den er.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Hoppet over {0}; den blir liggende der den er.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Mappen er endret. Kjør Fakturagjennomgang på nytt.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Holdt tilbake: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Arkivere {0:N0} bekreftet faktura?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Arkivere {0:N0} bekreftede fakturaer?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Hver fil får nytt navn etter dato, leverandør og fakturanummer i {0}\YYYY-MM i denne mappen. Ingenting overskrives, og Angre grupper gjenoppretter de opprinnelige navnene, nyeste gruppe først.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Arkiver</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Ingenting kan arkiveres: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Lagrer gjenopprettingsinformasjon og arkiverer…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Arkiverte {0:N0} faktura; {1:N0} holdt tilbake. Angre grupper angrer dette. Eksporter overleverings-CSV viser hver fil.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Arkiverte {0:N0} fakturaer; {1:N0} holdt tilbake. Angre grupper angrer dette. Eksporter overleverings-CSV viser hver fil.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Gå gjennom den siste gruppen før du fortsetter.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Bane til ny CSV-fil</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Lagre ny CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Eksporter overleverings-CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Én rad per fil: bekreftede verdier, opprinnelige og arkiverte navn, SHA-256, og hvorfor en fil ikke ble bekreftet eller arkivert. Til gjennomgang; ikke en godkjent import til regnskapet.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Lagret overlevering for {0:N0} filer ({1:N0} bekreftet, {2:N0} arkivert) i {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Mappen er endret. Søk gjennom fakturaene på nytt.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Eksporter gjennomgangsøyeblikksbilde</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Inneholder filnavn, foreslåtte fakturafelt, linjegrunnlag og gjennomgangsårsaker. Velg et klarert lokalt sted. Ikke en godkjent import til regnskapet.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Eksporterte {0:N0} rader i øyeblikksbildet til {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Mappen er endret. Forhåndsvis på nytt.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Flytte filer?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Flytt opptil {0:N0} filer i {1}. Eksisterende filer overskrives ikke. Den siste gruppen kan gjennomgås og gjenopprettes hvis filene er uendret.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Flytt</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Lagrer gjenopprettingsinformasjon og flytter filer...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Flyttet til {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Hoppet over: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} flyttet; {1:N0} hoppet over. Bruk Angre grupper for å se gjennom eller angre.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Gruppe: {0:N0} kan gjenopprettes; {1:N0} krever manuell gjennomgang.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Avbrutt gruppe: {0:N0} kan gjenopprettes; {1:N0} krever manuell gjennomgang.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Ingen registrert gruppe for denne mappen.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Angre denne gruppen?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Gjenopprette avbrutt gruppe?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Gjenopprett {0:N0} uendrede filer til de opprinnelige banene. {1:N0} uklare filer blir ikke rørt. Eksisterende filer overskrives aldri. Angre på nytt etterpå for å gå ett steg tilbake til gruppen før.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Gjenopprett</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Gjenoppretter verifiserte filer...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: ugyldig verdi på linje {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: mangler</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: motstridende verdier</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Dato: bruk en entydig dato i formatet YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Valuta: forventet en kode med tre store bokstaver; kontroller den faktiske valutaen</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Totalt: forventet et ikke-negativt desimaltall uten tusenskilletegn eller valutasymboler</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Gjentatt leverandør og fakturanummer; sammenlign kildedokumentene manuelt.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Uleselig eller ikke støttet: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Fakturanummer: '{0}' kan være avkuttet eller feillest; bekreft.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Valuta: {0} ble lest fra et valutasymbol av OCR, som kan forveksle £, € og E; bekreft.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Valuta: ¥ brukes både for JPY og CNY; bekreft.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Valuta: '$' alene brukes for USD, CAD, AUD og andre; bekreft.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Totalt: '{0}' kan være en tusengruppe eller et beløp med tre desimaler; bekreft valuta og beløp.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Totalt: dokumentet sier '{0}'; bekreft fortegn og beløp.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Totalt: '{0}' har ingen desimaler slik OCR leste det, og OCR kan miste dem; bekreft.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Totalt: delsum {0} + mva. {1} = {2}, ikke {3}; bekreft.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Totalt: '{0}' ser ut til å være delt av OCR; bekreft beløpet.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Totalt: negativt beløp (kreditnota?); bekreft.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Totalt: '{0}' har en innledende null, sannsynligvis et feillest valutasymbol; bekreft.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Totalt: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' har et uklart tallformat; bekreft.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' kan bety {1} eller {2}; bekreft.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' er ikke et støttet beløp; bekreft.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} ulike verdier ({2}); bekreft hvilken som gjelder.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Leverandør: ikke angitt i dokumentet; skriv den inn under gjennomgangen.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: ikke funnet med en gjenkjent etikett.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' ble lest av OCR og kan ikke kontrolleres ut fra strukturen; bekreft.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' forhåndsutfylt fra OCR (begge gjennomgangene stemmer overens); bekreft.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: to OCR-gjennomganger leste ulike verdier ({1} / {2}); bekreft.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: bare én av to OCR-gjennomganger leste en verdi ({1}); bekreft.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Dato: tosifret år; bekreft datoen.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Dato: '{0}' kan være dag først eller måned først; bekreft eller angi datoformat.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Dato: '{0}' er ikke en gyldig kalenderdato.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Gjentatt bytefingeravtrykk; kontroller kopiene. Ingen fil er valgt for sletting.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Gjentatt leverandør og fakturanummer med ulike fingeravtrykk.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Samme fakturanummer, dato og totalbeløp som en annen fil med andre byte (for eksempel PDF-filen og en skanning av den); behold én.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Hoppet over koblet, skjult fil, systemfil eller frakoblet fil.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Filtypen støttes ikke; ikke lest.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Filen overskrider grensen på 64 MiB for fingeravtrykk.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Gruppens lesebudsjett er brukt opp; ikke lest.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Dokumentteksten kan ikke leses: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Filen ble endret mens teksten ble lest; søk på nytt.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Teksten overskrider tolkerens grense; bare fingeravtrykk.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Uttrekk av tekst fra PDF/bilde støttes ikke ennå; bare fingeravtrykk.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Ugyldig UTF-8 eller tekst som overskrider tolkerens grense; bare fingeravtrykk.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Uleselig eller endret under søket: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Leverandør: skriv inn leverandørnavnet (opptil 120 tegn).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Fakturanummer: skriv inn fakturanummeret (opptil 60 tegn).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Dato: bruk YYYY-MM-DD, for eksempel 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Valuta: bruk en kode på tre bokstaver, for eksempel EUR eller USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Totalt: bruk sifre med punktum som desimaltegn og uten tusenskilletegn, for eksempel 1190.00 (negativt for kreditnotaer).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Filen er ikke lenger i mappen.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Filen ble endret etter at den ble lest; søk på nytt.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Samme navn som {0}: sannsynligvis den samme fakturaen to ganger. Behold én; ingenting arkiveres for disse.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>En fil med dette navnet er allerede arkivert.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>En nyere gruppe har fortsatt filer som skal gjenopprettes. Angre gruppene med den nyeste først.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>En avbrutt gruppe må gjenopprettes. Gå gjennom den siste gruppen før du organiserer flere filer.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Velg en mappe på en lokal fast stasjon.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Velg en eksisterende mappe, ikke roten på en stasjon.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Velg en eksisterende mappe som ikke er en rotmappe.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Velg høyst {0} filer på øverste nivå per gruppe.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Konflikt i forhåndsvisningen; hoppet over.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Ødelagt journal. Ingen gjenopprettingsfiler er endret.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Kunne ikke lese dokumentteksten: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Målet finnes allerede.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Ikke organiser programmets journal.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Dokumentteksten overskrider støttet størrelse.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Tom journalpost.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Skriv inn en fullstendig mappebane.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Skriv inn en fullstendig lokal mappebane.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Skriv inn en fullstendig bane som slutter på .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Filen ble endret før lesing.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Filen ble endret under lesing.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Filen er endret, utilgjengelig eller ikke en vanlig støttet fil.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Filen vokste under lesing.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Filens metadata ble endret under lesing.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Filen eller målet ble endret etter forhåndsvisningen.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Ugyldig arkiveringsmål.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Ugyldig journalpost.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Ugyldig filnavn for utdata.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Journalen er endret. Undersøk gjenopprettingen på nytt.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Journalen er endret. Undersøk den siste gruppen på nytt.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Journalposten overskrider grensen.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Journalen krever en absolutt bane.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Koblingspunkter og symbolske lenker støttes ikke.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Koblede mapper støttes ikke.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Koblet, skjult fil eller systemfil.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Koblet journalpost.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Koblet journallås.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Flyttingen er utenfor den valgte mappen eller kategorien.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Nettverksmapper støttes ikke.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Ingen gruppe å gjenopprette.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Ingen Windows OCR-språk er installert.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Passordbeskyttet PDF.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Rapporten finnes allerede. Velg et nytt filnavn.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Gå gjennom høyst 300 tekstfiler på øverste nivå per gruppe.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Systemklokken har gått bakover. Gå gjennom journalhistorikken før du fortsetter.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Teksten overskrider støttet størrelse.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Tekstfilen overskrider bytegrensen.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Ukjent journalmappe; undersøk manuelt.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Usikker målmappe.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Filtypen støttes ikke.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Begge banene finnes; ingenting overskrives.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Målet samsvarer med journalen; den opprinnelige banen er ledig.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Filen mangler eller er endret; gå gjennom manuelt.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Originalen finnes og er verifisert.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>På sin opprinnelige bane</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Flyttet; kan gjenopprettes</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Trenger din gjennomgang</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

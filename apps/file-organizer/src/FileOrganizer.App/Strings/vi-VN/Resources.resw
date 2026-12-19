@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Thư mục</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Ngày dạng số như 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Hỏi tôi (xem xét)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Ngày trước (03 tháng 4)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Tháng trước (4 tháng 3)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Xem xét hóa đơn</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Lưu trữ mục đã xác nhận</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Xuất CSV bàn giao</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Xuất CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Xem trước</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Di chuyển</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Hoàn tác lô</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kết quả</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Đối chiếu từng giá trị với dòng nguồn bên dưới. Nhấn Enter để xác nhận và mở hóa đơn tiếp theo.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Nhà cung cấp</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Mã hóa đơn</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Ngày hóa đơn (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Tiền tệ (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Tổng cộng (1190.00; số âm cho giấy báo có)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Xác nhận và tiếp tục</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Bỏ qua (không lưu trữ)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Chọn một thư mục. Xem trước không thay đổi tệp.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Đã lưu trữ thành {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Đã xác nhận: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Không thể lưu trữ: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Cần xác nhận: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Cần xác nhận</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Đang quét...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (xung đột)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} tệp đủ điều kiện; {1:N0} xung đột. Chỉ xem trước.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Đang quét hộp thư hóa đơn trên máy...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Đang đọc tài liệu {0:N0} trên máy bằng Windows OCR (hai lượt)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} tệp · {1:N0} cần xác nhận · {2:N0} bản sao giống từng byte · {3:N0} cùng hóa đơn ở tệp khác · {4:N0} xung đột nhận dạng · {5:F1} giây.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Các giá trị đã được đọc trên máy và điền sẵn; hãy xác nhận từng mục bằng Enter. Không tải lên gì, không di chuyển tệp nào.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Chưa cài ngôn ngữ Windows OCR: PDF và hình ảnh chỉ được tạo dấu vân tay; hãy nhập giá trị thủ công. Không di chuyển tệp nào.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Nhà cung cấp: đề xuất '{0}' vì bạn đã xác nhận trước đó cho {1}; hãy xác nhận.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Trang {0}, dòng {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>dòng {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (nguồn: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Nhà cung cấp</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Mã hóa đơn</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Ngày</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Tiền tệ</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Tổng cộng</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Chưa xác nhận: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Không thể lưu bộ nhớ nhà cung cấp: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Đã xác nhận {0}. Đã xác nhận {1:N0}, còn {2:N0} cần xác nhận.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Đã xác nhận {0} (kèm chỉnh sửa của bạn). Đã xác nhận {1:N0}, còn {2:N0} cần xác nhận.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Dùng Lưu trữ mục đã xác nhận để đổi tên và chuyển chúng vào Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} sẽ không được lưu trữ; tệp vẫn ở nguyên vị trí.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Đã bỏ qua {0}; tệp vẫn ở nguyên vị trí.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Thư mục đã thay đổi. Hãy chạy lại Xem xét hóa đơn.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Giữ lại: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Lưu trữ {0:N0} hóa đơn đã xác nhận?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Lưu trữ {0:N0} hóa đơn đã xác nhận?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Mỗi tệp được đổi tên theo ngày, nhà cung cấp và mã hóa đơn trong {0}\YYYY-MM của thư mục này. Không có gì bị ghi đè, và Hoàn tác lô sẽ khôi phục tên gốc, bắt đầu từ lô mới nhất.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Lưu trữ</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Hủy</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Không thể lưu trữ gì: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Đang ghi thông tin khôi phục và lưu trữ…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Đã lưu trữ {0:N0} hóa đơn; giữ lại {1:N0}. Hoàn tác lô sẽ hoàn tác thao tác này. Xuất CSV bàn giao liệt kê mọi tệp.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Đã lưu trữ {0:N0} hóa đơn; giữ lại {1:N0}. Hoàn tác lô sẽ hoàn tác thao tác này. Xuất CSV bàn giao liệt kê mọi tệp.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Hãy xem xét lô gần nhất trước khi tiếp tục.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Đường dẫn tệp CSV mới</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Lưu CSV mới</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Xuất CSV bàn giao</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Mỗi tệp một dòng: giá trị đã xác nhận, tên gốc và tên đã lưu trữ, SHA-256, và lý do tệp chưa được xác nhận hoặc lưu trữ. Dùng để xem xét; không phải tệp nhập kế toán đã được phê duyệt.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Đã lưu bản bàn giao cho {0:N0} tệp (đã xác nhận {1:N0}, đã lưu trữ {2:N0}) vào {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Thư mục đã thay đổi. Hãy quét lại hóa đơn.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Xuất ảnh chụp xem xét</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Gồm tên tệp, các trường hóa đơn đề xuất, bằng chứng theo dòng và lý do xem xét. Hãy chọn nơi lưu cục bộ đáng tin cậy. Không phải tệp nhập kế toán đã được phê duyệt.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Đã xuất {0:N0} dòng ảnh chụp vào {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Thư mục đã thay đổi. Hãy xem trước lại.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Di chuyển tệp?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Di chuyển tối đa {0:N0} tệp trong {1}. Tệp hiện có sẽ không bị ghi đè. Có thể xem xét và khôi phục lô gần nhất nếu các tệp chưa thay đổi.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Di chuyển</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Đang ghi thông tin khôi phục và di chuyển tệp...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Đã chuyển đến {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Đã bỏ qua: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>Đã di chuyển {0:N0}; bỏ qua {1:N0}. Dùng Hoàn tác lô để kiểm tra hoặc hoàn tác.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Lô: {0:N0} có thể khôi phục; {1:N0} cần xem xét thủ công.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Lô bị gián đoạn: {0:N0} có thể khôi phục; {1:N0} cần xem xét thủ công.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Chưa ghi nhận lô nào cho thư mục này.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Hoàn tác lô này?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Khôi phục lô bị gián đoạn?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Khôi phục {0:N0} tệp chưa thay đổi về đường dẫn gốc. {1:N0} tệp không rõ ràng sẽ được giữ nguyên. Tệp hiện có không bao giờ bị ghi đè. Hoàn tác lần nữa sau đó để quay về lô trước đó.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Khôi phục</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Đang khôi phục các tệp đã xác minh...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: giá trị không hợp lệ ở dòng {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: thiếu</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: các giá trị mâu thuẫn</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Ngày: hãy dùng ngày YYYY-MM-DD không gây nhầm lẫn</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Tiền tệ: cần mã gồm ba chữ cái in hoa; hãy kiểm tra loại tiền thực tế</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Tổng cộng: cần số thập phân không âm, không có dấu phân tách hàng nghìn hay ký hiệu tiền tệ</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Nhà cung cấp và mã hóa đơn bị lặp; hãy tự so sánh các tài liệu nguồn.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Không đọc được hoặc không được hỗ trợ: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Mã hóa đơn: '{0}' có thể bị cắt hoặc đọc sai; hãy xác nhận.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Tiền tệ: {0} được OCR đọc từ ký hiệu tiền tệ, có thể nhầm giữa £, € và E; hãy xác nhận.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Tiền tệ: ¥ dùng cho cả JPY và CNY; hãy xác nhận.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Tiền tệ: riêng '$' được dùng cho USD, CAD, AUD và các loại khác; hãy xác nhận.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Tổng cộng: '{0}' có thể là nhóm hàng nghìn hoặc số có ba chữ số thập phân; hãy xác nhận loại tiền và số tiền.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Tổng cộng: tài liệu ghi '{0}'; hãy xác nhận dấu và số tiền.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Tổng cộng: '{0}' không có phần thập phân theo kết quả OCR, có thể bị bỏ sót; hãy xác nhận.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Tổng cộng: tạm tính {0} + thuế {1} = {2}, không phải {3}; hãy xác nhận.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Tổng cộng: '{0}' có vẻ bị OCR tách rời; hãy xác nhận số tiền.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Tổng cộng: số tiền âm (giấy báo có?); hãy xác nhận.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Tổng cộng: '{0}' có số 0 ở đầu, có thể là ký hiệu tiền tệ bị đọc sai; hãy xác nhận.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Tổng cộng: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' có định dạng số không rõ ràng; hãy xác nhận.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' có thể là {1} hoặc {2}; hãy xác nhận.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' không phải số tiền được hỗ trợ; hãy xác nhận.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} giá trị khác nhau ({2}); hãy xác nhận giá trị đúng.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Nhà cung cấp: không có nhãn trong tài liệu; hãy nhập khi xem xét.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: không tìm thấy với nhãn được nhận dạng.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' do OCR đọc và không thể kiểm tra từ cấu trúc; hãy xác nhận.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' được điền sẵn từ OCR (cả hai lượt đều khớp); hãy xác nhận.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: hai lượt OCR đọc ra giá trị khác nhau ({1} / {2}); hãy xác nhận.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: chỉ một trong hai lượt OCR đọc được giá trị ({1}); hãy xác nhận.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Ngày: năm hai chữ số; hãy xác nhận ngày.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Ngày: '{0}' có thể là ngày trước hoặc tháng trước; hãy xác nhận hoặc đặt quy ước ngày.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Ngày: '{0}' không phải ngày hợp lệ trên lịch.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Dấu vân tay byte bị lặp; hãy kiểm tra các bản sao. Không có tệp nào được chọn để xóa.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Nhà cung cấp và mã hóa đơn bị lặp nhưng dấu vân tay khác nhau.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Cùng mã hóa đơn, ngày và tổng cộng với tệp khác nhưng khác byte (ví dụ PDF và bản quét của nó); hãy giữ một tệp.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Đã bỏ qua tệp liên kết, ẩn, hệ thống hoặc ngoại tuyến.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Loại tệp không được hỗ trợ; không đọc.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Tệp vượt quá giới hạn dấu vân tay 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Đã hết hạn mức đọc của lô; không đọc.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Không đọc được văn bản tài liệu: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Tệp đã thay đổi khi đang đọc văn bản; hãy quét lại.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Văn bản vượt giới hạn của trình phân tích; chỉ tạo dấu vân tay.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Chưa hỗ trợ trích xuất PDF/hình ảnh; chỉ tạo dấu vân tay.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 không hợp lệ hoặc văn bản vượt giới hạn của trình phân tích; chỉ tạo dấu vân tay.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Không đọc được hoặc đã thay đổi trong lúc quét: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Nhà cung cấp: nhập tên nhà cung cấp (tối đa 120 ký tự).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Mã hóa đơn: nhập số hóa đơn (tối đa 60 ký tự).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Ngày: dùng YYYY-MM-DD, ví dụ 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Tiền tệ: dùng mã ba chữ cái như EUR hoặc USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Tổng cộng: dùng chữ số, dấu chấm cho phần thập phân và không có dấu phân tách hàng nghìn, ví dụ 1190.00 (số âm cho giấy báo có).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Tệp không còn trong thư mục.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Tệp đã thay đổi sau khi được đọc; hãy quét lại.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Trùng tên với {0}: có thể là cùng một hóa đơn hai lần. Hãy giữ một tệp; các tệp này sẽ không được lưu trữ.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Đã có tệp trùng tên này được lưu trữ.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Một lô mới hơn vẫn còn tệp cần khôi phục. Hãy hoàn tác lô từ mới nhất trở đi.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Một lô bị gián đoạn cần được khôi phục. Hãy xem xét lô gần nhất trước khi sắp xếp thêm tệp.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Chọn thư mục trên ổ đĩa cố định cục bộ.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Chọn một thư mục có sẵn, không phải thư mục gốc của ổ đĩa.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Chọn một thư mục có sẵn không phải thư mục gốc.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Mỗi lô chỉ chọn tối đa {0} tệp ở cấp cao nhất.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Xung đột trong bản xem trước; đã bỏ qua.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Nhật ký bị hỏng. Không có tệp khôi phục nào bị thay đổi.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Không đọc được văn bản tài liệu: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Đích đã tồn tại.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Không sắp xếp nhật ký của ứng dụng.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Văn bản tài liệu vượt quá kích thước được hỗ trợ.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Mục nhật ký trống.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Nhập đường dẫn thư mục đầy đủ.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Nhập đường dẫn thư mục cục bộ đầy đủ.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Nhập đường dẫn đầy đủ kết thúc bằng .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Tệp đã thay đổi trước khi đọc.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Tệp đã thay đổi trong khi đọc.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Tệp đã thay đổi, không truy cập được hoặc không phải tệp thông thường được hỗ trợ.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Tệp tăng kích thước trong khi đọc.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Siêu dữ liệu của tệp đã thay đổi trong khi đọc.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Tệp hoặc đích đã thay đổi sau khi xem trước.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Đích lưu trữ không hợp lệ.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Mục nhật ký không hợp lệ.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Tên tệp đầu ra không hợp lệ.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Nhật ký đã thay đổi. Hãy kiểm tra lại việc khôi phục.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Nhật ký đã thay đổi. Hãy kiểm tra lại lô gần nhất.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Mục nhật ký vượt quá giới hạn.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Nhật ký yêu cầu đường dẫn tuyệt đối.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Không hỗ trợ junction và liên kết tượng trưng.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Không hỗ trợ thư mục liên kết.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Tệp liên kết, ẩn hoặc hệ thống.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Mục nhật ký liên kết.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Khóa nhật ký liên kết.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Việc di chuyển nằm ngoài thư mục hoặc danh mục đã chọn.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Không hỗ trợ thư mục mạng.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Không có lô nào để khôi phục.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Chưa cài ngôn ngữ Windows OCR nào.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF được bảo vệ bằng mật khẩu.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Báo cáo đã tồn tại. Hãy chọn tên tệp mới.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Mỗi lô chỉ xem xét tối đa 300 tệp văn bản ở cấp cao nhất.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Đồng hồ hệ thống bị lùi. Hãy xem lại lịch sử nhật ký trước khi tiếp tục.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Văn bản vượt quá kích thước được hỗ trợ.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Tệp văn bản vượt quá giới hạn byte.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Thư mục nhật ký không nhận dạng được; hãy kiểm tra thủ công.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Thư mục đích không an toàn.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Loại tệp không được hỗ trợ.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Cả hai đường dẫn đều tồn tại; sẽ không có gì bị ghi đè.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Đích khớp với nhật ký; đường dẫn gốc còn trống.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Tệp bị thiếu hoặc đã thay đổi; hãy xem xét thủ công.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Tệp gốc còn đó và đã được xác minh.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Ở đường dẫn gốc</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Đã chuyển; có thể khôi phục</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Cần bạn xem xét</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

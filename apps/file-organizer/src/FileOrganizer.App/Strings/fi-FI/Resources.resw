@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Kansio</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Käyttäjä\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numeeriset päivämäärät, kuten 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Kysy minulta (tarkistus)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Päivä ensin (3. huhtikuuta)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Kuukausi ensin (4. maaliskuuta)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Laskujen tarkistus</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Arkistoi vahvistetut</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Vie luovutus-CSV</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Vie CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Esikatsele</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Siirrä</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Kumoa erät</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tulokset</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Tarkista jokainen arvo alla olevaa lähderiviä vasten. Enter vahvistaa ja avaa seuraavan laskun.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Toimittaja</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Laskunumero</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Laskun päivämäärä (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Valuutta (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Yhteensä (1190.00; negatiivinen hyvityslaskuille)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Vahvista ja seuraava</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Ohita (älä arkistoi)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Valitse kansio. Esikatselu ei muuta tiedostoja.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Arkistoitu nimellä {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Vahvistettu: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Ei voi arkistoida: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Vahvistettava: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Vahvistettava</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Haetaan...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (ristiriita)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} voidaan siirtää; {1:N0} ristiriitaa. Vain esikatselu.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Käydään laskukansio läpi paikallisesti...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Luetaan asiakirjaa {0:N0} paikallisesti Windowsin tekstintunnistuksella (kaksi läpikäyntiä)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} tiedostoa · {1:N0} vahvistettavaa · {2:N0} tavutason kopiota · {3:N0} sama lasku toisessa tiedostossa · {4:N0} tunnistetietojen ristiriitaa · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Arvot luettiin paikallisesti ja esitäytettiin; vahvista jokainen Enterillä. Mitään ei ole ladattu verkkoon, eikä tiedostoja ole siirretty.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Windowsin tekstintunnistuskieltä ei ole asennettu: PDF-tiedostoista ja kuvista luodaan vain sormenjälki; anna arvot käsin. Tiedostoja ei ole siirretty.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Toimittaja: '{0}' ehdotetaan, koska olet vahvistanut sen aiemmin kohteelle {1}; vahvista.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Sivu {0}, rivi {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>rivi {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (lähde: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Toimittaja</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Laskunumero</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Päivämäärä</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Valuutta</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Yhteensä</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Ei vahvistettu: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Toimittajamuistia ei voitu tallentaa: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Vahvistettu {0}. {1:N0} vahvistettu, {2:N0} vielä vahvistettavana.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Vahvistettu {0} (korjauksillasi). {1:N0} vahvistettu, {2:N0} vielä vahvistettavana.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Nimeä ne uudelleen ja siirrä Filed-kansioon valitsemalla Arkistoi vahvistetut.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>Tiedostoa {0} ei arkistoida; se jää paikalleen.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Ohitettu {0}; se jää paikalleen.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Kansio on muuttunut. Suorita Laskujen tarkistus uudelleen.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Pidätetty: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Arkistoidaanko {0:N0} vahvistettu lasku?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Arkistoidaanko {0:N0} vahvistettua laskua?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Jokainen tiedosto nimetään uudelleen päivämäärän, toimittajan ja laskunumeron mukaan tämän kansion alikansioon {0}\YYYY-MM. Mitään ei korvata, ja Kumoa erät palauttaa alkuperäiset nimet uusin erä ensin.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Arkistoi</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Peruuta</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Mitään ei voi arkistoida: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Tallennetaan palautustiedot ja arkistoidaan…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Arkistoitu {0:N0} lasku; {1:N0} pidätetty. Kumoa erät kumoaa tämän. Vie luovutus-CSV luettelee jokaisen tiedoston.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Arkistoitu {0:N0} laskua; {1:N0} pidätetty. Kumoa erät kumoaa tämän. Vie luovutus-CSV luettelee jokaisen tiedoston.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Tarkista viimeisin erä ennen jatkamista.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Uuden CSV-tiedoston polku</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Tallenna uusi CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Vie luovutus-CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Yksi rivi tiedostoa kohden: vahvistetut arvot, alkuperäiset ja arkistoidut nimet, SHA-256 sekä syy, miksi tiedostoa ei vahvistettu tai arkistoitu. Tarkistusta varten; ei hyväksytty kirjanpidon tuontitiedosto.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Luovutus tallennettu {0:N0} tiedostolle ({1:N0} vahvistettu, {2:N0} arkistoitu) kohteeseen {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Kansio on muuttunut. Käy laskut läpi uudelleen.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Vie tarkistustilannekuva</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Sisältää tiedostonimet, ehdotetut laskukentät, rivitodisteet ja tarkistussyyt. Valitse luotettu paikallinen kohde. Ei hyväksytty kirjanpidon tuontitiedosto.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Viety {0:N0} tilannekuvan riviä kohteeseen {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Kansio on muuttunut. Esikatsele uudelleen.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Siirretäänkö tiedostot?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Siirretään enintään {0:N0} tiedostoa kansiossa {1}. Olemassa olevia tiedostoja ei korvata. Viimeisimmän erän voi tarkistaa ja palauttaa, jos tiedostot ovat ennallaan.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Siirrä</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Tallennetaan palautustiedot ja siirretään tiedostoja...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Siirretty kohteeseen {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Ohitettu: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} siirretty; {1:N0} ohitettu. Tarkista tai kumoa valitsemalla Kumoa erät.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Erä: {0:N0} palautettavissa; {1:N0} vaatii tarkistuksen käsin.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Keskeytynyt erä: {0:N0} palautettavissa; {1:N0} vaatii tarkistuksen käsin.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Tälle kansiolle ei ole tallennettua erää.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Kumotaanko tämä erä?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Palautetaanko keskeytynyt erä?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Palauta {0:N0} muuttumatonta tiedostoa alkuperäisiin polkuihinsa. {1:N0} epäselvään tiedostoon ei kosketa. Olemassa olevia tiedostoja ei koskaan korvata. Kumoa uudelleen jälkeenpäin palataksesi sitä edeltävään erään.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Palauta</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Palautetaan vahvistettuja tiedostoja...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: virheellinen arvo rivillä {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: puuttuu</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: ristiriitaiset arvot</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Päivämäärä: käytä yksiselitteistä päivämäärää muodossa YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Valuutta: odotettiin kolmen ison kirjaimen koodia; tarkista todellinen valuutta</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Yhteensä: odotettiin ei-negatiivista desimaalilukua ilman tuhaterottimia tai valuuttamerkkejä</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Toistuva toimittaja ja laskunumero; vertaa lähdeasiakirjoja käsin.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Ei luettavissa tai ei tuettu: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Laskunumero: '{0}' voi olla katkennut tai luettu väärin; vahvista.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Valuutta: tekstintunnistus luki arvon {0} valuuttamerkistä, ja se voi sekoittaa merkit £, € ja E; vahvista.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Valuutta: ¥ on käytössä sekä JPY:lle että CNY:lle; vahvista.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Valuutta: pelkkä '$' on käytössä USD:lle, CAD:lle, AUD:lle ja muille; vahvista.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Yhteensä: '{0}' voi olla tuhatryhmä tai summa kolmella desimaalilla; vahvista valuutta ja summa.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Yhteensä: asiakirjassa lukee '{0}'; vahvista etumerkki ja summa.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Yhteensä: '{0}' ei sisällä desimaaleja tekstintunnistuksen lukemana, ja tunnistus voi pudottaa ne; vahvista.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Yhteensä: välisumma {0} + vero {1} = {2}, ei {3}; vahvista.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Yhteensä: '{0}' näyttää tekstintunnistuksen jakamalta; vahvista summa.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Yhteensä: negatiivinen summa (hyvityslasku?); vahvista.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Yhteensä: '{0}' alkaa nollalla, todennäköisesti väärin luettu valuuttamerkki; vahvista.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Yhteensä: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' on epäselvässä lukumuodossa; vahvista.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' voi tarkoittaa {1} tai {2}; vahvista.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' ei ole tuettu summa; vahvista.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} eri arvoa ({2}); vahvista, mikä pätee.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Toimittaja: ei merkitty asiakirjaan; anna se tarkistuksen aikana.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: ei löytynyt tunnistetulla otsikolla.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' on tekstintunnistuksen lukema, eikä sitä voi tarkistaa rakenteen perusteella; vahvista.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' esitäytetty tekstintunnistuksesta (molemmat läpikäynnit täsmäävät); vahvista.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: kaksi tekstintunnistuksen läpikäyntiä luki eri arvot ({1} / {2}); vahvista.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: vain toinen kahdesta tekstintunnistuksen läpikäynnistä luki arvon ({1}); vahvista.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Päivämäärä: kaksinumeroinen vuosi; vahvista päivämäärä.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Päivämäärä: '{0}' voi olla päivä ensin tai kuukausi ensin; vahvista tai aseta päivämäärämuoto.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Päivämäärä: '{0}' ei ole kelvollinen kalenteripäivämäärä.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Toistuva tavusormenjälki; tarkista kopiot. Mitään tiedostoa ei ole valittu poistettavaksi.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Toistuva toimittaja ja laskunumero eri sormenjäljillä.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Sama laskunumero, päivämäärä ja loppusumma kuin toisella tiedostolla, jonka tavut ovat erilaiset (esimerkiksi PDF ja sen skannaus); säilytä toinen.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Ohitettu linkitetty, piilotettu, järjestelmä- tai offline-tiedosto.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Tiedostotyyppiä ei tueta; ei luettu.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Tiedosto ylittää sormenjäljen 64 MiB:n rajan.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Erän lukubudjetti on käytetty; ei luettu.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Asiakirjan teksti ei ole luettavissa: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Tiedosto muuttui tekstiä luettaessa; hae uudelleen.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Teksti ylittää jäsentimen rajan; vain sormenjälki.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>PDF-/kuvatekstin poimintaa ei vielä tueta; vain sormenjälki.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Virheellinen UTF-8 tai teksti ylittää jäsentimen rajan; vain sormenjälki.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Ei luettavissa tai muuttui haun aikana: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Toimittaja: anna toimittajan nimi (enintään 120 merkkiä).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Laskunumero: anna laskun numero (enintään 60 merkkiä).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Päivämäärä: käytä muotoa YYYY-MM-DD, esimerkiksi 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Valuutta: käytä kolmikirjaimista koodia, kuten EUR tai USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Yhteensä: käytä numeroita, desimaalierottimena piste ja ilman tuhaterottimia, esimerkiksi 1190.00 (negatiivinen hyvityslaskuille).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Tiedosto ei ole enää kansiossa.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Tiedosto muuttui lukemisen jälkeen; hae uudelleen.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Sama nimi kuin tiedostolla {0}: luultavasti sama lasku kahdesti. Säilytä toinen; näille ei arkistoida mitään.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Tämänniminen tiedosto on jo arkistoitu.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Uudemmassa erässä on vielä palautettavia tiedostoja. Kumoa erät uusin ensin.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Keskeytynyt erä on palautettava. Tarkista viimeisin erä, ennen kuin järjestät lisää tiedostoja.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Valitse paikallisen kiintolevyn kansio.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Valitse olemassa oleva kansio, ei aseman juurta.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Valitse olemassa oleva kansio, joka ei ole juurikansio.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Valitse enintään {0} ylimmän tason tiedostoa erää kohden.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Ristiriita esikatselussa; ohitettu.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Vioittunut loki. Palautustiedostoja ei muutettu.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Asiakirjan tekstiä ei voitu lukea: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Kohde on jo olemassa.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Älä järjestä sovelluksen lokia.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Asiakirjan teksti ylittää tuetun koon.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Tyhjä lokimerkintä.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Anna täydellinen kansiopolku.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Anna täydellinen paikallinen kansiopolku.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Anna täydellinen polku, joka päättyy tunnisteeseen .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Tiedosto muuttui ennen lukemista.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Tiedosto muuttui lukemisen aikana.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Tiedosto on muuttunut, ei ole käytettävissä tai ei ole tuettu tavallinen tiedosto.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Tiedosto kasvoi lukemisen aikana.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Tiedoston metatiedot muuttuivat lukemisen aikana.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Tiedosto tai kohde muuttui esikatselun jälkeen.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Virheellinen arkistointikohde.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Virheellinen lokimerkintä.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Virheellinen tulostiedoston nimi.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Loki on muuttunut. Tarkista palautus uudelleen.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Loki on muuttunut. Tarkista viimeisin erä uudelleen.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Lokimerkintä ylittää rajan.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Loki vaatii absoluuttisen polun.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Liitoskohtia ja symbolisia linkkejä ei tueta.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Linkitettyjä kansioita ei tueta.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Linkitetty, piilotettu tai järjestelmätiedosto.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Linkitetty lokimerkintä.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Linkitetty lokin lukitus.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Siirto on valitun kansion tai luokan ulkopuolella.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Verkkokansioita ei tueta.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Ei palautettavaa erää.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Windowsin tekstintunnistuskieltä ei ole asennettu.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Salasanasuojattu PDF.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Raportti on jo olemassa. Valitse uusi tiedostonimi.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Tarkista enintään 300 ylimmän tason tekstitiedostoa erää kohden.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Järjestelmän kello siirtyi taaksepäin. Tarkista lokihistoria ennen jatkamista.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Teksti ylittää tuetun koon.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Tekstitiedosto ylittää tavurajan.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Tuntematon lokikansio; tarkista käsin.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Vaarallinen kohdekansio.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Tiedostotyyppiä ei tueta.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Molemmat polut ovat olemassa; mitään ei korvata.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Kohde vastaa lokia; alkuperäinen polku on vapaa.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Tiedosto puuttuu tai on muuttunut; tarkista käsin.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Alkuperäinen on olemassa ja vahvistettu.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Alkuperäisessä polussaan</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Siirretty; voidaan palauttaa</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Vaatii tarkistuksesi</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

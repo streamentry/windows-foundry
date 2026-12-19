@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>תיקייה</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>תאריכים מספריים כמו 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>שאל אותי (בדיקה)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>יום קודם (3 באפריל)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>חודש קודם (4 במרץ)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>בדיקת חשבוניות</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>תייק מאושרות</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>ייצוא CSV למסירה</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>ייצוא CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>תצוגה מקדימה</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>העבר</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>בטל אצוות</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>תוצאות</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>בדקו כל ערך מול שורת המקור שלמטה. Enter מאשר ופותח את החשבונית הבאה.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>ספק</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>מספר חשבונית</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>תאריך החשבונית (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>מטבע (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>סכום כולל (1190.00; שלילי לזיכויים)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>אשר והמשך</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>דלג (ללא תיוק)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>בחרו תיקייה. תצוגה מקדימה אינה משנה קבצים.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>תויק בשם {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>אושר: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>לא ניתן לתייק: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>לאישור: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>לאישור</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>סורק...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (התנגשות)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>מתאימים: {0:N0}; התנגשויות: {1:N0}. תצוגה מקדימה בלבד.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>סורק את תיבת החשבוניות באופן מקומי...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>קורא מסמך {0:N0} באופן מקומי באמצעות Windows OCR (שני מעברים)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>קבצים: {0:N0} · לאישור: {1:N0} · עותקי בתים: {2:N0} · אותה חשבונית בקובץ אחר: {3:N0} · התנגשויות זהות: {4:N0} · {5:F1} שנ'.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>הערכים נקראו באופן מקומי ומולאו מראש; אשרו כל אחד באמצעות Enter. דבר לא הועלה, ולא הועברו קבצים.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>לא מותקנת שפת Windows OCR: עבור קובצי PDF ותמונות נוצרת טביעת אצבע בלבד; הזינו את הערכים ידנית. לא הועברו קבצים.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>ספק: '{0}' הוצע כי אישרתם אותו בעבר עבור {1}; אשרו.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>עמוד {0}, שורה {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>שורה {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (מקור: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>ספק</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>מספר חשבונית</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>תאריך</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>מטבע</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>סכום כולל</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>לא אושר: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>לא ניתן היה לשמור את זיכרון הספקים: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} אושר. מאושרות: {1:N0}, נותרו לאישור: {2:N0}.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} אושר (עם התיקונים שלכם). מאושרות: {1:N0}, נותרו לאישור: {2:N0}.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>השתמשו ב"תייק מאושרות" כדי לשנות את שמותיהן ולהעביר אותן אל Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} לא יתויק; הוא נשאר במקומו.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} דולג; הוא נשאר במקומו.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>התיקייה השתנתה. הפעילו שוב את בדיקת החשבוניות.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>נעצר: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>לתייק חשבוניות מאושרות (מספר: {0:N0})?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>לתייק חשבוניות מאושרות (מספר: {0:N0})?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>שם כל קובץ ישונה לפי תאריך, ספק ומספר חשבונית בתוך {0}\YYYY-MM בתיקייה זו. דבר אינו נדרס, ו"בטל אצוות" משחזר את השמות המקוריים, החל באצווה החדשה ביותר.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>תייק</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>ביטול</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>אין מה לתייק: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>רושם מידע לשחזור ומתייק…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>תויקו חשבוניות: {0:N0}; נעצרו: {1:N0}. "בטל אצוות" מבטל זאת. "ייצוא CSV למסירה" מפרט את כל הקבצים.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>תויקו חשבוניות: {0:N0}; נעצרו: {1:N0}. "בטל אצוות" מבטל זאת. "ייצוא CSV למסירה" מפרט את כל הקבצים.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} בדקו את האצווה האחרונה לפני שתמשיכו.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>נתיב קובץ CSV חדש</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>שמור CSV חדש</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>ייצוא CSV למסירה</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>שורה אחת לכל קובץ: ערכים מאושרים, שמות מקוריים ושמות לאחר תיוק, SHA-256, והסיבה לכך שקובץ לא אושר או לא תויק. לצורכי בדיקה; אינו ייבוא הנהלת חשבונות מאושר.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>נשמרה מסירה עבור {0:N0} קבצים ({1:N0} מאושרים, {2:N0} מתויקים) אל {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>התיקייה השתנתה. סרקו שוב את החשבוניות.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>ייצוא תמונת מצב של הבדיקה</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>כולל שמות קבצים, שדות חשבונית מוצעים, ראיות מהשורות וסיבות לבדיקה. בחרו יעד מקומי מהימן. אינו ייבוא הנהלת חשבונות מאושר.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>יוצאו שורות תמונת מצב: {0:N0} אל {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>התיקייה השתנתה. הפעילו שוב תצוגה מקדימה.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>להעביר קבצים?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>העברת עד {0:N0} קבצים בתוך {1}. קבצים קיימים לא יידרסו. ניתן לבדוק ולשחזר את האצווה האחרונה אם הקבצים לא השתנו.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>העבר</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>רושם מידע לשחזור ומעביר קבצים...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — הועבר אל {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — דולג: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>הועברו: {0:N0}; דולגו: {1:N0}. השתמשו ב"בטל אצוות" כדי לבדוק או לבטל.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>אצווה: ניתנים לשחזור {0:N0}; דורשים בדיקה ידנית {1:N0}.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>אצווה שנקטעה: ניתנים לשחזור {0:N0}; דורשים בדיקה ידנית {1:N0}.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>אין אצווה מתועדת עבור תיקייה זו.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>לבטל את האצווה הזו?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>לשחזר אצווה שנקטעה?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>שחזור קבצים ללא שינוי ({0:N0}) לנתיביהם המקוריים. קבצים לא חד-משמעיים ({1:N0}) יישארו ללא שינוי. קבצים קיימים אינם נדרסים לעולם. בטלו שוב לאחר מכן כדי לחזור לאצווה שלפניה.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>שחזר</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>משחזר קבצים מאומתים...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: ערך לא חוקי בשורה {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: חסר</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: ערכים סותרים</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>תאריך: השתמשו בתאריך חד-משמעי בפורמט YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>מטבע: צפוי קוד בן שלוש אותיות גדולות; אמתו את המטבע בפועל</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>סכום כולל: צפוי מספר עשרוני לא שלילי ללא קיבוץ ספרות או סמלי מטבע</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>ספק ומספר חשבונית חוזרים; השוו את מסמכי המקור ידנית.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>לא קריא או לא נתמך: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>מספר חשבונית: '{0}' עשוי להיות חתוך או שנקרא בטעות; אשרו.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>מטבע: {0} נקרא מסמל מטבע על ידי OCR, שעלול לבלבל בין £, € ו-E; אשרו.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>מטבע: ¥ משמש גם ל-JPY וגם ל-CNY; אשרו.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>מטבע: '$' לבדו משמש ל-USD, CAD, AUD ואחרים; אשרו.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>סכום כולל: '{0}' עשוי להיות קבוצת אלפים או סכום עם שלוש ספרות עשרוניות; אשרו את המטבע והסכום.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>סכום כולל: במסמך כתוב '{0}'; אשרו את הסימן והסכום.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>סכום כולל: ל-'{0}' אין ספרות עשרוניות לפי קריאת OCR, שעלול להשמיט אותן; אשרו.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>סכום כולל: סכום ביניים {0} + מס {1} = {2}, ולא {3}; אשרו.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>סכום כולל: '{0}' נראה כמפוצל על ידי OCR; אשרו את הסכום.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>סכום כולל: סכום שלילי (זיכוי?); אשרו.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>סכום כולל: '{0}' מתחיל באפס, כנראה סמל מטבע שנקרא בטעות; אשרו.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>סכום כולל: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>ל-'{0}' פורמט מספר לא ברור; אשרו.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' יכול להיות {1} או {2}; אשרו.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' אינו סכום נתמך; אשרו.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} ערכים שונים ({2}); אשרו איזה מהם נכון.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>ספק: לא מסומן במסמך; הזינו אותו בזמן הבדיקה.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: לא נמצא עם תווית מזוהה.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' נקרא על ידי OCR ולא ניתן לבדוק אותו לפי המבנה שלו; אשרו.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' מולא מראש מ-OCR (שני המעברים תואמים); אשרו.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: שני מעברי OCR קראו ערכים שונים ({1} / {2}); אשרו.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: רק אחד משני מעברי ה-OCR קרא ערך ({1}); אשרו.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>תאריך: שנה בת שתי ספרות; אשרו את התאריך.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>תאריך: '{0}' יכול להיות יום קודם או חודש קודם; אשרו או הגדירו את מוסכמת התאריך.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>תאריך: '{0}' אינו תאריך לוח שנה חוקי.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>טביעת אצבע של בתים חוזרת; אמתו את ההעתקים. אף קובץ לא נבחר למחיקה.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>ספק ומספר חשבונית חוזרים עם טביעות אצבע שונות.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>אותו מספר חשבונית, תאריך וסכום כולל כמו בקובץ אחר עם בתים שונים (לדוגמה קובץ PDF וסריקה שלו); שמרו אחד.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>קובץ מקושר, מוסתר, מערכת או לא מקוון דולג.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>סוג קובץ לא נתמך; לא נקרא.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>הקובץ חורג ממגבלת טביעת האצבע של 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>תקציב הקריאה של האצווה נוצל; לא נקרא.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>טקסט המסמך אינו קריא: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>הקובץ השתנה בזמן קריאת הטקסט שלו; סרקו שוב.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>הטקסט חורג ממגבלת המנתח; טביעת אצבע בלבד.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>חילוץ מ-PDF/תמונה עדיין לא נתמך; טביעת אצבע בלבד.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 לא חוקי או שהטקסט חורג ממגבלת המנתח; טביעת אצבע בלבד.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>לא קריא או שהשתנה במהלך הסריקה: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>ספק: הזינו את שם הספק (עד 120 תווים).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>מספר חשבונית: הזינו את מספר החשבונית (עד 60 תווים).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>תאריך: השתמשו בפורמט YYYY-MM-DD, לדוגמה 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>מטבע: השתמשו בקוד בן שלוש אותיות, כגון EUR או USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>סכום כולל: השתמשו בספרות עם נקודה לשברים עשרוניים וללא קיבוץ ספרות, לדוגמה 1190.00 (שלילי לזיכויים).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>הקובץ כבר אינו בתיקייה.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>הקובץ השתנה לאחר הקריאה; סרקו שוב.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>אותו שם כמו {0}: כנראה אותה חשבונית פעמיים. שמרו אחד; דבר לא יתויק עבורם.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>קובץ בשם זה כבר תויק.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>באצווה חדשה יותר עדיין יש קבצים לשחזור. בטלו אצוות מהחדשה ביותר.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>אצווה שנקטעה דורשת שחזור. בדקו את האצווה האחרונה לפני שתארגנו קבצים נוספים.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>בחרו תיקייה בכונן קבוע מקומי.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>בחרו תיקייה קיימת, לא שורש כונן.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>בחרו תיקייה קיימת שאינה שורש.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>בחרו לכל היותר {0} קבצים ברמה העליונה לכל אצווה.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>התנגשות בתצוגה המקדימה; דולג.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>יומן פגום. לא שונו קובצי שחזור.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>לא ניתן לקרוא את טקסט המסמך: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>היעד כבר קיים.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>אין לארגן את יומן היישום.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>טקסט המסמך חורג מהגודל הנתמך.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>רשומת יומן ריקה.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>הזינו נתיב תיקייה מלא.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>הזינו נתיב מלא של תיקייה מקומית.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>הזינו נתיב מלא שמסתיים ב-.csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>הקובץ השתנה לפני הקריאה.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>הקובץ השתנה במהלך הקריאה.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>הקובץ השתנה, אינו נגיש, או שאינו קובץ רגיל נתמך.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>הקובץ גדל במהלך הקריאה.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>מטא-נתוני הקובץ השתנו במהלך הקריאה.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>הקובץ או היעד השתנו לאחר התצוגה המקדימה.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>יעד תיוק לא חוקי.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>רשומת יומן לא חוקית.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>שם קובץ פלט לא חוקי.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>היומן השתנה. בדקו שוב את השחזור.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>היומן השתנה. בדקו שוב את האצווה האחרונה.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>רשומת היומן חורגת מהמגבלה.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>היומן דורש נתיב מוחלט.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>צמתים וקישורים סימבוליים אינם נתמכים.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>תיקיות מקושרות אינן נתמכות.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>קובץ מקושר, מוסתר או קובץ מערכת.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>רשומת יומן מקושרת.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>נעילת יומן מקושרת.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>ההעברה מחוץ לתיקייה או לקטגוריה שנבחרה.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>תיקיות רשת אינן נתמכות.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>אין אצווה לשחזור.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>לא מותקנת שפת Windows OCR.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>קובץ PDF מוגן בסיסמה.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>הדוח כבר קיים. בחרו שם קובץ חדש.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>בדקו לכל היותר 300 קובצי טקסט ברמה העליונה לכל אצווה.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>שעון המערכת הוזז אחורה. בדקו את היסטוריית היומן לפני שתמשיכו.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>הטקסט חורג מהגודל הנתמך.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>קובץ הטקסט חורג ממגבלת הבתים.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>תיקיית יומן לא מזוהה; בדקו ידנית.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>תיקיית יעד לא בטוחה.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>סוג קובץ לא נתמך.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>שני הנתיבים קיימים; דבר לא יידרס.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>היעד תואם ליומן; הנתיב המקורי פנוי.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>הקובץ חסר או השתנה; בדקו ידנית.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>המקור קיים ואומת.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>בנתיב המקורי</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>הועבר; ניתן לשחזר</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>נדרשת בדיקה שלכם</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>RightToLeft</value></data>
+</root>

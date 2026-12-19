@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Folder</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\You\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Tanggal numerik seperti 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Tanya saya (tinjau)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Hari lebih dulu (03 April)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Bulan lebih dulu (4 Maret)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Tinjau faktur</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Arsipkan yang dikonfirmasi</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Ekspor CSV serah terima</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Ekspor CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Pratinjau</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Pindahkan</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Urungkan batch</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hasil</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Periksa setiap nilai dengan baris sumber di bawah. Tekan Enter untuk mengonfirmasi dan membuka faktur berikutnya.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Pemasok</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>ID faktur</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Tanggal faktur (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Mata uang (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Total (1190.00; negatif untuk nota kredit)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Konfirmasi dan lanjutkan</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Lewati (jangan arsipkan)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Pilih folder. Pratinjau tidak mengubah file.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Diarsipkan sebagai {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Dikonfirmasi: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Tidak dapat diarsipkan: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Perlu dikonfirmasi: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Perlu dikonfirmasi</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Memindai...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (konflik)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} memenuhi syarat; {1:N0} konflik. Hanya pratinjau.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Memindai kotak masuk faktur secara lokal...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Membaca dokumen {0:N0} secara lokal dengan Windows OCR (dua tahap)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} file · {1:N0} perlu dikonfirmasi · {2:N0} salinan identik byte · {3:N0} faktur yang sama di file lain · {4:N0} konflik identitas · {5:F1} dtk.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Nilai dibaca secara lokal dan diisi otomatis; konfirmasi masing-masing dengan Enter. Tidak ada yang diunggah, tidak ada file yang dipindahkan.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Tidak ada bahasa Windows OCR yang terinstal: PDF dan gambar hanya dibuatkan sidik jari; masukkan nilai secara manual. Tidak ada file yang dipindahkan.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Pemasok: '{0}' disarankan karena Anda pernah mengonfirmasinya untuk {1}; konfirmasi.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Halaman {0}, baris {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>baris {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (sumber: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Pemasok</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>ID faktur</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Tanggal</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Mata uang</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Belum dikonfirmasi: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Memori pemasok tidak dapat disimpan: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} dikonfirmasi. {1:N0} dikonfirmasi, {2:N0} tersisa untuk dikonfirmasi.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} dikonfirmasi (dengan koreksi Anda). {1:N0} dikonfirmasi, {2:N0} tersisa untuk dikonfirmasi.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Gunakan Arsipkan yang dikonfirmasi untuk mengganti namanya dan memindahkannya ke Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} tidak akan diarsipkan; file tetap di tempatnya.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} dilewati; file tetap di tempatnya.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Folder berubah. Jalankan Tinjau faktur lagi.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Ditahan: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Arsipkan {0:N0} faktur yang dikonfirmasi?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Arsipkan {0:N0} faktur yang dikonfirmasi?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Setiap file diganti namanya menurut tanggal, pemasok, dan ID faktur di dalam {0}\YYYY-MM pada folder ini. Tidak ada yang ditimpa, dan Urungkan batch memulihkan nama asli, dimulai dari batch terbaru.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Arsipkan</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Batal</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Tidak ada yang dapat diarsipkan: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Mencatat informasi pemulihan dan mengarsipkan…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>{0:N0} faktur diarsipkan; {1:N0} ditahan. Urungkan batch membatalkan ini. Ekspor CSV serah terima mencantumkan setiap file.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>{0:N0} faktur diarsipkan; {1:N0} ditahan. Urungkan batch membatalkan ini. Ekspor CSV serah terima mencantumkan setiap file.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Tinjau batch terakhir sebelum melanjutkan.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Jalur file CSV baru</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Simpan CSV baru</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Ekspor CSV serah terima</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Satu baris per file: nilai yang dikonfirmasi, nama asli dan nama arsip, SHA-256, serta alasan file tidak dikonfirmasi atau diarsipkan. Untuk ditinjau; bukan impor akuntansi yang disetujui.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Serah terima untuk {0:N0} file ({1:N0} dikonfirmasi, {2:N0} diarsipkan) disimpan ke {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Folder berubah. Pindai faktur lagi.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Ekspor snapshot tinjauan</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Mencakup nama file, bidang faktur yang diusulkan, bukti per baris, dan alasan peninjauan. Pilih tujuan lokal yang tepercaya. Bukan impor akuntansi yang disetujui.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>{0:N0} baris snapshot diekspor ke {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Folder berubah. Pratinjau lagi.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Pindahkan file?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Pindahkan hingga {0:N0} file di dalam {1}. File yang sudah ada tidak akan ditimpa. Batch terbaru dapat ditinjau dan dipulihkan jika file tidak berubah.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Pindahkan</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Mencatat informasi pemulihan dan memindahkan file...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Dipindahkan ke {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Dilewati: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} dipindahkan; {1:N0} dilewati. Gunakan Urungkan batch untuk memeriksa atau mengurungkan.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Batch: {0:N0} dapat dipulihkan; {1:N0} perlu ditinjau secara manual.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Batch terhenti: {0:N0} dapat dipulihkan; {1:N0} perlu ditinjau secara manual.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Tidak ada batch yang tercatat untuk folder ini.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Urungkan batch ini?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Pulihkan batch yang terhenti?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Pulihkan {0:N0} file yang tidak berubah ke jalur aslinya. {1:N0} file yang tidak jelas akan dibiarkan. File yang sudah ada tidak pernah ditimpa. Urungkan lagi setelahnya untuk kembali ke batch sebelumnya.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Pulihkan</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Memulihkan file yang terverifikasi...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: nilai tidak valid di baris {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: tidak ada</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: nilai saling bertentangan</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Tanggal: gunakan tanggal YYYY-MM-DD yang tidak ambigu</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Mata uang: diharapkan kode tiga huruf kapital; verifikasi mata uang sebenarnya</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Total: diharapkan bilangan desimal tidak negatif tanpa pemisah ribuan atau simbol mata uang</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Pemasok dan ID faktur berulang; bandingkan dokumen sumber secara manual.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Tidak terbaca atau tidak didukung: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>ID faktur: '{0}' mungkin terpotong atau salah baca; konfirmasi.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Mata uang: {0} dibaca OCR dari simbol mata uang, yang dapat tertukar antara £, € dan E; konfirmasi.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Mata uang: ¥ digunakan untuk JPY maupun CNY; konfirmasi.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Mata uang: '$' saja digunakan oleh USD, CAD, AUD, dan lainnya; konfirmasi.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Total: '{0}' bisa berupa pemisah ribuan atau jumlah dengan tiga desimal; konfirmasi mata uang dan jumlahnya.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Total: dokumen menyebutkan '{0}'; konfirmasi tanda dan jumlahnya.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Total: '{0}' tidak memiliki desimal menurut OCR, yang bisa saja terlewat; konfirmasi.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Total: subtotal {0} + pajak {1} = {2}, bukan {3}; konfirmasi.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Total: '{0}' tampaknya terpisah oleh OCR; konfirmasi jumlahnya.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Total: jumlah negatif (nota kredit?); konfirmasi.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Total: '{0}' diawali nol, kemungkinan simbol mata uang salah baca; konfirmasi.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Total: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' memiliki format angka yang tidak jelas; konfirmasi.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' bisa berarti {1} atau {2}; konfirmasi.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' bukan jumlah yang didukung; konfirmasi.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} nilai berbeda ({2}); konfirmasi mana yang benar.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Pemasok: tidak berlabel di dokumen; masukkan saat peninjauan.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: tidak ditemukan dengan label yang dikenali.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' dibaca oleh OCR dan tidak dapat diperiksa dari strukturnya; konfirmasi.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' diisi otomatis dari OCR (kedua tahap cocok); konfirmasi.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: dua tahap OCR membaca nilai yang berbeda ({1} / {2}); konfirmasi.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: hanya satu dari dua tahap OCR yang membaca nilai ({1}); konfirmasi.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Tanggal: tahun dua digit; konfirmasi tanggal.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Tanggal: '{0}' bisa berarti hari lebih dulu atau bulan lebih dulu; konfirmasi atau atur konvensi tanggal.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Tanggal: '{0}' bukan tanggal kalender yang valid.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Sidik jari byte berulang; verifikasi salinan. Tidak ada file yang dipilih untuk dihapus.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Pemasok dan ID faktur berulang dengan sidik jari berbeda.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>ID faktur, tanggal, dan total sama dengan file lain tetapi byte-nya berbeda (misalnya PDF dan hasil pindainya); simpan satu.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>File tertaut, tersembunyi, sistem, atau offline dilewati.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Jenis file tidak didukung; tidak dibaca.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>File melebihi batas sidik jari 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Anggaran baca batch habis; tidak dibaca.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Teks dokumen tidak terbaca: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>File berubah saat teksnya dibaca; pindai lagi.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Teks melebihi batas pengurai; hanya sidik jari.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Ekstraksi PDF/gambar belum didukung; hanya sidik jari.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 tidak valid atau teks melebihi batas pengurai; hanya sidik jari.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Tidak terbaca atau berubah saat pemindaian: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Pemasok: masukkan nama pemasok (maksimal 120 karakter).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>ID faktur: masukkan nomor faktur (maksimal 60 karakter).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Tanggal: gunakan YYYY-MM-DD, misalnya 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Mata uang: gunakan kode tiga huruf seperti EUR atau USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Total: gunakan angka dengan titik untuk desimal dan tanpa pemisah ribuan, misalnya 1190.00 (negatif untuk nota kredit).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>File tidak ada lagi di folder.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>File berubah setelah dibaca; pindai lagi.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Nama sama dengan {0}: kemungkinan faktur yang sama dua kali. Simpan satu; tidak ada yang diarsipkan untuk file ini.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>File dengan nama ini sudah diarsipkan.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Batch yang lebih baru masih memiliki file untuk dipulihkan. Urungkan batch dari yang terbaru.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Batch yang terhenti perlu dipulihkan. Tinjau batch terakhir sebelum mengatur lebih banyak file.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Pilih folder di drive tetap lokal.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Pilih folder yang sudah ada, bukan root drive.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Pilih folder yang sudah ada dan bukan root.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Pilih maksimal {0} file tingkat atas per batch.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Konflik dalam pratinjau; dilewati.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Jurnal rusak. Tidak ada file pemulihan yang diubah.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Tidak dapat membaca teks dokumen: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Tujuan sudah ada.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Jangan atur jurnal aplikasi.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Teks dokumen melebihi ukuran yang didukung.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Entri jurnal kosong.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Masukkan jalur folder lengkap.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Masukkan jalur folder lokal lengkap.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Masukkan jalur lengkap yang berakhiran .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>File berubah sebelum dibaca.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>File berubah saat dibaca.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>File berubah, tidak dapat diakses, atau bukan file biasa yang didukung.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>File membesar saat dibaca.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Metadata file berubah saat dibaca.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>File atau tujuan berubah setelah pratinjau.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Target pengarsipan tidak valid.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Entri jurnal tidak valid.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Nama file keluaran tidak valid.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Jurnal berubah. Periksa pemulihan lagi.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Jurnal berubah. Periksa batch terbaru lagi.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Entri jurnal melebihi batas.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Jurnal memerlukan jalur absolut.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Junction dan tautan simbolik tidak didukung.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Folder tertaut tidak didukung.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>File tertaut, tersembunyi, atau sistem.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Entri jurnal tertaut.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Kunci jurnal tertaut.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Pemindahan berada di luar folder atau kategori yang dipilih.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Folder jaringan tidak didukung.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Tidak ada batch untuk dipulihkan.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Tidak ada bahasa Windows OCR yang terinstal.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF yang dilindungi kata sandi.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Laporan sudah ada. Pilih nama file baru.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Tinjau maksimal 300 file teks tingkat atas per batch.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Jam sistem mundur. Tinjau riwayat jurnal sebelum melanjutkan.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Teks melebihi ukuran yang didukung.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>File teks melebihi batas byte.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Folder jurnal tidak dikenali; periksa secara manual.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Folder tujuan tidak aman.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Jenis file tidak didukung.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Kedua jalur ada; tidak ada yang akan ditimpa.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Tujuan cocok dengan jurnal; jalur asli kosong.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>File hilang atau berubah; tinjau secara manual.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>File asli ada dan terverifikasi.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Di jalur aslinya</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Dipindahkan; dapat dipulihkan</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Perlu tinjauan Anda</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

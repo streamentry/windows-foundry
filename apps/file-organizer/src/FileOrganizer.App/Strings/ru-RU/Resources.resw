@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Папка</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Вы\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Числовые даты, например 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Спросить (на проверку)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Сначала день (3 апреля)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Сначала месяц (4 марта)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Проверка счетов</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Подшить подтверждённые</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Экспорт CSV для передачи</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Экспорт CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Просмотр</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Переместить</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Отменить пакеты</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Результаты</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Сверьте каждое значение со строкой источника ниже. Enter подтверждает и открывает следующий счёт.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Поставщик</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Номер счёта</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Дата счёта (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Валюта (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Итого (1190.00; отрицательное для кредит-нот)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Подтвердить и далее</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Пропустить (не подшивать)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Выберите папку. Просмотр не изменяет файлы.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Подшито как {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Подтверждено: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Нельзя подшить: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>К подтверждению: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>К подтверждению</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Сканирование...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (конфликт)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>Подходит: {0:N0}; конфликты: {1:N0}. Только просмотр.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Локальное сканирование папки счетов...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Локальное чтение документа {0:N0} с помощью OCR Windows (два прохода)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>Файлы: {0:N0} · к подтверждению: {1:N0} · побайтовые копии: {2:N0} · тот же счёт в другом файле: {3:N0} · конфликты идентичности: {4:N0} · {5:F1} с.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Значения прочитаны локально и подставлены заранее; подтвердите каждое клавишей Enter. Ничего не отправлено, файлы не перемещены.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Не установлен язык OCR Windows: для PDF и изображений создаются только отпечатки; введите значения вручную. Файлы не перемещены.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Поставщик: предложено «{0}», так как вы подтверждали его ранее для: {1}; подтвердите.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Страница {0}, строка {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>строка {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (источник: «{0}»)</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Поставщик</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Номер счёта</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Дата</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Валюта</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Итого</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Не подтверждено: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Не удалось сохранить память о поставщиках: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Подтверждено: {0}. Подтверждено: {1:N0}, осталось подтвердить: {2:N0}.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Подтверждено: {0} (с вашими правками). Подтверждено: {1:N0}, осталось подтвердить: {2:N0}.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Кнопка «Подшить подтверждённые» переименует их и подошьёт в папку Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} не будет подшит; он остаётся на месте.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Пропущено: {0}; файл остаётся на месте.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Папка изменилась. Снова запустите проверку счетов.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Задержано: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Подшить подтверждённые счета: {0:N0}?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Подшить подтверждённые счета: {0:N0}?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Каждый файл будет переименован по дате, поставщику и номеру счёта и помещён в {0}\YYYY-MM в этой папке. Ничего не перезаписывается, а «Отменить пакеты» возвращает исходные имена, начиная с последнего пакета.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Подшить</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Отмена</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Подшивать нечего: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Запись данных для восстановления и подшивка…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Подшито счетов: {0:N0}; задержано: {1:N0}. «Отменить пакеты» отменяет это. «Экспорт CSV для передачи» перечисляет все файлы.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Подшито счетов: {0:N0}; задержано: {1:N0}. «Отменить пакеты» отменяет это. «Экспорт CSV для передачи» перечисляет все файлы.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Проверьте последний пакет, прежде чем продолжить.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Путь к новому файлу CSV</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Сохранить новый CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Экспорт CSV для передачи</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Одна строка на файл: подтверждённые значения, исходные и новые имена, SHA-256 и причина, по которой файл не подтверждён или не подшит. Для проверки; не является утверждённым импортом в учётную систему.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Передача сохранена, файлов: {0:N0} (подтверждено: {1:N0}, подшито: {2:N0}), в {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Папка изменилась. Снова отсканируйте счета.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Экспорт снимка проверки</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Содержит имена файлов, предлагаемые поля счетов, подтверждающие строки и причины проверки. Выберите надёжное локальное место. Не является утверждённым импортом в учётную систему.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Экспортировано строк снимка: {0:N0}, в {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Папка изменилась. Снова выполните просмотр.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Переместить файлы?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Перемещение не более {0:N0} файлов в папке {1}. Существующие файлы не перезаписываются. Последний пакет можно проверить и восстановить, если файлы останутся без изменений.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Переместить</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Запись данных для восстановления и перемещение файлов...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — перемещён в {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — пропущен: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>Перемещено: {0:N0}; пропущено: {1:N0}. Используйте «Отменить пакеты», чтобы проверить или отменить.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Пакет: можно восстановить: {0:N0}; нужна ручная проверка: {1:N0}.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Прерванный пакет: можно восстановить: {0:N0}; нужна ручная проверка: {1:N0}.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Для этой папки нет записанного пакета.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Отменить этот пакет?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Восстановить прерванный пакет?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Возврат неизменённых файлов на исходные пути: {0:N0}. Неоднозначные файлы, которые останутся нетронутыми: {1:N0}. Существующие файлы никогда не перезаписываются. Повторная отмена вернёт предыдущий пакет.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Восстановить</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Восстановление проверенных файлов...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: недопустимое значение в строке {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: отсутствует</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: противоречивые значения</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Дата: используйте однозначную дату в формате YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Валюта: ожидается трёхбуквенный код заглавными буквами; проверьте фактическую валюту</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Итого: ожидается неотрицательное десятичное число без разделителей разрядов и символов валют</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Повторяются поставщик и номер счёта; сравните исходные документы вручную.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Не читается или не поддерживается: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Номер счёта: «{0}» может быть обрезан или неверно прочитан; подтвердите.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Валюта: {0} определена OCR по символу валюты, а OCR может путать £, € и E; подтвердите.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Валюта: символ ¥ используется и для JPY, и для CNY; подтвердите.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Валюта: один символ «$» используется для USD, CAD, AUD и других; подтвердите.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Итого: «{0}» может быть группой тысяч или суммой с тремя десятичными знаками; подтвердите валюту и сумму.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Итого: в документе указано «{0}»; подтвердите знак и сумму.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Итого: в «{0}» OCR не нашёл десятичных знаков, но мог их пропустить; подтвердите.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Итого: промежуточная сумма {0} + налог {1} = {2}, а не {3}; подтвердите.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Итого: «{0}», похоже, разделено OCR; подтвердите сумму.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Итого: отрицательная сумма (кредит-нота?); подтвердите.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Итого: «{0}» начинается с нуля, вероятно, неверно прочитан символ валюты; подтвердите.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Итого: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>У «{0}» неясный формат числа; подтвердите.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>«{0}» может означать {1} или {2}; подтвердите.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>«{0}» не является поддерживаемой суммой; подтвердите.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: различных значений: {1} ({2}); подтвердите, какое верно.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Поставщик: в документе не помечен; введите его при проверке.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: не найдено по распознанной метке.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: «{1}» прочитано OCR и не может быть проверено по структуре; подтвердите.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: «{1}» подставлено из OCR (оба прохода совпали); подтвердите.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: два прохода OCR прочитали разные значения ({1} / {2}); подтвердите.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: только один из двух проходов OCR прочитал значение ({1}); подтвердите.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Дата: год из двух цифр; подтвердите дату.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Дата: «{0}» может быть в порядке «день-месяц» или «месяц-день»; подтвердите или задайте формат даты.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Дата: «{0}» не является допустимой календарной датой.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Повторяется побайтовый отпечаток; проверьте копии. Ни один файл не выбран для удаления.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Повторяются поставщик и номер счёта при разных отпечатках.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Те же номер, дата и сумма счёта, что и в другом файле с другими байтами (например, PDF и его скан); оставьте один.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Пропущен файл-ссылка, скрытый, системный или не загруженный локально файл.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Неподдерживаемый тип файла; не прочитан.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Файл превышает лимит отпечатка 64 МиБ.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Лимит чтения пакета исчерпан; не прочитан.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Текст документа не читается: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Файл изменился во время чтения текста; отсканируйте снова.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Текст превышает лимит анализатора; только отпечаток.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Извлечение из PDF и изображений пока не поддерживается; только отпечаток.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Недопустимый UTF-8 или текст превышает лимит анализатора; только отпечаток.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Не читается или изменился во время сканирования: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Поставщик: введите название поставщика (до 120 символов).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Номер счёта: введите номер счёта (до 60 символов).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Дата: используйте формат YYYY-MM-DD, например 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Валюта: используйте трёхбуквенный код, например EUR или USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Итого: используйте цифры с точкой в качестве десятичного разделителя и без разделителей разрядов, например 1190.00 (отрицательное для кредит-нот).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Файла больше нет в папке.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Файл изменился после чтения; отсканируйте снова.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Такое же имя, как у {0}: вероятно, один и тот же счёт дважды. Оставьте один; эти файлы не будут подшиты.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Файл с таким именем уже подшит.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>В более новом пакете ещё остались файлы для восстановления. Отменяйте пакеты, начиная с последнего.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Прерванный пакет требует восстановления. Проверьте последний пакет, прежде чем упорядочивать другие файлы.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Выберите папку на локальном несъёмном диске.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Выберите существующую папку, а не корень диска.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Выберите существующую папку, не являющуюся корневой.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Выберите не более {0} файлов верхнего уровня на пакет.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Конфликт в просмотре; пропущено.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Журнал повреждён. Файлы восстановления не изменены.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Не удалось прочитать текст документа: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Место назначения уже существует.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Не упорядочивайте журнал приложения.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Текст документа превышает поддерживаемый размер.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Пустая запись журнала.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Введите полный путь к папке.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Введите полный путь к локальной папке.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Введите полный путь, оканчивающийся на .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Файл изменился до чтения.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Файл изменился во время чтения.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Файл изменился, недоступен или не является поддерживаемым обычным файлом.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Файл увеличился во время чтения.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Метаданные файла изменились во время чтения.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Файл или место назначения изменились после просмотра.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Недопустимая цель подшивки.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Недопустимая запись журнала.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Недопустимое имя выходного файла.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Журнал изменился. Проверьте восстановление снова.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Журнал изменился. Проверьте последний пакет снова.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Запись журнала превышает лимит.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Для журнала требуется абсолютный путь.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Точки соединения и символические ссылки не поддерживаются.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Папки-ссылки не поддерживаются.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Файл-ссылка, скрытый или системный файл.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Запись журнала-ссылка.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Блокировка журнала-ссылка.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Перемещение выходит за пределы выбранной папки или категории.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Сетевые папки не поддерживаются.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Нет пакета для восстановления.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Не установлен язык OCR Windows.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF защищён паролем.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Отчёт уже существует. Выберите новое имя файла.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Проверяйте не более 300 текстовых файлов верхнего уровня на пакет.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Системные часы пошли назад. Проверьте историю журнала, прежде чем продолжить.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Текст превышает поддерживаемый размер.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Текстовый файл превышает лимит в байтах.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Неопознанная папка журнала; проверьте вручную.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Небезопасная папка назначения.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Неподдерживаемый тип файла.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Оба пути существуют; ничего не будет перезаписано.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Место назначения совпадает с журналом; исходный путь свободен.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Файл отсутствует или изменён; проверьте вручную.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Исходный файл на месте и проверен.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>По исходному пути</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Перемещён; можно восстановить</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Требуется ваша проверка</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

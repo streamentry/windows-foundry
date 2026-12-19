@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Složka</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Vy\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Číselná data, např. 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Zeptat se (ke kontrole)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Nejdřív den (3. dubna)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Nejdřív měsíc (4. března)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Kontrola faktur</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Zařadit potvrzené</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Exportovat předávací CSV</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Exportovat CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Náhled</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Přesunout</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Vrátit dávky</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Výsledky</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Zkontrolujte každou hodnotu podle zdrojového řádku níže. Enter potvrdí a otevře další fakturu.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Dodavatel</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Číslo faktury</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Datum faktury (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Měna (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Celkem (1190.00; záporné u dobropisů)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Potvrdit a další</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Přeskočit (nezařazovat)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Vyberte složku. Náhled soubory nemění.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Zařazeno jako {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Potvrzeno: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Nelze zařadit: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>K potvrzení: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>K potvrzení</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Prohledávání...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (konflikt)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>Vhodných: {0:N0}; konflikty: {1:N0}. Pouze náhled.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Místní prohledávání doručených faktur...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Místní čtení dokumentu {0:N0} pomocí OCR Windows (dva průchody)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>Soubory: {0:N0} · k potvrzení: {1:N0} · bajtové kopie: {2:N0} · stejná faktura v jiném souboru: {3:N0} · konflikty identity: {4:N0} · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Hodnoty byly přečteny místně a předvyplněny; každou potvrďte klávesou Enter. Nic nebylo odesláno, žádné soubory nebyly přesunuty.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Není nainstalován jazyk OCR Windows: u PDF a obrázků se vytváří jen otisk; zadejte hodnoty ručně. Žádné soubory nebyly přesunuty.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Dodavatel: navrženo „{0}“, protože jste to dříve potvrdili pro: {1}; potvrďte.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Strana {0}, řádek {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>řádek {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (zdroj: „{0}“)</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Dodavatel</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Číslo faktury</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Měna</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Celkem</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Nepotvrzeno: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Paměť dodavatelů nelze uložit: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Potvrzeno {0}. Potvrzeno: {1:N0}, zbývá potvrdit: {2:N0}.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Potvrzeno {0} (s vašimi opravami). Potvrzeno: {1:N0}, zbývá potvrdit: {2:N0}.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Tlačítkem Zařadit potvrzené je přejmenujete a zařadíte do složky Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} nebude zařazen; zůstává na místě.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Přeskočeno {0}; zůstává na místě.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Složka se změnila. Spusťte Kontrolu faktur znovu.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Zadrženo: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Zařadit potvrzené faktury: {0:N0}?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Zařadit potvrzené faktury: {0:N0}?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Každý soubor bude přejmenován podle data, dodavatele a čísla faktury a uložen do {0}\YYYY-MM v této složce. Nic se nepřepisuje a Vrátit dávky obnoví původní názvy, od nejnovější dávky.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Zařadit</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Nelze nic zařadit: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Zaznamenávání informací pro obnovení a zařazování…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Zařazeno faktur: {0:N0}; zadrženo: {1:N0}. Vrátit dávky to vrátí zpět. Exportovat předávací CSV uvádí každý soubor.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Zařazeno faktur: {0:N0}; zadrženo: {1:N0}. Vrátit dávky to vrátí zpět. Exportovat předávací CSV uvádí každý soubor.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Zkontrolujte poslední dávku, než budete pokračovat.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Cesta k novému souboru CSV</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Uložit nový CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Exportovat předávací CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Jeden řádek na soubor: potvrzené hodnoty, původní a zařazené názvy, SHA-256 a důvod, proč soubor nebyl potvrzen nebo zařazen. Ke kontrole; není schváleným účetním importem.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Předání uloženo, soubory: {0:N0} (potvrzeno: {1:N0}, zařazeno: {2:N0}), do {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Složka se změnila. Prohledejte faktury znovu.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Exportovat snímek kontroly</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Obsahuje názvy souborů, navržená pole faktur, řádkové doklady a důvody kontroly. Zvolte důvěryhodné místní umístění. Není schváleným účetním importem.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Exportované řádky snímku: {0:N0} do {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Složka se změnila. Zobrazte náhled znovu.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Přesunout soubory?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Přesun nejvýše {0:N0} souborů ve složce {1}. Existující soubory se nepřepíší. Poslední dávku lze zkontrolovat a obnovit, pokud soubory zůstanou beze změny.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Přesunout</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Zaznamenávání informací pro obnovení a přesouvání souborů...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — přesunuto do {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — přeskočeno: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>Přesunuto: {0:N0}; přeskočeno: {1:N0}. Vrátit dávky umožní kontrolu nebo vrácení.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Dávka: k obnovení: {0:N0}; k ruční kontrole: {1:N0}.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Přerušená dávka: k obnovení: {0:N0}; k ruční kontrole: {1:N0}.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Pro tuto složku není zaznamenána žádná dávka.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Vrátit tuto dávku?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Obnovit přerušenou dávku?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Obnovení nezměněných souborů ({0:N0}) na jejich původní cesty. Nejednoznačné soubory ({1:N0}) zůstanou nedotčeny. Existující soubory se nikdy nepřepíší. Dalším vrácením se vrátíte k předchozí dávce.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Obnovování ověřených souborů...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: neplatná hodnota na řádku {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: chybí</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: protichůdné hodnoty</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Datum: použijte jednoznačné datum ve formátu YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Měna: očekáván třípísmenný kód velkými písmeny; ověřte skutečnou měnu</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Celkem: očekáváno nezáporné desetinné číslo bez oddělovačů tisíců a symbolů měn</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Opakovaný dodavatel a číslo faktury; porovnejte zdrojové dokumenty ručně.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Nečitelné nebo nepodporované: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Číslo faktury: „{0}“ může být oříznuté nebo špatně přečtené; potvrďte.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Měna: {0} bylo přečteno ze symbolu měny pomocí OCR, které může zaměnit £, € a E; potvrďte.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Měna: ¥ se používá pro JPY i CNY; potvrďte.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Měna: samotné „$“ se používá pro USD, CAD, AUD a další; potvrďte.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Celkem: „{0}“ může být oddělovač tisíců nebo částka se třemi desetinnými místy; potvrďte měnu a částku.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Celkem: dokument uvádí „{0}“; potvrďte znaménko a částku.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Celkem: „{0}“ nemá podle OCR desetinná místa, která OCR může vynechat; potvrďte.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Celkem: mezisoučet {0} + daň {1} = {2}, ne {3}; potvrďte.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Celkem: „{0}“ vypadá, že ho OCR rozdělilo; potvrďte částku.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Celkem: záporná částka (dobropis?); potvrďte.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Celkem: „{0}“ začíná nulou, pravděpodobně špatně přečteným symbolem měny; potvrďte.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Celkem: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>„{0}“ má nejasný formát čísla; potvrďte.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>„{0}“ může znamenat {1} nebo {2}; potvrďte.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>„{0}“ není podporovaná částka; potvrďte.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: různých hodnot: {1} ({2}); potvrďte, která platí.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Dodavatel: v dokumentu není označen; zadejte ho při kontrole.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: nenalezeno s rozpoznaným popiskem.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: „{1}“ bylo přečteno pomocí OCR a nelze ho ověřit podle struktury; potvrďte.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: „{1}“ předvyplněno z OCR (oba průchody se shodují); potvrďte.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: dva průchody OCR přečetly různé hodnoty ({1} / {2}); potvrďte.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: hodnotu přečetl jen jeden ze dvou průchodů OCR ({1}); potvrďte.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Datum: dvouciferný rok; potvrďte datum.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Datum: „{0}“ může být v pořadí den-měsíc i měsíc-den; potvrďte nebo nastavte konvenci data.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Datum: „{0}“ není platné kalendářní datum.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Opakovaný bajtový otisk; ověřte kopie. Žádný soubor není vybrán k odstranění.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Opakovaný dodavatel a číslo faktury s různými otisky.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Stejné číslo, datum a celková částka faktury jako v jiném souboru s jinými bajty (například PDF a jeho sken); ponechte jeden.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Přeskočen propojený, skrytý, systémový nebo offline soubor.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Nepodporovaný typ souboru; nepřečteno.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Soubor překračuje limit otisku 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Limit čtení dávky vyčerpán; nepřečteno.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Text dokumentu je nečitelný: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Soubor se při čtení textu změnil; prohledejte znovu.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Text překračuje limit analyzátoru; pouze otisk.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Extrakce z PDF a obrázků zatím není podporována; pouze otisk.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Neplatné UTF-8 nebo text překračuje limit analyzátoru; pouze otisk.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Nečitelné nebo změněné během prohledávání: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Dodavatel: zadejte název dodavatele (nejvýše 120 znaků).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Číslo faktury: zadejte číslo faktury (nejvýše 60 znaků).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Datum: použijte YYYY-MM-DD, například 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Měna: použijte třípísmenný kód, například EUR nebo USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Celkem: použijte číslice s tečkou jako desetinným oddělovačem a bez oddělovačů tisíců, například 1190.00 (záporné u dobropisů).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Soubor už ve složce není.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Soubor se po přečtení změnil; prohledejte znovu.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Stejný název jako {0}: pravděpodobně tatáž faktura dvakrát. Ponechte jednu; nic se nezařadí.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Soubor s tímto názvem je již zařazen.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Novější dávka ještě obsahuje soubory k obnovení. Dávky vracejte od nejnovější.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Přerušená dávka vyžaduje obnovení. Zkontrolujte poslední dávku, než uspořádáte další soubory.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Zvolte složku na místním pevném disku.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Zvolte existující složku, ne kořen disku.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Zvolte existující složku, která není kořenová.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Zvolte nejvýše {0} souborů nejvyšší úrovně na dávku.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Konflikt v náhledu; přeskočeno.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Poškozený deník. Žádné soubory obnovení nebyly změněny.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Text dokumentu nelze přečíst: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Cíl již existuje.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Neuspořádávejte deník aplikace.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Text dokumentu překračuje podporovanou velikost.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Prázdný záznam deníku.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Zadejte úplnou cestu ke složce.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Zadejte úplnou cestu k místní složce.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Zadejte úplnou cestu končící na .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Soubor se změnil před čtením.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Soubor se změnil během čtení.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Soubor se změnil, je nedostupný nebo není podporovaným běžným souborem.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Soubor se během čtení zvětšil.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Metadata souboru se během čtení změnila.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Soubor nebo cíl se po náhledu změnil.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Neplatný cíl zařazení.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Neplatný záznam deníku.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Neplatný název výstupního souboru.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Deník se změnil. Zkontrolujte obnovení znovu.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Deník se změnil. Zkontrolujte poslední dávku znovu.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Záznam deníku překračuje limit.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Deník vyžaduje absolutní cestu.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Spojení a symbolické odkazy nejsou podporovány.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Propojené složky nejsou podporovány.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Propojený, skrytý nebo systémový soubor.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Propojený záznam deníku.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Propojený zámek deníku.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Přesun je mimo vybranou složku nebo kategorii.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Síťové složky nejsou podporovány.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Žádná dávka k obnovení.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Není nainstalován žádný jazyk OCR Windows.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF chráněné heslem.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Zpráva již existuje. Zvolte nový název souboru.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Zkontrolujte nejvýše 300 textových souborů nejvyšší úrovně na dávku.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Systémové hodiny se posunuly zpět. Zkontrolujte historii deníku, než budete pokračovat.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Text překračuje podporovanou velikost.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Textový soubor překračuje limit bajtů.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Nerozpoznaná složka deníku; zkontrolujte ručně.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Nebezpečná cílová složka.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Nepodporovaný typ souboru.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Obě cesty existují; nic se nepřepíše.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Cíl odpovídá deníku; původní cesta je volná.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Chybějící nebo změněný soubor; zkontrolujte ručně.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Originál je na místě a ověřen.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Na původní cestě</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Přesunuto; lze obnovit</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Vyžaduje vaši kontrolu</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Folder</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Dvs\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Date numerice precum 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Întreabă-mă (verificare)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Ziua prima (03 aprilie)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Luna prima (4 martie)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Verificare facturi</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Arhivează confirmatele</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Exportă CSV de predare</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Exportă CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Previzualizare</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Mută</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Anulează loturi</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rezultate</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Verificați fiecare valoare în raport cu rândul sursă de mai jos. Enter confirmă și deschide următoarea factură.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Furnizor</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Număr factură</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Data facturii (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Monedă (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Total (1190.00; negativ pentru note de credit)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Confirmă și continuă</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Omite (nu arhiva)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Alegeți un folder. Previzualizarea nu modifică fișierele.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Arhivat ca {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Confirmată: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Nu poate fi arhivată: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>De confirmat: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>De confirmat</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Se scanează...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (conflict)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} eligibile; {1:N0} conflicte. Doar previzualizare.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Se scanează local căsuța de facturi...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Se citește local documentul {0:N0} cu OCR Windows (două treceri)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} fișiere · {1:N0} de confirmat · {2:N0} copii identice · {3:N0} aceeași factură în alt fișier · {4:N0} conflicte de identitate · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Valorile au fost citite local și completate în prealabil; confirmați fiecare cu Enter. Nimic nu a fost încărcat, niciun fișier nu a fost mutat.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Nu este instalată nicio limbă OCR Windows: PDF-urile și imaginile primesc doar o amprentă; introduceți valorile manual. Niciun fișier nu a fost mutat.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Furnizor: '{0}' sugerat deoarece l-ați confirmat anterior pentru {1}; confirmați.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Pagina {0}, rândul {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>rândul {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (sursă: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Furnizor</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Număr factură</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Data</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Monedă</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Neconfirmată: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Memoria furnizorilor nu a putut fi salvată: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} confirmată. {1:N0} confirmate, {2:N0} de confirmat.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} confirmată (cu corecțiile dvs.). {1:N0} confirmate, {2:N0} de confirmat.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Folosiți „Arhivează confirmatele” pentru a le redenumi și a le muta în Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} nu va fi arhivată; rămâne unde este.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} omisă; rămâne unde este.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Folderul s-a schimbat. Rulați din nou Verificare facturi.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Reținută: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Arhivați {0:N0} factură confirmată?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Arhivați {0:N0} facturi confirmate?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Fiecare fișier este redenumit cu data, furnizorul și numărul facturii în {0}\YYYY-MM din acest folder. Nimic nu este suprascris, iar Anulează loturi restaurează numele originale, începând cu cel mai recent lot.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Arhivează</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Anulează</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Nimic nu poate fi arhivat: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Se înregistrează informațiile de recuperare și se arhivează…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>{0:N0} factură arhivată; {1:N0} reținute. Anulează loturi anulează această acțiune. Exportă CSV de predare listează fiecare fișier.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>{0:N0} facturi arhivate; {1:N0} reținute. Anulează loturi anulează această acțiune. Exportă CSV de predare listează fiecare fișier.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Verificați ultimul lot înainte de a continua.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Calea noului fișier CSV</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Salvează CSV nou</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Exportă CSV de predare</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Un rând pe fișier: valori confirmate, nume original și arhivat, SHA-256 și motivul pentru care un fișier nu a fost confirmat sau arhivat. Pentru verificare; nu este un import contabil aprobat.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Predare salvată pentru {0:N0} fișiere ({1:N0} confirmate, {2:N0} arhivate) în {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Folderul s-a schimbat. Scanați din nou facturile.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Exportă instantaneul verificării</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Include nume de fișiere, câmpurile propuse ale facturilor, dovezile din rânduri și motivele verificării. Alegeți o destinație locală de încredere. Nu este un import contabil aprobat.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>{0:N0} rânduri de instantaneu exportate în {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Folderul s-a schimbat. Previzualizați din nou.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Mutați fișierele?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Mutați până la {0:N0} fișiere în {1}. Fișierele existente nu vor fi suprascrise. Ultimul lot poate fi verificat și recuperat dacă fișierele rămân neschimbate.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Mută</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Se înregistrează informațiile de recuperare și se mută fișierele...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Mutat în {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Omis: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} mutate; {1:N0} omise. Folosiți Anulează loturi pentru a inspecta sau a anula.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Lot: {0:N0} recuperabile; {1:N0} necesită verificare manuală.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Lot întrerupt: {0:N0} recuperabile; {1:N0} necesită verificare manuală.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Niciun lot înregistrat pentru acest folder.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Anulați acest lot?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Recuperați lotul întrerupt?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Restaurați {0:N0} fișiere neschimbate la căile lor originale. {1:N0} fișiere ambigue vor fi lăsate neatinse. Fișierele existente nu sunt niciodată suprascrise. Anulați din nou ulterior pentru a reveni la lotul dinainte.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Recuperează</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Se recuperează fișierele verificate...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: valoare nevalidă la linia {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: lipsește</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: valori în conflict</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Data: folosiți o dată fără ambiguitate în formatul YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Monedă: se aștepta un cod din trei litere mari; verificați moneda reală</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Total: se aștepta un număr zecimal nenegativ, fără grupare și fără simboluri valutare</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Furnizor și număr de factură repetate; comparați manual documentele sursă.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Ilizibil sau neacceptat: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Număr factură: '{0}' poate fi tăiat sau citit greșit; confirmați.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Monedă: {0} a fost citită de OCR dintr-un simbol valutar, care poate confunda £, € și E; confirmați.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Monedă: ¥ este folosit atât pentru JPY, cât și pentru CNY; confirmați.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Monedă: '$' singur este folosit de USD, CAD, AUD și altele; confirmați.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Total: '{0}' poate fi un grup de mii sau o sumă cu trei zecimale; confirmați moneda și suma.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Total: documentul indică '{0}'; confirmați semnul și suma.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Total: '{0}' nu are zecimale, așa cum a citit OCR, care le poate omite; confirmați.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Total: subtotal {0} + taxă {1} = {2}, nu {3}; confirmați.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Total: '{0}' pare împărțit de OCR; confirmați suma.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Total: sumă negativă (notă de credit?); confirmați.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Total: '{0}' începe cu zero, probabil un simbol valutar citit greșit; confirmați.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Total: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' are un format de număr neclar; confirmați.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' poate însemna {1} sau {2}; confirmați.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' nu este o sumă acceptată; confirmați.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} valori diferite ({2}); confirmați care se aplică.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Furnizor: fără etichetă în document; introduceți-l în timpul verificării.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: negăsit cu o etichetă recunoscută.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' a fost citit de OCR și nu poate fi verificat după structură; confirmați.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' completat din OCR (ambele treceri coincid); confirmați.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: două treceri OCR au citit valori diferite ({1} / {2}); confirmați.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: doar una dintre cele două treceri OCR a citit o valoare ({1}); confirmați.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Data: an din două cifre; confirmați data.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Data: '{0}' poate fi ziua prima sau luna prima; confirmați sau setați convenția de dată.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Data: '{0}' nu este o dată calendaristică validă.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Amprentă de octeți repetată; verificați copiile. Niciun fișier nu este selectat pentru ștergere.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Furnizor și număr de factură repetate cu amprente diferite.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Același număr de factură, aceeași dată și același total ca alt fișier cu octeți diferiți (de exemplu PDF-ul și o scanare a lui); păstrați unul.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Fișier legat, ascuns, de sistem sau offline omis.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Tip de fișier neacceptat; necitit.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Fișierul depășește limita de amprentă de 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Bugetul de citire al lotului este epuizat; necitit.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Textul documentului este ilizibil: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Fișierul s-a schimbat în timpul citirii textului; scanați din nou.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Textul depășește limita analizorului; doar amprentă.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Extragerea din PDF/imagine nu este încă acceptată; doar amprentă.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>UTF-8 nevalid sau text peste limita analizorului; doar amprentă.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Ilizibil sau modificat în timpul scanării: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Furnizor: introduceți numele furnizorului (maximum 120 de caractere).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Număr factură: introduceți numărul facturii (maximum 60 de caractere).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Data: folosiți YYYY-MM-DD, de exemplu 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Monedă: folosiți un cod din trei litere, precum EUR sau USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Total: folosiți cifre cu punct pentru zecimale și fără grupare, de exemplu 1190.00 (negativ pentru note de credit).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Fișierul nu se mai află în folder.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Fișierul s-a schimbat după ce a fost citit; scanați din nou.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Același nume ca {0}: probabil aceeași factură de două ori. Păstrați una; nimic nu este arhivat pentru acestea.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Un fișier cu acest nume este deja arhivat.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Un lot mai nou mai are fișiere de restaurat. Anulați loturile începând cu cel mai nou.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Un lot întrerupt necesită recuperare. Verificați ultimul lot înainte de a organiza mai multe fișiere.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Alegeți un folder local de pe o unitate fixă.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Alegeți un folder existent, nu rădăcina unei unități.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Alegeți un folder existent care nu este rădăcină.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Alegeți cel mult {0} fișiere de nivel superior pe lot.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Conflict în previzualizare; omis.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Jurnal corupt. Niciun fișier de recuperare nu a fost modificat.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Textul documentului nu a putut fi citit: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Destinația există deja.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Nu organizați jurnalul aplicației.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Textul documentului depășește dimensiunea acceptată.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Intrare de jurnal goală.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Introduceți o cale completă de folder.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Introduceți o cale completă de folder local.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Introduceți o cale completă care se termină în .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Fișierul s-a schimbat înainte de citire.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Fișierul s-a schimbat în timpul citirii.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Fișierul s-a schimbat, este inaccesibil sau nu este un fișier obișnuit acceptat.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Fișierul a crescut în timpul citirii.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Metadatele fișierului s-au schimbat în timpul citirii.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Fișierul sau destinația s-a schimbat după previzualizare.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Țintă de arhivare nevalidă.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Intrare de jurnal nevalidă.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Nume de fișier de ieșire nevalid.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Jurnalul s-a schimbat. Inspectați din nou recuperarea.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Jurnalul s-a schimbat. Inspectați din nou ultimul lot.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Intrarea de jurnal depășește limita.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Jurnalul necesită o cale absolută.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Joncțiunile și linkurile simbolice nu sunt acceptate.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Folderele legate nu sunt acceptate.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Fișier legat, ascuns sau de sistem.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Intrare de jurnal legată.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Blocare de jurnal legată.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Mutarea este în afara folderului sau categoriei selectate.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Folderele de rețea nu sunt acceptate.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Niciun lot de recuperat.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Nu este instalată nicio limbă OCR Windows.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>PDF protejat cu parolă.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Raportul există deja. Alegeți un nume de fișier nou.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Verificați cel mult 300 de fișiere text de nivel superior pe lot.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Ceasul sistemului a revenit în trecut. Verificați istoricul jurnalului înainte de a continua.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Textul depășește dimensiunea acceptată.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Fișierul text depășește limita de octeți.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Folder de jurnal nerecunoscut; inspectați manual.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Folder de destinație nesigur.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Tip de fișier neacceptat.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Ambele căi există; nimic nu va fi suprascris.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Destinația corespunde jurnalului; calea originală este liberă.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Fișier lipsă sau modificat; verificați manual.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Originalul este prezent și verificat.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>La calea originală</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Mutat; poate fi restaurat</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Necesită verificarea dvs.</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>
