@@ -36,3 +36,41 @@ Entry format:
 - Store: no app changed. Publishing remains blocked portfolio-wide by Partner Center Company enrollment (0/19 published).
 - Owner action needed: (1) finish Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md); (2) commit or discard the uncommitted File Organizer work in the main checkout so the loop can pick up Invoice Inbox gates without colliding; (3) optionally decide whether the idea schema should gain a `note` field for MAU sources.
 - Next run: if the File Organizer working tree is clean, take one open Invoice Inbox Store-readiness gate (Store MSIX flavor or offline release checks). Otherwise run OFL-11's next_test (Store search observations for "budget" in en-US and de-DE) and record the results.
+
+## 2026-12-19 ~19:00 — improvement — DONE (PR below; merge state recorded in the PR)
+- Overlap guard: no open idea-loop PR, no IN PROGRESS entry. The main checkout's local `main` was 16 commits behind origin and its `origin` remote uses SSH (fetch failed); this run fetched over HTTPS and worked in a separate worktree from origin/main 47f400f. The File Organizer working tree is now clean (#45 merged the earlier uncommitted work).
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) release checklist item 2.3 (junction, permission-denied, disk-full, cloud-placeholder) — taken this run, per the one-release-at-a-time focus rule and the last run's next action. Extension of existing work; no new registry record.
+  - OFL-11 offline budget — not advanced: the focus rule (docs/agents/product-selection.md) allows only fixes and evidence work on non-focus items until Invoice Inbox ships. No new evidence; registry unchanged.
+  - No new ideas logged.
+- MAU reasoning: unchanged from the Invoice Inbox brief (docs/products/briefs/05-file-organizer.md); this run adds data-safety evidence, which gates any Store listing, rather than new demand evidence. Still a hypothesis.
+- Work: 10 real-NTFS regression tests (`NtfsEdgeCaseTests`): junctioned category folder (at preview and appearing after preview), folder chosen through a junction, unreadable source, source that cannot be renamed, source held open by another app, category folder that denies file creation, undo blocked by permissions and by an open file, read-only file round trip. All pass locally; results in apps/file-organizer/PRODUCT.md. Two first-draft assertions were wrong about NTFS or the design (deny-Delete on a file alone does not block a rename when the folder grants Delete-child; a batch's `finished` marker means apply completed, not undo) and were corrected; no app code change was needed.
+- Store: `file-organizer` — not submitted. Still prototype; checklist items 1 (user study, benchmark), 2.2 (real process kill), 2.3 remainder (disk full, cloud placeholders), 3 (offline and traffic checks), 4, 6 open.
+- Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still the longest lead-time blocker; (2) optional: the main checkout's `origin` uses SSH, which fails from this account; switching it to HTTPS or updating local `main` is the owner's call.
+- Next run: Invoice Inbox item 2.3 remainder — a cloud-placeholder test (file with the Offline/RecallOnDataAccess attribute is skipped at preview and refused at move) and a disk-full test on a small VHD or a quota-limited folder if it can run unprivileged; otherwise item 2.2, a real process-kill harness at each journal boundary.
+
+## 2026-12-19 18:10 (local) — improvement — DONE (PR and merge state below)
+- Overlap guard: no open idea-loop PR, newest entry DONE. Local `main` was behind origin (SSH remote still fails from this account); fetched over HTTPS and fast-forwarded to a926ac6 before branching.
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) release checklist item 2.3, cloud placeholders — taken (last run's next action; focus app). Extension of existing work; no registry record.
+  - Invoice Inbox item 2.3 disk full — not taken: needs a small VHD or quota volume, which needs admin rights an unattended run should not use.
+  - OFL-11 offline budget — not advanced (one-release-at-a-time rule); no new evidence. No new ideas logged.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Data safety with OneDrive folders gates any Store listing: many Windows users keep Documents/Desktop in OneDrive, so an inbox there is a common case, not an edge case. Hypothesis.
+- PR: https://github.com/streamentry/windows-foundry/pull/53 — merged by this run once `Foundry required` was green (merge commit).
+- Work: found and fixed a real bug — files whose content is not on this PC (Offline / RECALL_ON_OPEN / RECALL_ON_DATA_ACCESS) were previewed, hashed and moved, which downloads them or fails offline. One shared check now covers preview, move, undo, filing plan, reconciliation and intake. 13 new `CloudPlaceholderTests`; 4 behaviour tests fail without the fix. No new UI strings (reuses an existing, localized message).
+- Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.2 (real process kill), 2.3 (disk full, real OneDrive placeholder), 3 (offline and traffic checks), 4, 6.
+- Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional: a one-off check in a real OneDrive folder (make a file online-only, run Preview) to close the placeholder half of 2.3; (3) optional: switch the main checkout's `origin` to HTTPS.
+- Next run: item 2.2 — a real process-kill harness (child process killed at each journal boundary, then recovery from a fresh process), since disk full needs admin.
+
+## 2026-12-19 20:30 (local) — improvement — DONE (PR and merge state below)
+- Overlap guard: no open idea-loop PR, newest entry DONE. The main checkout's `origin` still uses SSH (fetch fails); fetched over HTTPS and worked in a separate worktree from origin/main c72bdcb.
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) release checklist item 2.2, process kill at each journal boundary — taken (last run's next action; focus app). Extension of existing work; no registry record.
+  - Invoice Inbox item 2.3 disk full — not taken: still needs a small VHD or quota volume (admin rights).
+  - OFL-11 offline budget — not advanced (one-release-at-a-time rule); no new evidence. No new ideas logged.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Crash safety of the move journal gates any Store listing; it adds safety evidence, not demand evidence. Hypothesis.
+- Work: test-only child process `tests/FileOrganizer.KillHarness` runs the real journal and pauses at every boundary; 10 new `ProcessKillTests` kill it with TerminateProcess after each intent write, each move (including before the `finished` marker) and each restore, then recover from the test process. All 59 Windows tests pass locally; removing the intent write fails 9 of the 10 new tests. No app code change needed; no bug found.
+- PR: https://github.com/streamentry/windows-foundry/pull/55 — merged by this run once `Foundry required` is green (merge commit); if this line is on main, the merge happened.
+- Store: `file-organizer` — not submitted, still prototype. Item 2.2 stays open for the installed app killed mid-batch. Open: item 1 (user study, benchmark), 2.1 (release-commit CI on both AOT architectures), 2.2 (installed-app kill), 2.3 (disk full, real OneDrive placeholder), 3, 4, 6.
+- Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional: kill the installed app from Task Manager during a filing batch, reopen, run recovery, and note the result (closes 2.2); (3) optional: a real OneDrive online-only file check (2.3); (4) optional: switch the main checkout's `origin` to HTTPS.
+- Next run: item 2.2 remainder if it can be automated unattended — a UIA drive of the built app (FoundryUi.psm1) that starts a large filing batch, kills the app process mid-batch, relaunches and runs recovery; otherwise item 3, the offline release checks script.

@@ -276,3 +276,47 @@ Choices to review:
 - Terms each drafter was unsure of: "handoff", "batch" (undo batches), "file" as a verb, "journal", "fingerprint" (hash), "held back", and the day-first/month-first options.
 
 Checks: new `LocaleResourceTests` (63 tests) checks that at least 31 languages ship, every locale has exactly the en-US keys and the same `{n}` placeholders, no empty value, every value formats without throwing, and the reading direction matches the script (RightToLeft for ar and he). de-DE and ja-JP gained the missing `Root.FlowDirection` key. In the Native AOT x64 0.1.6 build, captured at this PC's scale: he-IL mirrors the layout like ar-SA; hi-IN, th-TH and el-GR render without clipped labels, and in hi-IN two commands move into the overflow menu. Not checked: the other 23 new locales in the real UI, 200% scale, dialogs and list rows in the new locales.
+
+## Junction, permission and file-in-use cases on real NTFS (2026-12-19)
+New `NtfsEdgeCaseTests` (10 tests, in `FileOrganizer.WindowsTests`) run the move journal against real NTFS junctions, deny ACLs and open file handles instead of simulated exceptions. All 10 passed locally on Windows 11 (x64, .NET 10 Release, standard user, fixed NTFS drive in %TEMP%), together with the other 26 Windows tests and the 155 core tests.
+
+What they show:
+- A category folder that is a junction is marked as a conflict in the preview; the move is refused, and nothing is written into the junction's target. The same holds when the junction appears between preview and move.
+- A folder chosen through a junction is rejected for preview and for recovery.
+- A source the user cannot read is skipped with a per-file message; the batch finishes, so the next batch is not blocked.
+- A source that cannot be renamed (deny Delete on the file and Delete-child on its folder) stays in place; recovery reports "original present"; after access returns it moves normally.
+- A source that another app holds open without delete sharing, as many PDF viewers do, is skipped and moves on the next run.
+- A category folder that denies creating files leaves the source in place.
+- When undo is blocked (permissions or the moved file is open), the file stays at its destination and recovery keeps offering it (`CanRestore` 1); undo succeeds after access returns.
+- A read-only file moves and is restored with its read-only attribute.
+
+Design note found while writing them: a batch's `finished` marker means the apply completed, not that undo finished; recovery state comes from the per-file checks.
+
+Not covered: disk full, cloud placeholders (OneDrive Files On-Demand), network or removable drives (refused by design), and the installed app's UI messages for these cases. Release checklist item 2.3 stays open for disk full and cloud placeholders. Process-kill tests at each journal boundary (item 2.2) were simulated only at the time; see the process-kill section below.
+
+## Cloud placeholders (OneDrive Files On-Demand) (2026-12-19)
+Bug found and fixed: a file whose content is not on this PC (attribute Offline, RECALL_ON_OPEN or RECALL_ON_DATA_ACCESS) was planned in the category preview, hashed before the move and on undo, and hashed by the filing plan. Windows usually hides a cloud placeholder's reparse point from ordinary apps, so the existing reparse-point exclusion did not catch it. Reading such a file downloads it, or fails without a connection. Only the reconciliation scan already skipped Offline files, and it did not check the two recall attributes.
+
+Now one check (`Organizer.IsNotLocal`) is used by the preview, the move journal (before a move and before undo), the filing plan, the reconciliation scan and the text intake. Such a file is never read, hashed or moved:
+- Preview leaves it out.
+- If it goes online-only between preview and move, the move is refused with a per-file message; the batch finishes.
+- If a moved file goes online-only before undo, recovery reports it as needs review and undo leaves it in place; once it is back on this PC, undo works. Trade-off: renaming a placeholder back would be safe without reading it, but undo verifies the file's hash first, so it waits rather than downloading.
+- The filing plan reports it as "Skipped linked, hidden, system or offline file." (existing string, all 31 locales) instead of hashing it.
+
+Evidence: new `CloudPlaceholderTests` (13 tests: 8 attribute cases, 5 behaviour cases on real NTFS with the Offline attribute set) pass locally on Windows 11 x64, .NET 10, standard user. Without the fix, 4 of the 5 behaviour tests fail (the reconciliation one already passed). The full Windows test project passed 48 of 49 in the first run; the one failure was a wrong assertion in the new reconciliation test (it counted the fixture's other file), since corrected.
+
+Not covered: a real OneDrive or other cloud-provider placeholder (the recall attributes cannot be set by an app, so they are tested at the attribute check only), the installed app's UI for these cases, and disk full. Release checklist item 2.3 stays open for a real OneDrive placeholder check and disk full.
+
+## Process kill at each journal boundary (2026-12-19)
+New `ProcessKillTests` (10 tests, in `FileOrganizer.WindowsTests`) replace simulated exceptions with a real kill. A test-only child process, `tests/FileOrganizer.KillHarness` (never shipped), runs the real move journal on a real NTFS folder with three files and pauses at every journal boundary. The test terminates it from outside at the chosen boundary (`Process.Kill`, which calls TerminateProcess, so no `finally` block or flush runs in the child). Recovery then runs in the test process, which is a different process, as after a restart.
+
+Kill points: after each of the three intent writes, after each of the three moves (the last one is before the batch's `finished` marker), and after each of the three restores during undo. For every kill point the test checks:
+- each file is at exactly one of its two paths with its original content (none lost, duplicated or changed);
+- a fresh journal opens the same store, so the killed process left no lock behind;
+- recovery reports the batch as interrupted, lists one entry per written intent, offers exactly the moved files, and marks nothing as needs review;
+- a new batch is refused until the interrupted one is reviewed;
+- undo restores every file, finishes the batch, and a second undo changes nothing; a new batch then files everything normally.
+
+Result: all 10 pass locally (Windows 11 x64, .NET 10 Release, standard user, fixed NTFS drive in %TEMP%), with the other 49 Windows tests. Mutation check: when the intent write is removed from `MoveJournal.Apply`, 9 of the 10 fail (the harness self-check still passes). No app code change was needed.
+
+Not covered, so release checklist item 2.2 stays open: the installed app (MSIX or Velopack) killed from Task Manager while its UI runs a batch; a kill inside `File.Move` or between an intent's temporary write and its rename (no boundary exists there; recovery ignores the temporary `.pending` file); power loss and disk write caching.

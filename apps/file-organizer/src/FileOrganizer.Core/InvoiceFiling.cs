@@ -118,6 +118,7 @@ public static partial class InvoiceFiling
             var info = new FileInfo(source);
             string? reason = null;
             if (!info.Exists || (info.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0) reason = ReviewText.Format("FilingGone");
+            else if (Organizer.IsNotLocal(info.Attributes)) reason = ReviewText.Format("DocSkippedSpecial");
             else if (!Hash(source).Equals(invoice.Sha256, StringComparison.OrdinalIgnoreCase)) reason = ReviewText.Format("FilingChanged");
             else if (taken.TryGetValue(Path.ChangeExtension(destination, null), out var others))
                 reason = ReviewText.Format("FilingSameName", string.Join(", ", others.Where(o => o != invoice.File)));

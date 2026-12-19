@@ -1,5 +1,8 @@
 ---
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
 import '../styles/site.css';
+import lumiMark from '../assets/brand/lumi-logo.svg?raw';
 import { absolute, href, parentName, parentUrl, repoUrl, siteName, siteOrigin } from '../data/site';
 import { ogLocale } from '../data/locales';
 import { alternates, builtLocales, escapeHtml, isPreview, localeAbsolute, localeHref, sourceLocale, strings, type Locale } from '../i18n';
@@ -71,9 +74,8 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href={href('/sitemap.xml')} />
     <link rel="alternate" type="text/plain" href={home('/llms.txt')} title={s.t('llms.linkTitle')} />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f0e8" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale(locale)} />
@@ -94,6 +96,7 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
     {preview && <p class="preview-banner" data-preview-banner>{s.t('preview.banner')}</p>}
     <header class="masthead">
       <a class="brand" href={home()} dir="ltr" translate="no">
+        <span class="brand-mark" aria-hidden="true" set:html={lumiMark} />
         <span class="brand-parent">RunLumi</span>
         <span class="brand-slash" aria-hidden="true">/</span>
         <span class="brand-child">Windows</span>

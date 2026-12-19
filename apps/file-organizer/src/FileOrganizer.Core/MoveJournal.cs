@@ -105,7 +105,7 @@ public sealed class MoveJournal
     private static string Fingerprint(string path, long length, DateTime lastWriteUtc)
     {
         var file = new FileInfo(path);
-        if (!file.Exists || (file.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0 ||
+        if (!file.Exists || (file.Attributes & (Organizer.Excluded | Organizer.NotLocal | FileAttributes.Directory)) != 0 ||
             file.Length != length || file.LastWriteTimeUtc != lastWriteUtc)
             throw new IOException(ReviewText.Format("ErrFileChangedIsInaccessibleOrIs"));
         string hash;
@@ -117,7 +117,7 @@ public sealed class MoveJournal
         }
         file.Refresh();
         if (!file.Exists || file.Length != length || file.LastWriteTimeUtc != lastWriteUtc ||
-            (file.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0)
+            (file.Attributes & (Organizer.Excluded | Organizer.NotLocal | FileAttributes.Directory)) != 0)
             throw new IOException(ReviewText.Format("ErrFileChangedDuringRead"));
         return hash;
     }
