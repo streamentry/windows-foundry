@@ -48,3 +48,16 @@ Entry format:
 - Store: `file-organizer` — not submitted. Still prototype; checklist items 1 (user study, benchmark), 2.2 (real process kill), 2.3 remainder (disk full, cloud placeholders), 3 (offline and traffic checks), 4, 6 open.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still the longest lead-time blocker; (2) optional: the main checkout's `origin` uses SSH, which fails from this account; switching it to HTTPS or updating local `main` is the owner's call.
 - Next run: Invoice Inbox item 2.3 remainder — a cloud-placeholder test (file with the Offline/RecallOnDataAccess attribute is skipped at preview and refused at move) and a disk-full test on a small VHD or a quota-limited folder if it can run unprivileged; otherwise item 2.2, a real process-kill harness at each journal boundary.
+
+## 2026-12-19 18:10 (local) — improvement — DONE (PR and merge state below)
+- Overlap guard: no open idea-loop PR, newest entry DONE. Local `main` was behind origin (SSH remote still fails from this account); fetched over HTTPS and fast-forwarded to a926ac6 before branching.
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) release checklist item 2.3, cloud placeholders — taken (last run's next action; focus app). Extension of existing work; no registry record.
+  - Invoice Inbox item 2.3 disk full — not taken: needs a small VHD or quota volume, which needs admin rights an unattended run should not use.
+  - OFL-11 offline budget — not advanced (one-release-at-a-time rule); no new evidence. No new ideas logged.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Data safety with OneDrive folders gates any Store listing: many Windows users keep Documents/Desktop in OneDrive, so an inbox there is a common case, not an edge case. Hypothesis.
+- PR: https://github.com/streamentry/windows-foundry/pull/53 — merged by this run once `Foundry required` was green (merge commit).
+- Work: found and fixed a real bug — files whose content is not on this PC (Offline / RECALL_ON_OPEN / RECALL_ON_DATA_ACCESS) were previewed, hashed and moved, which downloads them or fails offline. One shared check now covers preview, move, undo, filing plan, reconciliation and intake. 13 new `CloudPlaceholderTests`; 4 behaviour tests fail without the fix. No new UI strings (reuses an existing, localized message).
+- Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.2 (real process kill), 2.3 (disk full, real OneDrive placeholder), 3 (offline and traffic checks), 4, 6.
+- Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional: a one-off check in a real OneDrive folder (make a file online-only, run Preview) to close the placeholder half of 2.3; (3) optional: switch the main checkout's `origin` to HTTPS.
+- Next run: item 2.2 — a real process-kill harness (child process killed at each journal boundary, then recovery from a fresh process), since disk full needs admin.

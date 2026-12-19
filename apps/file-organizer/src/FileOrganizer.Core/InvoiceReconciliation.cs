@@ -89,7 +89,7 @@ public static class InvoiceReconciliation
         try
         {
             var info = new FileInfo(path);
-            if ((info.Attributes & (Organizer.Excluded | FileAttributes.Offline | FileAttributes.Directory)) != 0)
+            if ((info.Attributes & (Organizer.Excluded | Organizer.NotLocal | FileAttributes.Directory)) != 0)
                 return Problem(name, ReviewText.Format("DocSkippedSpecial"));
             length = info.Length;
             DateTime modified = info.LastWriteTimeUtc;
@@ -121,7 +121,7 @@ public static class InvoiceReconciliation
             if (stream.ReadByte() != -1) throw new IOException(ReviewText.Format("ErrFileGrewDuringRead"));
             info.Refresh();
             if (!info.Exists || info.Length != length.Value || info.LastWriteTimeUtc != modified ||
-                (info.Attributes & (Organizer.Excluded | FileAttributes.Offline | FileAttributes.Directory)) != 0)
+                (info.Attributes & (Organizer.Excluded | Organizer.NotLocal | FileAttributes.Directory)) != 0)
                 throw new IOException(ReviewText.Format("ErrFileMetadataChangedDuringRead"));
             string fingerprint = Convert.ToHexString(hash.GetHashAndReset());
             if (text is null && readDocument is not null && !extension.Equals(".txt", StringComparison.OrdinalIgnoreCase))
