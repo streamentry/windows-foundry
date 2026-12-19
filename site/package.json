@@ -9,7 +9,9 @@
     "dev": "node scripts/copy-icons.mjs && astro dev",
     "build": "node scripts/copy-icons.mjs && astro build && node scripts/finish-build.mjs",
     "preview": "wrangler dev",
-    "check": "node scripts/check-build.mjs",
+    "check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-build.mjs",
+    "check:preview": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-build.mjs --allow-preview",
+    "i18n": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/i18n.mjs",
     "deploy": "npm run build && npm run check && wrangler deploy"
   },
   "dependencies": {

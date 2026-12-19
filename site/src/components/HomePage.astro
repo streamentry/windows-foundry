@@ -1,0 +1,108 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../data/manifests';
+import { factsCheckedOn, href, repoUrl, siteName } from '../data/site';
+import { content, localeAbsolute, localeHref, strings, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = strings(locale);
+const { apps, categories, faq } = content(locale);
+const appsIn = (id: string) => apps.filter((a) => a.category === id);
+
+const title = `${s.t('home.title')} | ${siteName}`;
+const description = s.t('home.description', { count: s.number(apps.length) });
+const measured = apps.filter((a) => a.evidence).length;
+
+const schema = [
+  {
+    '@type': 'ItemList',
+    '@id': `${localeAbsolute(locale, '/')}#apps`,
+    name: s.t('home.itemListName', { siteName }),
+    numberOfItems: apps.length,
+    itemListElement: apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: localeAbsolute(locale, `/${a.path}/`), name: a.name })),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${localeAbsolute(locale, '/')}#questions`,
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+const factsNote = s.rich('home.factsNote', {
+  repoLink: `<a href="${repoUrl}">${s.rich('home.repoLinkText')}</a>`,
+  date: `<time datetime="${factsCheckedOn}">${s.date(factsCheckedOn)}</time>`,
+});
+---
+
+<SiteLayout title={title} description={description} locale={locale} pageType="CollectionPage" schema={schema}>
+  <section class="hero" aria-labelledby="hero-heading">
+    <p class="eyebrow">{s.t('home.eyebrow')}</p>
+    <h1 id="hero-heading" set:html={s.rich('home.h1')} />
+    <p class="lede">{s.t('home.lede')}</p>
+    <dl class="ledger" id="status" aria-label={s.t('home.ledgerLabel')}>
+      <div><dt>{s.t('home.ledgerDev')}</dt><dd>{s.number(apps.length)}</dd></div>
+      <div><dt>{s.t('home.ledgerReleased')}</dt><dd>{s.number(0)}</dd></div>
+      <div><dt>{s.t('home.ledgerMeasured')}</dt><dd>{s.number(measured)}</dd></div>
+      <div><dt>{s.t('home.ledgerTelemetry')}</dt><dd>{s.t('home.ledgerNone')}</dd></div>
+    </dl>
+    <p class="ledger-note" set:html={factsNote} />
+  </section>
+
+  <section class="rules" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">{s.t('home.rulesHeading')}</h2>
+    <ol>
+      <li set:html={s.rich('home.rule1')} />
+      <li set:html={s.rich('home.rule2')} />
+      <li set:html={s.rich('home.rule3')} />
+      <li set:html={s.rich('home.rule4')} />
+    </ol>
+  </section>
+
+  <div id="apps">
+    {
+      categories.map((c) => (
+        <section class="shelf" aria-labelledby={`cat-${c.id}`}>
+          <header class="shelf-head">
+            <h2 id={`cat-${c.id}`}>{c.name}</h2>
+            <p>{c.blurb}</p>
+          </header>
+          <ul class="app-list" role="list">
+            {appsIn(c.id).map((a) => (
+              <li class="app-row" style={`--hue:${a.hue[0]};--hue-dark:${a.hue[1]}`}>
+                <img src={href(`/icons/${a.id}.svg`)} alt="" width="56" height="56" loading="lazy" decoding="async" />
+                <div class="app-text">
+                  <h3>
+                    <a href={localeHref(locale, `/${a.path}/`)} translate="no">{a.name}</a>
+                  </h3>
+                  <p>{a.tagline}</p>
+                  {a.evidence && <p class="app-evidence">{a.evidence.result}</p>}
+                </div>
+                <span class="status-tag">{s.t('home.statusPrototype')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="bar" aria-labelledby="bar-heading">
+    <h2 id="bar-heading">{s.t('home.barHeading')}</h2>
+    <p set:html={s.rich('home.bar')} />
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">{s.t('home.faqHeading')}</h2>
+    {
+      faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))
+    }
+  </section>
+</SiteLayout>
