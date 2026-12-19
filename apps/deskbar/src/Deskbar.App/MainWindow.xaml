@@ -5,7 +5,7 @@
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <Grid ColumnSpacing="12">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-            <StackPanel Spacing="4"><TextBlock Text="QuietBar Travel" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Local status that wakes only when something changes. Nothing is sampled while the bar is hidden or minimized. No network traffic." TextWrapping="Wrap" /></StackPanel>
+            <StackPanel Spacing="4"><TextBlock Text="QuietBar Travel" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Local status that wakes only when something changes. Nothing is sampled while the bar is hidden or minimized. Status readings never leave this PC." TextWrapping="Wrap" /></StackPanel>
             <Button x:Name="SettingsButton" Grid.Column="1" VerticalAlignment="Top" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings">
                 <Button.Flyout>
                     <Flyout>

@@ -14,7 +14,7 @@
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel Spacing="4">
                 <TextBlock Text="Document Change Evidence" Style="{StaticResource TitleTextBlockStyle}" />
-                <TextBlock Text="Compare two versions of a contract or policy clause by clause. Moved, renumbered and re-wrapped clauses are set aside; every changed word, number, obligation or negation is cited in both versions. Everything stays on this PC." TextWrapping="Wrap" />
+                <TextBlock Text="Compare two versions of a contract or policy clause by clause. Moved, renumbered and re-wrapped clauses are set aside; every changed word, number, obligation or negation is cited in both versions. Your documents stay on this PC." TextWrapping="Wrap" />
             </StackPanel>
             <Button x:Name="SettingsButton" Grid.Column="1" VerticalAlignment="Top" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings">
                 <Button.Flyout>

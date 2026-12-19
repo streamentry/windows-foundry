@@ -14,7 +14,7 @@
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel Spacing="4">
                 <TextBlock Text="API Regression Capsule" Style="{StaticResource TitleTextBlockStyle}" />
-                <TextBlock Text="Import a response from a HAR file with secrets removed, compare a new response against its contract, and export a secret-free capsule. Everything stays on this PC." TextWrapping="Wrap" />
+                <TextBlock Text="Import a response from a HAR file with secrets removed, compare a new response against its contract, and export a secret-free capsule. HAR files, responses and capsules stay on this PC." TextWrapping="Wrap" />
             </StackPanel>
             <Button x:Name="SettingsButton" Grid.Column="1" VerticalAlignment="Top" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings">
                 <Button.Flyout>
