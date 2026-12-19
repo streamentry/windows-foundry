@@ -21,6 +21,7 @@ const description = s.t('app.description', { tagline: app.tagline, name: app.nam
 const icon = absolute(`/icons/${app.id}.png`);
 const notesUrl = `${repoUrl}/blob/main/apps/${app.id}/PRODUCT.md`;
 const notesLink = `<a href="${notesUrl}">${s.rich('app.notesLinkText')}</a>`;
+const privacyLink = `<a href="${localeHref(locale, '/privacy/')}">${s.rich('app.privacyLinkText')}</a>`;
 
 const software = {
   '@type': 'SoftwareApplication',
@@ -88,6 +89,7 @@ const software = {
     <section class="availability" aria-labelledby="avail-heading">
       <h2 id="avail-heading">{s.t('app.availHeading')}</h2>
       <p set:html={s.rich('app.avail', { notesLink }, { name: app.name })} />
+      <p set:html={s.rich('app.privacy', { privacyLink })} />
       {locale !== sourceLocale && <p set:html={s.rich('app.uiLanguages', { notesLink })} />}
     </section>
 
