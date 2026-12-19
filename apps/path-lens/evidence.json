@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "listed": true
+  },
+  "results": [
+    {
+      "id": "real-shell-cases",
+      "result": "33 recorded real-shell cases; 4 confidently wrong answers fixed, including padded PATH entries and cmd internal commands.",
+      "caveat": "Recorded on one Windows 11 PC with cmd.exe and Windows PowerShell 5.1 only.",
+      "date": "2026-12-19",
+      "source": "PRODUCT.md#real-shell-cases-ported-from-the-resolver-branch-2026-12-19",
+      "public": true
+    }
+  ]
+}

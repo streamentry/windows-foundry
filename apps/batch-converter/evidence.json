@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "listed": true
+  },
+  "results": [
+    {
+      "id": "damaged-source-refused",
+      "result": "Truncated JPEG sources used to be delivered as PASS; they are now refused, with regression fixtures.",
+      "caveat": "Found by the project’s own damaged-file fixtures; no third-party benchmark yet.",
+      "date": "2026-12-19",
+      "source": "PRODUCT.md",
+      "public": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "listed": true
+  },
+  "results": [
+    {
+      "id": "contract-pairs",
+      "result": "On 100 synthetic contract pairs driven through the real UI, all 50 material edits were cited at the edited clause, with 0 false alarms on the 50 noise-only revisions; a line diff tool flagged all 50 noise-only revisions.",
+      "caveat": "Templated 14-clause agreements; the same author wrote the fixtures and the checker. Plain pasted text only; no real contracts, PDFs or timed reviewer tasks yet.",
+      "date": "2026-12-16",
+      "source": "PRODUCT.md#measured-100-synthetic-contract-pairs-2026-12-16",
+      "public": true
+    }
+  ]
+}

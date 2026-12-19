@@ -59,6 +59,33 @@ def design_ok(path,status):
     require(not missing, f"DESIGN.md missing sections {sorted(missing)}: {path.parent}")
     require(status not in {"beta","ready"} or "TBD(design)" not in text, f"Unfinished DESIGN.md: {path.parent}")
 
+DATE=re.compile(r"20\d\d-[01]\d-[0-3]\d")
+
+def evidence_ok(folder,status):
+    """apps/<slug>/evidence.json: machine-readable site listing and measured results.
+    The site and trackers read it, so a claim exists in one place with its caveat and source."""
+    e=read_json(folder/"evidence.json")
+    require(set(e)=={"schemaVersion","site","results"} and e["schemaVersion"]==1, f"Invalid evidence.json: {folder}")
+    site=e["site"]
+    require(isinstance(site,dict) and isinstance(site.get("listed"),bool), f"evidence.json site.listed must be true or false: {folder}")
+    if site["listed"]:
+        require(set(site)=={"listed"}, f"A listed app has no site reason: {folder}")
+        require(status not in {"internal","retired"}, f"An {status} app cannot be listed on the site: {folder}")
+    else:
+        require(set(site)=={"listed","reason"} and isinstance(site["reason"],str) and site["reason"].strip(), f"An unlisted app needs site.reason: {folder}")
+    require(isinstance(e["results"],list), f"evidence.json results must be a list: {folder}")
+    ids=set()
+    for r in e["results"]:
+        require(isinstance(r,dict) and set(r)=={"id","result","caveat","date","source","public"}, f"Invalid result in {folder}/evidence.json")
+        require(slug_ok(r["id"]) and r["id"] not in ids, f"Invalid or duplicate result id {r['id']!r}: {folder}")
+        ids.add(r["id"])
+        for key in ("result","caveat"):
+            require(isinstance(r[key],str) and 10<=len(r[key].strip())<=400, f"Result {r['id']} needs a {key} of 10-400 characters: {folder}")
+        require(isinstance(r["date"],str) and DATE.fullmatch(r["date"]), f"Result {r['id']} date must be YYYY-MM-DD: {folder}")
+        require(isinstance(r["public"],bool), f"Result {r['id']} public must be true or false: {folder}")
+        source=r["source"].split("#",1)[0] if isinstance(r["source"],str) else ""
+        require(source and not source.startswith(("/","..")) and (folder/source).is_file(), f"Result {r['id']} source must be a file in the app folder: {folder}")
+
 def manifests(root=ROOT):
     result = {}
     identities = set()
@@ -86,6 +113,7 @@ def manifests(root=ROOT):
         for test in m["testProjects"]:
             relative_file(folder,test,".csproj")
         require((folder/"PRODUCT.md").is_file(), f"Missing PRODUCT.md: {folder}")
+        evidence_ok(folder,m["status"])
         design_ok(folder/"DESIGN.md",m["status"])
         result[folder.name]=m
     return result

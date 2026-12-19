@@ -50,6 +50,26 @@ class FoundryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Broken link"):
             f.agent_guides_ok(self.root)
 
+    def test_evidence_rules(self):
+        app=self.root/"apps"/"reference-counter"
+        good={"schemaVersion":1,"site":{"listed":False,"reason":"Internal canary."},"results":[{"id":"speed","result":"Counted 1,000 words in 3 ms.","caveat":"One synthetic text on one PC.","date":"2026-12-19","source":"PRODUCT.md","public":True}]}
+        def write(e):
+            (app/"evidence.json").write_text(json.dumps(e),encoding="utf-8")
+        write(good)
+        f.validate(self.root)
+        cases=[
+            ({**good,"site":{"listed":True}},"cannot be listed"),
+            ({**good,"site":{"listed":False}},"needs site.reason"),
+            ({**good,"results":[{**good["results"][0],"source":"MISSING.md"}]},"source must be a file"),
+            ({**good,"results":[{**good["results"][0],"date":"19/12/2026"}]},"YYYY-MM-DD"),
+            ({**good,"results":[{**good["results"][0],"caveat":""}]},"caveat"),
+            ({**good,"results":[good["results"][0],good["results"][0]]},"duplicate"),
+        ]
+        for evidence,message in cases:
+            write(evidence)
+            with self.assertRaisesRegex(ValueError,message):
+                f.validate(self.root)
+
     def test_shard_1000(self):
         slugs=[f"app-{i}" for i in range(1000)]
         result=f.shards(slugs)["include"]

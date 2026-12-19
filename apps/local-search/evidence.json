@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "listed": true
+  },
+  "results": [
+    {
+      "id": "ocr-tolerant-recall",
+      "result": "OCR-tolerant rules raised fixture recall from 89.6% to 95.3% on fresh seeds, with 0 wrong first hits.",
+      "caveat": "Synthetic scanned fixtures on one PC. Not yet compared with a desktop search leader on the same corpus.",
+      "date": "2026-12-19",
+      "source": "PRODUCT.md#ported-from-the-unmerged-scanned-pdf-branch-2026-12-19",
+      "public": true
+    }
+  ]
+}

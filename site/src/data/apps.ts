@@ -1,7 +1,8 @@
 // Product copy for runlumi.app/windows. Every statement here must be backed by the
-// app's PRODUCT.md or docs/STORE_RELEASE_TRACKER.md. Status and display names are
-// read from apps/<id>/app.foundry.json at build time (see manifests.ts), so the
-// site cannot claim a release the repository has not recorded.
+// app's PRODUCT.md or docs/STORE_RELEASE_TRACKER.md. Status comes from
+// apps/<id>/app.foundry.json; whether an app is listed, and its measured results,
+// come from apps/<id>/evidence.json (see evidence.ts). Keep facts there, not here.
+import { headlineResult } from './evidence.ts';
 
 export type CategoryId = 'documents' | 'developer' | 'desktop' | 'writing';
 
@@ -31,8 +32,8 @@ export interface AppEntry {
   readonly today: readonly string[];
   /** Things it never does. */
   readonly never: readonly string[];
-  /** A measured result from the repository, with its honest caveat. */
-  readonly evidence?: { readonly result: string; readonly caveat: string };
+  /** Filled from the newest public result in apps/<id>/evidence.json; never written here. */
+  readonly evidence?: { readonly result: string; readonly caveat: string; readonly date: string };
   readonly schemaCategory: 'BusinessApplication' | 'DeveloperApplication' | 'UtilitiesApplication' | 'MultimediaApplication';
 }
 
@@ -43,7 +44,7 @@ export const categories: readonly Category[] = [
   { id: 'writing', name: 'Voice & clipboard', blurb: 'Words that stay on the PC: local dictation and a clipboard that forgets on schedule.' },
 ];
 
-export const apps: readonly AppEntry[] = [
+const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
   {
     id: 'file-organizer',
     path: 'invoice-inbox',
@@ -82,10 +83,6 @@ export const apps: readonly AppEntry[] = [
       'Reports every page as read, empty or failed, and only says “every page was searched” when that is true.',
     ],
     never: ['Opens or downloads cloud-only files', 'Searches network folders', 'Sends a page anywhere'],
-    evidence: {
-      result: 'OCR-tolerant rules raised fixture recall from 89.6% to 95.3% on fresh seeds, with 0 wrong first hits.',
-      caveat: 'Synthetic scanned fixtures on one PC. Not yet compared with a desktop search leader on the same corpus.',
-    },
     schemaCategory: 'UtilitiesApplication',
   },
   {
@@ -125,10 +122,6 @@ export const apps: readonly AppEntry[] = [
       'Copies through a temporary file, checks SHA-256 against the source, never over an existing file, and writes a manifest CSV.',
     ],
     never: ['Deletes, moves or overwrites a photo', 'Changes the import folder', 'Downloads OneDrive files-on-demand'],
-    evidence: {
-      result: 'A visual-signature fallback raised held-out edited copies found from 93/100 to 100/100.',
-      caveat: 'Synthetic photo fixtures. On the same set, its labelling precision without photo metadata was worse than a popular duplicate finder’s: some burst frames are labelled “probably archived” and copied to be safe.',
-    },
     schemaCategory: 'MultimediaApplication',
   },
   {
@@ -149,10 +142,6 @@ export const apps: readonly AppEntry[] = [
       'Verifies every output with its own JPEG parser, not the Windows codec that wrote it.',
     ],
     never: ['Upscales an image to pass', 'Delivers a damaged source as a pass', 'Uploads anything'],
-    evidence: {
-      result: 'Truncated JPEG sources used to be delivered as PASS; they are now refused, with regression fixtures.',
-      caveat: 'Found by the project’s own damaged-file fixtures; no third-party benchmark yet.',
-    },
     schemaCategory: 'MultimediaApplication',
   },
   {
@@ -173,10 +162,6 @@ export const apps: readonly AppEntry[] = [
       'Copies a plain-text case report only when you choose to.',
     ],
     never: ['Kills a process', 'Changes firewall rules or port reservations', 'Probes a remote host'],
-    evidence: {
-      result: '88 measured real-socket cases replayed on every test run; a dual-mode [::] listener that was wrongly reported in use now reports unknown.',
-      caveat: 'Cases recorded on one Windows 11 PC. The fixture and the code share an author.',
-    },
     schemaCategory: 'DeveloperApplication',
   },
   {
@@ -196,10 +181,6 @@ export const apps: readonly AppEntry[] = [
       'Compares against a pasted where.exe or Get-Command report to separate prediction from observation.',
     ],
     never: ['Runs a candidate program', 'Writes to the registry or your PATH', 'Executes text you paste'],
-    evidence: {
-      result: '33 recorded real-shell cases; 4 confidently wrong answers fixed, including padded PATH entries and cmd internal commands.',
-      caveat: 'Recorded on one Windows 11 PC with cmd.exe and Windows PowerShell 5.1 only.',
-    },
     schemaCategory: 'DeveloperApplication',
   },
   {
@@ -238,10 +219,6 @@ export const apps: readonly AppEntry[] = [
       'Strips PNG metadata, fixes ZIP timestamps and verifies the bundle before moving it into place.',
     ],
     never: ['Captures the whole screen or keystrokes', 'Writes an unmasked copy', 'Overwrites an existing file'],
-    evidence: {
-      result: '21 redaction regression cases; a drag-to-mask bug that could miss the bottom row was fixed.',
-      caveat: 'Project fixtures at 150% scale on one PC.',
-    },
     schemaCategory: 'DeveloperApplication',
   },
   {
@@ -372,12 +349,10 @@ export const apps: readonly AppEntry[] = [
   },
 ];
 
-/** Apps intentionally left off the public site, with the reason. */
-export const unlisted: Readonly<Record<string, string>> = {
-  'reference-counter': 'Internal platform canary, not a product.',
-  'theme-schedule': 'On commercial hold.',
-  'macro-recorder': 'Parked by the owner on 2026-12-16.',
-};
+export const apps: readonly AppEntry[] = catalog.map((a) => {
+  const r = headlineResult(a.id);
+  return r ? { ...a, evidence: { result: r.result, caveat: r.caveat, date: r.date } } : a;
+});
 
 export const appByPath = (path: string): AppEntry | undefined => apps.find((a) => a.path === path);
 export const appsIn = (category: CategoryId): readonly AppEntry[] => apps.filter((a) => a.category === category);
