@@ -10,7 +10,7 @@ public sealed partial class MainWindow : Window
     private readonly DispatcherTimer timer=new(){Interval=TimeSpan.FromSeconds(1)};
     public MainWindow()
     {
-        InitializeComponent();timer.Tick+=(_,_)=>Tick();Closed+=(_,_)=>{timer.Stop();StopWatchingSwitches();};
+        InitializeComponent();Foundry.UsageStatistics.Bind(ShareUsageToggle);timer.Tick+=(_,_)=>Tick();Closed+=(_,_)=>{timer.Stop();StopWatchingSwitches();};
     }
     private void StartClicked(object sender,RoutedEventArgs e)
     {

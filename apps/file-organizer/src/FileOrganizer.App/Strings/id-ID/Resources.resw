@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Dipindahkan; dapat dipulihkan</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Perlu tinjauan Anda</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>Bagikan statistik penggunaan anonim</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>Mengirim statistik penggunaan anonim (jumlah aplikasi dibuka, lama sesi) ke server kami sendiri. Tidak dikaitkan dengan Anda, tidak digunakan untuk pelacakan, dan tidak pernah berisi file, teks, atau konten Anda lainnya.</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>Kebijakan privasi</value></data>
 </root>

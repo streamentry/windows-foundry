@@ -2,4 +2,6 @@
   <Project Path="src/MacroRecorder.App/MacroRecorder.App.csproj" />
   <Project Path="src/MacroRecorder.Core/MacroRecorder.Core.csproj" />
   <Project Path="tests/MacroRecorder.Tests/MacroRecorder.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

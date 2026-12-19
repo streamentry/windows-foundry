@@ -7,12 +7,12 @@ Preview where loose files will go, then move only approved recognized file types
 ## Acceptance
 - User enters a selected non-root folder; scan top-level files only. Skip hidden, system, reparse and unrecognized files.
 - Preview source, category and conflicts; explicit confirmation before moving. Never overwrite; reject reparse category directories; check size/time against snapshot before each move. Keep per-file failures visible.
-- No background monitoring, recursive moves, deletions, registry access or network. Manual fixed rules only.
+- No background monitoring, recursive moves, deletions or registry access, and no network use beyond anonymous usage statistics (off in Settings). Manual fixed rules only.
 - Limitations: this initial prototype assumes an ordinary user-owned folder and no adversarial concurrent filesystem changes. The original direct-move path is replaced by a local write-ahead journal; see Recovery milestone below. Do not ship until installed Windows recovery, junction and interruption tests are complete.
 - Paid hypothesis: custom rule builder and automation; preview, conflict safety and undo remain free.
 
 ## Release evidence
-Pending Windows x64/ARM64 build and real UI, Narrator, DPI, AOT, icon, localization, installer, signing, updates and customer validation. Unit test source exists; execution must be verified in CI. No telemetry, account, backend, entitlement, or public release.
+Pending Windows x64/ARM64 build and real UI, Narrator, DPI, AOT, icon, localization, installer, signing, updates and customer validation. Unit test source exists; execution must be verified in CI. No account, entitlement or public release, and no backend beyond anonymous usage statistics (on by default, off in Settings).
 
 ## Next competitive milestone (not implemented)
 Baseline: File Juggler; DropIt; File Arbor.
@@ -62,7 +62,7 @@ Added read-only labeled UTF-8 invoice review, explicit line evidence, ambiguity/
 
 ## Invoice Inbox: local PDF and scan reading (2026-12-15)
 
-What it does: "Invoice review" now reads PDFs (up to 5 pages) and scanned images (PNG, JPEG, TIFF, BMP) locally. It uses only built-in Windows components: `Windows.Data.Pdf` renders each page and `Windows.Media.Ocr` recognises it. No third-party parser is used and nothing is uploaded. Recognised labels (invoice number/#, invoice date/date of issue, total/amount due/grand total, currency, supplier/vendor/seller) yield Invoice ID, Date (ISO), Currency and Total, with page, row and the source row text as evidence.
+What it does: "Invoice review" now reads PDFs (up to 5 pages) and scanned images (PNG, JPEG, TIFF, BMP) locally. It uses only built-in Windows components: `Windows.Data.Pdf` renders each page and `Windows.Media.Ocr` recognises it. No third-party parser is used and documents are never uploaded. Recognised labels (invoice number/#, invoice date/date of issue, total/amount due/grand total, currency, supplier/vendor/seller) yield Invoice ID, Date (ISO), Currency and Total, with page, row and the source row text as evidence.
 
 **Nothing read by OCR is accepted automatically.** Each PDF or scan is read in two OCR passes (300 and 200 dpi). Values that both passes agree on, and that no rule objects to, are **pre-filled** for the user to confirm, shown with the source row. Text files (`.txt`) can still be proposed directly.
 
@@ -185,7 +185,7 @@ Suppliers whose name is only letterhead are never guessed from the document, so 
 
 The buyer's block is left out: a row starting "Bill to", "Ship to", "Sold to", "Invoice to" or "Deliver to", or "Customer:", "Client:" or "Recipient:", plus the three rows after it. For scans, a key counts only if both OCR passes read it identically.
 
-When the user confirms an invoice, the confirmed supplier is stored against those keys. The memory is a local tab-separated file in `%LOCALAPPDATA%\WindowsFoundry\file-organizer\supplier-memory.tsv`, written through a temporary file and capped at 5,000 keys. Nothing is uploaded.
+When the user confirms an invoice, the confirmed supplier is stored against those keys. The memory is a local tab-separated file in `%LOCALAPPDATA%\WindowsFoundry\file-organizer\supplier-memory.tsv`, written through a temporary file and capped at 5,000 keys. It is never uploaded.
 
 The next document gets a pre-filled supplier only when every sender key on it is known and all point to the same supplier. A key ever confirmed with two different suppliers, such as the buyer's own VAT number printed outside the buyer block, is marked shared and ignored from then on. The source panel says why the supplier was suggested ("…because you confirmed it before for billing@northwind.example; confirm."). It is still only a pre-fill: nothing is filed until the user confirms it.
 

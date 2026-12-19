@@ -4,4 +4,6 @@
   <Project Path="src/LocalSearch.Windows/LocalSearch.Windows.csproj" />
   <Project Path="tests/LocalSearch.Tests/LocalSearch.Tests.csproj" />
   <Project Path="tests/LocalSearch.WindowsTests/LocalSearch.WindowsTests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

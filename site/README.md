@@ -9,6 +9,8 @@ by an assets-only Cloudflare Worker (`runlumi-windows`). The Worker claims only 
 
 - `/windows/`: hub with the status ledger, app shelves and FAQ (`ItemList` and `FAQPage` JSON-LD).
 - `/windows/<product>/`: one page per listed app (`SoftwareApplication`, `BreadcrumbList`).
+- `/windows/privacy/`: the apps' privacy policy (anonymous usage statistics). Every app's Settings flyout links
+  it; keep it in line with `docs/agents/telemetry.md`.
 - `/windows/sitemap.xml`, `/windows/llms.txt`, `/windows/llms-full.txt`: for search and answer engines.
 - `/windows/<locale>/…`: the same pages, `llms.txt` and `llms-full.txt` in each published language.
   Today only en-US is published.

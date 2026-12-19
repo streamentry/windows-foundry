@@ -100,7 +100,7 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
       'Splits each version at numbered headings (1., 2.3, Section 4, Clause 5, Article 6, §7) or blank lines.',
       'Pairs clauses by wording, not position, so moved and renumbered clauses are not reported as rewrites.',
       'Flags every changed obligation (shall, may, must) and negation or exception (not, except, unless).',
-      'Deterministic: no model and no network. Instructions inside a document are reported as text, never followed.',
+      'Deterministic: no model, and the comparison makes no network request. Instructions inside a document are reported as text, never followed.',
     ],
     never: ['Sends a document to a cloud model', 'Gives legal advice', 'Hides a material change as formatting'],
     schemaCategory: 'BusinessApplication',
@@ -141,7 +141,7 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
       'Searches JPEG quality from 0.98 down and keeps the best quality under the byte limit.',
       'Verifies every output with its own JPEG parser, not the Windows codec that wrote it.',
     ],
-    never: ['Upscales an image to pass', 'Delivers a damaged source as a pass', 'Uploads anything'],
+    never: ['Upscales an image to pass', 'Delivers a damaged source as a pass', 'Uploads your images'],
     schemaCategory: 'MultimediaApplication',
   },
   {
@@ -199,7 +199,7 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
       'Imports the first JSON response from a local HAR file, dropping headers and cookies.',
       'Replaces sensitive values and credential-shaped strings, and refuses to save if any removed value is still present after writing.',
     ],
-    never: ['Acts as a proxy or intercepts TLS', 'Uses the network', 'Stores credentials'],
+    never: ['Acts as a proxy or intercepts TLS', 'Sends your HAR files or responses anywhere', 'Stores credentials'],
     schemaCategory: 'DeveloperApplication',
   },
   {
@@ -306,7 +306,7 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
       'QuietBar Travel shows the local clock, battery and power state, connection state, memory load and CPU use in a small native window that updates on events and can be paused.',
     audience: 'Laptop users who want status at a glance without a heavy widget suite.',
     today: ['Native window with clock, battery, connection, memory and CPU readings.', 'Pause updates at any time.'],
-    never: ['Sends network traffic', 'Injects into the taskbar', 'Changes system settings'],
+    never: ['Sends your status readings anywhere', 'Injects into the taskbar', 'Changes system settings'],
     schemaCategory: 'UtilitiesApplication',
   },
   {

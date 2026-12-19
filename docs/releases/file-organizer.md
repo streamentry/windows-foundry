@@ -32,7 +32,7 @@ The focus app (see [one release at a time](../agents/product-selection.md#one-re
 - [ ] Windows App Certification Kit passes on the store package (the `msix-package.yml` workflow runs it; [RELEASE](../RELEASE.md)).
 - [ ] Install, launch, update over the previous identity and uninstall on real x64 and ARM64 machines.
 - [x] Store review request implemented for Store-signed installs with a persisted budget and 11 unit tests ([PRODUCT.md](../../apps/file-organizer/PRODUCT.md#store-review-request-2026-12-19)); still unverified in a Store-installed build.
-- [ ] Listing: one primary search phrase per launch locale, description, screenshots from the shipping build, age rating, markets, privacy and support URLs ([store-listing](../agents/store-listing.md)).
+- [ ] Listing: one primary search phrase per launch locale, description, screenshots from the shipping build, age rating, markets, privacy and support URLs; declare usage data collection (anonymous product usage, not linked to identity, not used for tracking) with the privacy policy `https://runlumi.app/windows/privacy/` ([telemetry](../agents/telemetry.md)) ([store-listing](../agents/store-listing.md)).
 
 ## 7. Website and launch
 - [ ] Update the site entry, add the Store link and change the status guard in the same PR as the release ([website](../agents/website.md)).

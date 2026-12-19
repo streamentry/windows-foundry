@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Mutat; poate fi restaurat</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Necesită verificarea dvs.</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Setări</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Setări</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>Partajează statistici de utilizare anonime</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>Trimite statistici de utilizare anonime (deschideri ale aplicației, durata sesiunii) către propriul nostru server. Nu sunt asociate cu dvs., nu sunt folosite pentru urmărire și nu includ niciodată fișierele, textele sau alt conținut al dvs.</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>Politica de confidențialitate</value></data>
 </root>

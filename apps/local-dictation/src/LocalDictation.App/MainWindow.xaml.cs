@@ -17,7 +17,7 @@ public sealed partial class MainWindow : Window
     private string? beforeAuto;
     private string? lastSet; // TextChanged is raised asynchronously, so compare with the text this window set
 
-    public MainWindow() { InitializeComponent(); Closed += (_, _) => operation?.Cancel(); }
+    public MainWindow() { InitializeComponent(); Foundry.UsageStatistics.Bind(ShareUsageToggle); Closed += (_, _) => operation?.Cancel(); }
 
     private void CancelClicked(object sender, RoutedEventArgs e) => operation?.Cancel();
 

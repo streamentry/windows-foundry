@@ -5,4 +5,6 @@
   <Project Path="tests/FileOrganizer.KillHarness/FileOrganizer.KillHarness.csproj" />
   <Project Path="tests/FileOrganizer.Tests/FileOrganizer.Tests.csproj" />
   <Project Path="tests/FileOrganizer.WindowsTests/FileOrganizer.WindowsTests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

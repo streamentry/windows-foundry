@@ -15,7 +15,7 @@ public sealed partial class MainWindow : Window
     private bool busy;
     private UiSelector? click;
     private bool clickReady;
-    public MainWindow()=>InitializeComponent();
+    public MainWindow() { InitializeComponent(); Foundry.UsageStatistics.Bind(ShareUsageToggle); }
     private static unsafe WindowTarget? Observe()
     {
         nint hwnd=GetForegroundWindow();

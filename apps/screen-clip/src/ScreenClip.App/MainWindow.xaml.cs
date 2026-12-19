@@ -32,6 +32,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Foundry.UsageStatistics.Bind(ShareUsageToggle);
         StepList.ItemsSource = steps;
         BundlePath.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             "bug-capsule-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".zip");

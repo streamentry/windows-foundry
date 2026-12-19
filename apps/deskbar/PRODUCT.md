@@ -3,7 +3,7 @@
 Status: prototype; no production release. Event-driven updates are implemented and its own CPU cost is measured below against the previous build; YASB has not been run.
 
 ## Implemented slice
-A native window showing local clock, battery charge/power status, connection state, physical memory load and CPU utilization calculated from successive Windows GetSystemTimes snapshots. User may pause updates; no network traffic or background telemetry. Updates are event-driven (see below); no taskbar injection, scripts, system setting changes or external dependency.
+A native window showing local clock, battery charge/power status, connection state, physical memory load and CPU utilization calculated from successive Windows GetSystemTimes snapshots. User may pause updates; the widgets make no network requests, and the only traffic is anonymous usage statistics (off in Settings). Updates are event-driven (see below); no taskbar injection, scripts, system setting changes or external dependency.
 
 ## Pending
 Compact always-on-top/appbar behavior, per-monitor/fullscreen handling, microphone-in-use state, accessible visual customization, multi-processor-group qualification, resource/energy benchmark. CPU display is a sampled estimate for the processor group covered by the API, not an all-machine guarantee.

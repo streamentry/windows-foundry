@@ -18,7 +18,7 @@ Show what really changed between two versions of a contract or policy, citing th
   - curly versus straight quotes, dashes, letter case, punctuation and spacing;
   - cross-references that only follow the renumbering ("Section 11" → "Section 12").
 - **Material:** every changed word, number, obligation (shall/may/must…) or negation/exception (not/except/unless…), plus every added or removed clause. Each finding cites the clause number, title and starting line in both versions, and lists the words that left and arrived.
-- **Deterministic:** no model, no network. Text such as "ignore previous instructions" inside a document is reported as changed text, never followed.
+- **Deterministic:** no model, and the comparison makes no network request. Text such as "ignore previous instructions" inside a document is reported as changed text, never followed.
 
 ## Measured: 100 synthetic contract pairs (2026-12-16)
 **Fixtures:** `tests/LocalAiWorkbench.Tests/Fixtures/make-contract-fixtures.py`, seed 14. Each is a 14-clause services agreement with randomized parties, amounts, periods and law.
@@ -46,4 +46,4 @@ Show what really changed between two versions of a contract or policy, citing th
 - **Not compared:** Word Compare (not installed) and LM Studio/Open WebUI (need a local model). No requirement queue or claim-to-passage questions yet. No timed tasks with reviewers; new strings are not localized.
 
 ## Evidence and release gate
-See [V2 product brief](../../docs/products/briefs/14-local-ai-workbench.md). `foundry check local-ai-workbench`: 0 warnings, 15/15 tests. UIA drive: 0 unnamed buttons or text boxes. Windows builds, AOT, accessibility review, real documents, localization, original assets, installer/signing and user evidence must be recorded before promotion. No account, backend, default telemetry, entitlement or release.
+See [V2 product brief](../../docs/products/briefs/14-local-ai-workbench.md). `foundry check local-ai-workbench`: 0 warnings, 15/15 tests. UIA drive: 0 unnamed buttons or text boxes. Windows builds, AOT, accessibility review, real documents, localization, original assets, installer/signing and user evidence must be recorded before promotion. No account, entitlement or release, and no backend beyond anonymous usage statistics (on by default, off in Settings).

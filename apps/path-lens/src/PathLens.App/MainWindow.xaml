@@ -4,7 +4,22 @@
     Title="Path Lens">
     <Grid Padding="24" RowSpacing="12">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <TextBlock Text="Command Doctor" Style="{StaticResource TitleTextBlockStyle}" />
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBlock Text="Command Doctor" Style="{StaticResource TitleTextBlockStyle}" />
+            <Button x:Name="SettingsButton" Grid.Column="1" VerticalAlignment="Top" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings">
+                <Button.Flyout>
+                    <Flyout>
+                        <StackPanel MaxWidth="360" Spacing="8">
+                            <ToggleSwitch x:Name="ShareUsageToggle" Header="Share anonymous usage statistics" />
+                            <TextBlock Text="Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking, and never includes your files, text or other content." TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <HyperlinkButton Content="Privacy policy" NavigateUri="https://runlumi.app/windows/privacy/" Padding="0" />
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+                <SymbolIcon Symbol="Setting" />
+            </Button>
+        </Grid>
         <Grid Grid.Row="1" ColumnSpacing="8">
             <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="3*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <TextBox x:Name="Command" Header="Command" PlaceholderText="python" MaxLength="128" KeyDown="CommandKeyDown" />

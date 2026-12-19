@@ -5,10 +5,25 @@
     <Grid Padding="24" RowSpacing="12" ColumnSpacing="24">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <Grid.ColumnDefinitions><ColumnDefinition Width="3*" /><ColumnDefinition Width="2*" /></Grid.ColumnDefinitions>
-        <StackPanel Grid.ColumnSpan="2" Spacing="4">
-            <TextBlock Text="Bug Report Capsule" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Capture the window you choose, mask anything private, and export a bundle that is checked after it is written. Nothing is captured until you press Capture step, and nothing leaves this PC." TextWrapping="Wrap" />
-        </StackPanel>
+        <Grid ColumnSpacing="12" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock Text="Bug Report Capsule" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="Capture the window you choose, mask anything private, and export a bundle that is checked after it is written. Nothing is captured until you press Capture step, and captures never leave this PC." TextWrapping="Wrap" />
+            </StackPanel>
+            <Button x:Name="SettingsButton" Grid.Column="1" VerticalAlignment="Top" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings">
+                <Button.Flyout>
+                    <Flyout>
+                        <StackPanel MaxWidth="360" Spacing="8">
+                            <ToggleSwitch x:Name="ShareUsageToggle" Header="Share anonymous usage statistics" />
+                            <TextBlock Text="Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking, and never includes your files, text or other content." TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <HyperlinkButton Content="Privacy policy" NavigateUri="https://runlumi.app/windows/privacy/" Padding="0" />
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+                <SymbolIcon Symbol="Setting" />
+            </Button>
+        </Grid>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Spacing="8">
             <Grid ColumnSpacing="8">

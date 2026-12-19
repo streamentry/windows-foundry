@@ -2,4 +2,6 @@
   <Project Path="src/WorkspaceRestore.App/WorkspaceRestore.App.csproj" />
   <Project Path="src/WorkspaceRestore.Core/WorkspaceRestore.Core.csproj" />
   <Project Path="tests/WorkspaceRestore.Tests/WorkspaceRestore.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

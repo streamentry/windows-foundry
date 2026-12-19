@@ -8,7 +8,7 @@ Status: prototype. No signed installer, release approval, incumbent benchmark or
   - Documents: PDF, multi-page TIFF, PNG and JPEG. No text layer is needed.
   - Cloud-only files (Offline, RecallOnOpen or RecallOnDataAccess attribute) are listed as "stored only in the cloud; not downloaded" and never opened.
   - Network folders and linked roots are refused.
-- **Reading:** the file is read once with shared access and hashed (SHA-256). Each page is rendered at 250 dpi (PDF) or decoded (images; EXIF orientation respected) and read by the OCR built into Windows, keeping every word's box. Nothing leaves the PC.
+- **Reading:** the file is read once with shared access and hashed (SHA-256). Each page is rendered at 250 dpi (PDF) or decoded (images; EXIF orientation respected) and read by the OCR built into Windows, keeping every word's box. Files, pages and recognized text never leave the PC.
 - **Matching:** identifiers match regardless of case, spaces and punctuation (`INV-2025-990611` = `inv 2025 990611` = `INV2025990611`). A match must start and end at a word or punctuation boundary, so an ID is not found inside a longer one. There are two clearly labelled tiers:
   - **Exact.**
   - **OCR-tolerant**, ranked after exact. It covers look-alike characters (O/Ø/0, I/l/1, S/5, B/8, Z/2, G/6, and the letter S for 8), a zero read as `()` inside an ID, and, for IDs of 6+ characters, one known OCR slip: K read as IC or I<, H as I-I, m as rn, w as vv, d as cl, or one missing or extra thin stroke (I, l, 1). Where the typed ID has a separator, a thin stroke read in its place (t, f, j, l, i, or a 1 joined to the previous character: `CTRj94/115`, `CTR/40,t802`, `CTR140/802`) is also accepted.
@@ -105,4 +105,4 @@ The `products/document-finder-scans` branch built a second index and matcher for
 - **Other formats:** encrypted PDFs are reported, not read. PDFs with a text layer are still OCR'd from the rendered page.
 
 ## Evidence and release gate
-See the [V2 product brief](../../docs/products/briefs/06-local-search.md). This is a bounded slice on synthetic data, not the full V2 specification. Superiority over Everything, Kensaku or Dowse is not claimed. No account, backend, telemetry, entitlement or release.
+See the [V2 product brief](../../docs/products/briefs/06-local-search.md). This is a bounded slice on synthetic data, not the full V2 specification. Superiority over Everything, Kensaku or Dowse is not claimed. No account, entitlement or release, and no backend beyond anonymous usage statistics (on by default, off in Settings).

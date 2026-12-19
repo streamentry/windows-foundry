@@ -3,4 +3,5 @@
   <Project Path="src/ReferenceCounter.Core/ReferenceCounter.Core.csproj" />
   <Project Path="tests/ReferenceCounter.Tests/ReferenceCounter.Tests.csproj" />
   <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

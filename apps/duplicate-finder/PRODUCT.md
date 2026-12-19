@@ -27,7 +27,7 @@ Picture comparison uses a 64-bit difference hash (dHash) of a 9×8 grey thumbnai
 
 ## Safety and privacy
 - Read-only review. Copy is the only write: new files in the chosen destination plus a manifest. Nothing is deleted, moved or overwritten, and the import is never changed.
-- No upload, account or telemetry.
+- No upload of files or results, and no account. Only anonymous usage statistics are sent (on by default, off in Settings).
 - Hidden, system and linked files and folders are listed as skipped. Cloud-only placeholders (OneDrive "files on demand") are listed as not compared and are **never downloaded**.
 - Destination inside the import folder is refused. UNC (network) paths are refused. Folders are limited to 50,000 supported files each.
 - Uncertainty always resolves towards copying: a distinct original is never left behind because it resembled something.

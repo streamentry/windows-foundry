@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>이동됨, 복원 가능</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>검토 필요</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>설정</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>설정</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>익명 사용 통계 공유</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>익명 사용 통계(앱 실행 횟수, 세션 길이)를 자체 서버로 보냅니다. 사용자와 연결되지 않고 추적에 사용되지 않으며, 파일, 텍스트 또는 기타 콘텐츠는 절대 포함되지 않습니다.</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>개인정보 처리방침</value></data>
 </root>

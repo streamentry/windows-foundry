@@ -33,7 +33,7 @@ First improve #5, #15 and #20. Next test demand for #18, #7, #8, #6, #10 and #1.
 
 ## Freemium contract
 
-Free must complete a real job, without a time bomb, intrusive ads, account, telemetry by default, or forced subscription. Pro may automate frequent tasks, unlock advanced workflows or saved profiles. No app makes core safety, export, undo or accessibility a paid-only feature. Prefer a one-time purchase for offline utilities unless ongoing value justifies recurring payments. Prices and entitlement design require actual customer evidence. No fake testimonials, cloned branding, or published placeholder apps.
+Free must complete a real job, without a time bomb, intrusive ads, account or forced subscription; anonymous usage statistics are on by default with a Settings switch (docs/agents/telemetry.md). Pro may automate frequent tasks, unlock advanced workflows or saved profiles. No app makes core safety, export, undo or accessibility a paid-only feature. Prefer a one-time purchase for offline utilities unless ongoing value justifies recurring payments. Prices and entitlement design require actual customer evidence. No fake testimonials, cloned branding, or published placeholder apps.
 
 ## Validation
 

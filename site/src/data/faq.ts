@@ -17,12 +17,12 @@ export const faq: readonly Faq[] = [
   {
     id: 'offline',
     q: 'Do the apps work offline?',
-    a: 'They are designed to. Every app listed here does its core job on your PC with no account, and none has a cloud service behind it. The formal disconnected test (fresh install with radios off, restart and recovery) is part of each release check and has not been run on a release build yet. Bilingual Dictation needs a speech engine and model that you install yourself; it never downloads one on its own.',
+    a: 'They are designed to. Every app listed here does its core job on your PC with no account and needs no cloud service to do it; the only thing sent is anonymous usage statistics, which wait on your PC until there is a connection. The formal disconnected test (fresh install with radios off, restart and recovery) is part of each release check and has not been run on a release build yet. Bilingual Dictation needs a speech engine and model that you install yourself; it never downloads one on its own.',
   },
   {
     id: 'data',
     q: 'Do the apps collect data or show ads?',
-    a: 'They are built without telemetry, advertising or accounts, and with no upload feature: what you open is meant to stay on your PC unless you copy or export it yourself. An outbound-traffic audit of each build is a release requirement and has not been done yet, so treat this as the design, not a verified result.',
+    a: 'They show no ads and need no account, and what you open is meant to stay on your PC unless you copy or export it yourself. They do send anonymous usage statistics (app opens, session length) to our own server: not linked to you, not used for tracking, never including your files or text, and turned off with one switch in Settings. The privacy policy lists exactly what is sent. An outbound-traffic audit of each build is a release requirement and has not been done yet, so treat this as the design, not a verified result.',
   },
   {
     id: 'windows',

@@ -120,4 +120,4 @@ The branch counted 6 actions for its own UI: capture, 4 drags, save. **This app'
 - **Release work:** AOT for both architectures, installer and signing.
 
 ## Evidence and release gate
-See the [V2 product brief](../../docs/products/briefs/17-screen-clip.md). This is a bounded slice, not the full V2 specification. Superiority over ScreenToGif or Steps Recorder replacements is not claimed. No account, backend, telemetry, entitlement or release.
+See the [V2 product brief](../../docs/products/briefs/17-screen-clip.md). This is a bounded slice, not the full V2 specification. Superiority over ScreenToGif or Steps Recorder replacements is not claimed. No account, entitlement or release, and no backend beyond anonymous usage statistics (on by default, off in Settings).

@@ -46,7 +46,7 @@ const factsNote = s.rich('home.factsNote', {
       <div><dt>{s.t('home.ledgerDev')}</dt><dd>{s.number(apps.length)}</dd></div>
       <div><dt>{s.t('home.ledgerReleased')}</dt><dd>{s.number(0)}</dd></div>
       <div><dt>{s.t('home.ledgerMeasured')}</dt><dd>{s.number(measured)}</dd></div>
-      <div><dt>{s.t('home.ledgerTelemetry')}</dt><dd>{s.t('home.ledgerNone')}</dd></div>
+      <div><dt>{s.t('home.ledgerStats')}</dt><dd><a href={localeHref(locale, '/privacy/')}>{s.t('home.ledgerStatsValue')}</a></dd></div>
     </dl>
     <p class="ledger-note" set:html={factsNote} />
   </section>

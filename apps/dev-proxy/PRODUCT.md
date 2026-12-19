@@ -22,7 +22,7 @@ Turn one approved API response into a portable, secret-free regression check, an
   - Before writing, and again after reading the saved file back, it checks that none of the removed values is present: header and cookie secrets, sensitive query values, body secrets.
   - If any is present, nothing is saved.
   - JSON is written without escaping `+`, `&` and similar characters, so escaping can't hide a value from the check.
-- Local only. No proxy, TLS interception, network access or credential storage.
+- Local only. No proxy, TLS interception or credential storage; the only network use is anonymous usage statistics (off in Settings).
 
 ## Measured: 100 response pairs and 20 HAR files (2026-12-16)
 **Fixtures** come from `tests/DevProxy.Tests/Fixtures/make-api-fixtures.py` (seed 16), all synthetic: order-list responses with optional fields, nested objects, pagination and a planted access token in every body.
@@ -53,4 +53,4 @@ Turn one approved API response into a portable, secret-free regression check, an
 - No timed tasks with developers; new strings are not localized.
 
 ## Evidence and release gate
-See [V2 product brief](../../docs/products/briefs/16-dev-proxy.md). `foundry check dev-proxy`: 0 warnings, 19/19 tests. UIA drive: 0 unnamed buttons or text boxes. Windows builds, AOT, accessibility review, real captures, localization, original assets, installer/signing and user evidence must be recorded before promotion. No account, backend, default telemetry, entitlement or release.
+See [V2 product brief](../../docs/products/briefs/16-dev-proxy.md). `foundry check dev-proxy`: 0 warnings, 19/19 tests. UIA drive: 0 unnamed buttons or text boxes. Windows builds, AOT, accessibility review, real captures, localization, original assets, installer/signing and user evidence must be recorded before promotion. No account, entitlement or release, and no backend beyond anonymous usage statistics (on by default, off in Settings).

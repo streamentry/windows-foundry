@@ -16,7 +16,10 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        // Anonymous usage statistics, on by default with a switch in Settings (docs/agents/telemetry.md).
+        Foundry.UsageStatistics.Start("__TELEMETRY_APP__", "__SLUG__");
         window = new MainWindow();
+        window.Closed += (_, _) => Foundry.UsageStatistics.Stop();
         Foundry.AppIcon.Apply(window);
         window.Activate();
     }

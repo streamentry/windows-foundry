@@ -42,3 +42,7 @@ jobs:
       slug: ${{ needs.plan.outputs.slug }}
       version: ${{ needs.plan.outputs.version }}
       rid: ${{ matrix.rid }}
+    secrets:
+      TELEMETRY_ENDPOINT: ${{ secrets.TELEMETRY_ENDPOINT }}
+      TELEMETRY_KEY: ${{ secrets.TELEMETRY_KEY }}
+      TELEMETRY_KID: ${{ secrets.TELEMETRY_KID }}

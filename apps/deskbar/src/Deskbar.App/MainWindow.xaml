@@ -3,7 +3,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="QuietBar Travel">
     <Grid Padding="24" RowSpacing="12">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-        <StackPanel Spacing="4"><TextBlock Text="QuietBar Travel" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Local status that wakes only when something changes. Nothing is sampled while the bar is hidden or minimized. No network traffic." TextWrapping="Wrap" /></StackPanel>
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel Spacing="4"><TextBlock Text="QuietBar Travel" Style="{StaticResource TitleTextBlockStyle}" /><TextBlock Text="Local status that wakes only when something changes. Nothing is sampled while the bar is hidden or minimized. Status readings never leave this PC." TextWrapping="Wrap" /></StackPanel>
+            <Button x:Name="SettingsButton" Grid.Column="1" VerticalAlignment="Top" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings">
+                <Button.Flyout>
+                    <Flyout>
+                        <StackPanel MaxWidth="360" Spacing="8">
+                            <ToggleSwitch x:Name="ShareUsageToggle" Header="Share anonymous usage statistics" />
+                            <TextBlock Text="Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking, and never includes your files, text or other content." TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <HyperlinkButton Content="Privacy policy" NavigateUri="https://runlumi.app/windows/privacy/" Padding="0" />
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+                <SymbolIcon Symbol="Setting" />
+            </Button>
+        </Grid>
         <StackPanel Grid.Row="1" Spacing="16" VerticalAlignment="Center">
             <TextBlock x:Name="Clock" FontSize="40" Text="--:--" />
             <TextBlock x:Name="BatteryText" FontSize="20" Text="Battery: unknown" TextWrapping="Wrap" />

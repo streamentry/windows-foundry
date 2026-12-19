@@ -13,7 +13,34 @@
   <!-- AppIcon.cs is a WinUI helper; a Foundry app without WinUI (for example a plain Win32 exe) still gets the exe icon above. -->
   <ItemGroup Condition="'$(FoundryApplication)' == 'true' and '$(UseWinUI)' == 'true'">
     <Compile Include="$(MSBuildThisFileDirectory)shared/AppIcon.cs" Link="AppIcon.cs" />
+    <!-- Usage statistics (docs/agents/telemetry.md): every WinUI app references libs/Foundry.Telemetry. -->
+    <Compile Include="$(MSBuildThisFileDirectory)shared/UsageStatistics.cs" Link="UsageStatistics.cs" />
   </ItemGroup>
+  <!-- Telemetry build configuration. Release CI provides FoundryTelemetryEndpoint, FoundryTelemetryKey and
+       FoundryTelemetryKid from repository secrets as environment variables (never command-line arguments), plus
+       FoundryTelemetryEnvironment=production. They become assembly metadata on the app exe, read by
+       Foundry.Telemetry at startup. Without an endpoint and key nothing is embedded and the app sends and stores no
+       statistics. The values are never printed: the checks below report only which one is wrong. -->
+  <PropertyGroup Condition="'$(FoundryApplication)' == 'true'">
+    <FoundryTelemetryKid Condition="'$(FoundryTelemetryKid)' == ''">v1</FoundryTelemetryKid>
+    <FoundryTelemetryEnvironment Condition="'$(FoundryTelemetryEnvironment)' == ''">development</FoundryTelemetryEnvironment>
+    <FoundryTelemetryDistribution Condition="'$(FoundryTelemetryDistribution)' == ''">direct</FoundryTelemetryDistribution>
+    <FoundryTelemetryConfigured Condition="'$(FoundryTelemetryEndpoint)' != '' and '$(FoundryTelemetryKey)' != ''">true</FoundryTelemetryConfigured>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FoundryApplication)' == 'true' and '$(UseWinUI)' == 'true' and '$(FoundryTelemetryConfigured)' == 'true'">
+    <AssemblyMetadata Include="FoundryTelemetryEndpoint" Value="$(FoundryTelemetryEndpoint)" />
+    <AssemblyMetadata Include="FoundryTelemetryKey" Value="$(FoundryTelemetryKey)" />
+    <AssemblyMetadata Include="FoundryTelemetryKid" Value="$(FoundryTelemetryKid)" />
+    <AssemblyMetadata Include="FoundryTelemetryEnvironment" Value="$(FoundryTelemetryEnvironment)" />
+    <AssemblyMetadata Include="FoundryTelemetryDistribution" Value="$(FoundryTelemetryDistribution)" />
+  </ItemGroup>
+  <Target Name="FoundryValidateTelemetry" BeforeTargets="PrepareForBuild" Condition="'$(FoundryApplication)' == 'true' and '$(UseWinUI)' == 'true' and ('$(FoundryTelemetryEndpoint)' != '' or '$(FoundryTelemetryKey)' != '')">
+    <Error Condition="'$(FoundryTelemetryConfigured)' != 'true'" Text="Telemetry needs both FoundryTelemetryEndpoint and FoundryTelemetryKey; only one is set." />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(FoundryTelemetryEndpoint)', '^https://[A-Za-z0-9.-]+(:[0-9]+)?(/|/v1/ingest/?)?$'))" Text="FoundryTelemetryEndpoint must be an https origin such as https://telemetry.example.com, or that origin followed by /v1/ingest." />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(FoundryTelemetryKey)', '^[A-Za-z0-9_-]{43}$'))" Text="FoundryTelemetryKey must be the 32-byte ingestion key as unpadded base64url (43 characters)." />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(FoundryTelemetryKid)', '^[A-Za-z0-9_-]{1,32}$'))" Text="FoundryTelemetryKid must be 1-32 characters of A-Z, a-z, 0-9, '-' or '_'." />
+    <Error Condition="'$(FoundryTelemetryEnvironment)' != 'production' and '$(FoundryTelemetryEnvironment)' != 'development' and '$(FoundryTelemetryEnvironment)' != 'staging'" Text="FoundryTelemetryEnvironment must be production, development or staging." />
+  </Target>
   <ItemGroup Condition="'$(FoundryApplication)' == 'true' and Exists('$(MSBuildProjectDirectory)/../../assets/icon.ico')">
     <Content Include="$(MSBuildProjectDirectory)/../../assets/icon.ico" Link="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

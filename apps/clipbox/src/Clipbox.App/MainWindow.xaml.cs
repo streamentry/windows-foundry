@@ -11,7 +11,7 @@ public sealed partial class MainWindow : Window
     private readonly DispatcherTimer timer=new(){Interval=TimeSpan.FromSeconds(5)};
     public MainWindow()
     {
-        InitializeComponent();timer.Tick+=(_,_)=>Refresh();timer.Start();
+        InitializeComponent();Foundry.UsageStatistics.Bind(ShareUsageToggle);timer.Tick+=(_,_)=>Refresh();timer.Start();
         Clipboard.ContentChanged+=ClipboardChanged;
         Closed+=(_,_)=>{timer.Stop();Clipboard.ContentChanged-=ClipboardChanged;shelf.Clear();};
     }

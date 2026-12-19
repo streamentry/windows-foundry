@@ -2,4 +2,6 @@
   <Project Path="src/PathLens.App/PathLens.App.csproj" />
   <Project Path="src/PathLens.Core/PathLens.Core.csproj" />
   <Project Path="tests/PathLens.Tests/PathLens.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
 </Solution>

@@ -1,0 +1,65 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { repoUrl, siteName } from '../data/site';
+import { strings, type Locale } from '../i18n';
+
+// Privacy policy for the apps' anonymous usage statistics. Keep it exactly in line with
+// docs/agents/telemetry.md: change both together.
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = strings(locale);
+const path = '/privacy/';
+const updatedOn = '2026-12-19';
+const title = `${s.t('privacy.title')} | ${siteName}`;
+const repoLink = `<a href="${repoUrl}">${s.rich('home.repoLinkText')}</a>`;
+const updated = s.rich('privacy.updated', { date: `<time datetime="${updatedOn}">${s.date(updatedOn)}</time>` });
+---
+
+<SiteLayout title={title} description={s.t('privacy.description')} path={path} locale={locale} crumbs={[{ name: s.t('privacy.h1'), path }]}>
+  <article class="product privacy">
+    <header>
+      <h1>{s.t('privacy.h1')}</h1>
+      <p class="lede">{s.t('privacy.lede')}</p>
+      <p set:html={updated} />
+    </header>
+
+    <section aria-labelledby="sent-heading">
+      <h2 id="sent-heading">{s.t('privacy.sentHeading')}</h2>
+      <ul>
+        <li set:html={s.rich('privacy.sentEvents')} />
+        <li set:html={s.rich('privacy.sentIds')} />
+        <li set:html={s.rich('privacy.sentContext')} />
+        <li set:html={s.rich('privacy.sentCountry')} />
+      </ul>
+    </section>
+
+    <section aria-labelledby="never-heading">
+      <h2 id="never-heading">{s.t('privacy.neverHeading')}</h2>
+      <p>{s.t('privacy.never')}</p>
+    </section>
+
+    <section aria-labelledby="where-heading">
+      <h2 id="where-heading">{s.t('privacy.whereHeading')}</h2>
+      <p>{s.t('privacy.where')}</p>
+    </section>
+
+    <section aria-labelledby="offline-heading">
+      <h2 id="offline-heading">{s.t('privacy.offlineHeading')}</h2>
+      <p>{s.t('privacy.offline')}</p>
+    </section>
+
+    <section aria-labelledby="control-heading">
+      <h2 id="control-heading">{s.t('privacy.controlHeading')}</h2>
+      <p set:html={s.rich('privacy.control')} />
+    </section>
+
+    <section aria-labelledby="site-heading">
+      <h2 id="site-heading">{s.t('privacy.siteHeading')}</h2>
+      <p>{s.t('footer.note')}</p>
+      <p set:html={s.rich('privacy.questions', { repoLink })} />
+    </section>
+  </article>
+</SiteLayout>

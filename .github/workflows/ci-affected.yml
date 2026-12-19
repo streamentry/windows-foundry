@@ -42,6 +42,18 @@ jobs:
           fi
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "has_apps=$(python -c 'import json,sys; print(str(bool(json.loads(sys.argv[1])["include"])).lower())' "$matrix")" >> "$GITHUB_OUTPUT"
+  libraries:
+    # Plain net10.0 libraries (no WinUI) are tested on Linux on every run, whatever the affected apps are.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - run: dotnet test libs/Foundry.Telemetry.Tests/Foundry.Telemetry.Tests.csproj -c Release
   build:
     needs: plan
     if: needs.plan.outputs.has_apps == 'true'
@@ -81,13 +93,15 @@ jobs:
   required:
     name: Foundry required
     runs-on: ubuntu-latest
-    needs: [plan, build]
+    needs: [plan, libraries, build]
     if: always()
     env:
       PLAN: ${{ needs.plan.result }}
+      LIBRARIES: ${{ needs.libraries.result }}
       BUILD: ${{ needs.build.result }}
       HAS_APPS: ${{ needs.plan.outputs.has_apps }}
     steps:
       - run: |
           test "$PLAN" = success
+          test "$LIBRARIES" = success
           if [[ "$HAS_APPS" == true ]]; then test "$BUILD" = success; else test "$BUILD" = skipped; fi

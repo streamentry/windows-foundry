@@ -13,6 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <ProjectReference Include="../../../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
     <ProjectReference Include="../ScreenClip.Core/ScreenClip.Core.csproj" />
     <ProjectReference Include="../ScreenClip.Windows/ScreenClip.Windows.csproj" />
   </ItemGroup>

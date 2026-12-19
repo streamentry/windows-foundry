@@ -10,7 +10,7 @@ public sealed partial class MainWindow : Window
     private readonly DispatcherTimer timer=new(){Interval=TimeSpan.FromSeconds(3)};
     private ThemeState? baseline,last;
     private readonly List<string> changes=[];
-    public MainWindow(){InitializeComponent();timer.Tick+=(_,_)=>Observe();Closed+=(_,_)=>timer.Stop();}
+    public MainWindow(){InitializeComponent();Foundry.UsageStatistics.Bind(ShareUsageToggle);timer.Tick+=(_,_)=>Observe();Closed+=(_,_)=>timer.Stop();}
     private static ThemeState Read()
     {
         bool? apps=null,system=null,contrast=null;

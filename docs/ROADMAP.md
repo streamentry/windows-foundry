@@ -64,7 +64,7 @@ Use File Organizer / Invoice Inbox as the first product test. Keep each app inde
 - [ ] Configure Azure Artifact Signing; implement Velopack, signing and update/rollback qualification, WinGet manifest PR; verify package signatures, SBOM and provenance.
 - [ ] Add tray template with tested lifecycle and optional Rust template with tested C ABI and native runtime packaging.
 - [x] Add a separate MSIX distribution adapter for the requested Microsoft Store path; use it only after each app passes its product and release gates.
-- [ ] Create platform canary release and verify telemetry-free offline behavior and install/update tests.
+- [ ] Create platform canary release and verify offline behavior (usage statistics queue and send later; nothing else leaves the PC) and install/update tests.
 
 ## P2 — measured scaling
 - [ ] At 20 apps: optimize dependency closure cache and shard balance from measurements; version shared APIs.

@@ -210,4 +210,9 @@
   <data name="RecoveryStateMoved" xml:space="preserve"><value>[Mövéd; çàñ bé ŕéštöŕéd !!]</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>[Ñéédš ýöûŕ ŕévîéw !!]</value></data>
   <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>[Šéttîñgš !!]</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>[Šéttîñgš !!]</value></data>
+  <data name="ShareUsageToggle.Header" xml:space="preserve"><value>[Šhàŕé àñöñýmöûš ûšàgé štàtîštîçš !!!]</value></data>
+  <data name="ShareUsageNote.Text" xml:space="preserve"><value>[Šéñdš àñöñýmöûš ûšàgé štàtîštîçš (àpp öpéñš, šéššîöñ léñgth) tö öûŕ öwñ šéŕvéŕ. Ñöt lîñkéd tö ýöû, ñöt ûšéd föŕ tŕàçkîñg, àñd ñévéŕ îñçlûdéš ýöûŕ fîléš, téxt öŕ öthéŕ çöñtéñt. !!!!!!!!!!!!!!!!!]</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>[Pŕîvàçý pölîçý !!]</value></data>
 </root>
