@@ -3,5 +3,14 @@
   "site": {
     "listed": true
   },
-  "results": []
+  "results": [
+    {
+      "id": "app-killed-mid-batch",
+      "result": "The published app, killed while moving 1,500 or 3,000 files and again while undoing them, lost or changed no file; after relaunch, undo restored every file (3 of 3 runs).",
+      "caveat": "Synthetic text files, unpackaged x64 Native AOT exe on one Windows 11 PC; not yet an installed package, ARM64 or invoice filing.",
+      "date": "2026-12-20",
+      "source": "PRODUCT.md#real-app-killed-mid-batch-through-its-window-2026-12-20",
+      "public": false
+    }
+  ]
 }

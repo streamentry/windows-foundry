@@ -320,3 +320,15 @@ Kill points: after each of the three intent writes, after each of the three move
 Result: all 10 pass locally (Windows 11 x64, .NET 10 Release, standard user, fixed NTFS drive in %TEMP%), with the other 49 Windows tests. Mutation check: when the intent write is removed from `MoveJournal.Apply`, 9 of the 10 fail (the harness self-check still passes). No app code change was needed.
 
 Not covered, so release checklist item 2.2 stays open: the installed app (MSIX or Velopack) killed from Task Manager while its UI runs a batch; a kill inside `File.Move` or between an intent's temporary write and its rename (no boundary exists there; recovery ignores the temporary `.pending` file); power loss and disk write caching.
+
+## Real app killed mid-batch through its window (2026-12-20)
+New drive script `tests/ui/kill-mid-batch.ps1` drives the published Native AOT exe (`foundry.py publish file-organizer --rid win-x64`, version 0.1.7 from main at 2e0a06c) through UI Automation on a synthetic inbox of plain text files, and terminates the process from outside (`Stop-Process -Force`, which calls TerminateProcess, as Task Manager's End task does):
+1. Preview, Move, confirm; kill once 40% of the files are filed.
+2. Relaunch; Undo batches must say the batch is interrupted with exactly the filed files recoverable and none to review. Confirm the undo; kill once half of them are back.
+3. Relaunch; Undo batches must offer exactly the files still filed; the undo then finishes.
+4. A new batch must be accepted, file every file, and undo completely; no unfinished batch is left in the journal.
+After every step each file must be at exactly one of its two paths with its original SHA-256, and no other file may appear. The script reads only buttons, dialogs, the file system and the numbers in the status line, so it does not depend on the UI language. It removes only the journal folder of its own temporary inbox, and only after a pass.
+
+Result: 3 of 3 runs pass (Windows 11 Pro 10.0.26300 x64, standard user, en-US UI, fixed NTFS drive in %TEMP%). Kill points: 605 of 1,500 filed then 286 left filed during undo; 1,213 of 3,000 then 597; 1,204 of 3,000 then 580. Mutation check: with the intent write removed from `MoveJournal.Apply` in a separate build, the run fails at step 2 (611 files filed, 0 offered for undo).
+
+Not covered, so release checklist item 2.2 stays open: an installed package (MSIX or Velopack; this was the unpackaged published exe, which ships the same binary), ARM64, a kill during invoice filing (`Filed\YYYY-MM` renaming, same journal), power loss and disk write caching. The run is local only; it needs an interactive desktop and is not in CI.
