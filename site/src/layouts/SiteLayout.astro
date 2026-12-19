@@ -1,0 +1,109 @@
+---
+import '../styles/site.css';
+import { absolute, href, parentName, parentUrl, repoUrl, siteName, siteOrigin, tagline } from '../data/site';
+
+interface Crumb {
+  readonly name: string;
+  readonly path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path under /windows, such as `/port-doctor/`. */
+  path?: string;
+  /** Absolute or /windows-relative social image; omitted pages use a summary card. */
+  image?: { url: string; alt: string };
+  /** Extra schema.org nodes for this page; Organization, WebSite and WebPage are added here. */
+  schema?: readonly Record<string, unknown>[];
+  pageType?: 'WebPage' | 'CollectionPage' | 'ItemPage';
+  crumbs?: readonly Crumb[];
+  noindex?: boolean;
+  /** Optional accent pair for app pages: light, dark. */
+  hue?: readonly [string, string];
+}
+
+const { title, description, path = '/', image, schema = [], pageType = 'WebPage', crumbs = [], noindex = false, hue } = Astro.props;
+const canonical = absolute(path);
+const fullTitle = title.includes('RunLumi') ? title : `${title} | ${siteName}`;
+
+// The parent organization is defined by the root site; reference the same node without adding properties to it.
+const org = { '@type': 'Organization', '@id': `${siteOrigin}/#organization`, name: parentName, url: parentUrl };
+const website = { '@type': 'WebSite', '@id': `${absolute('/')}#website`, name: siteName, url: absolute('/'), description: tagline, inLanguage: 'en', publisher: { '@id': org['@id'] }, sameAs: [repoUrl] };
+const page = { '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: 'en', isPartOf: { '@id': website['@id'] }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image.url } } : {}) };
+const trail = [{ name: siteName, path: '/' }, ...crumbs];
+const breadcrumb = crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absolute(c.path) })) }] : [];
+const graph = { '@context': 'https://schema.org', '@graph': noindex ? [org, website] : [org, website, page, ...breadcrumb, ...schema] };
+const robots = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1';
+const hueStyle = hue ? `--hue:${hue[0]};--hue-dark:${hue[1]}` : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" type="application/xml" href={href('/sitemap.xml')} />
+    <link rel="alternate" type="text/plain" href={href('/llms.txt')} title="Plain-text summary for language models" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image.url} />}
+    {image && <meta property="og:image:alt" content={image.alt} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image.url} />}
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  </head>
+  <body style={hueStyle}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="brand" href={href('/')}>
+        <span class="brand-parent">RunLumi</span>
+        <span class="brand-slash" aria-hidden="true">/</span>
+        <span class="brand-child">Windows</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href={`${href('/')}#apps`}>Apps</a>
+        <a href={`${href('/')}#status`}>Status</a>
+        <a href={`${href('/')}#questions`}>Questions</a>
+      </nav>
+    </header>
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            {trail.map((c, i) => (
+              <li>{i < trail.length - 1 ? <a href={href(c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <p class="footer-line">
+        <strong>{siteName}</strong> is the Windows side of <a href={parentUrl}>{parentName}</a>.
+      </p>
+      <nav aria-label="Footer navigation">
+        <a href="/mac-apps/">Mac apps</a>
+        <a href="/apps/">Mobile apps</a>
+        <a href={href('/llms.txt')}>llms.txt</a>
+        <a href={href('/sitemap.xml')}>Sitemap</a>
+      </nav>
+      <p class="footer-note">This site sets no cookies and runs no analytics or third-party scripts.</p>
+    </footer>
+  </body>
+</html>

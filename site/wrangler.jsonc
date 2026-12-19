@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "runlumi-windows",
+  "compatibility_date": "2026-11-08",
+  "workers_dev": false,
+  // Static assets only. These routes are more specific than the root site's
+  // runlumi.app/* route, so they take precedence for /windows paths only.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "routes": [
+    { "pattern": "runlumi.app/windows", "zone_name": "runlumi.app" },
+    { "pattern": "runlumi.app/windows/*", "zone_name": "runlumi.app" },
+  ],
+}

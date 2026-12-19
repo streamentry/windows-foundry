@@ -36,6 +36,7 @@ class FoundryTests(unittest.TestCase):
         self.assertEqual(["reference-counter","second-app"],f.affected(self.root,["libs/Foundry.Storage/AppPaths.cs"]))
         self.assertEqual(["reference-counter","second-app"],f.affected(self.root,["Directory.Packages.props"]))
         self.assertEqual([],f.affected(self.root,["docs/QUALITY.md"]))
+        self.assertEqual([],f.affected(self.root,["site/src/pages/index.astro"]))
 
     def test_shard_1000(self):
         slugs=[f"app-{i}" for i in range(1000)]
