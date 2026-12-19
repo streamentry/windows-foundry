@@ -13,6 +13,7 @@ Add-Type -Namespace FoundryUi -Name Native -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hWnd, IntPtr hdc, uint flags);
 [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr hWnd);
 [DllImport("user32.dll")] public static extern bool SetProcessDpiAwarenessContext(IntPtr value);
+[DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr hWnd, int attribute, out RECT value, int size);
 public struct RECT { public int Left, Top, Right, Bottom; }
 '@
 # Per-monitor DPI awareness so window rectangles are in physical pixels.
@@ -115,16 +116,23 @@ function Save-FoundryWindowImage {
   if (-not [FoundryUi.Native]::GetWindowRect($hwnd, [ref]$r)) { throw 'GetWindowRect failed' }
   $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
   if ($w -le 0 -or $h -le 0) { throw "Window has no size: ${w}x$h" }
-  $bitmap = [Drawing.Bitmap]::new($w, $h)
-  $g = [Drawing.Graphics]::FromImage($bitmap)
+  # GetWindowRect includes the invisible resize border; DWM's extended frame bounds are the visible window.
+  $v = [FoundryUi.Native+RECT]::new()
+  if ([FoundryUi.Native]::DwmGetWindowAttribute($hwnd, 9, [ref]$v, 16) -ne 0) { $v = $r }
+  $crop = [Drawing.Rectangle]::new($v.Left - $r.Left, $v.Top - $r.Top, $v.Right - $v.Left, $v.Bottom - $v.Top)
+  $full = [Drawing.Bitmap]::new($w, $h)
+  $g = [Drawing.Graphics]::FromImage($full)
   try {
     $hdc = $g.GetHdc()
     $ok = [FoundryUi.Native]::PrintWindow($hwnd, $hdc, 2)
     $g.ReleaseHdc($hdc)
-    if (-not $ok) { $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bitmap.Size) }
+    if (-not $ok) { $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $full.Size) }
+    $bitmap = $full.Clone($crop, $full.PixelFormat)
     New-Item -ItemType Directory -Force -Path (Split-Path $Path) | Out-Null
     $bitmap.Save($Path, [Drawing.Imaging.ImageFormat]::Png)
-  } finally { $g.Dispose(); $bitmap.Dispose() }
+    $w = $crop.Width; $h = $crop.Height
+    $bitmap.Dispose()
+  } finally { $g.Dispose(); $full.Dispose() }
   [pscustomobject]@{ Path = $Path; Width = $w; Height = $h; Dpi = [FoundryUi.Native]::GetDpiForWindow($hwnd) }
 }
 
