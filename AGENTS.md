@@ -112,6 +112,15 @@ Read app metadata, PRODUCT.md, DESIGN.md, docs/ARCHITECTURE.md and docs/QUALITY.
 - Update each app's PRODUCT.md and docs/ROADMAP.md with verified progress, failed checks, next actions and blockers. Close obsolete plans.
 - For shared changes, review affected apps and keep old APIs compatible; isolate risky migrations by module/version. Prefer an additive change over a forced migration.
 
+## Website: runlumi.app/windows
+The public site in `site/` describes every app. Keep it true and current in the same PR as the app change. Read site/README.md first.
+- **New app:** add an entry to `site/src/data/apps.ts`, or to `unlisted` with a reason (internal, hold, parked). The build fails if an app folder is neither. Use the registry name and hue from docs/DESIGN_SYSTEM.md, a stable URL `path` from the product name, and one primary search `phrase` from PRODUCT.md. Choose the category whose existing apps share its audience.
+- **App update:** when an app's job, abilities, limits, name, status or measured results change, update its entry and `factsCheckedOn` in `site/src/data/site.ts`. Parking or holding an app moves it to `unlisted`. Never change an app's `path` once published; if you must, keep a redirect.
+- **Claims:** every sentence needs support in PRODUCT.md or docs/STORE_RELEASE_TRACKER.md. Quote a measured result only with its caveat (fixture source, author, missing incumbent run). Present offline, privacy and no-telemetry statements as design until the offline and traffic checks are recorded. No download, Store or price claim until the tracker records a public release. On release, add the real download or listing link and update the status guard in `site/src/data/manifests.ts` in the same PR.
+- **SEO:** one natural, unbranded search phrase per page in the title; a specific description; plain headings that name the task; no keyword stuffing, synonym pages or competitor names in titles. Keep canonicals, sitemap and JSON-LD (`SoftwareApplication`, `BreadcrumbList`, `ItemList`, `FAQPage`) generated from the catalog rather than hand-written.
+- **GEO:** keep llms.txt and llms-full.txt accurate. They are generated from the same catalog and FAQ, so fix facts at the source. Write self-contained, quotable sentences that state who the app is for, what it does, what it never does and its status. Update the FAQ when a common question's answer changes.
+- **Checks:** run `npm ci && npm run build && npm run check` in `site/` before the PR. For layout changes, also check 320, 768 and 1440 px in light and dark. Pushes to main that touch the site, an app manifest, icon or PRODUCT.md, or the release tracker deploy automatically through `.github/workflows/site.yml`; confirm the run and its smoke test passed.
+
 ## Design system and original art
 Every app must look and feel like its own product while behaving like a native Windows app.
 - Each app has `apps/<slug>/DESIGN.md`. Read it and docs/DESIGN_SYSTEM.md before any UI, icon, store art or copy change, and update it in the same PR when the design changes. `foundry validate` fails without it.
