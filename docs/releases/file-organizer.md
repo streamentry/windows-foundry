@@ -10,7 +10,7 @@ The focus app (see [one release at a time](../agents/product-selection.md#one-re
 ## 2. Data safety and recovery
 - [ ] Windows CI green on the release commit for x64 and ARM64 Native AOT ([ROADMAP P0](../ROADMAP.md#product-p0--file-organizer--invoice-inbox)).
 - [ ] Kill the process at each journal boundary (intent, rename, finish, restore) on a real install; restart, undo and compare hashes and paths.
-- [ ] Disk full, permission denied, junction and cloud-placeholder cases behave as documented.
+- [ ] Disk full, permission denied, junction and cloud-placeholder cases behave as documented. Junction, permission-denied and file-in-use cases pass on real NTFS (10 tests, 2026-12-19, [PRODUCT.md](../../apps/file-organizer/PRODUCT.md#junction-permission-and-file-in-use-cases-on-real-ntfs-2026-12-19)); disk full and cloud placeholders remain.
 
 ## 3. Offline and privacy (required before any offline or privacy claim)
 - [ ] [Offline release checks](../ROADMAP.md#offline-release-checks) on the signed package: fresh install with networking blocked, standard user, cold start, full flow, restart, recovery and export.

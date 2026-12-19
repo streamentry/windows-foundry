@@ -276,3 +276,20 @@ Choices to review:
 - Terms each drafter was unsure of: "handoff", "batch" (undo batches), "file" as a verb, "journal", "fingerprint" (hash), "held back", and the day-first/month-first options.
 
 Checks: new `LocaleResourceTests` (63 tests) checks that at least 31 languages ship, every locale has exactly the en-US keys and the same `{n}` placeholders, no empty value, every value formats without throwing, and the reading direction matches the script (RightToLeft for ar and he). de-DE and ja-JP gained the missing `Root.FlowDirection` key. In the Native AOT x64 0.1.6 build, captured at this PC's scale: he-IL mirrors the layout like ar-SA; hi-IN, th-TH and el-GR render without clipped labels, and in hi-IN two commands move into the overflow menu. Not checked: the other 23 new locales in the real UI, 200% scale, dialogs and list rows in the new locales.
+
+## Junction, permission and file-in-use cases on real NTFS (2026-12-19)
+New `NtfsEdgeCaseTests` (10 tests, in `FileOrganizer.WindowsTests`) run the move journal against real NTFS junctions, deny ACLs and open file handles instead of simulated exceptions. All 10 passed locally on Windows 11 (x64, .NET 10 Release, standard user, fixed NTFS drive in %TEMP%), together with the other 26 Windows tests and the 155 core tests.
+
+What they show:
+- A category folder that is a junction is marked as a conflict in the preview; the move is refused, and nothing is written into the junction's target. The same holds when the junction appears between preview and move.
+- A folder chosen through a junction is rejected for preview and for recovery.
+- A source the user cannot read is skipped with a per-file message; the batch finishes, so the next batch is not blocked.
+- A source that cannot be renamed (deny Delete on the file and Delete-child on its folder) stays in place; recovery reports "original present"; after access returns it moves normally.
+- A source that another app holds open without delete sharing, as many PDF viewers do, is skipped and moves on the next run.
+- A category folder that denies creating files leaves the source in place.
+- When undo is blocked (permissions or the moved file is open), the file stays at its destination and recovery keeps offering it (`CanRestore` 1); undo succeeds after access returns.
+- A read-only file moves and is restored with its read-only attribute.
+
+Design note found while writing them: a batch's `finished` marker means the apply completed, not that undo finished; recovery state comes from the per-file checks.
+
+Not covered: disk full, cloud placeholders (OneDrive Files On-Demand), network or removable drives (refused by design), and the installed app's UI messages for these cases. Release checklist item 2.3 stays open for disk full and cloud placeholders. Process-kill tests at each journal boundary (item 2.2) are still simulated only.
