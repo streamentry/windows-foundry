@@ -293,3 +293,16 @@ What they show:
 Design note found while writing them: a batch's `finished` marker means the apply completed, not that undo finished; recovery state comes from the per-file checks.
 
 Not covered: disk full, cloud placeholders (OneDrive Files On-Demand), network or removable drives (refused by design), and the installed app's UI messages for these cases. Release checklist item 2.3 stays open for disk full and cloud placeholders. Process-kill tests at each journal boundary (item 2.2) are still simulated only.
+
+## Cloud placeholders (OneDrive Files On-Demand) (2026-12-19)
+Bug found and fixed: a file whose content is not on this PC (attribute Offline, RECALL_ON_OPEN or RECALL_ON_DATA_ACCESS) was planned in the category preview, hashed before the move and on undo, and hashed by the filing plan. Windows usually hides a cloud placeholder's reparse point from ordinary apps, so the existing reparse-point exclusion did not catch it. Reading such a file downloads it, or fails without a connection. Only the reconciliation scan already skipped Offline files, and it did not check the two recall attributes.
+
+Now one check (`Organizer.IsNotLocal`) is used by the preview, the move journal (before a move and before undo), the filing plan, the reconciliation scan and the text intake. Such a file is never read, hashed or moved:
+- Preview leaves it out.
+- If it goes online-only between preview and move, the move is refused with a per-file message; the batch finishes.
+- If a moved file goes online-only before undo, recovery reports it as needs review and undo leaves it in place; once it is back on this PC, undo works. Trade-off: renaming a placeholder back would be safe without reading it, but undo verifies the file's hash first, so it waits rather than downloading.
+- The filing plan reports it as "Skipped linked, hidden, system or offline file." (existing string, all 31 locales) instead of hashing it.
+
+Evidence: new `CloudPlaceholderTests` (13 tests: 8 attribute cases, 5 behaviour cases on real NTFS with the Offline attribute set) pass locally on Windows 11 x64, .NET 10, standard user. Without the fix, 4 of the 5 behaviour tests fail (the reconciliation one already passed). The full Windows test project passed 48 of 49 in the first run; the one failure was a wrong assertion in the new reconciliation test (it counted the fixture's other file), since corrected.
+
+Not covered: a real OneDrive or other cloud-provider placeholder (the recall attributes cannot be set by an app, so they are tested at the attribute check only), the installed app's UI for these cases, and disk full. Release checklist item 2.3 stays open for a real OneDrive placeholder check and disk full.

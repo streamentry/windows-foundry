@@ -90,6 +90,7 @@ public static class InvoiceIntake
                 var info = new FileInfo(file);
                 if ((info.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System)) != 0)
                     throw new IOException(ReviewText.Format("ErrLinkedHiddenOrSystemFile"));
+                if (Organizer.IsNotLocal(info.Attributes)) throw new IOException(ReviewText.Format("DocSkippedSpecial"));
                 using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read);
                 if (stream.Length > 400_000) throw new IOException(ReviewText.Format("ErrTextFileExceedsByteLimit"));
                 var bytes = new byte[checked((int)stream.Length)];
