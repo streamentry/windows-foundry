@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "listed": true
+  },
+  "results": [
+    {
+      "id": "redaction-regressions",
+      "result": "21 redaction regression cases; a drag-to-mask bug that could miss the bottom row was fixed.",
+      "caveat": "Project fixtures at 150% scale on one PC.",
+      "date": "2026-12-19",
+      "source": "PRODUCT.md#ported-from-the-redaction-branch-2026-12-19",
+      "public": true
+    }
+  ]
+}

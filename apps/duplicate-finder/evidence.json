@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "listed": true
+  },
+  "results": [
+    {
+      "id": "edited-copy-recall",
+      "result": "A visual-signature fallback raised held-out edited copies found from 93/100 to 100/100.",
+      "caveat": "Synthetic photo fixtures. On the same set, its labelling precision without photo metadata was worse than a popular duplicate finder’s: some burst frames are labelled “probably archived” and copied to be safe.",
+      "date": "2026-12-19",
+      "source": "PRODUCT.md",
+      "public": true
+    }
+  ]
+}
