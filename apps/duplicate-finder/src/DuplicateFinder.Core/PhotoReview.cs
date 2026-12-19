@@ -9,7 +9,7 @@ namespace DuplicateFinder.Core;
 public sealed record PhotoFacts(
     string Path, long Length,
     string? CaptureTime = null, string? SubSecond = null, string? Camera = null,
-    int Width = 0, int Height = 0, ulong? Signature = null, string? ReadNote = null)
+    int Width = 0, int Height = 0, ulong? Signature = null, string? ReadNote = null, VisualSignature? Visual = null)
 {
     public bool HasPicture => Signature is not null && Width > 0 && Height > 0;
     public bool Unreadable => Length < 0;
@@ -114,6 +114,20 @@ public static class PhotoReview
                     int d = Distance(item.Signature!.Value, a.Signature!.Value);
                     if (d < bestDistance) { bestDistance = d; best = a; }
                 }
+            // 3b. The difference hash misses light crops. Only then, try the finer visual check (same aspect ratio).
+            bool byVisual = false;
+            if ((best is null || bestDistance > SimilarBits) && item.HasPicture && item.Visual is not null)
+            {
+                best = null;
+                double closest = VisualSignature.Threshold;
+                foreach (var a in pictures)
+                {
+                    if (a.Visual is null || !SameAspect(item, a)) continue;
+                    double d = VisualSignature.Distance(item.Visual, a.Visual, closest);
+                    if (d <= closest) { closest = d; best = a; byVisual = true; }
+                }
+                if (byVisual) bestDistance = 0;
+            }
             if (best is null || bestDistance > SimilarBits)
             {
                 reviews.Add(new(file, PhotoClass.Missing, null, item.HasPicture ? "no matching photo in the archive" : "no identical file in the archive; picture not compared (" + (item.ReadNote ?? "format not decoded") + ")", true));
@@ -141,6 +155,7 @@ public static class PhotoReview
                     ? "same picture and capture second, but a burst shot cannot be ruled out: copied to be safe"
                     : "same picture, but capture time is missing so a separate shot cannot be ruled out: copied to be safe", true));
             }
+            if (byVisual) reviews[^1] = reviews[^1] with { Reason = reviews[^1].Reason + " (found by the finer picture check, for example a light crop)" };
         }
         return reviews;
     }
