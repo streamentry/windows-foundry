@@ -2,7 +2,7 @@
   "schema_version": 1,
   "registry_name": "offline-first-product-ideas",
   "registry_owner": "windows-foundry",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-19",
   "source": {
     "type": "user-submitted",
     "captured_at": "2026-12-17",
@@ -305,6 +305,38 @@
       "risks": [
         "Captured payloads may contain credentials or personal data.",
         "Local-network exposure needs explicit bind and access controls."
+      ]
+    },
+    {
+      "id": "OFL-11",
+      "source_order": 11,
+      "slug": "offline-budget-from-bank-exports",
+      "title": "Offline Budget from Bank Exports",
+      "category": "desktop-utility",
+      "platforms": [
+        "Windows"
+      ],
+      "target_foundries": [
+        "windows-foundry"
+      ],
+      "primary_buyer": "Households who budget monthly on a Windows PC and refuse to give bank logins to an aggregator or pay a budgeting subscription",
+      "job_to_be_done": "Import the month's bank and card exports (CSV, OFX/QFX), categorize transactions with reusable local rules, reconcile against statement balances and see spending against a monthly plan.",
+      "offline_value": "Ownership and privacy, not a badge: no bank credentials shared with an aggregator, transaction history stays in a local file the user owns, and the budget keeps working when a hosted service shuts down (Mint closed after Intuit's Nov 2023 announcement; Microsoft's Money in Excel stopped connecting accounts on 2023-06-30).",
+      "price_hypothesis": "Free core budget; optional one-time unlock hypothesis (unpriced). Safety, export and backup stay free.",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "OFL-08 (shares CSV import parsing, but serves analysts cleaning large tables, not monthly household budgeting)",
+        "file-organizer / Invoice Inbox (business documents for bookkeepers; different buyer and job)",
+        "MAU reasoning and sources: ideas/WORKLOG.md entry 2026-12-19 15:14"
+      ],
+      "next_test": "MAU check before any code: record Microsoft Store search results and visible review counts for 'budget' and 'personal finance' on 2 locales (en-US, de-DE); then test CSV import and auto-categorize on 5 real-shaped synthetic exports from different banks with 5 people who budget monthly.",
+      "stop_condition": "Stop if Store search shows no reachable impressions path to >1,000 MAU (hypothesis: ~20k monthly impressions x 5% install x 30% month-2 retention), or if testers will not repeat the monthly import because bank exports are too inconsistent to categorize with under 10 minutes of review.",
+      "risks": [
+        "Bank export formats vary widely per bank and country; import must never silently drop or double-count rows.",
+        "Users may prefer automatic bank sync; manual monthly import adds friction that may cap retention.",
+        "Market numbers are mostly third-party (Mint 3.6M MAU in 2021 via Bloomberg/Engadget; r/personalfinance ~21-22M members via third-party trackers, 2025) and do not measure Windows Store demand.",
+        "Financial data is sensitive: backups and readable exports must be explicit user actions; no financial advice claims."
       ]
     }
   ]
