@@ -1,0 +1,90 @@
+# excluded port ranges on the measuring PC: 0; base port 47120; holder PID recorded as 4242
+scenario	probe	port	actual(default)	actual(exclusive)	verdict	netstat
+nothing	bind TCP 127.0.0.1	47120	ok	ok	NoConflictObserved	
+nothing	bind TCP 0.0.0.0	47120	ok	ok	NoConflictObserved	
+nothing	bind TCP ::1	47120	ok	ok	NoConflictObserved	
+nothing	bind TCP ::	47120	ok	ok	NoConflictObserved	
+nothing	connect TCP 127.0.0.1	47120	ConnectionRefused	-	NoListener	
+nothing	connect TCP ::1	47120	ConnectionRefused	-	NoListener	
+nothing	bind UDP 127.0.0.1	47120	ok	ok	NoConflictObserved	
+nothing	bind UDP 0.0.0.0	47120	ok	ok	NoConflictObserved	
+tcp 127.0.0.1	bind TCP 127.0.0.1	47121	AddressAlreadyInUse	AddressAlreadyInUse	InUse	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 127.0.0.1	bind TCP 0.0.0.0	47121	ok	AddressAlreadyInUse	Unknown	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 127.0.0.1	bind TCP ::1	47121	ok	ok	NoConflictObserved	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 127.0.0.1	bind TCP ::	47121	ok	ok	Unknown	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 127.0.0.1	connect TCP 127.0.0.1	47121	ok	-	ListenerPresent	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 127.0.0.1	connect TCP ::1	47121	ConnectionRefused	-	AddressMismatch	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 127.0.0.1	bind UDP 127.0.0.1	47121	ok	ok	NoConflictObserved	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 127.0.0.1	bind UDP 0.0.0.0	47121	ok	ok	NoConflictObserved	TCP|127.0.0.1:47121|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	bind TCP 127.0.0.1	47122	ok	ok	Unknown	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	bind TCP 0.0.0.0	47122	AddressAlreadyInUse	AddressAlreadyInUse	InUse	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	bind TCP ::1	47122	ok	ok	NoConflictObserved	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	bind TCP ::	47122	ok	ok	Unknown	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	connect TCP 127.0.0.1	47122	ok	-	ListenerPresent	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	connect TCP ::1	47122	ConnectionRefused	-	AddressMismatch	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	bind UDP 127.0.0.1	47122	ok	ok	NoConflictObserved	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0	bind UDP 0.0.0.0	47122	ok	ok	NoConflictObserved	TCP|0.0.0.0:47122|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	bind TCP 127.0.0.1	47123	AccessDenied	AccessDenied	Unknown	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	bind TCP 0.0.0.0	47123	AddressAlreadyInUse	AddressAlreadyInUse	InUse	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	bind TCP ::1	47123	ok	ok	NoConflictObserved	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	bind TCP ::	47123	ok	ok	Unknown	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	connect TCP 127.0.0.1	47123	ok	-	ListenerPresent	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	connect TCP ::1	47123	ConnectionRefused	-	AddressMismatch	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	bind UDP 127.0.0.1	47123	ok	ok	NoConflictObserved	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp 0.0.0.0 exclusive	bind UDP 0.0.0.0	47123	ok	ok	NoConflictObserved	TCP|0.0.0.0:47123|0.0.0.0:0|LISTENING|4242
+tcp ::1	bind TCP 127.0.0.1	47124	ok	ok	NoConflictObserved	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp ::1	bind TCP 0.0.0.0	47124	ok	ok	NoConflictObserved	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp ::1	bind TCP ::1	47124	AddressAlreadyInUse	AddressAlreadyInUse	InUse	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp ::1	bind TCP ::	47124	ok	AddressAlreadyInUse	Unknown	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp ::1	connect TCP 127.0.0.1	47124	ConnectionRefused	-	AddressMismatch	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp ::1	connect TCP ::1	47124	ok	-	ListenerPresent	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp ::1	bind UDP 127.0.0.1	47124	ok	ok	NoConflictObserved	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp ::1	bind UDP 0.0.0.0	47124	ok	ok	NoConflictObserved	TCP|[::1]:47124|[::]:0|LISTENING|4242
+tcp :: v6only	bind TCP 127.0.0.1	47125	ok	ok	NoConflictObserved	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: v6only	bind TCP 0.0.0.0	47125	ok	ok	NoConflictObserved	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: v6only	bind TCP ::1	47125	ok	ok	Unknown	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: v6only	bind TCP ::	47125	AddressAlreadyInUse	AddressAlreadyInUse	InUse	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: v6only	connect TCP 127.0.0.1	47125	ConnectionRefused	-	AddressMismatch	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: v6only	connect TCP ::1	47125	ok	-	ListenerPresent	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: v6only	bind UDP 127.0.0.1	47125	ok	ok	NoConflictObserved	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: v6only	bind UDP 0.0.0.0	47125	ok	ok	NoConflictObserved	TCP|[::]:47125|[::]:0|LISTENING|4242
+tcp :: dual-stack	bind TCP 127.0.0.1	47126	ok	ok	Unknown	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp :: dual-stack	bind TCP 0.0.0.0	47126	ok	ok	Unknown	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp :: dual-stack	bind TCP ::1	47126	ok	ok	Unknown	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp :: dual-stack	bind TCP ::	47126	ok	ok	Unknown	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp :: dual-stack	connect TCP 127.0.0.1	47126	ok	-	ListenerPresent	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp :: dual-stack	connect TCP ::1	47126	ok	-	ListenerPresent	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp :: dual-stack	bind UDP 127.0.0.1	47126	ok	ok	NoConflictObserved	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp :: dual-stack	bind UDP 0.0.0.0	47126	ok	ok	NoConflictObserved	TCP|0.0.0.0:47126|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47126|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	bind TCP 127.0.0.1	47127	AddressAlreadyInUse	AddressAlreadyInUse	InUse	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	bind TCP 0.0.0.0	47127	ok	AddressAlreadyInUse	Unknown	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	bind TCP ::1	47127	AddressAlreadyInUse	AddressAlreadyInUse	InUse	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	bind TCP ::	47127	ok	AddressAlreadyInUse	Unknown	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	connect TCP 127.0.0.1	47127	ok	-	ListenerPresent	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	connect TCP ::1	47127	ok	-	ListenerPresent	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	bind UDP 127.0.0.1	47127	ok	ok	NoConflictObserved	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+tcp 127.0.0.1 + ::1	bind UDP 0.0.0.0	47127	ok	ok	NoConflictObserved	TCP|127.0.0.1:47127|0.0.0.0:0|LISTENING|4242 ; TCP|[::1]:47127|[::]:0|LISTENING|4242
+udp 127.0.0.1	bind TCP 127.0.0.1	47128	ok	ok	NoConflictObserved	UDP|127.0.0.1:47128|*:*||4242
+udp 127.0.0.1	bind TCP 0.0.0.0	47128	ok	ok	NoConflictObserved	UDP|127.0.0.1:47128|*:*||4242
+udp 127.0.0.1	bind TCP ::1	47128	ok	ok	NoConflictObserved	UDP|127.0.0.1:47128|*:*||4242
+udp 127.0.0.1	bind TCP ::	47128	ok	ok	NoConflictObserved	UDP|127.0.0.1:47128|*:*||4242
+udp 127.0.0.1	connect TCP 127.0.0.1	47128	ConnectionRefused	-	NoListener	UDP|127.0.0.1:47128|*:*||4242
+udp 127.0.0.1	connect TCP ::1	47128	ConnectionRefused	-	NoListener	UDP|127.0.0.1:47128|*:*||4242
+udp 127.0.0.1	bind UDP 127.0.0.1	47128	AddressAlreadyInUse	AddressAlreadyInUse	InUse	UDP|127.0.0.1:47128|*:*||4242
+udp 127.0.0.1	bind UDP 0.0.0.0	47128	ok	AddressAlreadyInUse	Unknown	UDP|127.0.0.1:47128|*:*||4242
+udp 0.0.0.0	bind TCP 127.0.0.1	47129	ok	ok	NoConflictObserved	UDP|0.0.0.0:47129|*:*||4242
+udp 0.0.0.0	bind TCP 0.0.0.0	47129	ok	ok	NoConflictObserved	UDP|0.0.0.0:47129|*:*||4242
+udp 0.0.0.0	bind TCP ::1	47129	ok	ok	NoConflictObserved	UDP|0.0.0.0:47129|*:*||4242
+udp 0.0.0.0	bind TCP ::	47129	ok	ok	NoConflictObserved	UDP|0.0.0.0:47129|*:*||4242
+udp 0.0.0.0	connect TCP 127.0.0.1	47129	ConnectionRefused	-	NoListener	UDP|0.0.0.0:47129|*:*||4242
+udp 0.0.0.0	connect TCP ::1	47129	ConnectionRefused	-	NoListener	UDP|0.0.0.0:47129|*:*||4242
+udp 0.0.0.0	bind UDP 127.0.0.1	47129	ok	ok	Unknown	UDP|0.0.0.0:47129|*:*||4242
+udp 0.0.0.0	bind UDP 0.0.0.0	47129	AddressAlreadyInUse	AddressAlreadyInUse	InUse	UDP|0.0.0.0:47129|*:*||4242
+tcp 0.0.0.0 + :: v6only	bind TCP 127.0.0.1	47130	ok	ok	Unknown	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242
+tcp 0.0.0.0 + :: v6only	bind TCP 0.0.0.0	47130	AddressAlreadyInUse	AddressAlreadyInUse	Unknown	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242
+tcp 0.0.0.0 + :: v6only	bind TCP ::1	47130	ok	ok	Unknown	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242
+tcp 0.0.0.0 + :: v6only	bind TCP ::	47130	AddressAlreadyInUse	AddressAlreadyInUse	Unknown	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242
+tcp 0.0.0.0 + :: v6only	connect TCP 127.0.0.1	47130	ok	-	ListenerPresent	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242
+tcp 0.0.0.0 + :: v6only	connect TCP ::1	47130	ok	-	ListenerPresent	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242
+tcp 0.0.0.0 + :: v6only	bind UDP 127.0.0.1	47130	ok	ok	NoConflictObserved	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242
+tcp 0.0.0.0 + :: v6only	bind UDP 0.0.0.0	47130	ok	ok	NoConflictObserved	TCP|0.0.0.0:47130|0.0.0.0:0|LISTENING|4242 ; TCP|[::]:47130|[::]:0|LISTENING|4242

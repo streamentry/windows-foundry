@@ -1,0 +1,138 @@
+// Port Doctor real-socket measurement harness. Not compiled into any project (".txt").
+//
+// Run it on a Windows PC as a .NET 10 file-based app, from an empty folder OUTSIDE the repository:
+//   1. Copy this file to measure.cs and set the #:project path below to apps/port-lens/src/PortLens.Core/PortLens.Core.csproj.
+//   2. dotnet run measure.cs -- <basePort> > measured-YYYY-MM-DD.tsv
+// It needs no administrator rights and touches loopback and wildcard addresses only. For each scenario a separate
+// holder process (this program with "hold") binds the sockets on one port; the harness snapshots `netstat -ano`,
+// diagnoses each probe with PortDiagnosis.Analyze, then performs the real bind (default and exclusive) or real
+// connect (5 s timeout) and records Winsock's result. The holder is stopped after every scenario.
+// The holder's PID is written as 4242 so the recorded snapshot is stable and contains no machine-specific PID.
+#:project ../path/to/apps/port-lens/src/PortLens.Core/PortLens.Core.csproj
+using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
+using PortLens.Core;
+
+// hold <spec>... : owns the sockets of one scenario.  spec = tcp|udp,addr,port[,dual|excl]
+if (args.Length > 0 && args[0] == "hold")
+{
+    var keep = new List<Socket>();
+    foreach (string spec in args.Skip(1))
+    {
+        var p = spec.Split(',');
+        var ip = IPAddress.Parse(p[1]);
+        bool tcp = p[0] == "tcp";
+        var s = new Socket(ip.AddressFamily, tcp ? SocketType.Stream : SocketType.Dgram, tcp ? ProtocolType.Tcp : ProtocolType.Udp);
+        if (ip.AddressFamily == AddressFamily.InterNetworkV6) s.DualMode = p.Length > 3 && p[3] == "dual";
+        if (p.Length > 3 && p[3] == "excl") s.ExclusiveAddressUse = true;
+        s.Bind(new IPEndPoint(ip, int.Parse(p[2])));
+        if (tcp) s.Listen();
+        keep.Add(s);
+    }
+    Console.WriteLine("ready");
+    Console.ReadLine(); // the harness writes a line (or closes stdin) to stop the holder
+    foreach (var s in keep) s.Dispose();
+    return;
+}
+
+const int HolderPid = 4242;
+string self = Environment.ProcessPath!;
+var scenarios = new (string Name, string[] Specs)[]
+{
+    ("nothing", []),
+    ("tcp 127.0.0.1", ["tcp,127.0.0.1,P"]),
+    ("tcp 0.0.0.0", ["tcp,0.0.0.0,P"]),
+    ("tcp 0.0.0.0 exclusive", ["tcp,0.0.0.0,P,excl"]),
+    ("tcp ::1", ["tcp,::1,P"]),
+    ("tcp :: v6only", ["tcp,::,P"]),
+    ("tcp :: dual-stack", ["tcp,::,P,dual"]),
+    ("tcp 127.0.0.1 + ::1", ["tcp,127.0.0.1,P", "tcp,::1,P"]),
+    ("udp 127.0.0.1", ["udp,127.0.0.1,P"]),
+    ("udp 0.0.0.0", ["udp,0.0.0.0,P"]),
+    ("tcp 0.0.0.0 + :: v6only", ["tcp,0.0.0.0,P", "tcp,::,P"]), // same netstat rows as dual-stack, two separate sockets
+};
+var probes = new (string Kind, string Proto, string Addr)[]
+{
+    ("bind", "TCP", "127.0.0.1"), ("bind", "TCP", "0.0.0.0"), ("bind", "TCP", "::1"), ("bind", "TCP", "::"),
+    ("connect", "TCP", "127.0.0.1"), ("connect", "TCP", "::1"),
+    ("bind", "UDP", "127.0.0.1"), ("bind", "UDP", "0.0.0.0"),
+};
+
+string Run(string exe, string arguments)
+{
+    var psi = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, exe), arguments) { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+    using var p = Process.Start(psi)!;
+    string o = p.StandardOutput.ReadToEnd();
+    p.WaitForExit();
+    return o;
+}
+
+string Attempt(string kind, string proto, string addr, int port, bool exclusive)
+{
+    var ip = IPAddress.Parse(addr);
+    bool tcp = proto == "TCP";
+    using var s = new Socket(ip.AddressFamily, tcp ? SocketType.Stream : SocketType.Dgram, tcp ? ProtocolType.Tcp : ProtocolType.Udp);
+    try
+    {
+        if (kind == "bind")
+        {
+            if (exclusive) s.ExclusiveAddressUse = true;
+            s.Bind(new IPEndPoint(ip, port));
+            return "ok";
+        }
+        var task = s.ConnectAsync(new IPEndPoint(ip, port));
+        return task.Wait(5000) ? "ok" : "timeout";
+    }
+    catch (SocketException ex) { return ex.SocketErrorCode.ToString(); }
+    catch (AggregateException ex) when (ex.InnerException is SocketException se) { return se.SocketErrorCode.ToString(); }
+}
+
+var excluded = new List<ExcludedRange>();
+foreach (var (fam, af) in new[] { ("ipv4", AddressFamily.InterNetwork), ("ipv6", AddressFamily.InterNetworkV6) })
+    foreach (var proto in new[] { "tcp", "udp" })
+        excluded.AddRange(ExcludedPortRangeParser.Parse(Run("netsh.exe", $"interface {fam} show excludedportrange protocol={proto}"), proto.ToUpperInvariant(), af));
+
+int basePort = args.Length > 0 ? int.Parse(args[0]) : 47100;
+var before = NetstatParser.Parse(Run("netstat.exe", "-ano"));
+for (int port = basePort; port < basePort + scenarios.Length; port++)
+    if (before.Any(r => r.Port == port) || excluded.Any(r => r.Contains(port)))
+        throw new InvalidOperationException($"Port {port} is in use or reserved; choose another base port.");
+
+Console.WriteLine($"# excluded port ranges on the measuring PC: {excluded.Count}; base port {basePort}; holder PID recorded as {HolderPid}");
+Console.WriteLine("scenario\tprobe\tport\tactual(default)\tactual(exclusive)\tverdict\tnetstat");
+for (int i = 0; i < scenarios.Length; i++)
+{
+    int port = basePort + i;
+    var (name, specs) = scenarios[i];
+    Process? holder = null;
+    if (specs.Length > 0)
+    {
+        var psi = new ProcessStartInfo(self, "hold " + string.Join(' ', specs.Select(s => s.Replace("P", port.ToString()))))
+        { RedirectStandardOutput = true, RedirectStandardInput = true, UseShellExecute = false, CreateNoWindow = true };
+        holder = Process.Start(psi)!;
+        if (holder.StandardOutput.ReadLine() != "ready") throw new InvalidOperationException("holder failed: " + name);
+    }
+    try
+    {
+        var rows = NetstatParser.Parse(Run("netstat.exe", "-ano")).Where(r => r.Port == port)
+            .Select(r => r with { ProcessId = r.ProcessId == holder?.Id ? HolderPid : r.ProcessId }).ToArray();
+        string snapshot = string.Join(" ; ", rows.Select(r => $"{r.Protocol}|{r.Local}|{r.Remote}|{r.State}|{r.ProcessId}"));
+        foreach (var (kind, proto, addr) in probes)
+        {
+            var d = PortDiagnosis.Analyze(rows, proto, addr, port, kind == "connect", excluded);
+            string a1 = Attempt(kind, proto, addr, port, false);
+            string a2 = kind == "bind" ? Attempt(kind, proto, addr, port, true) : "-";
+            Console.WriteLine($"{name}\t{kind} {proto} {addr}\t{port}\t{a1}\t{a2}\t{d.Verdict}\t{snapshot}");
+        }
+    }
+    finally
+    {
+        if (holder is not null)
+        {
+            holder.StandardInput.WriteLine();
+            if (!holder.WaitForExit(3000)) holder.Kill();
+            holder.Dispose();
+        }
+    }
+}
