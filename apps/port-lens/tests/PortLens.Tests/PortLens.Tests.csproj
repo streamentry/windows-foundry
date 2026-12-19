@@ -5,5 +5,6 @@
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <ProjectReference Include="../../src/PortLens.Core/PortLens.Core.csproj" />
+    <None Include="Fixtures/*.tsv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

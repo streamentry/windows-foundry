@@ -126,6 +126,15 @@ public static class PortDiagnosis
         var partial = onPort.Where(x => Partial(x.Address!) && Bound(x.Row)).ToArray();
         var lingering = onPort.Where(x => Exact(x.Address!) && !Bound(x.Row)).ToArray();
         reservation = reservations?.FirstOrDefault(r => r.Protocol == protocol && r.Family == wanted.AddressFamily && r.Contains(port));
+        // Measured (tests/PortLens.Tests/Fixtures/measured-*.tsv): one dual-mode [::] TCP listener is listed as both
+        // 0.0.0.0:P and [::]:P by one PID, and a new wildcard bind of either family still succeeds beside it. Two separate
+        // wildcard listeners in one process produce the same two rows and do block, so the snapshot cannot decide.
+        // PID 4 (HTTP.sys) is not covered by that measurement and keeps the InUse verdict.
+        bool PairedWildcard(Endpoint r, IPAddress a) =>
+            protocol == "TCP" && IsWildcard(a) && r.ProcessId != SystemPid &&
+            onPort.Any(o => IsTcpListener(o.Row) && o.Row.ProcessId == r.ProcessId && o.Address!.AddressFamily != a.AddressFamily && IsWildcard(o.Address));
+        var dualModeCandidates = blocking.Length > 0 && blocking.All(x => PairedWildcard(x.Row, x.Address!)) ? blocking : Array.Empty<(Endpoint Row, IPAddress? Address)>();
+        if (dualModeCandidates.Length > 0) blocking = [];
 
         if (blocking.Length > 0)
         {
@@ -147,6 +156,15 @@ public static class PortDiagnosis
             return Result(Verdict.Reserved,
                 $"{protocol} port {port} is inside the Windows excluded port range {reservation}. A bind is expected to fail with 10013 (WSAEACCES, 'access permissions') even though no program is listening.",
                 [], reservation);
+        }
+        if (dualModeCandidates.Length > 0)
+        {
+            var pair = onPort.Where(x => IsTcpListener(x.Row) && IsWildcard(x.Address!) && dualModeCandidates.Any(c => c.Row.ProcessId == x.Row.ProcessId)).ToArray();
+            next.Add("If the bind fails with 10048, the other program holds two separate wildcard sockets; choose another port. If it succeeds, two programs share the port; check which one receives your connections.");
+            next.Add($"Identify the other program with 'Get-Process -Id {dualModeCandidates[0].Row.ProcessId}'.");
+            return Result(Verdict.Unknown,
+                $"{protocol} {Format(wanted, port)} is listed for {Owners(pair.Select(x => x.Row))}, together with the wildcard of the other address family. That is how netstat shows one dual-mode [::] socket, which Windows lets a new wildcard bind share; two separate wildcard sockets look the same and would block with 10048. A snapshot cannot tell them apart.",
+                pair, null);
         }
         if (partial.Length > 0)
         {

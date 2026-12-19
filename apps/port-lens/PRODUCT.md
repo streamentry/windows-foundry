@@ -55,3 +55,38 @@ Evidence (Windows 11 Pro 26200 x64, .NET SDK 10.0.405):
 - The real UI was driven through Windows UI Automation: Refresh (2.8 s) → Port → TCP connect → Diagnose produced AddressMismatch for a real `[::1]`-only listener, with owner name and Copy report enabled. Fixed a defect found there: the Refresh button had an empty accessible name.
 
 Not yet measured: the brief's 30%-faster median versus TCPView+netstat/netsh needs timed trials with real developers; no user has tried it. Also pending: Narrator walkthrough, DPI, ARM64, WSL/container forwarding diagnosis and the installer. The status stays prototype.
+
+## Measured real-socket regression set and connection-list comparison (2026-12-19)
+Ported from the unmerged `products/port-doctor-verdicts` branch: its 80-case real-socket method, harness and raw results, plus its comparison with reading a connection list (TCPView or `netstat -ano`). Its second diagnosis engine and UI changes were not ported; main's verdicts and API stay as they are.
+
+What was added:
+- `tests/PortLens.Tests/Fixtures/measure-port-scenarios.cs.txt`: the harness, adapted to main's `PortDiagnosis.Analyze`. It records each scenario's netstat rows (holder PID written as 4242), the real default and exclusive bind or connect result, and main's verdict. One scenario was added: `0.0.0.0` + v6-only `[::]` as two separate sockets.
+- `Fixtures/measured-2026-12-19.tsv`: re-measured on Windows 11 Pro x64, .NET SDK 10.0.405, with no excluded port ranges, 10 + 1 scenarios × 8 probes = **88 cases**. `Fixtures/measured-2026-12-15.tsv` is kept unchanged from the branch's earlier run (80 cases, made with a different engine; only its Winsock outcomes are used).
+- `MeasuredScenarioTests`: 88 data-driven cases replay the recorded snapshot through main's `Analyze`. They assert the recorded verdict and that no definite verdict contradicts Winsock, check that all 80 outcomes of the earlier run reproduced, and fix the scores below. There are no live sockets, so the tests are deterministic on CI.
+
+**Bug found in main and fixed.** One dual-mode `[::]` TCP listener appears as `0.0.0.0:P` and `[::]:P` rows of one PID. Main reported **InUse (10048)** for a new `0.0.0.0` or `[::]` bind beside it, but both binds really succeed (default and exclusive, on both runs): 2 wrong verdicts out of 88. Two separate wildcard sockets produce identical rows, and then the same binds fail with 10048 (the added scenario). That case is now **Unknown**, with both explanations. PID 4 (HTTP.sys) is outside the measurement and keeps InUse. UDP dual-mode was not measured, so this change applies to TCP only.
+
+| Real-socket cases, main after the fix | Correct definite verdict | Unknown, other outcome measured | Unknown, not needed here | Wrong |
+|---|---|---|---|---|
+| All 88 cases (2026-12-19) | 68 | 11 | 9 | **0** |
+| The branch's 80 cases | 64 | 9 | 7 | **0** |
+
+"Not needed here" means this data set never showed another outcome. Examples: a specific bind under a non-exclusive wildcard holder, or `[::]` beside an IPv4 holder, which fails only if the new server enables dual-mode (not probed). They are hedges by design, not errors. The branch's own engine reported 67 correct and 13 unknown on its 80 cases. It answered several of these hedges definitively, but it also called a bind under a dual-stack listener "depends", so the counts are not directly comparable.
+
+**Against reading a connection list (TCPView / `netstat -ano`).** The model is the usual reading: if the port is listed for the protocol, a bind fails and a connect works; otherwise the reverse. Scored on the same measured outcomes:
+
+| | Right | Right for one socket option only | **Wrong** |
+|---|---|---|---|
+| List reading, branch's 80 cases | 53 | 5 | **22** (matches the branch's 53/5/22) |
+| List reading, all 88 cases | 59 | 5 | **24** |
+| Port Doctor (main), all 88 | 68 definite | 20 Unknown with reason | **0** |
+
+Of the 24 cases list reading gets wrong, Port Doctor answers 12 definitively and correctly and marks 12 Unknown. Most of them are address-family cases: an IPv4 listener does not block an IPv6 bind, and `::1` is refused when only `127.0.0.1` listens.
+
+**Not verified.**
+- TCPView itself was not installed or launched. The list-reading model assumes it shows the same rows as netstat.
+- No live excluded-range case: this PC has none, and creating one needs administrator rights.
+- No timed tasks with people.
+- No dual-mode probe socket or UDP dual-mode holder.
+- WSL/container forwarding is still an open item.
+- Single PC and single Windows build. The fixture author also wrote the scoring rules.
