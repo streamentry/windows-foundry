@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- First-party usage statistics for Foundry apps (docs/agents/telemetry.md). Plain net10.0: no WinUI, no reflection
+       serialization (System.Text.Json source generation), AesGcm and HttpClient only, so it is trim- and AOT-safe. -->
+  <PropertyGroup><IsAotCompatible>true</IsAotCompatible></PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundry.Telemetry.Tests" />
+    <ProjectReference Include="../Foundry.Storage/Foundry.Storage.csproj" />
+  </ItemGroup>
+</Project>
