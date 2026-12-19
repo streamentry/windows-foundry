@@ -1,0 +1,106 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { apps, appsIn, categories } from '../data/apps';
+import { faq } from '../data/faq';
+import '../data/manifests';
+import { absolute, factsCheckedOn, href, repoUrl, siteName } from '../data/site';
+
+const title = 'Offline Windows Utilities With No Account or Tracking | RunLumi for Windows';
+const description = `${apps.length} small Windows 11 utilities in development: invoice filing, scanned-PDF search, port and PATH diagnosis, photo import checks and more. Offline, no account, no telemetry.`;
+const measured = apps.filter((a) => a.evidence).length;
+
+const schema = [
+  {
+    '@type': 'ItemList',
+    '@id': `${absolute('/')}#apps`,
+    name: `${siteName} apps`,
+    numberOfItems: apps.length,
+    itemListElement: apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: absolute(`/${a.path}/`), name: a.name })),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${absolute('/')}#questions`,
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<SiteLayout title={title} description={description} pageType="CollectionPage" schema={schema}>
+  <section class="hero" aria-labelledby="hero-heading">
+    <p class="eyebrow">Windows 11 · x64 and ARM64 · offline</p>
+    <h1 id="hero-heading">Windows tools that <em>show their work.</em></h1>
+    <p class="lede">
+      Small utilities for one job each: filing invoices, finding a number in a scanned PDF, explaining why a port is taken. They run on your
+      PC, need no account, and point to the page, byte or socket behind every answer.
+    </p>
+    <dl class="ledger" id="status" aria-label="Project status">
+      <div><dt>In development</dt><dd>{apps.length}</dd></div>
+      <div><dt>Released</dt><dd>0</dd></div>
+      <div><dt>With a measured result</dt><dd>{measured}</dd></div>
+      <div><dt>Telemetry</dt><dd>None</dd></div>
+    </dl>
+    <p class="ledger-note">
+      Facts checked against the <a href={repoUrl}>public repository</a> on <time datetime={factsCheckedOn}>{factsCheckedOn}</time>. No app is
+      available to download yet; this page says so until one is.
+    </p>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">Four rules every app keeps</h2>
+    <ol>
+      <li><strong>Preview before change.</strong> Nothing is moved, renamed or copied until you have seen exactly what will happen.</li>
+      <li><strong>Never overwrite, never delete.</strong> Writes go to new files, through a journal or a verified temporary copy.</li>
+      <li><strong>Say what it does not know.</strong> Unknown and unreadable are answers, with a reason, instead of a confident guess.</li>
+      <li><strong>Stay on the PC.</strong> No account, cloud fallback, telemetry or ads. You decide what leaves, by copying or exporting it.</li>
+    </ol>
+  </section>
+
+  <div id="apps">
+    {
+      categories.map((c) => (
+        <section class="shelf" aria-labelledby={`cat-${c.id}`}>
+          <header class="shelf-head">
+            <h2 id={`cat-${c.id}`}>{c.name}</h2>
+            <p>{c.blurb}</p>
+          </header>
+          <ul class="app-list" role="list">
+            {appsIn(c.id).map((a) => (
+              <li class="app-row" style={`--hue:${a.hue[0]};--hue-dark:${a.hue[1]}`}>
+                <img src={href(`/icons/${a.id}.svg`)} alt="" width="56" height="56" loading="lazy" decoding="async" />
+                <div class="app-text">
+                  <h3>
+                    <a href={href(`/${a.path}/`)}>{a.name}</a>
+                  </h3>
+                  <p>{a.tagline}</p>
+                  {a.evidence && <p class="app-evidence">{a.evidence.result}</p>}
+                </div>
+                <span class="status-tag">Prototype</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="bar" aria-labelledby="bar-heading">
+    <h2 id="bar-heading">Much better, or not released</h2>
+    <p>
+      Each app is measured against the strongest free and paid alternative on the same task and the same PC. To ship, it needs at least
+      <strong>30% less median task time</strong>, or a result the alternatives cannot reach with reasonable effort, plus its own safety gate.
+      Results that miss are recorded next to the ones that pass.
+    </p>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    {
+      faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))
+    }
+  </section>
+</SiteLayout>

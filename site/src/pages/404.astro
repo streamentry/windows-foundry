@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { href } from '../data/site';
+---
+
+<SiteLayout title="Page not found" description="This page does not exist on RunLumi for Windows. Browse the full list of offline Windows utilities instead." path="/404/" noindex>
+  <section class="hero">
+    <p class="eyebrow">404</p>
+    <h1>Nothing at this address.</h1>
+    <p class="lede">The page may have moved when an app was renamed. <a href={href('/')}>See every Windows app</a>.</p>
+  </section>
+</SiteLayout>

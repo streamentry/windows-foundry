@@ -1,0 +1,112 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { apps, categories, type AppEntry } from '../../data/apps';
+import '../../data/manifests';
+import { absolute, href, repoUrl } from '../../data/site';
+
+export const getStaticPaths = (() => apps.map((app) => ({ params: { app: app.path }, props: { app } }))) satisfies GetStaticPaths;
+
+interface Props {
+  app: AppEntry;
+}
+
+const { app } = Astro.props;
+const category = categories.find((c) => c.id === app.category);
+const siblings = apps.filter((a) => a.category === app.category && a.id !== app.id);
+const path = `/${app.path}/`;
+const title = `${app.phrase}: ${app.name}`;
+const description = `${app.tagline} ${app.name} is a Windows 11 prototype that runs offline with no account or telemetry. Not yet released.`;
+const icon = absolute(`/icons/${app.id}.png`);
+
+const software = {
+  '@type': 'SoftwareApplication',
+  '@id': `${absolute(path)}#app`,
+  name: app.name,
+  description: app.summary,
+  url: absolute(path),
+  image: icon,
+  applicationCategory: app.schemaCategory,
+  operatingSystem: 'Windows 11',
+  softwareHelp: { '@type': 'CreativeWork', url: `${repoUrl}/blob/main/apps/${app.id}/PRODUCT.md` },
+  creativeWorkStatus: 'Prototype',
+  isAccessibleForFree: true,
+  publisher: { '@id': 'https://runlumi.app/#organization' },
+  audience: { '@type': 'Audience', audienceType: app.audience },
+};
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  path={path}
+  pageType="ItemPage"
+  image={{ url: icon, alt: `${app.name} icon` }}
+  crumbs={[{ name: app.name, path }]}
+  schema={[software]}
+  hue={app.hue}
+>
+  <article class="product">
+    <header class="product-head">
+      <img src={href(`/icons/${app.id}.svg`)} alt="" width="96" height="96" />
+      <div>
+        <p class="eyebrow">{category?.name} · Prototype, not yet released</p>
+        <h1>{app.name}</h1>
+        <p class="lede">{app.tagline}</p>
+      </div>
+    </header>
+
+    <p class="summary">{app.summary}</p>
+    <p class="audience"><span>For</span> {app.audience}</p>
+
+    <div class="spec">
+      <section aria-labelledby="today-heading">
+        <h2 id="today-heading">What the prototype does today</h2>
+        <ul>{app.today.map((t) => <li>{t}</li>)}</ul>
+      </section>
+      <section class="never" aria-labelledby="never-heading">
+        <h2 id="never-heading">What it never does</h2>
+        <ul>{app.never.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </div>
+
+    {
+      app.evidence && (
+        <section class="evidence" aria-labelledby="evidence-heading">
+          <h2 id="evidence-heading">Measured so far</h2>
+          <p class="evidence-result">{app.evidence.result}</p>
+          <p class="evidence-caveat">
+            <strong>Caveat.</strong> {app.evidence.caveat}
+          </p>
+        </section>
+      )
+    }
+
+    <section class="availability" aria-labelledby="avail-heading">
+      <h2 id="avail-heading">Availability</h2>
+      <p>
+        {app.name} has no public download yet. It will get one only after a signed build passes install, update and rollback tests and beats
+        the leading alternative on its core task. Progress, failed checks and next steps are recorded in its
+        <a href={`${repoUrl}/blob/main/apps/${app.id}/PRODUCT.md`}>product notes</a>.
+      </p>
+    </section>
+
+    {
+      siblings.length > 0 && (
+        <nav class="siblings" aria-labelledby="sib-heading">
+          <h2 id="sib-heading">Also in {category?.name}</h2>
+          <ul role="list">
+            {siblings.map((s) => (
+              <li style={`--hue:${s.hue[0]};--hue-dark:${s.hue[1]}`}>
+                <a href={href(`/${s.path}/`)}>
+                  <img src={href(`/icons/${s.id}.svg`)} alt="" width="32" height="32" loading="lazy" />
+                  <span>{s.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </article>
+</SiteLayout>

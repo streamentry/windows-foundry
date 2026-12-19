@@ -23,4 +23,6 @@ Open only apps/reference-counter/ReferenceCounter.slnx. The reference app is an 
 - The release tag <slug>/vX.Y.Z builds only that app's supported architectures. Release candidates remain unsigned internal artifacts until real signing/install/update verification is implemented and approved.
 - No secrets, binaries, user data or generated build output in Git. No fake QA evidence or bulk store spam.
 
+The public website, runlumi.app/windows, is a separate static Astro site in site/ (see site/README.md); it never ships inside an app.
+
 See docs/ARCHITECTURE.md, docs/QUALITY.md, docs/RELEASE.md, docs/ROADMAP.md, and AGENTS.md. Foundation readiness is not production readiness.
