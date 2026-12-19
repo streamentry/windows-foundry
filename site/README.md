@@ -86,4 +86,6 @@ secrets:
 - `CLOUDFLARE_API_TOKEN`: a token scoped to that account with **Workers Scripts: Edit**
   and, for the `runlumi.app` zone, **Workers Routes: Edit**.
 
+After a successful deploy the workflow pings IndexNow (`scripts/indexnow.mjs`) with every sitemap URL, so Bing and other IndexNow engines recrawl changed pages. The key file `public/<key>.txt` is public by design; keep it, or engines stop accepting submissions.
+
 To deploy by hand: `npx wrangler login`, then `npm run deploy`. Never commit tokens.
