@@ -1,7 +1,7 @@
 name: Website
 # Builds and checks runlumi.app/windows on every pull request that can change it,
-# and deploys it from main. The site reads app manifests and icons, so changes to
-# those trigger it too.
+# and deploys it from main. The site reads app manifests and icons, and its copy
+# must follow each PRODUCT.md and the release tracker, so changes to those trigger it too.
 on:
   pull_request:
     paths:
@@ -9,6 +9,8 @@ on:
       - 'apps/*/app.foundry.json'
       - 'apps/*/assets/icon.svg'
       - 'apps/*/assets/icon-256.png'
+      - 'apps/*/PRODUCT.md'
+      - 'docs/STORE_RELEASE_TRACKER.md'
       - '.github/workflows/site.yml'
   push:
     branches: [main]
@@ -17,6 +19,8 @@ on:
       - 'apps/*/app.foundry.json'
       - 'apps/*/assets/icon.svg'
       - 'apps/*/assets/icon-256.png'
+      - 'apps/*/PRODUCT.md'
+      - 'docs/STORE_RELEASE_TRACKER.md'
       - '.github/workflows/site.yml'
   workflow_dispatch:
 permissions:
@@ -89,8 +93,16 @@ jobs:
       - name: Smoke-test the live site
         run: |
           set -euo pipefail
-          for path in windows/ windows/llms.txt windows/sitemap.xml windows/port-doctor/; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "https://runlumi.app/$path")
-            echo "$path $code"
-            [ "$code" = 200 ] || exit 1
-          done
+          check() { # path expected-status; retries while the new version propagates
+            for attempt in 1 2 3 4 5 6; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "https://runlumi.app/$1")
+              [ "$code" = "$2" ] && { echo "$1 $code"; return 0; }
+              sleep 10
+            done
+            echo "::error::$1 returned $code, expected $2"; return 1
+          }
+          check windows/ 200
+          check windows/llms.txt 200
+          check windows/sitemap.xml 200
+          check windows/port-doctor/ 200
+          check windows/no-such-page/ 404

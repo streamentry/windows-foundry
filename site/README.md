@@ -35,12 +35,12 @@ npm run preview   # wrangler dev on the built output
 
 ## Deploy
 
-Pushes to `main` that touch `site/`, an app manifest or an app icon run
+Pushes to `main` that touch `site/`, an app manifest, icon or PRODUCT.md, or the release tracker run
 `.github/workflows/site.yml`: build, check, then deploy the checked build and smoke-test
 the live URLs. Pull requests build and check only. The deploy job needs two repository
 secrets:
 
-- `CLOUDFLARE_ACCOUNT_ID`: the RunLumi Cloudflare account ID.
+- `CLOUDFLARE_ACCOUNT_ID`: the RunLumi Cloudflare account ID (already set).
 - `CLOUDFLARE_API_TOKEN`: a token scoped to that account with **Workers Scripts: Edit**
   and, for the `runlumi.app` zone, **Workers Routes: Edit**.
 

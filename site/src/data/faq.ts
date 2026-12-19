@@ -12,15 +12,15 @@ export const faq: readonly Faq[] = [
   },
   {
     q: 'Do the apps work offline?',
-    a: 'Yes. Every app listed here does its core job on your PC with no account and no network connection. Bilingual Dictation needs a speech engine and model that you install yourself; it never downloads one on its own.',
+    a: 'They are designed to. Every app listed here does its core job on your PC with no account, and none has a cloud service behind it. The formal disconnected test (fresh install with radios off, restart and recovery) is part of each release check and has not been run on a release build yet. Bilingual Dictation needs a speech engine and model that you install yourself; it never downloads one on its own.',
   },
   {
     q: 'Do the apps collect data or show ads?',
-    a: 'No. The apps have no telemetry, no advertising and no account. Files you open stay on your PC, and nothing is uploaded unless you explicitly copy or export it yourself.',
+    a: 'They are built without telemetry, advertising or accounts, and with no upload feature: what you open is meant to stay on your PC unless you copy or export it yourself. An outbound-traffic audit of each build is a release requirement and has not been done yet, so treat this as the design, not a verified result.',
   },
   {
     q: 'Which versions of Windows are supported?',
-    a: 'The apps target Windows 11 on x64 and ARM64. Testing so far has been on Windows 11 x64; ARM64 has not yet been installed and tested.',
+    a: 'The apps target Windows 11 on x64 and ARM64. Development checks recorded so far ran on Windows 11 x64 PCs, and not every app has a recorded run yet. No ARM64 build has been installed and tested.',
   },
   {
     q: 'How is an app judged good enough to release?',

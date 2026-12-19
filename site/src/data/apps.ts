@@ -127,7 +127,7 @@ export const apps: readonly AppEntry[] = [
     never: ['Deletes, moves or overwrites a photo', 'Changes the import folder', 'Downloads OneDrive files-on-demand'],
     evidence: {
       result: 'A visual-signature fallback raised held-out edited copies found from 93/100 to 100/100.',
-      caveat: 'Synthetic photo fixtures. A comparison with a popular duplicate finder was run on a branch and is not yet re-measured on the shipping code.',
+      caveat: 'Synthetic photo fixtures. On the same set, its labelling precision without photo metadata was worse than a popular duplicate finder’s: some burst frames are labelled “probably archived” and copied to be safe.',
     },
     schemaCategory: 'MultimediaApplication',
   },
@@ -300,25 +300,6 @@ export const apps: readonly AppEntry[] = [
     schemaCategory: 'UtilitiesApplication',
   },
   {
-    id: 'macro-recorder',
-    path: 'checklist-macro',
-    name: 'Reliable Checklist Macro',
-    phrase: 'Click macro that checks the right window',
-    category: 'desktop',
-    hue: ['#8A4733', '#F0B49E'],
-    tagline: 'Record a repetitive click that refuses to run in the wrong window.',
-    summary:
-      'Reliable Checklist Macro records a control by its process, exact window title, automation ID, type and visible name. Before acting it checks that exactly one matching window and control exist, and stops on any mismatch.',
-    audience: 'Office staff with repetitive steps in apps that have no automation of their own.',
-    today: [
-      'Records a control after a 3-second countdown and shows what would happen before running.',
-      'Requires exactly one matching window and control, with unchanged type and name.',
-      'Keeps a session-only checklist tied to the observed window.',
-    ],
-    never: ['Records keystrokes', 'Clicks by screen coordinates', 'Runs when the target has changed'],
-    schemaCategory: 'UtilitiesApplication',
-  },
-  {
     id: 'focus-blocker',
     path: 'intentional-focus',
     name: 'Intentional Focus',
@@ -395,6 +376,7 @@ export const apps: readonly AppEntry[] = [
 export const unlisted: Readonly<Record<string, string>> = {
   'reference-counter': 'Internal platform canary, not a product.',
   'theme-schedule': 'On commercial hold.',
+  'macro-recorder': 'Parked by the owner on 2026-12-16.',
 };
 
 export const appByPath = (path: string): AppEntry | undefined => apps.find((a) => a.path === path);

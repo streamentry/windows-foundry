@@ -1,7 +1,7 @@
 // Build-time guard: reads every apps/<slug>/app.foundry.json and fails the build
 // if the site lists an app the repo does not have, misses one it does, or would
 // show a release the manifest has not recorded.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { apps, unlisted } from './apps';
 
@@ -16,8 +16,9 @@ export interface Manifest {
 const appsDir = resolve(process.cwd(), '..', 'apps');
 
 function readManifests(): readonly Manifest[] {
+  if (!existsSync(appsDir)) throw new Error(`Cannot find ${appsDir}. Run the site's npm scripts from the site/ folder.`);
   return readdirSync(appsDir, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
+    .filter((d) => d.isDirectory() && existsSync(join(appsDir, d.name, 'app.foundry.json')))
     .map((d) => JSON.parse(readFileSync(join(appsDir, d.name, 'app.foundry.json'), 'utf8')) as Manifest);
 }
 

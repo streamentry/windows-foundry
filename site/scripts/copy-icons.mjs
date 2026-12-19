@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const out = new URL('../public/icons/', import.meta.url);
 const catalog = readFileSync(new URL('../src/data/apps.ts', import.meta.url), 'utf8');
-const slugs = [...catalog.matchAll(/^\s+id: '([a-z0-9-]+)',$/gm)].map((m) => m[1]);
+const slugs = [...catalog.matchAll(/^\s+id: '([a-z0-9-]+)',\r?$/gm)].map((m) => m[1]);
 if (slugs.length === 0) throw new Error('copy-icons: no app ids found in src/data/apps.ts');
 
 mkdirSync(out, { recursive: true });

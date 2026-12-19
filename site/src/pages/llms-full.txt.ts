@@ -25,6 +25,6 @@ ${a.never.map((t) => `- ${t}`).join('\n')}
 ${evidence}`;
     })
     .join('\n');
-  const text = `# ${siteName}: full app details\n\nChecked against ${repoUrl} on ${factsCheckedOn}. Every app below is an unreleased Windows 11 prototype that works offline with no account or telemetry.\n\n${body}`;
+  const text = `# ${siteName}: full app details\n\nChecked against ${repoUrl} on ${factsCheckedOn}. Every app below is an unreleased Windows 11 prototype designed to work offline with no account or telemetry (not yet audited).\n\n${body}`;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

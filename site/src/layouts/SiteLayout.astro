@@ -27,12 +27,13 @@ const { title, description, path = '/', image, schema = [], pageType = 'WebPage'
 const canonical = absolute(path);
 const fullTitle = title.includes('RunLumi') ? title : `${title} | ${siteName}`;
 
-const org = { '@type': 'Organization', '@id': `${siteOrigin}/#organization`, name: parentName, url: parentUrl, sameAs: [repoUrl] };
-const website = { '@type': 'WebSite', '@id': `${absolute('/')}#website`, name: siteName, url: absolute('/'), description: tagline, inLanguage: 'en', publisher: { '@id': org['@id'] } };
+// The parent organization is defined by the root site; reference the same node without adding properties to it.
+const org = { '@type': 'Organization', '@id': `${siteOrigin}/#organization`, name: parentName, url: parentUrl };
+const website = { '@type': 'WebSite', '@id': `${absolute('/')}#website`, name: siteName, url: absolute('/'), description: tagline, inLanguage: 'en', publisher: { '@id': org['@id'] }, sameAs: [repoUrl] };
 const page = { '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: 'en', isPartOf: { '@id': website['@id'] }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image.url } } : {}) };
 const trail = [{ name: siteName, path: '/' }, ...crumbs];
 const breadcrumb = crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absolute(c.path) })) }] : [];
-const graph = { '@context': 'https://schema.org', '@graph': [org, website, page, ...breadcrumb, ...schema] };
+const graph = { '@context': 'https://schema.org', '@graph': noindex ? [org, website] : [org, website, page, ...breadcrumb, ...schema] };
 const robots = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1';
 const hueStyle = hue ? `--hue:${hue[0]};--hue-dark:${hue[1]}` : undefined;
 ---

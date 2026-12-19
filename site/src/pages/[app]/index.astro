@@ -16,7 +16,7 @@ const category = categories.find((c) => c.id === app.category);
 const siblings = apps.filter((a) => a.category === app.category && a.id !== app.id);
 const path = `/${app.path}/`;
 const title = `${app.phrase}: ${app.name}`;
-const description = `${app.tagline} ${app.name} is a Windows 11 prototype that runs offline with no account or telemetry. Not yet released.`;
+const description = `${app.tagline} ${app.name} is a Windows 11 prototype built to work offline with no account. Not yet released.`;
 const icon = absolute(`/icons/${app.id}.png`);
 
 const software = {
@@ -30,7 +30,6 @@ const software = {
   operatingSystem: 'Windows 11',
   softwareHelp: { '@type': 'CreativeWork', url: `${repoUrl}/blob/main/apps/${app.id}/PRODUCT.md` },
   creativeWorkStatus: 'Prototype',
-  isAccessibleForFree: true,
   publisher: { '@id': 'https://runlumi.app/#organization' },
   audience: { '@type': 'Audience', audienceType: app.audience },
 };

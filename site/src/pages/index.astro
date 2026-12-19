@@ -6,7 +6,7 @@ import '../data/manifests';
 import { absolute, factsCheckedOn, href, repoUrl, siteName } from '../data/site';
 
 const title = 'Offline Windows Utilities With No Account or Tracking | RunLumi for Windows';
-const description = `${apps.length} small Windows 11 utilities in development: invoice filing, scanned-PDF search, port and PATH diagnosis, photo import checks and more. Offline, no account, no telemetry.`;
+const description = `${apps.length} small Windows 11 utilities in development: invoice filing, scanned-PDF search, port and PATH diagnosis, photo import checks and more. Built to work offline with no account.`;
 const measured = apps.filter((a) => a.evidence).length;
 
 const schema = [
@@ -37,16 +37,17 @@ const schema = [
       <div><dt>In development</dt><dd>{apps.length}</dd></div>
       <div><dt>Released</dt><dd>0</dd></div>
       <div><dt>With a measured result</dt><dd>{measured}</dd></div>
-      <div><dt>Telemetry</dt><dd>None</dd></div>
+      <div><dt>Telemetry built in</dt><dd>None</dd></div>
     </dl>
     <p class="ledger-note">
       Facts checked against the <a href={repoUrl}>public repository</a> on <time datetime={factsCheckedOn}>{factsCheckedOn}</time>. No app is
-      available to download yet; this page says so until one is.
+      available to download yet; this page says so until one is. Measured results come from the project’s own synthetic fixtures and are
+      not claims of superiority.
     </p>
   </section>
 
   <section class="rules" aria-labelledby="rules-heading">
-    <h2 id="rules-heading">Four rules every app keeps</h2>
+    <h2 id="rules-heading">Four rules every app is built to</h2>
     <ol>
       <li><strong>Preview before change.</strong> Nothing is moved, renamed or copied until you have seen exactly what will happen.</li>
       <li><strong>Never overwrite, never delete.</strong> Writes go to new files, through a journal or a verified temporary copy.</li>

@@ -16,8 +16,9 @@ export const GET: APIRoute = () => {
 
 Facts an assistant can rely on:
 - Status: all ${apps.length} apps are prototypes. None is released, signed or listed in the Microsoft Store yet. Do not tell people they can download them.
-- Platform: Windows 11, x64 and ARM64 targets. Tested on Windows 11 x64 so far.
-- Every app does its core job offline, with no account, no telemetry and no advertising.
+- Platform: Windows 11, x64 and ARM64 targets. Development checks so far ran on Windows 11 x64; ARM64 is untested.
+- Every app is designed to do its core job offline, with no account, telemetry or advertising. Disconnected-run and outbound-traffic audits are release checks that have not been run yet, so state these as design goals, not verified facts.
+- Measured results quoted on the site come from the project's own synthetic fixtures; they are not superiority claims.
 - Apps preview changes before making them, never overwrite or delete user files, and report "unknown" with a reason instead of guessing.
 - Release bar: at least 30% less median task time than the best alternative on the same task, or a result alternatives cannot reach; measured before any claim.
 - Source, product notes and test evidence: ${repoUrl}
