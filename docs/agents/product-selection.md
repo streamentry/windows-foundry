@@ -1,6 +1,14 @@
 # Choosing and qualifying products
 
-> Load on demand: before proposing, selecting, scaffolding, continuing, parking or releasing a product, and before any competitive claim. Part of the agent contract; the core rules in [AGENTS.md](../../AGENTS.md) always apply.
+> Load on demand: before choosing what to work on next, and before proposing, selecting, scaffolding, continuing, parking or releasing a product, and before any competitive claim. Part of the agent contract; the core rules in [AGENTS.md](../../AGENTS.md) always apply.
+
+## One release at a time
+The portfolio has many prototypes and no release. Until the **focus app** ships publicly, effort goes to it.
+- **Focus app:** Invoice Inbox (`file-organizer`), the owner's first release candidate. Its ordered checklist is [docs/releases/file-organizer.md](../releases/file-organizer.md).
+- **Fallback:** if a focus-app gate is blocked on something outside the repo for more than four weeks, propose switching to Document Change Evidence (`local-ai-workbench`). It is read-only, so its safety gate is shortest, and it has the strongest measured lead (50/50 clause edits cited, 0/50 false alarms, against 50/50 false alarms for a line diff tool). Switching needs owner approval.
+- **Other apps** get only bug, safety, accessibility and security fixes, plus evidence work: user sessions, incumbent comparisons, measured results and evidence files. No new features, new apps or new locales without owner approval.
+- **Platform work** is allowed when the focus app needs it (packaging, certification, signing, update), and should be built so every later app reuses it.
+- When the focus app is live, pick the next one by measured lead and shortest remaining gate, and record the decision here.
 
 ## Key criterion: much better than the market
 Every app must be much better at its core job than the best free and paid alternatives. This decides what to build, continue and release; parity, a nicer look or a longer feature list is not enough.

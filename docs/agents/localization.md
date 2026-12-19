@@ -9,4 +9,5 @@
 - Check every locale for missing keys, placeholder mismatches, plurals, date/number formats, text expansion and clipping. Include right-to-left and CJK locales and verify them in the real UI.
 - Machine or AI translation is acceptable as a draft; label it unreviewed in PRODUCT.md. Count a locale as supported only when both its UI and its store text are complete and checked.
 - The public site has its own, larger 60-locale target; see [Site languages](website.md#site-languages-top-60). Prefer app locales from that list so app pages, Store listings and the site point to each other in the same language.
+- **Sequence:** while the [focus rule](product-selection.md#one-release-at-a-time) is active, add locales only to the focus app. Other apps keep en-US with all strings in resources, so adding locales later is mechanical. For a release, ship only the locales that passed human review in the real UI; keep the rest as unreviewed drafts.
 - This is a target, not a claim about current apps. Add localization one app at a time; put shared tooling or template changes in their own PR.
