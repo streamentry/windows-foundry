@@ -25,10 +25,47 @@ Also read, when relevant: app `PRODUCT.md` and `DESIGN.md`, [ARCHITECTURE](docs/
 - **Much better or not released.** An app must beat the best free and paid alternatives at its core job (at least 30% lower median task time on the same task and machine, or a verified outcome they cannot reach). Until measured, an advantage is a hypothesis.
 - **Honest claims only.** Never state or publish a capability, result, offline/privacy promise, release, signature or test that lacks recorded evidence. Mark missing evidence as unverified.
 - **User data is safe by default.** Preview before change; never overwrite or delete user files silently; no automatic network upload of user data; no ads or required account; no silent remote fallback.
-- **Usage statistics are mandatory** ([decision](docs/decisions/2026-12-19-usage-telemetry.md), [telemetry](docs/agents/telemetry.md)). Every app includes `libs/Foundry.Telemetry`, wired automatically by `foundry.py new`: on by default, with a "Share anonymous usage statistics" switch in Settings that turns it off. Send only allowlisted coarse events (app opens, sessions, active days, explicitly allowed feature counts); never content, file names, paths, text or other user data, and no third-party analytics SDK. These anonymous counts are not user data in the rule above, but privacy, store and site text must say they are sent. `foundry validate` fails when an app lacks the wiring.
+- **Usage statistics are mandatory** ([decision](docs/decisions/2026-12-19-usage-telemetry.md), [telemetry](docs/agents/telemetry.md)). Every app sends only allowlisted anonymous counts to our own service, never content, file names, paths or text, and no third-party analytics SDK. Privacy, store and site text must say they are sent. Setup rules: [Telemetry: how to set it up the right way](#telemetry-how-to-set-it-up-the-right-way).
 - **Free safety.** Never put safety, recovery, accessibility or export behind a paywall.
 - **Original art only, from Codex.** Never stock art, clip art, emoji, another generator or placeholders; store screenshots are real captures.
 - **Owner authorization** is required to create release tags, publish installers, submit to a Store or delist.
+
+## Telemetry: how to set it up the right way
+
+Policy:
+- On by default from the first launch with no prompt. A "Share anonymous usage statistics" switch in each app's Settings turns it off; off wipes the queue and install id and stays off.
+- A build without endpoint and key is silent: it stores and sends nothing and the switch is disabled. Content is never sent.
+
+New app: `python3 tools/foundry.py new <slug> --name "<Name>"` wires everything from `templates/foundry-window-app`. Do not hand-copy an older app. The wiring is:
+- `src/<Pascal>.App/<Pascal>.App.csproj` references `libs/Foundry.Telemetry`, and `<Pascal>.slnx` lists it with `libs/Foundry.Storage`.
+- `App.xaml.cs` calls `Foundry.UsageStatistics.Start("<lowercase appId>", "<slug>")` in `OnLaunched` and `Foundry.UsageStatistics.Stop()` on `window.Closed`. `shared/UsageStatistics.cs` is compiled in by `Directory.Build.targets`.
+- `MainWindow.xaml` has the Settings flyout with `ToggleSwitch x:Name="ShareUsageToggle"`, its note and the privacy link; `MainWindow.xaml.cs` calls `Foundry.UsageStatistics.Bind(ShareUsageToggle)`. Strings live in `Strings/<locale>/Resources.resw`; add every shipped locale ([localization](docs/agents/localization.md)).
+- MSIX capability: `<Capability Name="internetClient" />`, already in the shared `templates/msix/Package.appxmanifest.tpl`. Apps carry no copy.
+
+Build variables: `Directory.Build.targets` reads the MSBuild properties `FoundryTelemetryEndpoint`, `FoundryTelemetryKey`, `FoundryTelemetryKid` (default `v1`), `FoundryTelemetryEnvironment` (default `development`) and `FoundryTelemetryDistribution` (default `direct`), and embeds them as assembly metadata that `Foundry.Telemetry` reads at start.
+- CI: repository secrets `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID`. `release-dispatcher.yml` passes them to `_build-winui-app.yml` (publish step, `production`, `direct`). `msix-package.yml` uses them for the `store` flavor only (`production`, `microsoft_store`). Both set them as environment variables. Pull-request, check, test-flavor and `ui-capture.yml` builds get none.
+- Local: nothing in this repo maps `TELEMETRY_*` to the property names. A local release build is configured only if the `FoundryTelemetry*` environment variables are already set (never `-p:` arguments). Otherwise build without them and say so.
+- Missing values do not fail a build: both workflows print a `::warning::` and the exe is silent. `docs/RELEASE.md` says such a candidate must not be published, so look for that warning before any release. One of endpoint and key without the other, or a malformed value, fails the build with a message that names the property and never the value.
+
+Guard and checks: `python3 tools/foundry.py validate` fails when an app lacks the project reference, `Start` with its own lowercase `appId` and slug, `Stop`, the labelled `ShareUsageToggle`, the privacy URL in XAML or the `Bind` call. It also fails if the MSIX template loses `internetClient` or `Directory.Packages.props` gains an analytics SDK. Before a PR run:
+- `python3 tools/foundry.py validate`
+- `python3 -m unittest discover -s tools/tests -v` (`tools/tests/test_telemetry.py` is the guard test)
+- `dotnet test libs/Foundry.Telemetry.Tests/Foundry.Telemetry.Tests.csproj -c Release` (CI runs it on Linux; it uses the public key in `libs/Foundry.Telemetry.Tests/vector.json`)
+- `python3 tools/foundry.py check <slug>` for the app you changed (needs Windows and the .NET SDK)
+
+Identity and disclosure:
+- The app id is `appId` from `apps/<slug>/app.foundry.json`, lowercased (`windowsfoundry.<pascal>`), sent with environment `production` or `development`.
+- The privacy policy is `https://runlumi.app/windows/privacy/`, built from `site/src/components/PrivacyPage.astro` (page `site/src/pages/privacy.astro`). Change it together with [telemetry.md](docs/agents/telemetry.md) when the data changes.
+- The Partner Center usage-data declaration and listing text are in [store-listing](docs/agents/store-listing.md#privacy-declaration-and-usage-statistics). The owner enters the store forms; write the labels in the app's release doc.
+
+Do not:
+- Print, log, echo, commit or paste an endpoint, key or key id value, or put one in a workflow file, test or doc. Tests use `vector.json`.
+- Read the owner's key backup. If a real value is missing, stop and ask the owner.
+- Send an event outside the allowlist (`first_open`, `session_start`, `session_end`, `active_day`, `telemetry_queue_loss`) or add a free-text property. A coarse event such as `feature_used` needs `TelemetryPolicy.Allow` with enumerated values, owner approval, and updated privacy and store text and tests.
+- Bypass the package age guard that blocks packages published in the last 7 days, or add a third-party analytics SDK.
+- Give preview, test, emulator or smoke runs the real key.
+
+Canonical cross-product guide: https://github.com/RunLumi/telemetry/blob/main/docs/ADOPTING.md. Windows details and the text that must match: [telemetry.md](docs/agents/telemetry.md). State in the PR what you could not verify (signed build, real send, store forms, translations).
 
 ## Working rules
 Read app metadata, PRODUCT.md, DESIGN.md, docs/ARCHITECTURE.md and docs/QUALITY.md before modifying an app.
