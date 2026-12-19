@@ -168,12 +168,9 @@ public sealed partial class MainWindow : Window
         Selection.Visibility = Visibility.Collapsed;
         dragStart = null;
         // Convert from displayed size to picture pixels, rounding outward so the mask never covers less than was drawn.
-        double scale = step.Width / Preview.ActualWidth;
-        double left = Canvas.GetLeft(Selection), top = Canvas.GetTop(Selection);
-        int x = (int)Math.Floor(left * scale), y = (int)Math.Floor(top * scale);
-        int right = (int)Math.Ceiling((left + Selection.Width) * scale), bottom = (int)Math.Ceiling((top + Selection.Height) * scale);
-        if (right - x < 2 || bottom - y < 2) return;
-        AddMaskToSelected(new MaskRect(x, y, right - x, bottom - y));
+        if (MaskRect.FromPreviewBox(Canvas.GetLeft(Selection), Canvas.GetTop(Selection), Selection.Width, Selection.Height,
+                Preview.ActualWidth, Preview.ActualHeight, step.Width, step.Height) is { } mask)
+            AddMaskToSelected(mask);
     }
 
     private void PreviewCanceled(object sender, PointerRoutedEventArgs e)

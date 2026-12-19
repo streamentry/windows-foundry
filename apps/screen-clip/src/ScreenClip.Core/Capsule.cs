@@ -22,6 +22,22 @@ public readonly record struct MaskRect(int X, int Y, int Width, int Height)
 
     public override string ToString() => FormattableString.Invariant($"{X},{Y},{Width},{Height}");
 
+    /// <summary>
+    /// Turns a box drawn on the preview (shown at <paramref name="shownWidth"/>×<paramref name="shownHeight"/>) into a mask
+    /// in picture pixels. Each axis uses its own scale and edges round outward, so the mask never covers less than the box;
+    /// the result is clipped to the picture. Returns null for a click or a box under 2 picture pixels.
+    /// </summary>
+    public static MaskRect? FromPreviewBox(double left, double top, double width, double height, double shownWidth, double shownHeight, int pictureWidth, int pictureHeight)
+    {
+        if (!(shownWidth > 0 && shownHeight > 0 && pictureWidth > 0 && pictureHeight > 0) || !double.IsFinite(left + top + width + height)) return null;
+        double sx = pictureWidth / shownWidth, sy = pictureHeight / shownHeight;
+        double x0 = Math.Min(left, left + width), x1 = Math.Max(left, left + width);
+        double y0 = Math.Min(top, top + height), y1 = Math.Max(top, top + height);
+        int x = (int)Math.Clamp(Math.Floor(x0 * sx), 0, pictureWidth), y = (int)Math.Clamp(Math.Floor(y0 * sy), 0, pictureHeight);
+        int right = (int)Math.Clamp(Math.Ceiling(x1 * sx), 0, pictureWidth), bottom = (int)Math.Clamp(Math.Ceiling(y1 * sy), 0, pictureHeight);
+        return right - x < 2 || bottom - y < 2 ? null : new MaskRect(x, y, right - x, bottom - y);
+    }
+
     /// <summary>The part of this mask inside a w×h frame, or null if none of it is.</summary>
     public MaskRect? Within(int width, int height)
     {
