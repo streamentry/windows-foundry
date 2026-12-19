@@ -60,17 +60,17 @@ public sealed class ShellGroundTruthTests : IDisposable
 
     private static readonly Lazy<IReadOnlySet<string>> Builtins = new(RealBuiltins);
 
-    private CommandDiagnosis Predict(string name, Shell shell, bool noDefault = false) =>
-        CommandResolution.Diagnose(name, shell, CommandResolution.NewSessionPath("", RawPath), PathExt, cwd, noDefault,
+    private CommandDiagnosis Predict(string name, Shell shell, bool noDefault = false, string? rawPath = null) =>
+        CommandResolution.Diagnose(name, shell, CommandResolution.NewSessionPath("", rawPath ?? RawPath), PathExt, cwd, noDefault,
             Builtins.Value, Environment.ExpandEnvironmentVariables,
             f => File.Exists(f) ? FileKind.File : FileKind.Missing);
 
-    private void Check(string name, Shell shell, bool noDefault = false)
+    private void Check(string name, Shell shell, bool noDefault = false, string? rawPath = null)
     {
         string? ran = shell == Shell.Cmd
-            ? Run(Path.Combine(Sys32, "cmd.exe"), "/d /c " + name, RawPath, cwd, noDefault)
-            : Run(Ps5, "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command " + name, RawPath, cwd, false);
-        var d = Predict(name, shell, noDefault);
+            ? Run(Path.Combine(Sys32, "cmd.exe"), "/d /c " + name, rawPath ?? RawPath, cwd, noDefault)
+            : Run(Ps5, "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command " + name, rawPath ?? RawPath, cwd, false);
+        var d = Predict(name, shell, noDefault, rawPath);
         string? predicted = d.Verdict is CommandVerdict.ShellBuiltinWins or CommandVerdict.Unknown ? null : d.Candidates.FirstOrDefault()?.FilePath;
         output.WriteLine($"{shell} {name}{(noDefault ? " (NoDefaultCurrentDirectoryInExePath)" : "")}: ran={ran ?? "<no fixture>"} predicted={predicted ?? "<none>"} verdict={d.Verdict}");
         Assert.NotEqual(CommandVerdict.Unknown, d.Verdict);
@@ -132,6 +132,28 @@ public sealed class ShellGroundTruthTests : IDisposable
         var d = Predict("where", Shell.WindowsPowerShell);
         Assert.Equal(CommandVerdict.ShellBuiltinWins, d.Verdict);
         Assert.Null(Run(Ps5, "-NoProfile -NonInteractive -Command where", RawPath, cwd, false)); // Where-Object ran, not the fixture
+    }
+
+    /// <summary>Ported from the resolver branch's real-shell cases and refined here: cmd skips an entry with a space on
+    /// either side; PowerShell 5.1 skips a trailing space but tolerates a leading one.</summary>
+    [Fact]
+    public void PathEntryWithSpacesFollowsEachShellsRule()
+    {
+        Fixture(Path.Combine(a, "t9.cmd")); Fixture(Path.Combine(b, "t9.cmd"));
+        foreach (string padded in new[] { $" {a} ;{b}", $" {a};{b}", $"{a} ;{b}" })
+        {
+            Check("t9", Shell.Cmd, rawPath: padded);
+            Check("t9", Shell.WindowsPowerShell, rawPath: padded);
+        }
+    }
+
+    /// <summary>cmd.exe runs its internal ver command, not a ver.cmd on PATH (where.exe lists the file).</summary>
+    [Fact]
+    public void CmdInternalCommandBeatsFileOnPath()
+    {
+        Fixture(Path.Combine(a, "ver.cmd"));
+        Check("ver", Shell.Cmd);
+        Assert.Equal(CommandVerdict.ShellBuiltinWins, Predict("ver", Shell.Cmd).Verdict);
     }
 
     /// <summary>Incumbent baseline: where.exe skips quoted PATH entries, so it reports nothing for a file cmd.exe does run.</summary>
