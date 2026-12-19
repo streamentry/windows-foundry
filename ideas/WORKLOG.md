@@ -61,3 +61,16 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.2 (real process kill), 2.3 (disk full, real OneDrive placeholder), 3 (offline and traffic checks), 4, 6.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional: a one-off check in a real OneDrive folder (make a file online-only, run Preview) to close the placeholder half of 2.3; (3) optional: switch the main checkout's `origin` to HTTPS.
 - Next run: item 2.2 — a real process-kill harness (child process killed at each journal boundary, then recovery from a fresh process), since disk full needs admin.
+
+## 2026-12-19 20:30 (local) — improvement — DONE (PR and merge state below)
+- Overlap guard: no open idea-loop PR, newest entry DONE. The main checkout's `origin` still uses SSH (fetch fails); fetched over HTTPS and worked in a separate worktree from origin/main c72bdcb.
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) release checklist item 2.2, process kill at each journal boundary — taken (last run's next action; focus app). Extension of existing work; no registry record.
+  - Invoice Inbox item 2.3 disk full — not taken: still needs a small VHD or quota volume (admin rights).
+  - OFL-11 offline budget — not advanced (one-release-at-a-time rule); no new evidence. No new ideas logged.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Crash safety of the move journal gates any Store listing; it adds safety evidence, not demand evidence. Hypothesis.
+- Work: test-only child process `tests/FileOrganizer.KillHarness` runs the real journal and pauses at every boundary; 10 new `ProcessKillTests` kill it with TerminateProcess after each intent write, each move (including before the `finished` marker) and each restore, then recover from the test process. All 59 Windows tests pass locally; removing the intent write fails 9 of the 10 new tests. No app code change needed; no bug found.
+- PR: https://github.com/streamentry/windows-foundry/pull/55 — merged by this run once `Foundry required` is green (merge commit); if this line is on main, the merge happened.
+- Store: `file-organizer` — not submitted, still prototype. Item 2.2 stays open for the installed app killed mid-batch. Open: item 1 (user study, benchmark), 2.1 (release-commit CI on both AOT architectures), 2.2 (installed-app kill), 2.3 (disk full, real OneDrive placeholder), 3, 4, 6.
+- Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional: kill the installed app from Task Manager during a filing batch, reopen, run recovery, and note the result (closes 2.2); (3) optional: a real OneDrive online-only file check (2.3); (4) optional: switch the main checkout's `origin` to HTTPS.
+- Next run: item 2.2 remainder if it can be automated unattended — a UIA drive of the built app (FoundryUi.psm1) that starts a large filing batch, kills the app process mid-batch, relaunches and runs recovery; otherwise item 3, the offline release checks script.

@@ -10,6 +10,7 @@
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <ProjectReference Include="../../src/FileOrganizer.Core/FileOrganizer.Core.csproj" />
     <ProjectReference Include="../../src/FileOrganizer.Windows/FileOrganizer.Windows.csproj" />
+    <ProjectReference Include="../FileOrganizer.KillHarness/FileOrganizer.KillHarness.csproj" />
     <Compile Include="../FileOrganizer.Tests/InvoiceCorpus.cs" Link="InvoiceCorpus.cs" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test-only child process for ProcessKillTests: runs the real move journal and pauses at each journal boundary
+       so the test can terminate it there. Never shipped. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FileOrganizer.Core/FileOrganizer.Core.csproj" />
+  </ItemGroup>
+</Project>
