@@ -23,7 +23,7 @@ The 20 original ideas represent 18 distinct products plus two feature tracks. Do
 | 17 | Bug Report Capsule | Prototype: chosen-window capture (occlusion test passes for GDI), masks, verified ZIP (0/100k seeded pixels leaked) | GPU-window ground truth, recording/trim, ScreenToGif benchmark, QA user study, independent reproduction |
 | 18 | Marketplace Delivery Converter | Prototype: contract, Pad/Fit, alpha, metadata strip, on-disk verification, manifest; 0 non-compliant PASS outputs over 400 synthetic conversions ([PRODUCT](../../apps/batch-converter/PRODUCT.md)) | XnConvert/Caesium timed comparison, real catalog images, PNG/WebP output, Narrator, AOT/installer |
 | 19 | Quiet Theme | Read-only observation prototype; commercial HOLD | Validate unresolved presenter demand; no generic scheduler |
-| 20 | Port Doctor | Bind/connect verdicts with excluded ranges; 30/30 seeded fixture; real-socket ground truth on Windows 11 x64 (apps/port-lens/PRODUCT.md) | Timed comparison vs TCPView+netstat/netsh with real developers, WSL/container forwarding, Narrator/DPI/ARM64, installer |
+| 20 | Port Doctor | Bind/connect verdicts with excluded ranges; 30/30 seeded fixture; 88 measured real-socket cases replayed in tests: 68 correct, 20 Unknown with reason, 0 wrong (dual-mode InUse bug fixed); reading a connection list is wrong in 24/88 (apps/port-lens/PRODUCT.md) | Timed comparison vs TCPView+netstat/netsh with real developers, live excluded-range case, WSL/container forwarding, Narrator/DPI/ARM64, installer |
 
 Current tranche: source only, not production. Update each row only with links to actual evidence; no percentages guessed. Product-specific gates remain in V2 briefs.
 
