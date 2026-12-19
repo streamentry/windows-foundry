@@ -54,13 +54,27 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
-      - name: Validate, test, package
+      - name: Validate and test
         shell: pwsh
         run: |
           python -m unittest discover -s tools/tests -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/foundry.py check $env:SLUG
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package
+        shell: pwsh
+        env:
+          # Usage statistics (docs/agents/telemetry.md) only in Store packages; test packages send nothing.
+          # Read by Directory.Build.targets from the environment, never on a command line, never printed.
+          FoundryTelemetryEndpoint: ${{ inputs.flavor == 'store' && secrets.TELEMETRY_ENDPOINT || '' }}
+          FoundryTelemetryKey: ${{ inputs.flavor == 'store' && secrets.TELEMETRY_KEY || '' }}
+          FoundryTelemetryKid: ${{ inputs.flavor == 'store' && secrets.TELEMETRY_KID || '' }}
+          FoundryTelemetryEnvironment: production
+          FoundryTelemetryDistribution: microsoft_store
+        run: |
+          if ($env:FLAVOR -eq 'store' -and (-not $env:FoundryTelemetryEndpoint -or -not $env:FoundryTelemetryKey)) {
+            Write-Output "::warning::TELEMETRY_ENDPOINT or TELEMETRY_KEY is not set: this Store package sends no usage statistics."
+          }
           python tools/foundry.py msix $env:SLUG --rid $env:RID --version $env:VERSION --flavor $env:FLAVOR
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build x64 update package for lifecycle smoke
