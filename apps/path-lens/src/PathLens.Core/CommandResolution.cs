@@ -6,13 +6,17 @@ namespace PathLens.Core;
 //
 // Resolution rules measured with fixture scripts on Windows 11 Pro 26200 (cmd.exe, Windows PowerShell 5.1.26100),
 // see ShellGroundTruthTests:
-//   cmd  : current directory first unless NoDefaultCurrentDirectoryInExePath is set; then PATH entries in order;
-//          per directory, PATHEXT order; quoted entries are unquoted and searched; relative entries resolve
-//          against the current directory; .ps1 is never run.
+//   cmd  : internal commands (ver, dir, ...) win over files; then the current directory unless
+//          NoDefaultCurrentDirectoryInExePath is set; then PATH entries in order; per directory, PATHEXT order;
+//          quoted entries are unquoted and searched; entries with a leading or trailing space are skipped;
+//          relative entries resolve against the current directory; .ps1 and extensionless files are never run.
 //   ps5.1: aliases, functions and cmdlets win over files; the current directory is never searched; per PATH entry,
-//          name.ps1 first, then PATHEXT order; directory order beats extension order; quoted entries are ignored;
-//          relative entries resolve against the current directory.
-//   where.exe follows cmd rules but ignores quoted entries, so it can disagree with what cmd runs.
+//          name.ps1 first, then PATHEXT order, then a file named exactly as typed (opened with its file association,
+//          not run); directory order beats extension order; quoted entries and entries with a trailing space are
+//          ignored, a leading space is tolerated; relative entries resolve against the current directory.
+//   where.exe ignores quoted entries and NoDefaultCurrentDirectoryInExePath, lists the matches inside one folder
+//          alphabetically (.bat, .cmd, .exe) and does not know cmd's internal commands, so its first line can differ
+//          from what cmd runs. Ported real-shell cases: tests/PathLens.Tests/Fixtures/resolution-cases.json.
 
 public enum Shell { Cmd, WindowsPowerShell }
 public enum PathScope { System, User }
@@ -50,6 +54,15 @@ public sealed record CommandDiagnosis(
 
 public static class CommandResolution
 {
+    /// <summary>cmd.exe internal commands; they run before any file on PATH (measured with ver; list from cmd's documentation).</summary>
+    private static readonly HashSet<string> CmdInternalCommands = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "assoc", "break", "call", "cd", "chdir", "cls", "color", "copy", "date", "del", "dir", "dpath", "echo", "endlocal",
+        "erase", "exit", "for", "ftype", "goto", "if", "keys", "md", "mkdir", "mklink", "move", "path", "pause", "popd",
+        "prompt", "pushd", "rd", "rem", "ren", "rename", "rmdir", "set", "setlocal", "shift", "start", "time", "title",
+        "type", "ver", "verify", "vol",
+    };
+
     public static string ValidateCommand(string command)
     {
         command = command.Trim();
@@ -103,8 +116,9 @@ public static class CommandResolution
             !(shell == Shell.WindowsPowerShell && string.Equals(ext, ".ps1", StringComparison.OrdinalIgnoreCase)))
             return Unknown(command, $"the name ends in '{ext}', which is not in PATHEXT; how the shell treats that is not verified here.", notes);
 
-        // PowerShell: built-in names win over every file.
+        // Built-in names win over every file: cmd's internal commands, PowerShell's aliases, functions and cmdlets.
         string? builtin = null;
+        if (shell == Shell.Cmd && !hasExt && CmdInternalCommands.Contains(command)) builtin = command;
         if (shell == Shell.WindowsPowerShell)
         {
             if (powerShellBuiltins is null)
@@ -113,8 +127,10 @@ public static class CommandResolution
             notes.Add("Profile scripts can add aliases and functions; paste Get-Command -All output from the affected window to include them.");
         }
 
+        // PowerShell also finds a file named exactly as typed, after .ps1 and PATHEXT (measured; it opens it with its association).
         var tryExt = hasExt ? new[] { "" } :
-            shell == Shell.WindowsPowerShell ? new[] { ".ps1" }.Concat(extensions).ToArray() : extensions.ToArray();
+            shell == Shell.WindowsPowerShell ? new[] { ".ps1" }.Concat(extensions).Append("").ToArray() : extensions.ToArray();
+        var ignoredFolders = new List<string>();
         var candidates = new List<Candidate>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int? firstUncheckedBeforeWinner = null;
@@ -141,6 +157,15 @@ public static class CommandResolution
 
         foreach (var entry in path)
         {
+            // Measured: cmd skips an entry with a leading or trailing space; PowerShell 5.1 skips a trailing space only.
+            bool leading = entry.Raw.StartsWith(' '), trailing = entry.Raw.EndsWith(' ');
+            if (trailing || (leading && shell == Shell.Cmd))
+            {
+                notes.Add($"Ignored by {Name(shell)} (space {(leading && trailing ? "around" : leading ? "before" : "after")} the entry): {entry.Raw}");
+                try { if (Path.IsPathFullyQualified(entry.Raw.Trim())) ignoredFolders.Add(Path.GetFullPath(entry.Raw.Trim())); }
+                catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException) { }
+                continue;
+            }
             string raw = entry.Raw.Trim();
             bool quoted = raw.Length >= 2 && raw[0] == '"' && raw[^1] == '"';
             if (raw.Contains('"') && !quoted) { Skip(entry, "contains a stray quote"); continue; }
@@ -169,6 +194,14 @@ public static class CommandResolution
         var observed = observedPaste is null ? [] : ParseObserved(observedPaste);
         string? proposal = null;
 
+        if (builtin is not null && shell == Shell.Cmd)
+        {
+            fixes.Add($"Call the file explicitly, for example {command}.exe, or the full path of a candidate below.");
+            notes.Add("where.exe does not know cmd.exe's internal commands, so it lists the file even though cmd.exe runs its own command (measured).");
+            return new(CommandVerdict.ShellBuiltinWins,
+                $"In Command Prompt, '{command}' is an internal command of cmd.exe. It runs instead of any file on PATH.",
+                candidates.AsReadOnly(), builtin, fixes.AsReadOnly(), notes.AsReadOnly(), null);
+        }
         if (builtin is not null)
         {
             fixes.Add($"Call the file explicitly, for example {command}.exe, or the full path of a candidate below.");
@@ -192,14 +225,46 @@ public static class CommandResolution
                     $"The pasted window resolves '{command}' to a PowerShell {first.Kind.ToLowerInvariant()} ({first.Value}), not a file.",
                     candidates.AsReadOnly(), first.Value, fixes.AsReadOnly(), notes.AsReadOnly(), null);
             }
-            if (shell == Shell.Cmd && first.Kind is not "Path") throw new ArgumentException("The pasted text looks like PowerShell output. Choose Windows PowerShell.");
+            if (shell == Shell.Cmd && first.Kind is not ("Path" or "NotFound")) throw new ArgumentException("The pasted text looks like PowerShell output. Choose Windows PowerShell.");
             var observedFiles = observed.Where(o => o.Kind is "Path" or "Application" or "ExternalScript").Select(o => o.Value).ToList();
             // where.exe ignores quoted PATH entries (measured), so compare against the candidates it can see.
             var comparable = shell == Shell.Cmd ? candidates.Where(c => c.Entry is null || !c.Entry.Raw.Trim().StartsWith('"')).ToList() : candidates;
             if (shell == Shell.Cmd && comparable.Count != candidates.Count)
                 notes.Add("where.exe skips quoted PATH entries but cmd.exe runs them (measured); the quoted candidate is excluded from the comparison.");
+            if (shell == Shell.Cmd)
+            {
+                // where.exe searches the working folder even when NoDefaultCurrentDirectoryInExePath is set, and it searches
+                // entries with a trailing space that cmd.exe skips (both measured): such lines say nothing about cmd.exe.
+                int before = observedFiles.Count;
+                observedFiles.RemoveAll(o =>
+                {
+                    string? dir = Path.GetDirectoryName(o);
+                    return dir is not null && (ignoredFolders.Contains(dir, StringComparer.OrdinalIgnoreCase) ||
+                        (noDefaultCurrentDirectory && currentDirectory is not null && string.Equals(Path.TrimEndingDirectorySeparator(currentDirectory), dir, StringComparison.OrdinalIgnoreCase)));
+                });
+                if (observedFiles.Count != before)
+                    notes.Add("Pasted where.exe lines from the working folder (NoDefaultCurrentDirectoryInExePath is set) or from an entry cmd.exe skips were left out of the comparison.");
+            }
             string? predictedFirst = comparable.FirstOrDefault()?.FilePath;
             string? observedFirst = observedFiles.FirstOrDefault();
+            // where.exe lists the matches inside one folder alphabetically, not in PATHEXT order (measured).
+            if (shell == Shell.Cmd && observedFirst is not null && predictedFirst is not null &&
+                !string.Equals(predictedFirst, observedFirst, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(Path.GetDirectoryName(predictedFirst), Path.GetDirectoryName(observedFirst), StringComparison.OrdinalIgnoreCase) &&
+                comparable.Any(c => string.Equals(c.FilePath, observedFirst, StringComparison.OrdinalIgnoreCase)))
+            {
+                notes.Add($"where.exe lists {Path.GetFileName(observedFirst)} first because it sorts one folder's matches alphabetically; cmd.exe uses PATHEXT order and runs {Path.GetFileName(predictedFirst)}.");
+                observedFirst = predictedFirst;
+            }
+            // where.exe found nothing, but a new session finds a file on PATH: the window predates a PATH change.
+            var onPath = comparable.FirstOrDefault(c => !c.FromCurrentDirectory);
+            if (shell == Shell.Cmd && first.Kind == "NotFound" && observedFirst is null && onPath is not null)
+            {
+                fixes.Add("Close and reopen the terminal. A terminal inside another app (VS Code, Windows Terminal tabs) inherits that app's environment from when it started: restart the app.");
+                return new(CommandVerdict.StaleSession,
+                    $"The pasted window finds no file named '{command}', but a new {Name(shell)} session finds {onPath.FilePath} (from the {onPath.Source}). The window started before that PATH change.",
+                    candidates.AsReadOnly(), null, fixes.AsReadOnly(), notes.AsReadOnly(), null);
+            }
             if (observedFirst is not null && !string.Equals(predictedFirst, observedFirst, StringComparison.OrdinalIgnoreCase))
             {
                 var extra = observedFiles.Where(o => !candidates.Any(c => string.Equals(c.FilePath, o, StringComparison.OrdinalIgnoreCase))).ToList();
@@ -238,11 +303,17 @@ public static class CommandResolution
                 $"'{command}' runs an app execution alias ({winner.FilePath}). For python this is usually the Microsoft Store installer stub, not an installed Python.",
                 candidates.AsReadOnly(), null, fixes.AsReadOnly(), notes.AsReadOnly(), proposal);
         }
+        string runs = "runs";
+        if (!Path.HasExtension(winner.FilePath))
+        {
+            runs = "opens (with its file association, it does not run it)";
+            notes.Add("Windows PowerShell opens a file without an extension with its associated app instead of running it (measured).");
+        }
         return candidates.Count == 1
-            ? new(CommandVerdict.Resolves, $"A new {Name(shell)} session runs {winner.FilePath} (from the {winner.Source}).",
+            ? new(CommandVerdict.Resolves, $"A new {Name(shell)} session {runs} {winner.FilePath} (from the {winner.Source}).",
                 candidates.AsReadOnly(), null, fixes.AsReadOnly(), notes.AsReadOnly(), null)
             : new(CommandVerdict.ShadowedDuplicate,
-                $"{candidates.Count} files match. A new {Name(shell)} session runs {winner.FilePath} (from the {winner.Source}); the others are shadowed.",
+                $"{candidates.Count} files match. A new {Name(shell)} session {runs} {winner.FilePath} (from the {winner.Source}); the others are shadowed.",
                 candidates.AsReadOnly(), null, fixes.AsReadOnly(), notes.AsReadOnly(), proposal);
     }
 
@@ -292,6 +363,8 @@ public static class CommandResolution
             string line = rawLine.Trim();
             if (line.Length == 0 || line.StartsWith("---", StringComparison.Ordinal) || line.StartsWith("CommandType", StringComparison.OrdinalIgnoreCase)) continue;
             if (IsFullPath(line)) { items.Add(new("Path", line)); continue; }
+            // English where.exe message; other display languages fall back to "no recognised lines".
+            if (line.StartsWith("INFO: Could not find files", StringComparison.OrdinalIgnoreCase)) { items.Add(new("NotFound", "")); continue; }
             string kind = Kinds.FirstOrDefault(k => line.StartsWith(k + " ", StringComparison.OrdinalIgnoreCase)) ?? "";
             if (kind.Length == 0) continue;
             string rest = line[kind.Length..].Trim();

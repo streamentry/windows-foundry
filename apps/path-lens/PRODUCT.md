@@ -58,3 +58,32 @@ Evidence (2026-12-15, Windows 11 Pro 26200 x64, .NET 10.0.405):
 - Negative result found by that real run and fixed: the first build offered a reordered PATH that would make the Store python stub win over the real Python. That is now a regression test.
 
 Not done or not verified: PowerShell 7 (not installed here, so unmeasured and not offered), profile-defined aliases without a paste, applying or undoing PATH edits (copy-only for now), and comparative timing against PowerToys Environment Variables or `Get-Command` with real users. No superiority claim. Status remains prototype.
+## Real-shell cases ported from the resolver branch (2026-12-19)
+
+Ported from the unmerged `products/command-doctor-resolver` branch, onto this app's own resolver (`CommandResolution.Diagnose`); the branch's second resolver was not ported.
+
+- **Fixtures:** `tests/PathLens.Tests/Fixtures/resolution-cases.json` (33 synthetic cases, 17 cmd and 16 Windows PowerShell 5.1) and the script that recorded them, `resolution-cases.ps1`. Paths are stored as `{R}`/`{WA}` tokens; no personal paths. The ground truth and the where.exe / Get-Command answers are **the branch's run of 2026-12-17** (Windows 10.0.26300, PowerShell 5.1.26100); the script was not re-run here.
+- **Replay:** `RealShellCaseReplayTests` feeds each recorded case to `Diagnose` through an in-memory file probe, so it does not depend on the test machine's PATH.
+
+| Resolver | Correct | Unknown | Confidently wrong |
+|---|---|---|---|
+| Main's resolver before this change | 28/33 | 1 | **4** (c08, p07, c12, p03) |
+| After the fixes below | **32/33** | 1 (c09) | **0** |
+| `where` (cmd) / `Get-Command` (PowerShell), recorded | 26/33 | – | 7 |
+
+**Real bugs in main found by the cases, now fixed with tests:**
+- An entry with spaces around it was trimmed and searched. Re-measured here with cmd stubs: cmd skips an entry with a leading or trailing space; PowerShell 5.1 skips a trailing space but searches an entry with only a leading space. The branch had assumed both skip both. `ShellGroundTruthTests.PathEntryWithSpacesFollowsEachShellsRule` checks all three paddings on both real shells.
+- cmd internal commands (for example `ver`) were not modelled, so a `ver.exe` on PATH was predicted to run. Now ShellBuiltinWins; real-shell check added.
+- PowerShell also finds a file named exactly as typed, after `.ps1` and PATHEXT, and opens it with its file association. A file without an extension in an earlier folder therefore wins. It is now a candidate, and the summary says "opens" instead of "runs". The real-shell test does not run this case, because it would open an app.
+- **Pasted where.exe output gave a false StaleSession** when one folder held `tool.exe` and `tool.cmd`. Re-measured here: where.exe lists one folder's matches alphabetically (`.bat`, `.cmd`, `.exe`). It also searches the working folder when NoDefaultCurrentDirectoryInExePath is set, and it searches entries with a trailing space that cmd skips. The comparison now allows for all three. A where.exe "Could not find files" paste plus a match on a new session's PATH is reported as StaleSession. Only the English message is recognised.
+- `PastedNativeOutputRaisesStaleSessionOnlyWhenTheTerminalReallyIsStale` pastes the recorded native answer for every case. Expected: StaleSession exactly for the 3 new-terminal cases where the old terminal disagrees (c15, c17, p13), and none elsewhere.
+
+**Kept as is, on purpose:** an unexpanded `%VAR%` entry before the match stays **Unknown** (c09), although both shells skip it. Main's design prefers Unknown for an unresolved variable.
+
+**Deliberately not ported:**
+- The branch's `Resolution.cs`: a second resolver duplicating this one.
+- `SessionReport` (one-line clipboard commands that capture a terminal's PATH and Get-Command list). It needs the branch's two-answer window, and that would replace this app's layout.
+- The branch's `en-US/Resources.resw`: this window still uses inline strings, so moving to `.resw` is a separate localization change.
+- The 88-case set from the older `products/command-doctor-resolution` branch: not ported.
+
+Checks (2026-12-19, Windows 11 Pro x64, .NET 10): `foundry check path-lens` passed with 0 warnings and 35/35 tests (was 27). Real-shell ground truth: 26 runs (was 19), all matching. Seeded benchmark: 32/32. The `foundry validate`: 19 apps valid. win-x64 Native AOT publish: 0 warnings, launch check passed. **Not verified:** the new notes in the real window, ARM64, PowerShell 7, and non-English where.exe output. Status remains prototype, with no superiority claim.

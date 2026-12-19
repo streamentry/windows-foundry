@@ -1,0 +1,691 @@
+﻿{
+    "generated":  "2026-12-17",
+    "windows":  "10.0.26300.0",
+    "powershell":  "5.1.26100.10248",
+    "pathExt":  ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+    "cases":  [
+                  {
+                      "id":  "c01",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Same name in two folders",
+                      "command":  "tool",
+                      "files":  [
+                                    "c01\\a\\tool.exe",
+                                    "c01\\b\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c01\\a;{R}\\c01\\b",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c01\\a\\tool.exe",
+                      "native":  "{R}\\c01\\a\\tool.exe"
+                  },
+                  {
+                      "id":  "c02",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  ".exe and .cmd in one folder",
+                      "command":  "tool",
+                      "files":  [
+                                    "c02\\m\\tool.cmd",
+                                    "c02\\m\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c02\\m",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c02\\m\\tool.exe",
+                      "native":  "{R}\\c02\\m\\tool.cmd"
+                  },
+                  {
+                      "id":  "c03",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  ".bat and .cmd in one folder",
+                      "command":  "tool",
+                      "files":  [
+                                    "c03\\n\\tool.bat",
+                                    "c03\\n\\tool.cmd"
+                                ],
+                      "sessionPath":  "{R}\\c03\\n",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c03\\n\\tool.bat",
+                      "native":  "{R}\\c03\\n\\tool.bat"
+                  },
+                  {
+                      "id":  "c04",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  ".bat in an earlier folder, .exe later",
+                      "command":  "tool",
+                      "files":  [
+                                    "c04\\b\\tool.bat",
+                                    "c04\\c\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c04\\b;{R}\\c04\\c",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c04\\b\\tool.bat",
+                      "native":  "{R}\\c04\\b\\tool.bat"
+                  },
+                  {
+                      "id":  "c05",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Current folder has the name",
+                      "command":  "tool",
+                      "files":  [
+                                    "c05\\cwd\\tool.exe",
+                                    "c05\\p\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c05\\p",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\c05\\cwd",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c05\\cwd\\tool.exe",
+                      "native":  "{R}\\c05\\cwd\\tool.exe"
+                  },
+                  {
+                      "id":  "c06",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Current folder skipped by NoDefaultCurrentDirectoryInExePath",
+                      "command":  "tool",
+                      "files":  [
+                                    "c06\\cwd\\tool.exe",
+                                    "c06\\p\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c06\\p",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\c06\\cwd",
+                      "skipCurrentFolder":  true,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c06\\p\\tool.exe",
+                      "native":  "{R}\\c06\\cwd\\tool.exe"
+                  },
+                  {
+                      "id":  "c07",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Quoted folder with a space",
+                      "command":  "tool",
+                      "files":  [
+                                    "c07\\q q\\tool.exe",
+                                    "c07\\p\\tool.exe"
+                                ],
+                      "sessionPath":  "\"{R}\\c07\\q q\";{R}\\c07\\p",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c07\\q q\\tool.exe",
+                      "native":  "{R}\\c07\\p\\tool.exe"
+                  },
+                  {
+                      "id":  "c08",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Entry with spaces around it",
+                      "command":  "tool",
+                      "files":  [
+                                    "c08\\a\\tool.exe",
+                                    "c08\\p\\tool.exe"
+                                ],
+                      "sessionPath":  " {R}\\c08\\a ;{R}\\c08\\p",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c08\\p\\tool.exe",
+                      "native":  "{R}\\c08\\p\\tool.exe"
+                  },
+                  {
+                      "id":  "c09",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Unexpanded variable entry",
+                      "command":  "tool",
+                      "files":  [
+                                    "c09\\p\\tool.exe"
+                                ],
+                      "sessionPath":  "%WF_UNDEFINED%;{R}\\c09\\p",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c09\\p\\tool.exe",
+                      "native":  "{R}\\c09\\p\\tool.exe"
+                  },
+                  {
+                      "id":  "c10",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Relative entry",
+                      "command":  "tool",
+                      "files":  [
+                                    "c10\\rel\\tool.exe"
+                                ],
+                      "sessionPath":  "rel;{R}\\c10\\empty",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\c10",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c10\\rel\\tool.exe",
+                      "native":  "{R}\\c10\\rel\\tool.exe"
+                  },
+                  {
+                      "id":  "c11",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Typed with an extension",
+                      "command":  "tool.cmd",
+                      "files":  [
+                                    "c11\\a\\tool.exe",
+                                    "c11\\m\\tool.cmd"
+                                ],
+                      "sessionPath":  "{R}\\c11\\a;{R}\\c11\\m",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c11\\m\\tool.cmd",
+                      "native":  "{R}\\c11\\m\\tool.cmd"
+                  },
+                  {
+                      "id":  "c12",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Built-in command with a file of the same name",
+                      "command":  "ver",
+                      "files":  [
+                                    "c12\\v\\ver.exe"
+                                ],
+                      "sessionPath":  "{R}\\c12\\v",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "shell:ver",
+                      "native":  "{R}\\c12\\v\\ver.exe"
+                  },
+                  {
+                      "id":  "c13",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Only a PowerShell script exists",
+                      "command":  "tool",
+                      "files":  [
+                                    "c13\\h\\tool.ps1"
+                                ],
+                      "sessionPath":  "{R}\\c13\\h",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "none",
+                      "native":  "none"
+                  },
+                  {
+                      "id":  "c14",
+                      "shell":  "cmd",
+                      "question":  "session",
+                      "what":  "Not found",
+                      "command":  "nothere",
+                      "files":  [
+                                    "c14\\a\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c14\\a",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "none",
+                      "native":  "none"
+                  },
+                  {
+                      "id":  "c15",
+                      "shell":  "cmd",
+                      "question":  "new",
+                      "what":  "New terminal: PATH changed since this one opened",
+                      "command":  "tool",
+                      "files":  [
+                                    "c15\\old\\tool.exe",
+                                    "c15\\new\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c15\\old",
+                      "system":  "{R}\\c15\\new",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c15\\new\\tool.exe",
+                      "native":  "{R}\\c15\\old\\tool.exe"
+                  },
+                  {
+                      "id":  "c16",
+                      "shell":  "cmd",
+                      "question":  "new",
+                      "what":  "New terminal: system PATH beats user PATH",
+                      "command":  "python",
+                      "files":  [
+                                    "c16\\sysold\\python.exe",
+                                    "c16\\usernew\\python.exe"
+                                ],
+                      "sessionPath":  "{R}\\c16\\sysold;{R}\\c16\\usernew",
+                      "system":  "{R}\\c16\\sysold",
+                      "user":  "{R}\\c16\\usernew",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c16\\sysold\\python.exe",
+                      "native":  "{R}\\c16\\sysold\\python.exe"
+                  },
+                  {
+                      "id":  "c17",
+                      "shell":  "cmd",
+                      "question":  "new",
+                      "what":  "New terminal: folder added to user PATH",
+                      "command":  "tool",
+                      "files":  [
+                                    "c17\\userbin\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\c17\\empty",
+                      "system":  "{R}\\c17\\empty",
+                      "user":  "{R}\\c17\\userbin",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\c17\\userbin\\tool.exe",
+                      "native":  "none"
+                  },
+                  {
+                      "id":  "p01",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  ".exe and .ps1 in one folder",
+                      "command":  "tool",
+                      "files":  [
+                                    "p01\\a\\tool.exe",
+                                    "p01\\a\\tool.ps1"
+                                ],
+                      "sessionPath":  "{R}\\p01\\a",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p01\\a\\tool.ps1",
+                      "native":  "{R}\\p01\\a\\tool.ps1"
+                  },
+                  {
+                      "id":  "p02",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "npm-style folder: no extension, .cmd and .ps1",
+                      "command":  "tool",
+                      "files":  [
+                                    "p02\\n\\tool",
+                                    "p02\\n\\tool.cmd",
+                                    "p02\\n\\tool.ps1"
+                                ],
+                      "sessionPath":  "{R}\\p02\\n",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p02\\n\\tool.ps1",
+                      "native":  "{R}\\p02\\n\\tool.ps1"
+                  },
+                  {
+                      "id":  "p03",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "File without extension in an earlier folder",
+                      "command":  "tool",
+                      "files":  [
+                                    "p03\\f\\tool",
+                                    "p03\\g\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\p03\\f;{R}\\p03\\g",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p03\\f\\tool",
+                      "native":  "{R}\\p03\\f\\tool"
+                  },
+                  {
+                      "id":  "p04",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "File without extension and .exe in one folder",
+                      "command":  "tool",
+                      "files":  [
+                                    "p04\\i\\tool",
+                                    "p04\\i\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\p04\\i",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p04\\i\\tool.exe",
+                      "native":  "{R}\\p04\\i\\tool.exe"
+                  },
+                  {
+                      "id":  "p05",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Only the current folder has the name",
+                      "command":  "tool",
+                      "files":  [
+                                    "p05\\cwd\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\p05\\empty",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\p05\\cwd",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "none",
+                      "native":  "none"
+                  },
+                  {
+                      "id":  "p06",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Quoted folder entry",
+                      "command":  "tool",
+                      "files":  [
+                                    "p06\\q q\\tool.exe",
+                                    "p06\\p\\tool.exe"
+                                ],
+                      "sessionPath":  "\"{R}\\p06\\q q\";{R}\\p06\\p",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p06\\p\\tool.exe",
+                      "native":  "{R}\\p06\\p\\tool.exe"
+                  },
+                  {
+                      "id":  "p07",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Entry with spaces around it",
+                      "command":  "tool",
+                      "files":  [
+                                    "p07\\a\\tool.exe",
+                                    "p07\\p\\tool.exe"
+                                ],
+                      "sessionPath":  " {R}\\p07\\a ;{R}\\p07\\p",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p07\\p\\tool.exe",
+                      "native":  "{R}\\p07\\p\\tool.exe"
+                  },
+                  {
+                      "id":  "p08",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "where is an alias",
+                      "command":  "where",
+                      "files":  [
+                                    "p08\\sys\\where.exe"
+                                ],
+                      "sessionPath":  "{R}\\p08\\sys",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+                                            "Alias where"
+                                        ],
+                      "truth":  "shell:Alias where",
+                      "native":  "shell:Alias where"
+                  },
+                  {
+                      "id":  "p09",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "sc is an alias",
+                      "command":  "sc",
+                      "files":  [
+                                    "p09\\sys\\sc.exe"
+                                ],
+                      "sessionPath":  "{R}\\p09\\sys",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+                                            "Alias sc"
+                                        ],
+                      "truth":  "shell:Alias sc",
+                      "native":  "shell:Alias sc"
+                  },
+                  {
+                      "id":  "p10",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Function defined in this session",
+                      "command":  "tool",
+                      "files":  [
+                                    "p10\\a\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\p10\\a",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+                                            "Function tool"
+                                        ],
+                      "truth":  "shell:Function tool",
+                      "native":  "shell:Function tool"
+                  },
+                  {
+                      "id":  "p11",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Store app alias before a real install",
+                      "command":  "python",
+                      "files":  [
+                                    "{WA}\\python.exe",
+                                    "p11\\k\\python.exe"
+                                ],
+                      "sessionPath":  "{WA};{R}\\p11\\k",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{WA}\\python.exe",
+                      "native":  "{WA}\\python.exe"
+                  },
+                  {
+                      "id":  "p12",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Real install before the Store app alias",
+                      "command":  "python",
+                      "files":  [
+                                    "p12\\k\\python.exe",
+                                    "{WA}\\python.exe"
+                                ],
+                      "sessionPath":  "{R}\\p12\\k;{WA}",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p12\\k\\python.exe",
+                      "native":  "{R}\\p12\\k\\python.exe"
+                  },
+                  {
+                      "id":  "p13",
+                      "shell":  "ps",
+                      "question":  "new",
+                      "what":  "New terminal: PATH changed since this one opened",
+                      "command":  "tool",
+                      "files":  [
+                                    "p13\\old\\tool.exe",
+                                    "p13\\new\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\p13\\old",
+                      "system":  "{R}\\p13\\new",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p13\\new\\tool.exe",
+                      "native":  "{R}\\p13\\old\\tool.exe"
+                  },
+                  {
+                      "id":  "p14",
+                      "shell":  "ps",
+                      "question":  "new",
+                      "what":  "New terminal: system PATH beats user PATH",
+                      "command":  "python",
+                      "files":  [
+                                    "p14\\sysold\\python.exe",
+                                    "p14\\usernew\\python.exe"
+                                ],
+                      "sessionPath":  "{R}\\p14\\sysold;{R}\\p14\\usernew",
+                      "system":  "{R}\\p14\\sysold",
+                      "user":  "{R}\\p14\\usernew",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p14\\sysold\\python.exe",
+                      "native":  "{R}\\p14\\sysold\\python.exe"
+                  },
+                  {
+                      "id":  "p15",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Relative entry",
+                      "command":  "tool",
+                      "files":  [
+                                    "p15\\rel\\tool.exe"
+                                ],
+                      "sessionPath":  "rel",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\p15",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p15\\rel\\tool.exe",
+                      "native":  "{R}\\p15\\rel\\tool.exe"
+                  },
+                  {
+                      "id":  "p16",
+                      "shell":  "ps",
+                      "question":  "session",
+                      "what":  "Typed with an extension",
+                      "command":  "tool.exe",
+                      "files":  [
+                                    "p16\\h\\tool.ps1",
+                                    "p16\\a\\tool.exe"
+                                ],
+                      "sessionPath":  "{R}\\p16\\h;{R}\\p16\\a",
+                      "system":  "",
+                      "user":  "",
+                      "cwd":  "{R}\\home",
+                      "skipCurrentFolder":  false,
+                      "shellCommands":  [
+
+                                        ],
+                      "truth":  "{R}\\p16\\a\\tool.exe",
+                      "native":  "{R}\\p16\\a\\tool.exe"
+                  }
+              ]
+}
