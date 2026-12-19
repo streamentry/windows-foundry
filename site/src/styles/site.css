@@ -1,61 +1,75 @@
-/* RunLumi for Windows — "evidence ledger".
-   Windows-native type (Segoe UI Variable, Cascadia) so the site reads like the
-   platform it serves and downloads no fonts. Each app keeps its registered hue
-   from docs/DESIGN_SYSTEM.md as a rail; the page itself stays paper and graphite. */
+/* RunLumi for Windows — "evidence ledger" on the Lumi lit operating desk.
+   Visual rules follow the Lumi brand (RunLumi/brand.runlumi DESIGN.md): warm paper
+   canvas, white evidence sheets, Civic Navy ink, Lumi Blue as authority (links, focus,
+   small marks), light only, self-hosted Geist, glass only on the floating header.
+   Each app keeps its registered hue from docs/DESIGN_SYSTEM.md as a thin rail:
+   that is the app's identity, not page decoration. */
 
 :root {
-  --paper: #f3f1ec;
-  --paper-raised: #fbfaf7;
-  --ink: #17191c;
-  --ink-muted: #4e535a;
-  --rule: #d7d3ca;
-  --rule-strong: #17191c;
-  --link: #1d4fa0;
-  --focus: #1d4fa0;
-  --mark: #e8e2d2;
+  /* Canonical Lumi colors; do not change these values here. */
+  --color-lumi-blue: #006093;
+  --color-lumi-blue-hover: #004f80;
+  --color-lumi-blue-soft: #e4f3fc;
+  --color-civic-navy: #102a43;
+  --color-ink: #172033;
+  --color-soft-slate: #5e6677;
+  --color-paper-white: #f4f0e8;
+  --color-surface-white: #ffffff;
+  --color-border-subtle: #e7eaf0;
+  --color-border: #d9dee8;
+  --color-border-strong: #c8d0de;
 
-  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
-  --font-text: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
-  --font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo, ui-monospace, 'DejaVu Sans Mono', monospace;
+  --paper: var(--color-paper-white);
+  --paper-raised: var(--color-surface-white);
+  --ink: var(--color-ink);
+  --heading: var(--color-civic-navy);
+  --ink-muted: var(--color-soft-slate);
+  --rule: var(--color-border);
+  --rule-strong: var(--color-civic-navy);
+  --link: var(--color-lumi-blue);
+  --link-hover: var(--color-lumi-blue-hover);
+  --focus: var(--color-lumi-blue);
+  --mark: var(--color-lumi-blue-soft);
+  --glass: #f9f7f2;
+
+  --font-sans:
+    'Geist Variable', Geist, 'Noto Sans', 'Noto Sans Thai', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans JP',
+    'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --font-display: var(--font-sans);
+  --font-text: var(--font-sans);
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-small: 0.875rem;
   --text-lede: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
   --text-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
-  --text-hero: clamp(2.75rem, 1.4rem + 6vw, 6.25rem);
+  /* Brand hero is clamp(56px, 6.1vw, 82px); the floor is lower so long words still reflow at 320 px. */
+  --text-hero: clamp(2.75rem, 6.1vw, 5.125rem);
 
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
-  --space-section: clamp(3.5rem, 2.5rem + 5vw, 8rem);
+  /* Brand grid: 1200 px bound, ~80 px desktop, 40 px tablet, 20 px mobile margins. */
+  --gutter: clamp(1.25rem, 0.25rem + 4.5vw, 5rem);
+  --space-section: clamp(3.5rem, 2.5rem + 5vw, 6rem);
   --measure: 66ch;
-  --page: 76rem;
+  --page: 75rem;
 
-  --duration-fast: 140ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-detail: 4px;
+  --radius: 8px;
+  --radius-sheet: 12px;
+  --radius-header: 16px;
+  --shadow-card:
+    inset 0 1px 0 0 color-mix(in oklch, white 60%, transparent), 0 1px 2px -1px color-mix(in oklch, #102a43 8%, transparent),
+    0 8px 20px -10px color-mix(in oklch, #102a43 10%, transparent);
+  --shadow-button:
+    inset 0 1px 0 0 color-mix(in oklch, white 22%, transparent), 0 1px 2px 0 color-mix(in oklch, #102a43 22%, transparent);
+
+  --duration-fast: 150ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
 
   --hue: #4b4f54;
-  --hue-dark: #cdd2d8;
   --accent: var(--hue);
 
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121416;
-    --paper-raised: #1a1d20;
-    --ink: #ecebe7;
-    --ink-muted: #a9aeb4;
-    --rule: #33373c;
-    --rule-strong: #ecebe7;
-    --link: #9dc5ff;
-    --focus: #9dc5ff;
-    --mark: #2a2e33;
-  }
-  body,
-  .app-row,
-  .siblings li {
-    --accent: var(--hue-dark);
-  }
+  color-scheme: light;
 }
 
 *,
@@ -92,27 +106,30 @@ a {
 }
 
 a:hover {
+  color: var(--link-hover);
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: var(--radius-detail);
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  color: var(--heading);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   margin: 0;
+  overflow-wrap: break-word;
 }
 
 h2 {
   font-size: var(--text-h2);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .skip-link {
@@ -120,9 +137,10 @@ h2 {
   inset-inline-start: var(--gutter);
   top: -4rem;
   padding: 0.5rem 1rem;
-  background: var(--ink);
-  color: var(--paper);
-  z-index: 10;
+  background: var(--heading);
+  color: var(--color-surface-white);
+  border-radius: var(--radius);
+  z-index: 30;
 }
 
 .skip-link:focus {
@@ -139,23 +157,69 @@ main,
   margin-inline: auto;
 }
 
+/* Glass is navigation above the work: opaque first, translucent only where supported and wanted. */
 .masthead {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 2rem;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  padding-block: 1.25rem;
-  border-bottom: 2px solid var(--rule-strong);
+  margin-top: 0.75rem;
+  padding: 0.625rem 1rem 0.625rem 0.875rem;
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-header);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(16, 42, 67, 0.08),
+    0 8px 24px -16px rgba(16, 42, 67, 0.28),
+    0 0 0 1px rgba(16, 42, 67, 0.07);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .masthead {
+    background: rgba(249, 247, 242, 0.84);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    backdrop-filter: blur(24px) saturate(1.2);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .masthead {
+    background: var(--glass);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
   font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--heading);
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+}
+
+.brand:hover {
+  color: var(--heading);
+}
+
+.brand-mark {
+  display: inline-flex;
+  margin-inline-end: 0.35rem;
+}
+
+.brand-mark svg {
+  width: 28px;
+  height: 28px;
 }
 
 .brand-slash {
@@ -166,20 +230,25 @@ main,
 
 .masthead nav {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.25rem;
 }
 
 .masthead nav a {
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius);
+  color: var(--heading);
   text-decoration: none;
-  font-size: var(--text-small);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .masthead nav a:hover {
-  text-decoration: underline;
+  background: rgba(16, 42, 67, 0.06);
+  color: var(--heading);
 }
 
 .crumbs ol {
@@ -188,7 +257,7 @@ main,
   gap: 0.5rem;
   list-style: none;
   margin: 0;
-  padding: 0.75rem 0 0;
+  padding: 1.25rem 0 0;
   font-size: var(--text-small);
   color: var(--ink-muted);
 }
@@ -214,10 +283,10 @@ main,
 
 .hero h1 {
   font-size: var(--text-hero);
-  font-weight: 750;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  max-width: 14ch;
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  max-width: 15ch;
 }
 
 .hero h1 em {
@@ -238,7 +307,7 @@ main,
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: clamp(2.5rem, 2rem + 3vw, 4.5rem) 0 0;
-  border-top: 2px solid var(--rule-strong);
+  border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -265,7 +334,8 @@ main,
   margin: 0.25rem 0 0;
   font-family: var(--font-mono);
   font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--heading);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -306,14 +376,16 @@ main,
   content: counter(rule, decimal-leading-zero);
   display: block;
   font-family: var(--font-mono);
-  font-size: var(--text-small);
-  color: var(--ink-muted);
+  font-size: 0.75rem;
+  color: var(--link);
   margin-bottom: 0.4rem;
 }
 
 .rules strong {
   display: block;
   font-family: var(--font-display);
+  color: var(--heading);
+  font-weight: 600;
   font-size: 1.15rem;
   margin-bottom: 0.25rem;
 }
@@ -325,13 +397,13 @@ main,
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 1.5rem var(--gutter);
   padding-block: 2.5rem;
-  border-top: 2px solid var(--rule-strong);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .shelf-head {
   align-self: start;
   position: sticky;
-  top: 1.5rem;
+  top: 6rem;
 }
 
 .shelf-head p {
@@ -354,7 +426,10 @@ main,
   align-items: start;
   padding: 1.25rem 1rem 1.25rem 1.25rem;
   border-bottom: 1px solid var(--rule);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .app-row::before {
@@ -363,7 +438,8 @@ main,
   inset-inline-start: 0;
   top: 1.25rem;
   bottom: 1.25rem;
-  width: 4px;
+  width: 3px;
+  border-radius: 2px;
   background: var(--accent);
   transform-origin: top;
   transform: scaleY(0.45);
@@ -373,6 +449,7 @@ main,
 .app-row:hover,
 .app-row:focus-within {
   background: var(--paper-raised);
+  box-shadow: var(--shadow-card);
 }
 
 .app-row:hover::before,
@@ -382,11 +459,11 @@ main,
 
 .app-row h3 {
   font-size: 1.3rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .app-row h3 a {
-  color: var(--ink);
+  color: var(--heading);
   text-decoration: none;
 }
 
@@ -402,8 +479,8 @@ main,
 }
 
 .app-row:has(h3 a:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: -3px;
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 
 .app-row p {
@@ -423,8 +500,11 @@ main,
   font-size: 0.75rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  border: 1px solid var(--rule-strong);
-  padding: 0.15rem 0.5rem;
+  color: var(--ink-muted);
+  background: var(--paper-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
   white-space: nowrap;
 }
 
@@ -433,12 +513,23 @@ main,
 .bar {
   margin-block: var(--space-section) 0;
   padding: clamp(2rem, 1.5rem + 3vw, 4rem);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--color-civic-navy);
+  color: var(--color-surface-white);
+  border-radius: var(--radius-sheet);
 }
 
+/* The page's one Civic Navy inversion. */
 .bar h2 {
   max-width: 18ch;
+  color: var(--color-surface-white);
+}
+
+.bar a {
+  color: var(--color-lumi-blue-soft);
+}
+
+.bar :focus-visible {
+  outline-color: var(--color-surface-white);
 }
 
 .bar p {
@@ -469,7 +560,8 @@ main,
   padding: 1.1rem 2rem 1.1rem 0;
   font-family: var(--font-display);
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: 560;
+  color: var(--heading);
   list-style: none;
   position: relative;
 }
@@ -508,13 +600,14 @@ main,
   gap: 1.75rem;
   align-items: start;
   padding-bottom: 2rem;
-  border-bottom: 6px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
 }
 
 .product-head h1 {
   font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
-  font-weight: 750;
-  letter-spacing: -0.04em;
+  font-weight: 560;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
 }
 
 .product-head .lede {
@@ -538,6 +631,8 @@ main,
   text-transform: uppercase;
   letter-spacing: 0.04em;
   border: 1px solid var(--rule);
+  border-radius: var(--radius-detail);
+  background: var(--paper-raised);
   padding: 0.1rem 0.4rem;
   margin-inline-end: 0.4rem;
 }
@@ -555,7 +650,7 @@ main,
 .siblings h2 {
   font-size: 1.25rem;
   padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .spec ul {
@@ -585,7 +680,10 @@ main,
   margin-top: 3.5rem;
   padding: 1.75rem;
   background: var(--paper-raised);
-  border-inline-start: 6px solid var(--accent);
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-card);
 }
 
 .evidence h2 {
@@ -634,21 +732,28 @@ main,
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+  background: var(--paper-raised);
   border: 1px solid var(--rule);
-  color: var(--ink);
+  border-radius: var(--radius);
+  color: var(--heading);
   text-decoration: none;
-  font-weight: 600;
-  transition: border-color var(--duration-fast) var(--ease-out);
+  font-weight: 500;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .siblings a:hover {
   border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
 }
 
 /* ── Footer ───────────────────────────────────────────────── */
 
 .site-footer {
-  border-top: 2px solid var(--rule-strong);
+  border-top: 1px solid var(--rule-strong);
   padding-block: 2rem 3rem;
   font-size: var(--text-small);
   color: var(--ink-muted);
@@ -660,7 +765,7 @@ main,
 }
 
 .site-footer strong {
-  color: var(--ink);
+  color: var(--heading);
 }
 
 .site-footer nav {
@@ -736,8 +841,18 @@ main,
     height: 64px;
   }
 
-  .masthead nav {
-    gap: 1rem;
+  .masthead nav a {
+    padding-inline: 0.5rem;
+  }
+
+  /* Two lines of header would cover too much of a phone screen; let it scroll away. */
+  .masthead {
+    position: relative;
+    top: auto;
+  }
+
+  .shelf-head {
+    top: auto;
   }
 }
 
@@ -746,6 +861,10 @@ main,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+
+  .siblings a:hover {
+    transform: none;
   }
 }
 
@@ -758,6 +877,12 @@ main,
 
   .app-row::before {
     background: CanvasText;
+  }
+
+  .masthead,
+  .evidence,
+  .bar {
+    border: 1px solid CanvasText;
   }
 }
 
@@ -780,8 +905,13 @@ main,
 .lang-switch summary {
   cursor: pointer;
   font-weight: 600;
-  padding: 0.25rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  background: var(--paper-raised);
   border: 1px solid var(--rule);
+  border-radius: var(--radius);
 }
 
 .lang-switch ul {
@@ -799,11 +929,13 @@ main,
   padding: 0.75rem 1rem;
   list-style: none;
   background: var(--paper-raised);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-card);
 }
 
 .lang-switch a {
-  color: var(--ink);
+  color: var(--heading);
 }
 
 .lang-switch a[aria-current] {
@@ -813,8 +945,8 @@ main,
 .preview-banner {
   margin: 0;
   padding: 0.5rem var(--gutter);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--color-civic-navy);
+  color: var(--color-surface-white);
   font-size: var(--text-small);
   text-align: center;
 }

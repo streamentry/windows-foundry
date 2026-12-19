@@ -51,6 +51,10 @@ once a second language is built.
 - A translated page states the app's own languages by pointing to its product notes. Never
   imply the app's interface is available in the page's language.
 
+## Look
+
+The site follows the Lumi brand ([RunLumi/brand.runlumi DESIGN.md](https://github.com/RunLumi/brand.runlumi/blob/main/DESIGN.md)); the rules for this site are in [docs/DESIGN_SYSTEM.md](../docs/DESIGN_SYSTEM.md#publisher-brand-runlumiappwindows). Tokens live at the top of `src/styles/site.css`; keep the canonical color values unchanged. Light only. Geist is self-hosted from npm; its OFL notice is `public/licenses/geist-OFL.txt`. The header mark `src/assets/brand/lumi-logo.svg` is a copy of the brand file; read its NOTICE before reusing it.
+
 ## Keeping it true
 
 - Product copy lives in `src/data/apps.ts`. Every sentence must be backed by the app's

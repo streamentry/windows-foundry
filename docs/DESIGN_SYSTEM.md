@@ -4,6 +4,16 @@ Every app shares the same Windows foundation and has its own identity. This file
 
 These are design targets. Current prototypes mostly use default WinUI styling; nothing here is evidence that an app already meets them.
 
+## Publisher brand: runlumi.app/windows
+The public site is Lumi's own site, so its chrome follows the Lumi brand: [RunLumi/brand.runlumi DESIGN.md](https://github.com/RunLumi/brand.runlumi/blob/main/DESIGN.md) (Civic Editorial Intelligence). Apply it to `site/` only:
+- **Colors:** the canonical Lumi values, unchanged (Paper White `#f4f0e8` canvas, white evidence sheets, Civic Navy `#102a43` headings, Ink `#172033` body, Soft Slate `#5e6677` metadata, Lumi Blue `#006093` for links, focus and small marks only). Light only; one Civic Navy inversion per page.
+- **Type:** Geist and Geist Mono, self-hosted from `@fontsource-variable/*` (OFL, notice in `site/public/licenses/`); no font CDN.
+- **Material:** 1px archival borders, 8 px cards and controls, 12 px sheets, navy-tinted shadows only. Glass only on the floating header, with an opaque fallback and a reduced-transparency/more-contrast treatment.
+- **Mark:** the folded-L Lumi logo appears in the site header only. It is Cloudjet property (see `site/src/assets/brand/NOTICE.md`) and never goes into an app icon, Store art or package logo.
+- **App identity stays:** each app keeps its registered hue and logo below. On the site an app's hue is a 3 px rail beside its own content, not page decoration.
+
+The apps themselves keep the Windows foundation below (Segoe UI Variable, WinUI, light/dark/high contrast). The Lumi brand does not change app UI.
+
 ## Principles
 1. **The job is the design.** One idea from the core job shapes the layout, logo and words.
 2. **One signature, well made.** Spend the originality on one useful element. Keep everything around it native and quiet.
