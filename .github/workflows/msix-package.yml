@@ -8,6 +8,7 @@ on:
     paths:
       - tools/foundry.py
       - tools/foundry_msix.py
+      - tools/wack.ps1
       - templates/msix/**
       - Directory.Build.targets
       - .github/workflows/msix-package.yml
@@ -105,6 +106,18 @@ jobs:
             [xml]$manifest = Get-Content -Raw $manifestPath
             $identity = $manifest.SelectSingleNode("//*[local-name()='Identity']").GetAttribute('Name')
             if (-not $identity) { throw "Could not read package identity from $manifestPath" }
+            # Certification Kit on the trusted test package. Informational for the test flavor: the report is
+            # uploaded and the outcome recorded, but a sideload test identity is not what the Store certifies.
+            $wackReport = Join-Path $base 'wack-report.xml'
+            try {
+              & .\tools\wack.ps1 -Package $basePackages[0].FullName -Report $wackReport
+              $wack = if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL' }
+            } catch {
+              Write-Warning "WACK did not run: $_"
+              $wack = 'NOT RUN'
+            }
+            "### Windows App Certification Kit (test package): $wack" | Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8
+            $global:LASTEXITCODE = 0
             $report = Join-Path $base 'msix-smoke.json'
             & .\tools\msix-smoke.ps1 -Package $basePackages[0].FullName -Update $updatePackages[0].FullName `
               -IdentityName $identity -Report $report
@@ -132,6 +145,7 @@ jobs:
             artifacts/**/package/**/*.msix
             artifacts/**/package/**/*.msixupload
             artifacts/**/msix-smoke.json
+            artifacts/**/wack-report.xml
             artifacts/SHA256SUMS.txt
           if-no-files-found: ignore
           retention-days: 14

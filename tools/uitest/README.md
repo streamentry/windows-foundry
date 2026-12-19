@@ -1,0 +1,35 @@
+# UI test tools
+
+Shared PowerShell for driving Windows Foundry apps through UI Automation. Use it instead of copying helpers into each app's drive script.
+
+## Module: `FoundryUi.psm1`
+
+| Function | Purpose |
+| --- | --- |
+| `Start-FoundryApp -Exe <path>` | Start the app, wait for its window, return `{ Process, Window, StartupMs }` |
+| `Find-FoundryElement $app <AutomationId>` | Wait for a control by AutomationId (`-ByName` for Name) |
+| `Set-FoundryValue` / `Get-FoundryValue` | Value pattern set and get (falls back to Name) |
+| `Invoke-FoundryButton` | Invoke pattern |
+| `Wait-FoundryText $app <id> <regex>` | Wait until a status or output matches (`-Not` to wait until it stops) |
+| `Get-FoundryAccessibilityIssues $app` | Interactive controls with no accessible name |
+| `Save-FoundryWindowImage $app <png>` | Window-only screenshot (covering windows excluded) |
+| `Set-FoundryAppTheme` / `Restore-FoundryAppTheme` | Switch the per-user light/dark app theme |
+| `Stop-FoundryApp $app` | Stop the process |
+
+Give every control an `AutomationProperties.AutomationId` and an accessible name; drive scripts and the capture both depend on them.
+
+## Capture: `capture.ps1`
+
+`pwsh tools/uitest/capture.ps1 -Exe <app.exe> -Out <folder> [-Drive <script.ps1>] [-FailOnAccessibility]`
+
+Writes light and dark screenshots, time to first window, an accessibility list, an optional drive-script log, `report.json` and `summary.md`.
+
+## From macOS or Linux (agents without Windows)
+
+```sh
+gh workflow run ui-capture.yml --ref <branch> -f slug=<app-slug> [-f drive=apps/<slug>/tests/.../drive.ps1]
+gh run watch "$(gh run list --workflow ui-capture.yml --limit 1 --json databaseId --jq '.[0].databaseId')"
+gh run download <run-id> -n ui-capture-<app-slug> -D /tmp/ui-<app-slug>
+```
+
+Then read `summary.md` and look at the PNGs. Hosted runners are Windows Server 2025 at 100% scale, so this does not replace the DPI, high-contrast and Narrator checks on a real Windows 11 PC.
