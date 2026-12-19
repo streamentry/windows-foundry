@@ -106,3 +106,5 @@ jobs:
           check windows/sitemap.xml 200
           check windows/port-doctor/ 200
           check windows/no-such-page/ 404
+      - name: Notify search engines (IndexNow)
+        run: node scripts/indexnow.mjs
