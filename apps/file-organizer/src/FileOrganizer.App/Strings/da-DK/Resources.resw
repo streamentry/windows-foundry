@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Mappe</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Bruger\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numeriske datoer som 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Spørg mig (gennemgang)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Dag først (3. april)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Måned først (4. marts)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Fakturagennemgang</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Arkivér bekræftede</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Eksportér overdragelses-CSV</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>Eksportér CSV</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Vis eksempel</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Flyt</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Fortryd batches</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultater</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Kontrollér hver værdi mod kilderækken nedenfor. Enter bekræfter og åbner den næste faktura.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Leverandør</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Fakturanummer</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Fakturadato (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Valuta (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>I alt (1190.00; negativt for kreditnotaer)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Bekræft og næste</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Spring over (arkivér ikke)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Vælg en mappe. Eksemplet ændrer ingen filer.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Arkiveret som {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Bekræftet: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Kan ikke arkiveres: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Skal bekræftes: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Skal bekræftes</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Søger...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (konflikt)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} kan flyttes; {1:N0} konflikter. Kun eksempel.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Gennemsøger fakturaindbakken lokalt...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Læser dokument {0:N0} lokalt med Windows OCR (to gennemløb)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} filer · {1:N0} skal bekræftes · {2:N0} bytekopier · {3:N0} samme faktura i en anden fil · {4:N0} identitetskonflikter · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Værdierne blev læst lokalt og udfyldt på forhånd; bekræft hver enkelt med Enter. Intet er uploadet, og ingen filer er flyttet.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Der er ikke installeret noget Windows OCR-sprog: PDF-filer og billeder får kun et fingeraftryk; angiv værdierne manuelt. Ingen filer er flyttet.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Leverandør: '{0}' foreslås, fordi du har bekræftet den før for {1}; bekræft.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Side {0}, række {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>række {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (kilde: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Leverandør</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Fakturanummer</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Dato</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>I alt</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Ikke bekræftet: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Leverandørhukommelsen kunne ikke gemmes: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>Bekræftede {0}. {1:N0} bekræftet, {2:N0} mangler at blive bekræftet.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>Bekræftede {0} (med dine rettelser). {1:N0} bekræftet, {2:N0} mangler at blive bekræftet.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Brug Arkivér bekræftede til at omdøbe dem og lægge dem i mappen Filed.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} bliver ikke arkiveret; den bliver, hvor den er.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>Sprang {0} over; den bliver, hvor den er.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Mappen er ændret. Kør Fakturagennemgang igen.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Tilbageholdt: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Arkivér {0:N0} bekræftet faktura?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Arkivér {0:N0} bekræftede fakturaer?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Hver fil omdøbes efter dato, leverandør og fakturanummer i {0}\YYYY-MM i denne mappe. Intet overskrives, og Fortryd batches gendanner de oprindelige navne, nyeste batch først.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Arkivér</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Annuller</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Intet kan arkiveres: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Gemmer gendannelsesoplysninger og arkiverer…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Arkiverede {0:N0} faktura; {1:N0} tilbageholdt. Fortryd batches fortryder dette. Eksportér overdragelses-CSV viser alle filer.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Arkiverede {0:N0} fakturaer; {1:N0} tilbageholdt. Fortryd batches fortryder dette. Eksportér overdragelses-CSV viser alle filer.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Gennemgå den seneste batch, før du fortsætter.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Sti til ny CSV-fil</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Gem ny CSV</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Eksportér overdragelses-CSV</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Én række pr. fil: bekræftede værdier, oprindelige og arkiverede navne, SHA-256 og hvorfor en fil ikke blev bekræftet eller arkiveret. Til gennemgang; ikke en godkendt import til regnskabet.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Gemte overdragelse for {0:N0} filer ({1:N0} bekræftet, {2:N0} arkiveret) i {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Mappen er ændret. Gennemsøg fakturaerne igen.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Eksportér gennemgangsoversigt</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Indeholder filnavne, foreslåede fakturafelter, linjegrundlag og gennemgangsårsager. Vælg en pålidelig lokal placering. Ikke en godkendt import til regnskabet.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>Eksporterede {0:N0} rækker i oversigten til {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Mappen er ændret. Vis eksempel igen.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Flyt filer?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Flyt op til {0:N0} filer i {1}. Eksisterende filer overskrives ikke. Den seneste batch kan gennemgås og gendannes, hvis filerne er uændrede.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Flyt</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Gemmer gendannelsesoplysninger og flytter filer...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Flyttet til {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Sprunget over: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} flyttet; {1:N0} sprunget over. Brug Fortryd batches til at gennemse eller fortryde.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Batch: {0:N0} kan gendannes; {1:N0} kræver manuel gennemgang.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Afbrudt batch: {0:N0} kan gendannes; {1:N0} kræver manuel gennemgang.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Ingen registreret batch for denne mappe.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Fortryd denne batch?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Gendan afbrudt batch?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Gendan {0:N0} uændrede filer til deres oprindelige stier. {1:N0} uklare filer lades urørte. Eksisterende filer overskrives aldrig. Fortryd igen bagefter for at gå et skridt tilbage til batchen før.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Gendan</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Gendanner verificerede filer...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: ugyldig værdi på linje {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: mangler</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: modstridende værdier</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Dato: brug en entydig dato i formatet YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Valuta: forventede en kode med tre store bogstaver; kontrollér den faktiske valuta</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>I alt: forventede et ikke-negativt decimaltal uden tusindtalsseparatorer eller valutasymboler</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Gentaget leverandør og fakturanummer; sammenlign kildedokumenterne manuelt.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Ulæselig eller ikke understøttet: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Fakturanummer: '{0}' kan være afskåret eller fejllæst; bekræft.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Valuta: {0} blev læst fra et valutasymbol af OCR, som kan forveksle £, € og E; bekræft.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Valuta: ¥ bruges både til JPY og CNY; bekræft.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Valuta: '$' alene bruges af USD, CAD, AUD og andre; bekræft.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>I alt: '{0}' kan være en tusindgruppe eller et beløb med tre decimaler; bekræft valuta og beløb.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>I alt: dokumentet siger '{0}'; bekræft fortegn og beløb.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>I alt: '{0}' har ingen decimaler ifølge OCR, som kan udelade dem; bekræft.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>I alt: subtotal {0} + moms {1} = {2}, ikke {3}; bekræft.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>I alt: '{0}' ser ud til at være delt af OCR; bekræft beløbet.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>I alt: negativt beløb (kreditnota?); bekræft.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>I alt: '{0}' har et indledende nul, sandsynligvis et fejllæst valutasymbol; bekræft.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>I alt: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' har et uklart talformat; bekræft.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' kan betyde {1} eller {2}; bekræft.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' er ikke et understøttet beløb; bekræft.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} forskellige værdier ({2}); bekræft, hvilken der gælder.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Leverandør: ikke angivet i dokumentet; indtast den under gennemgangen.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: ikke fundet med en genkendt etiket.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' blev læst af OCR og kan ikke kontrolleres ud fra sin struktur; bekræft.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' udfyldt på forhånd fra OCR (begge gennemløb stemmer overens); bekræft.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: to OCR-gennemløb læste forskellige værdier ({1} / {2}); bekræft.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: kun ét af to OCR-gennemløb læste en værdi ({1}); bekræft.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Dato: tocifret årstal; bekræft datoen.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Dato: '{0}' kan være dag først eller måned først; bekræft eller angiv datoformatet.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Dato: '{0}' er ikke en gyldig kalenderdato.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Gentaget bytefingeraftryk; kontrollér kopierne. Ingen fil er valgt til sletning.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Gentaget leverandør og fakturanummer med forskellige fingeraftryk.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Samme fakturanummer, dato og beløb som en anden fil med andre bytes (for eksempel PDF-filen og en scanning af den); behold én.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Sprang over linket, skjult fil, systemfil eller offlinefil.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Filtypen understøttes ikke; ikke læst.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Filen overskrider grænsen på 64 MiB for fingeraftryk.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Batchens læsebudget er opbrugt; ikke læst.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Dokumentteksten kan ikke læses: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Filen blev ændret, mens teksten blev læst; søg igen.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Teksten overskrider fortolkerens grænse; kun fingeraftryk.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Udtrækning af tekst fra PDF/billede understøttes endnu ikke; kun fingeraftryk.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Ugyldig UTF-8 eller tekst, der overskrider fortolkerens grænse; kun fingeraftryk.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Ulæselig eller ændret under søgningen: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Leverandør: angiv leverandørens navn (op til 120 tegn).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Fakturanummer: angiv fakturanummeret (op til 60 tegn).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Dato: brug YYYY-MM-DD, for eksempel 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Valuta: brug en kode på tre bogstaver, f.eks. EUR eller USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>I alt: brug cifre med punktum som decimaltegn og uden tusindtalsseparatorer, for eksempel 1190.00 (negativt for kreditnotaer).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Filen findes ikke længere i mappen.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Filen blev ændret, efter den blev læst; søg igen.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Samme navn som {0}: sandsynligvis den samme faktura to gange. Behold én; intet arkiveres for disse.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>En fil med dette navn er allerede arkiveret.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>En nyere batch har stadig filer, der skal gendannes. Fortryd batches med den nyeste først.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>En afbrudt batch skal gendannes. Gennemgå den seneste batch, før du organiserer flere filer.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Vælg en mappe på et lokalt fast drev.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Vælg en eksisterende mappe, ikke roden af et drev.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Vælg en eksisterende mappe, der ikke er en rodmappe.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Vælg højst {0} filer på øverste niveau pr. batch.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Konflikt i eksemplet; sprunget over.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Beskadiget journal. Ingen gendannelsesfiler er ændret.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Dokumentteksten kunne ikke læses: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Målet findes allerede.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Organisér ikke programmets journal.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Dokumentteksten overskrider den understøttede størrelse.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Tom journalpost.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Angiv en fuldstændig mappesti.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Angiv en fuldstændig lokal mappesti.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Angiv en fuldstændig sti, der ender på .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Filen blev ændret før læsning.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Filen blev ændret under læsning.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Filen er ændret, er utilgængelig eller er ikke en almindelig understøttet fil.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Filen voksede under læsning.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Filens metadata blev ændret under læsning.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Filen eller målet blev ændret efter eksemplet.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Ugyldigt arkiveringsmål.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Ugyldig journalpost.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Ugyldigt filnavn til output.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Journalen er ændret. Undersøg gendannelsen igen.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Journalen er ændret. Undersøg den seneste batch igen.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Journalposten overskrider grænsen.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Journalen kræver en absolut sti.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Junctions og symbolske links understøttes ikke.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Sammenkædede mapper understøttes ikke.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Linket, skjult fil eller systemfil.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Linket journalpost.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Linket journallås.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Flytningen ligger uden for den valgte mappe eller kategori.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Netværksmapper understøttes ikke.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Ingen batch at gendanne.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Der er ikke installeret noget Windows OCR-sprog.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Adgangskodebeskyttet PDF.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Rapporten findes allerede. Vælg et nyt filnavn.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Gennemgå højst 300 tekstfiler på øverste niveau pr. batch.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Systemuret er gået baglæns. Gennemgå journalhistorikken, før du fortsætter.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Teksten overskrider den understøttede størrelse.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Tekstfilen overskrider bytegrænsen.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Ukendt journalmappe; undersøg manuelt.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Usikker målmappe.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Filtypen understøttes ikke.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Begge stier findes; intet overskrives.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Målet svarer til journalen; den oprindelige sti er ledig.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Filen mangler eller er ændret; gennemgå manuelt.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Originalen findes og er verificeret.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>På sin oprindelige sti</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Flyttet; kan gendannes</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Kræver din gennemgang</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

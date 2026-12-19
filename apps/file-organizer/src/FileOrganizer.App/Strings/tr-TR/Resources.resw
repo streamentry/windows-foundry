@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Klasör</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Siz\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>03/04/2026 gibi sayısal tarihler</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Bana sor (inceleme)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Önce gün (3 Nisan)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Önce ay (4 Mart)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Fatura incelemesi</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Onaylananları dosyala</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Teslim CSV'sini dışarı aktar</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>CSV'yi dışarı aktar</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Önizleme</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Taşı</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Toplu işlemleri geri al</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sonuçlar</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Her değeri aşağıdaki kaynak satırla karşılaştırın. Enter onaylar ve sonraki faturayı açar.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Tedarikçi</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Fatura numarası</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Fatura tarihi (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Para birimi (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Toplam (1190.00; iade faturalarında eksi)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Onayla ve sonrakine geç</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Atla (dosyalama)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Bir klasör seçin. Önizleme dosyaları değiştirmez.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Şu adla dosyalandı: {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Onaylandı: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Dosyalanamıyor: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Onaylanacak: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Onaylanacak</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Taranıyor...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (çakışma)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>Uygun: {0:N0}; çakışma: {1:N0}. Yalnızca önizleme.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Fatura gelen kutusu yerel olarak taranıyor...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>{0:N0}. belge Windows OCR ile yerel olarak okunuyor (iki geçiş)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>Dosya: {0:N0} · onaylanacak: {1:N0} · bayt kopyası: {2:N0} · başka dosyada aynı fatura: {3:N0} · kimlik çakışması: {4:N0} · {5:F1} sn.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>Değerler yerel olarak okundu ve önceden dolduruldu; her birini Enter ile onaylayın. Hiçbir şey yüklenmedi, hiçbir dosya taşınmadı.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Yüklü Windows OCR dili yok: PDF ve görüntülerin yalnızca parmak izi alınır; değerleri elle girin. Hiçbir dosya taşınmadı.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Tedarikçi: '{0}', {1} için daha önce onayladığınız için önerildi; onaylayın.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Sayfa {0}, satır {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>satır {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (kaynak: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Tedarikçi</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Fatura numarası</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Tarih</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Para birimi</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Toplam</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Onaylanmadı: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Tedarikçi belleği kaydedilemedi: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} onaylandı. Onaylanan: {1:N0}, onay bekleyen: {2:N0}.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} onaylandı (düzeltmelerinizle). Onaylanan: {1:N0}, onay bekleyen: {2:N0}.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Yeniden adlandırıp Filed klasörüne almak için “Onaylananları dosyala” düğmesini kullanın.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} dosyalanmayacak; olduğu yerde kalır.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} atlandı; olduğu yerde kalır.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>Klasör değişti. Fatura incelemesini yeniden çalıştırın.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Bekletildi: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>Onaylanan faturalar dosyalansın mı? (Sayı: {0:N0})</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>Onaylanan faturalar dosyalansın mı? (Sayı: {0:N0})</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Her dosya, bu klasördeki {0}\YYYY-MM içinde tarihi, tedarikçisi ve fatura numarasıyla yeniden adlandırılır. Hiçbir şey üzerine yazılmaz; Toplu işlemleri geri al, özgün adları en yeni toplu işlemden başlayarak geri yükler.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Dosyala</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>İptal</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Dosyalanacak bir şey yok: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Kurtarma bilgisi kaydediliyor ve dosyalanıyor…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>Dosyalanan fatura: {0:N0}; bekletilen: {1:N0}. Toplu işlemleri geri al bunu geri alır. Teslim CSV'sini dışarı aktar tüm dosyaları listeler.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>Dosyalanan fatura: {0:N0}; bekletilen: {1:N0}. Toplu işlemleri geri al bunu geri alır. Teslim CSV'sini dışarı aktar tüm dosyaları listeler.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Devam etmeden önce son toplu işlemi inceleyin.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Yeni CSV dosya yolu</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Yeni CSV'yi kaydet</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Teslim CSV'sini dışarı aktar</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Dosya başına bir satır: onaylanan değerler, özgün ve dosyalanan adlar, SHA-256 ve bir dosyanın neden onaylanmadığı veya dosyalanmadığı. İnceleme içindir; onaylı bir muhasebe içeri aktarması değildir.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>{0:N0} dosya için teslim kaydedildi ({1:N0} onaylı, {2:N0} dosyalanmış): {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>Klasör değişti. Faturaları yeniden tarayın.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>İnceleme anlık görüntüsünü dışarı aktar</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Dosya adlarını, önerilen fatura alanlarını, satır kanıtlarını ve inceleme nedenlerini içerir. Güvenilir bir yerel hedef seçin. Onaylı bir muhasebe içeri aktarması değildir.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>{0:N0} anlık görüntü satırı şuraya aktarıldı: {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>Klasör değişti. Yeniden önizleyin.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Dosyalar taşınsın mı?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>{1} içinde en fazla {0:N0} dosya taşınacak. Var olan dosyaların üzerine yazılmaz. Dosyalar değişmediyse son toplu işlem incelenebilir ve kurtarılabilir.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Taşı</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Kurtarma bilgisi kaydediliyor ve dosyalar taşınıyor...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — şuraya taşındı: {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — atlandı: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>Taşınan: {0:N0}; atlanan: {1:N0}. İncelemek veya geri almak için Toplu işlemleri geri al'ı kullanın.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Toplu işlem: kurtarılabilir {0:N0}; elle inceleme gereken {1:N0}.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Yarıda kalan toplu işlem: kurtarılabilir {0:N0}; elle inceleme gereken {1:N0}.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Bu klasör için kayıtlı toplu işlem yok.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Bu toplu işlem geri alınsın mı?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Yarıda kalan toplu işlem kurtarılsın mı?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>Değişmemiş {0:N0} dosya özgün yollarına geri yüklenecek. Belirsiz {1:N0} dosyaya dokunulmayacak. Var olan dosyaların üzerine hiçbir zaman yazılmaz. Bir önceki toplu işleme dönmek için ardından yeniden geri alın.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Kurtar</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Doğrulanan dosyalar kurtarılıyor...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: {1}. satırda geçersiz değer</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: eksik</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: çelişen değerler</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Tarih: belirsiz olmayan bir YYYY-MM-DD tarihi kullanın</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Para birimi: üç harfli büyük harfli bir kod bekleniyordu; gerçek para birimini doğrulayın</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Toplam: gruplama veya para birimi simgesi içermeyen, negatif olmayan bir ondalık sayı bekleniyordu</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Tedarikçi ve fatura numarası tekrarlanıyor; kaynak belgeleri elle karşılaştırın.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Okunamıyor veya desteklenmiyor: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Fatura numarası: '{0}' kesilmiş veya yanlış okunmuş olabilir; onaylayın.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Para birimi: {0}, OCR tarafından bir para birimi simgesinden okundu; £, € ve E karıştırılabilir; onaylayın.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Para birimi: ¥ hem JPY hem CNY için kullanılır; onaylayın.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Para birimi: tek başına '$' USD, CAD, AUD ve diğerleri için kullanılır; onaylayın.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Toplam: '{0}' bir binlik grubu veya üç ondalıklı bir tutar olabilir; para birimini ve tutarı onaylayın.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Toplam: belgede '{0}' yazıyor; işareti ve tutarı onaylayın.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Toplam: '{0}', OCR okumasına göre ondalık içermiyor; OCR ondalıkları atlayabilir; onaylayın.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Toplam: ara toplam {0} + vergi {1} = {2}, {3} değil; onaylayın.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Toplam: '{0}' OCR tarafından bölünmüş görünüyor; tutarı onaylayın.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Toplam: negatif tutar (iade faturası mı?); onaylayın.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Toplam: '{0}' sıfırla başlıyor; büyük olasılıkla bir para birimi simgesi yanlış okunmuş; onaylayın.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Toplam: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' belirsiz bir sayı biçimine sahip; onaylayın.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' {1} veya {2} anlamına gelebilir; onaylayın.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' desteklenen bir tutar değil; onaylayın.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} farklı değer ({2}); hangisinin geçerli olduğunu onaylayın.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Tedarikçi: belgede etiketlenmemiş; inceleme sırasında girin.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: tanınan bir etiketle bulunamadı.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' OCR ile okundu ve yapısından denetlenemiyor; onaylayın.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' OCR'dan önceden dolduruldu (iki geçiş de uyuşuyor); onaylayın.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: iki OCR geçişi farklı değerler okudu ({1} / {2}); onaylayın.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: iki OCR geçişinden yalnızca biri bir değer okudu ({1}); onaylayın.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Tarih: iki haneli yıl; tarihi onaylayın.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Tarih: '{0}' önce gün veya önce ay olabilir; onaylayın veya tarih düzenini ayarlayın.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Tarih: '{0}' geçerli bir takvim tarihi değil.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Bayt parmak izi tekrarlanıyor; kopyaları doğrulayın. Silinmek üzere hiçbir dosya seçilmedi.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Aynı tedarikçi ve fatura numarası farklı parmak izleriyle tekrarlanıyor.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Başka bir dosyayla aynı fatura numarası, tarih ve toplam, ancak farklı baytlar (örneğin PDF ve taranmış hali); birini tutun.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Bağlantılı, gizli, sistem veya çevrimdışı dosya atlandı.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Desteklenmeyen dosya türü; okunmadı.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Dosya 64 MiB parmak izi sınırını aşıyor.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Toplu işlem okuma bütçesi tükendi; okunmadı.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Belge metni okunamıyor: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Dosya, metni okunurken değişti; yeniden tarayın.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Metin ayrıştırıcı sınırını aşıyor; yalnızca parmak izi.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>PDF/görüntü ayıklama henüz desteklenmiyor; yalnızca parmak izi.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Geçersiz UTF-8 veya metin ayrıştırıcı sınırını aşıyor; yalnızca parmak izi.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Okunamıyor veya tarama sırasında değişti: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Tedarikçi: tedarikçi adını girin (en fazla 120 karakter).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Fatura numarası: fatura numarasını girin (en fazla 60 karakter).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Tarih: YYYY-MM-DD biçimini kullanın, örneğin 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Para birimi: EUR veya USD gibi üç harfli bir kod kullanın.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Toplam: ondalıklar için nokta kullanarak, gruplama olmadan rakam girin, örneğin 1190.00 (iade faturalarında eksi).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Dosya artık klasörde değil.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Dosya okunduktan sonra değişti; yeniden tarayın.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>{0} ile aynı ad: büyük olasılıkla aynı fatura iki kez. Birini tutun; bunlar için hiçbir şey dosyalanmaz.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Bu adda bir dosya zaten dosyalanmış.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Daha yeni bir toplu işlemde geri yüklenecek dosyalar var. Toplu işlemleri en yeniden başlayarak geri alın.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Yarıda kalan bir toplu işlemin kurtarılması gerekiyor. Daha fazla dosya düzenlemeden önce son toplu işlemi inceleyin.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Yerel sabit sürücüdeki bir klasör seçin.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Var olan bir klasör seçin, sürücü kökü değil.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Kök olmayan var olan bir klasör seçin.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Toplu işlem başına en fazla {0} üst düzey dosya seçin.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Önizlemede çakışma; atlandı.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Günlük bozuk. Hiçbir kurtarma dosyası değişmedi.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Belge metni okunamadı: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Hedef zaten var.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Uygulama günlüğünü düzenlemeyin.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Belge metni desteklenen boyutu aşıyor.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Boş günlük girdisi.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Tam bir klasör yolu girin.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Tam bir yerel klasör yolu girin.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>.csv ile biten tam bir yol girin.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Dosya okunmadan önce değişti.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Dosya okunurken değişti.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Dosya değişti, erişilemiyor veya desteklenen normal bir dosya değil.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Dosya okunurken büyüdü.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Dosya meta verileri okunurken değişti.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Dosya veya hedef önizlemeden sonra değişti.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Geçersiz dosyalama hedefi.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Geçersiz günlük girdisi.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Geçersiz çıktı dosya adı.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Günlük değişti. Kurtarmayı yeniden inceleyin.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Günlük değişti. Son toplu işlemi yeniden inceleyin.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Günlük girdisi sınırı aşıyor.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Günlük için mutlak yol gerekir.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Bağlantı noktaları ve sembolik bağlantılar desteklenmiyor.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Bağlantılı klasörler desteklenmiyor.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Bağlantılı, gizli veya sistem dosyası.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Bağlantılı günlük girdisi.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Bağlantılı günlük kilidi.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Taşıma, seçilen klasörün veya kategorinin dışında.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Ağ klasörleri desteklenmiyor.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Kurtarılacak toplu işlem yok.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Yüklü Windows OCR dili yok.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Parola korumalı PDF.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Rapor zaten var. Yeni bir dosya adı seçin.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Toplu işlem başına en fazla 300 üst düzey metin dosyasını inceleyin.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>Sistem saati geri alındı. Devam etmeden önce günlük geçmişini inceleyin.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Metin desteklenen boyutu aşıyor.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Metin dosyası bayt sınırını aşıyor.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Tanınmayan günlük klasörü; elle inceleyin.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Güvenli olmayan hedef klasör.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Desteklenmeyen dosya türü.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Her iki yol da var; hiçbir şeyin üzerine yazılmayacak.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Hedef günlükle eşleşiyor; özgün yol boş.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Dosya eksik veya değişmiş; elle inceleyin.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Özgün dosya yerinde ve doğrulandı.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Özgün yolunda</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Taşındı; geri yüklenebilir</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>İncelemeniz gerekiyor</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

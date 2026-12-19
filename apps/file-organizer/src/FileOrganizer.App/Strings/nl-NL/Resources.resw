@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="Folder.Header" xml:space="preserve"><value>Map</value></data>
+  <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\U\Downloads</value></data>
+  <data name="DateOrder.Header" xml:space="preserve"><value>Numerieke datums zoals 03/04/2026</value></data>
+  <data name="DateAsk.Content" xml:space="preserve"><value>Vraag het mij (controle)</value></data>
+  <data name="DateDayFirst.Content" xml:space="preserve"><value>Dag eerst (3 april)</value></data>
+  <data name="DateMonthFirst.Content" xml:space="preserve"><value>Maand eerst (4 maart)</value></data>
+  <data name="Invoices.Label" xml:space="preserve"><value>Facturen controleren</value></data>
+  <data name="FileInvoices.Label" xml:space="preserve"><value>Bevestigde archiveren</value></data>
+  <data name="Handoff.Label" xml:space="preserve"><value>Overdracht-CSV exporteren</value></data>
+  <data name="Export.Label" xml:space="preserve"><value>CSV exporteren</value></data>
+  <data name="Scan.Label" xml:space="preserve"><value>Voorbeeld</value></data>
+  <data name="Move.Label" xml:space="preserve"><value>Verplaatsen</value></data>
+  <data name="Recovery.Label" xml:space="preserve"><value>Batches ongedaan maken</value></data>
+  <data name="Results.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultaten</value></data>
+  <data name="ConfirmHelp.Text" xml:space="preserve"><value>Controleer elke waarde aan de hand van de bronrij hieronder. Met Enter bevestigt u en opent u de volgende factuur.</value></data>
+  <data name="SupplierBox.Header" xml:space="preserve"><value>Leverancier</value></data>
+  <data name="IdBox.Header" xml:space="preserve"><value>Factuurnummer</value></data>
+  <data name="DateBox.Header" xml:space="preserve"><value>Factuurdatum (YYYY-MM-DD)</value></data>
+  <data name="CurrencyBox.Header" xml:space="preserve"><value>Valuta (EUR, USD…)</value></data>
+  <data name="TotalBox.Header" xml:space="preserve"><value>Totaal (1190.00; negatief voor creditnota's)</value></data>
+  <data name="ConfirmButton.Content" xml:space="preserve"><value>Bevestigen en volgende</value></data>
+  <data name="SkipButton.Content" xml:space="preserve"><value>Overslaan (niet archiveren)</value></data>
+  <data name="Status.Text" xml:space="preserve"><value>Kies een map. Voorbeeld wijzigt geen bestanden.</value></data>
+  <data name="RowFiled" xml:space="preserve"><value>Gearchiveerd als {0}</value></data>
+  <data name="RowConfirmed" xml:space="preserve"><value>Bevestigd: {0} · {1} · {2} · {3} {4}</value></data>
+  <data name="RowCannotFile" xml:space="preserve"><value>Kan niet worden gearchiveerd: {0}</value></data>
+  <data name="RowToConfirmBecause" xml:space="preserve"><value>Te bevestigen: {0}</value></data>
+  <data name="RowToConfirm" xml:space="preserve"><value>Te bevestigen</value></data>
+  <data name="RowFormat" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="StatusScanning" xml:space="preserve"><value>Scannen...</value></data>
+  <data name="PreviewRow" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="PreviewRowConflict" xml:space="preserve"><value>{0}  →  {1} (conflict)</value></data>
+  <data name="StatusPreview" xml:space="preserve"><value>{0:N0} in aanmerking komend; {1:N0} conflicten. Alleen voorbeeld.</value></data>
+  <data name="StatusScanningInvoices" xml:space="preserve"><value>Factuurinbox lokaal scannen...</value></data>
+  <data name="StatusReadingDocument" xml:space="preserve"><value>Document {0:N0} lokaal lezen met Windows OCR (twee doorgangen)…</value></data>
+  <data name="StatusInvoiceSummary" xml:space="preserve"><value>{0:N0} bestanden · {1:N0} te bevestigen · {2:N0} identieke kopieën · {3:N0} dezelfde factuur in een ander bestand · {4:N0} identiteitsconflicten · {5:F1} s.</value></data>
+  <data name="StatusOcrReady" xml:space="preserve"><value>De waarden zijn lokaal gelezen en vooraf ingevuld; bevestig elke waarde met Enter. Er is niets geüpload en er zijn geen bestanden verplaatst.</value></data>
+  <data name="StatusNoOcr" xml:space="preserve"><value>Geen Windows OCR-taal geïnstalleerd: pdf's en afbeeldingen krijgen alleen een vingerafdruk; voer de waarden handmatig in. Er zijn geen bestanden verplaatst.</value></data>
+  <data name="MemoryReason" xml:space="preserve"><value>Leverancier: '{0}' voorgesteld omdat u dit eerder hebt bevestigd voor {1}; bevestig.</value></data>
+  <data name="EvidencePageRow" xml:space="preserve"><value>Pagina {0}, rij {1} — {2}: {3}</value></data>
+  <data name="EvidenceRow" xml:space="preserve"><value>rij {0} — {1}: {2}</value></data>
+  <data name="EvidenceSource" xml:space="preserve"><value>  (bron: "{0}")</value></data>
+  <data name="FieldSupplier" xml:space="preserve"><value>Leverancier</value></data>
+  <data name="FieldInvoiceID" xml:space="preserve"><value>Factuurnummer</value></data>
+  <data name="FieldDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="FieldCurrency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="FieldTotal" xml:space="preserve"><value>Totaal</value></data>
+  <data name="StatusNotConfirmed" xml:space="preserve"><value>Niet bevestigd: {0}</value></data>
+  <data name="StatusMemoryNotSaved" xml:space="preserve"><value>Leveranciersgeheugen kon niet worden opgeslagen: {0}</value></data>
+  <data name="StatusConfirmed" xml:space="preserve"><value>{0} bevestigd. {1:N0} bevestigd, {2:N0} nog te bevestigen.</value></data>
+  <data name="StatusConfirmedEdited" xml:space="preserve"><value>{0} bevestigd (met uw correcties). {1:N0} bevestigd, {2:N0} nog te bevestigen.</value></data>
+  <data name="StatusAllConfirmed" xml:space="preserve"><value>Gebruik Bevestigde archiveren om ze een nieuwe naam te geven en in Filed te plaatsen.</value></data>
+  <data name="StatusWithdrawn" xml:space="preserve"><value>{0} wordt niet gearchiveerd; het blijft waar het is.</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>{0} overgeslagen; het blijft waar het is.</value></data>
+  <data name="StatusFolderChangedReview" xml:space="preserve"><value>De map is gewijzigd. Voer Facturen controleren opnieuw uit.</value></data>
+  <data name="FilingRow" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="FilingHeldBack" xml:space="preserve"><value>Tegengehouden: {0} — {1}</value></data>
+  <data name="FileDialogTitleOne" xml:space="preserve"><value>{0:N0} bevestigde factuur archiveren?</value></data>
+  <data name="FileDialogTitleOther" xml:space="preserve"><value>{0:N0} bevestigde facturen archiveren?</value></data>
+  <data name="FileDialogBody" xml:space="preserve"><value>Elk bestand krijgt een nieuwe naam op basis van datum, leverancier en factuurnummer in {0}\YYYY-MM in deze map. Er wordt niets overschreven en met Batches ongedaan maken herstelt u de oorspronkelijke namen, te beginnen met de nieuwste batch.</value></data>
+  <data name="FileButton" xml:space="preserve"><value>Archiveren</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="StatusNothingToFile" xml:space="preserve"><value>Er kan niets worden gearchiveerd: {0}</value></data>
+  <data name="StatusFiling" xml:space="preserve"><value>Herstelgegevens vastleggen en archiveren…</value></data>
+  <data name="StatusFiledOne" xml:space="preserve"><value>{0:N0} factuur gearchiveerd; {1:N0} tegengehouden. Met Batches ongedaan maken maakt u dit ongedaan. Overdracht-CSV exporteren toont elk bestand.</value></data>
+  <data name="StatusFiledOther" xml:space="preserve"><value>{0:N0} facturen gearchiveerd; {1:N0} tegengehouden. Met Batches ongedaan maken maakt u dit ongedaan. Overdracht-CSV exporteren toont elk bestand.</value></data>
+  <data name="StatusErrorReviewBatch" xml:space="preserve"><value>{0} Controleer de laatste batch voordat u doorgaat.</value></data>
+  <data name="CsvPathHeader" xml:space="preserve"><value>Pad van nieuw CSV-bestand</value></data>
+  <data name="SaveCsvButton" xml:space="preserve"><value>Nieuwe CSV opslaan</value></data>
+  <data name="HandoffDialogTitle" xml:space="preserve"><value>Overdracht-CSV exporteren</value></data>
+  <data name="HandoffDialogBody" xml:space="preserve"><value>Eén rij per bestand: bevestigde waarden, oorspronkelijke en gearchiveerde namen, SHA-256 en de reden waarom een bestand niet is bevestigd of gearchiveerd. Voor controle; geen goedgekeurde boekhoudimport.</value></data>
+  <data name="StatusHandoffSaved" xml:space="preserve"><value>Overdracht opgeslagen voor {0:N0} bestanden ({1:N0} bevestigd, {2:N0} gearchiveerd) in {3}</value></data>
+  <data name="StatusFolderChangedScan" xml:space="preserve"><value>De map is gewijzigd. Scan de facturen opnieuw.</value></data>
+  <data name="SnapshotDialogTitle" xml:space="preserve"><value>Controlemomentopname exporteren</value></data>
+  <data name="SnapshotDialogBody" xml:space="preserve"><value>Bevat bestandsnamen, voorgestelde factuurvelden, regelbewijs en controleredenen. Kies een vertrouwde lokale bestemming. Geen goedgekeurde boekhoudimport.</value></data>
+  <data name="StatusSnapshotSaved" xml:space="preserve"><value>{0:N0} momentopnamerijen geëxporteerd naar {1}</value></data>
+  <data name="StatusFolderChangedPreview" xml:space="preserve"><value>De map is gewijzigd. Bekijk het voorbeeld opnieuw.</value></data>
+  <data name="MoveDialogTitle" xml:space="preserve"><value>Bestanden verplaatsen?</value></data>
+  <data name="MoveDialogBody" xml:space="preserve"><value>Verplaats maximaal {0:N0} bestanden in {1}. Bestaande bestanden worden niet overschreven. De laatste batch kan worden gecontroleerd en hersteld als de bestanden ongewijzigd blijven.</value></data>
+  <data name="MoveButton" xml:space="preserve"><value>Verplaatsen</value></data>
+  <data name="StatusMoving" xml:space="preserve"><value>Herstelgegevens vastleggen en bestanden verplaatsen...</value></data>
+  <data name="MoveRowMoved" xml:space="preserve"><value>{0} — Verplaatst naar {1}</value></data>
+  <data name="MoveRowSkipped" xml:space="preserve"><value>{0} — Overgeslagen: {1}</value></data>
+  <data name="StatusMoved" xml:space="preserve"><value>{0:N0} verplaatst; {1:N0} overgeslagen. Gebruik Batches ongedaan maken om te bekijken of ongedaan te maken.</value></data>
+  <data name="RecoveryRow" xml:space="preserve"><value>{0} — {1}
+{2}: {3}</value></data>
+  <data name="StatusBatch" xml:space="preserve"><value>Batch: {0:N0} herstelbaar; {1:N0} vereisen handmatige controle.</value></data>
+  <data name="StatusInterruptedBatch" xml:space="preserve"><value>Onderbroken batch: {0:N0} herstelbaar; {1:N0} vereisen handmatige controle.</value></data>
+  <data name="StatusNoBatch" xml:space="preserve"><value>Geen vastgelegde batch voor deze map.</value></data>
+  <data name="UndoDialogTitle" xml:space="preserve"><value>Deze batch ongedaan maken?</value></data>
+  <data name="RecoverDialogTitle" xml:space="preserve"><value>Onderbroken batch herstellen?</value></data>
+  <data name="UndoDialogBody" xml:space="preserve"><value>{0:N0} ongewijzigde bestanden terugzetten naar hun oorspronkelijke paden. {1:N0} dubbelzinnige bestanden blijven ongemoeid. Bestaande bestanden worden nooit overschreven. Maak daarna opnieuw ongedaan om terug te gaan naar de batch daarvoor.</value></data>
+  <data name="RecoverButton" xml:space="preserve"><value>Herstellen</value></data>
+  <data name="StatusRecovering" xml:space="preserve"><value>Geverifieerde bestanden herstellen...</value></data>
+  <data name="ReviewIntakeInvalidLine" xml:space="preserve"><value>{0}: ongeldige waarde op regel {1}</value></data>
+  <data name="ReviewIntakeMissing" xml:space="preserve"><value>{0}: ontbreekt</value></data>
+  <data name="ReviewIntakeConflicting" xml:space="preserve"><value>{0}: conflicterende waarden</value></data>
+  <data name="ReviewIntakeDate" xml:space="preserve"><value>Datum: gebruik een ondubbelzinnige datum in de notatie YYYY-MM-DD</value></data>
+  <data name="ReviewIntakeCurrency" xml:space="preserve"><value>Valuta: verwacht een code van drie hoofdletters; controleer de werkelijke valuta</value></data>
+  <data name="ReviewIntakeTotal" xml:space="preserve"><value>Totaal: verwacht een niet-negatief decimaal getal zonder groepering of valutasymbolen</value></data>
+  <data name="ReviewIntakeRepeated" xml:space="preserve"><value>Leverancier en factuurnummer komen vaker voor; vergelijk de brondocumenten handmatig.</value></data>
+  <data name="ReviewIntakeUnreadable" xml:space="preserve"><value>Onleesbaar of niet ondersteund: {0}</value></data>
+  <data name="ReviewIdMayBeCut" xml:space="preserve"><value>Factuurnummer: '{0}' is mogelijk afgekapt of verkeerd gelezen; bevestig.</value></data>
+  <data name="ReviewCurrencyFromSymbol" xml:space="preserve"><value>Valuta: {0} is door OCR uit een valutasymbool gelezen, wat £, € en E kan verwisselen; bevestig.</value></data>
+  <data name="ReviewCurrencyYen" xml:space="preserve"><value>Valuta: ¥ wordt gebruikt voor zowel JPY als CNY; bevestig.</value></data>
+  <data name="ReviewCurrencyBareDollar" xml:space="preserve"><value>Valuta: '$' alleen wordt gebruikt voor USD, CAD, AUD en andere; bevestig.</value></data>
+  <data name="ReviewTotalThreeDecimals" xml:space="preserve"><value>Totaal: '{0}' kan een duizendtallengroep of een bedrag met drie decimalen zijn; bevestig de valuta en het bedrag.</value></data>
+  <data name="ReviewTotalCreditDocument" xml:space="preserve"><value>Totaal: het document vermeldt '{0}'; bevestig het teken en het bedrag.</value></data>
+  <data name="ReviewTotalNoDecimals" xml:space="preserve"><value>Totaal: '{0}' heeft geen decimalen zoals gelezen door OCR, die ze kan missen; bevestig.</value></data>
+  <data name="ReviewTotalSumMismatch" xml:space="preserve"><value>Totaal: subtotaal {0} + btw {1} = {2}, niet {3}; bevestig.</value></data>
+  <data name="ReviewTotalSplit" xml:space="preserve"><value>Totaal: '{0}' lijkt door OCR te zijn gesplitst; bevestig het bedrag.</value></data>
+  <data name="ReviewTotalNegative" xml:space="preserve"><value>Totaal: negatief bedrag (creditnota?); bevestig.</value></data>
+  <data name="ReviewTotalLeadingZero" xml:space="preserve"><value>Totaal: '{0}' begint met een nul, waarschijnlijk een verkeerd gelezen valutasymbool; bevestig.</value></data>
+  <data name="ReviewTotalNumber" xml:space="preserve"><value>Totaal: {0}</value></data>
+  <data name="ReviewNumberUnclear" xml:space="preserve"><value>'{0}' heeft een onduidelijke getalnotatie; bevestig.</value></data>
+  <data name="ReviewNumberEitherOr" xml:space="preserve"><value>'{0}' kan {1} of {2} betekenen; bevestig.</value></data>
+  <data name="ReviewNumberUnsupported" xml:space="preserve"><value>'{0}' is geen ondersteund bedrag; bevestig.</value></data>
+  <data name="ReviewFieldManyValues" xml:space="preserve"><value>{0}: {1} verschillende waarden ({2}); bevestig welke geldt.</value></data>
+  <data name="ReviewSupplierNotLabeled" xml:space="preserve"><value>Leverancier: niet gelabeld in het document; voer deze in tijdens de controle.</value></data>
+  <data name="ReviewFieldNotFound" xml:space="preserve"><value>{0}: niet gevonden met een herkend label.</value></data>
+  <data name="ReviewFieldOcrUnverified" xml:space="preserve"><value>{0}: '{1}' is door OCR gelezen en kan niet aan de structuur worden gecontroleerd; bevestig.</value></data>
+  <data name="ReviewFieldPrefilled" xml:space="preserve"><value>{0}: '{1}' vooraf ingevuld via OCR (beide doorgangen komen overeen); bevestig.</value></data>
+  <data name="ReviewPassesDisagree" xml:space="preserve"><value>{0}: twee OCR-doorgangen lazen verschillende waarden ({1} / {2}); bevestig.</value></data>
+  <data name="ReviewOnePassOnly" xml:space="preserve"><value>{0}: slechts één van de twee OCR-doorgangen las een waarde ({1}); bevestig.</value></data>
+  <data name="ReviewDateTwoDigitYear" xml:space="preserve"><value>Datum: jaartal met twee cijfers; bevestig de datum.</value></data>
+  <data name="ReviewDateAmbiguous" xml:space="preserve"><value>Datum: '{0}' kan dag eerst of maand eerst zijn; bevestig of stel de datumnotatie in.</value></data>
+  <data name="ReviewDateInvalid" xml:space="preserve"><value>Datum: '{0}' is geen geldige kalenderdatum.</value></data>
+  <data name="ReviewDocExactDuplicate" xml:space="preserve"><value>Herhaalde bytevingerafdruk; controleer de kopieën. Er is geen bestand geselecteerd om te verwijderen.</value></data>
+  <data name="ReviewDocIdentityConflict" xml:space="preserve"><value>Leverancier en factuurnummer komen vaker voor met verschillende vingerafdrukken.</value></data>
+  <data name="ReviewDocSameInvoice" xml:space="preserve"><value>Hetzelfde factuurnummer, dezelfde datum en hetzelfde totaal als een ander bestand met andere bytes (bijvoorbeeld de pdf en een scan ervan); bewaar er één.</value></data>
+  <data name="ReviewDocSkippedSpecial" xml:space="preserve"><value>Gekoppeld, verborgen, systeem- of offlinebestand overgeslagen.</value></data>
+  <data name="ReviewDocUnsupportedType" xml:space="preserve"><value>Niet-ondersteund bestandstype; niet gelezen.</value></data>
+  <data name="ReviewDocTooLarge" xml:space="preserve"><value>Bestand overschrijdt de vingerafdrukgrens van 64 MiB.</value></data>
+  <data name="ReviewDocBudgetExhausted" xml:space="preserve"><value>Leesbudget van de batch is op; niet gelezen.</value></data>
+  <data name="ReviewDocTextUnreadable" xml:space="preserve"><value>Documenttekst onleesbaar: {0}</value></data>
+  <data name="ReviewDocChangedWhileReading" xml:space="preserve"><value>Het bestand is gewijzigd tijdens het lezen van de tekst; scan opnieuw.</value></data>
+  <data name="ReviewDocTextTooLong" xml:space="preserve"><value>Tekst overschrijdt de limiet van de parser; alleen vingerafdruk.</value></data>
+  <data name="ReviewDocNoExtraction" xml:space="preserve"><value>Pdf-/afbeeldingsextractie wordt nog niet ondersteund; alleen vingerafdruk.</value></data>
+  <data name="ReviewDocInvalidText" xml:space="preserve"><value>Ongeldige UTF-8 of tekst overschrijdt de limiet van de parser; alleen vingerafdruk.</value></data>
+  <data name="ReviewDocUnreadableOrChanged" xml:space="preserve"><value>Onleesbaar of gewijzigd tijdens het scannen: {0}</value></data>
+  <data name="ReviewValidateSupplier" xml:space="preserve"><value>Leverancier: voer de naam van de leverancier in (maximaal 120 tekens).</value></data>
+  <data name="ReviewValidateInvoiceId" xml:space="preserve"><value>Factuurnummer: voer het factuurnummer in (maximaal 60 tekens).</value></data>
+  <data name="ReviewValidateDate" xml:space="preserve"><value>Datum: gebruik YYYY-MM-DD, bijvoorbeeld 2026-03-04.</value></data>
+  <data name="ReviewValidateCurrency" xml:space="preserve"><value>Valuta: gebruik een code van drie letters, zoals EUR of USD.</value></data>
+  <data name="ReviewValidateTotal" xml:space="preserve"><value>Totaal: gebruik cijfers met een punt voor decimalen en zonder groepering, bijvoorbeeld 1190.00 (negatief voor creditnota's).</value></data>
+  <data name="ReviewFilingGone" xml:space="preserve"><value>Het bestand staat niet meer in de map.</value></data>
+  <data name="ReviewFilingChanged" xml:space="preserve"><value>Het bestand is gewijzigd nadat het was gelezen; scan opnieuw.</value></data>
+  <data name="ReviewFilingSameName" xml:space="preserve"><value>Dezelfde naam als {0}: waarschijnlijk tweemaal dezelfde factuur. Bewaar er één; hiervoor wordt niets gearchiveerd.</value></data>
+  <data name="ReviewFilingAlreadyFiled" xml:space="preserve"><value>Er is al een bestand met deze naam gearchiveerd.</value></data>
+  <data name="ReviewErrANewerBatchStillHasFiles" xml:space="preserve"><value>Een nieuwere batch heeft nog bestanden om terug te zetten. Maak batches ongedaan, de nieuwste eerst.</value></data>
+  <data name="ReviewErrAnInterruptedBatchNeedsRecoveryReview" xml:space="preserve"><value>Een onderbroken batch moet worden hersteld. Controleer de laatste batch voordat u meer bestanden organiseert.</value></data>
+  <data name="ReviewErrChooseALocalFixedDriveFolder" xml:space="preserve"><value>Kies een lokale map op een vaste schijf.</value></data>
+  <data name="ReviewErrChooseAnExistingFolderNotA" xml:space="preserve"><value>Kies een bestaande map, geen hoofdmap van een schijf.</value></data>
+  <data name="ReviewErrChooseAnExistingNonRootFolder" xml:space="preserve"><value>Kies een bestaande map die geen hoofdmap is.</value></data>
+  <data name="ReviewErrChooseAtMostFiles" xml:space="preserve"><value>Kies maximaal {0} bestanden op het hoogste niveau per batch.</value></data>
+  <data name="ReviewErrConflictInPreviewSkipped" xml:space="preserve"><value>Conflict in voorbeeld; overgeslagen.</value></data>
+  <data name="ReviewErrCorruptJournalNoRecoveryFilesChanged" xml:space="preserve"><value>Beschadigd logboek. Er zijn geen herstelbestanden gewijzigd.</value></data>
+  <data name="ReviewErrCouldNotReadText" xml:space="preserve"><value>Documenttekst kon niet worden gelezen: {0}</value></data>
+  <data name="ReviewErrDestinationAlreadyExists" xml:space="preserve"><value>Bestemming bestaat al.</value></data>
+  <data name="ReviewErrDoNotOrganizeTheApplicationJournal" xml:space="preserve"><value>Organiseer het logboek van de app niet.</value></data>
+  <data name="ReviewErrDocumentTextExceedsSupportedSize" xml:space="preserve"><value>Documenttekst overschrijdt de ondersteunde grootte.</value></data>
+  <data name="ReviewErrEmptyJournalEntry" xml:space="preserve"><value>Leeg logboekitem.</value></data>
+  <data name="ReviewErrEnterACompleteFolderPath" xml:space="preserve"><value>Voer een volledig mappad in.</value></data>
+  <data name="ReviewErrEnterACompleteLocalFolderPath" xml:space="preserve"><value>Voer een volledig lokaal mappad in.</value></data>
+  <data name="ReviewErrEnterACompletePathEndingIn" xml:space="preserve"><value>Voer een volledig pad in dat eindigt op .csv.</value></data>
+  <data name="ReviewErrFileChangedBeforeRead" xml:space="preserve"><value>Bestand gewijzigd vóór het lezen.</value></data>
+  <data name="ReviewErrFileChangedDuringRead" xml:space="preserve"><value>Bestand gewijzigd tijdens het lezen.</value></data>
+  <data name="ReviewErrFileChangedIsInaccessibleOrIs" xml:space="preserve"><value>Bestand is gewijzigd, ontoegankelijk of geen gewoon ondersteund bestand.</value></data>
+  <data name="ReviewErrFileGrewDuringRead" xml:space="preserve"><value>Bestand is gegroeid tijdens het lezen.</value></data>
+  <data name="ReviewErrFileMetadataChangedDuringRead" xml:space="preserve"><value>Bestandsmetadata zijn gewijzigd tijdens het lezen.</value></data>
+  <data name="ReviewErrFileOrDestinationChangedAfterPreview" xml:space="preserve"><value>Bestand of bestemming is gewijzigd na het voorbeeld.</value></data>
+  <data name="ReviewErrInvalidFilingTarget" xml:space="preserve"><value>Ongeldig archiefdoel.</value></data>
+  <data name="ReviewErrInvalidJournalEntry" xml:space="preserve"><value>Ongeldig logboekitem.</value></data>
+  <data name="ReviewErrInvalidOutputFilename" xml:space="preserve"><value>Ongeldige naam van uitvoerbestand.</value></data>
+  <data name="ReviewErrJournalChangedInspectRecoveryAgain" xml:space="preserve"><value>Logboek is gewijzigd. Controleer het herstel opnieuw.</value></data>
+  <data name="ReviewErrJournalChangedInspectTheLatestBatch" xml:space="preserve"><value>Logboek is gewijzigd. Controleer de laatste batch opnieuw.</value></data>
+  <data name="ReviewErrJournalEntryExceedsLimit" xml:space="preserve"><value>Logboekitem overschrijdt de limiet.</value></data>
+  <data name="ReviewErrJournalRequiresAnAbsolutePath" xml:space="preserve"><value>Logboek vereist een absoluut pad.</value></data>
+  <data name="ReviewErrJunctionsAndSymbolicLinksAreNot" xml:space="preserve"><value>Koppelpunten en symbolische koppelingen worden niet ondersteund.</value></data>
+  <data name="ReviewErrLinkedFoldersAreUnsupported" xml:space="preserve"><value>Gekoppelde mappen worden niet ondersteund.</value></data>
+  <data name="ReviewErrLinkedHiddenOrSystemFile" xml:space="preserve"><value>Gekoppeld, verborgen of systeembestand.</value></data>
+  <data name="ReviewErrLinkedJournalEntry" xml:space="preserve"><value>Gekoppeld logboekitem.</value></data>
+  <data name="ReviewErrLinkedJournalLock" xml:space="preserve"><value>Gekoppelde logboekvergrendeling.</value></data>
+  <data name="ReviewErrMoveIsOutsideSelectedFolderOr" xml:space="preserve"><value>Verplaatsing valt buiten de geselecteerde map of categorie.</value></data>
+  <data name="ReviewErrNetworkFoldersAreUnsupported" xml:space="preserve"><value>Netwerkmappen worden niet ondersteund.</value></data>
+  <data name="ReviewErrNoBatchToRecover" xml:space="preserve"><value>Geen batch om te herstellen.</value></data>
+  <data name="ReviewErrNoWindowsOCRLanguageIsInstalled" xml:space="preserve"><value>Er is geen Windows OCR-taal geïnstalleerd.</value></data>
+  <data name="ReviewErrPasswordProtectedPDF" xml:space="preserve"><value>Met wachtwoord beveiligde pdf.</value></data>
+  <data name="ReviewErrReportAlreadyExistsChooseANew" xml:space="preserve"><value>Rapport bestaat al. Kies een nieuwe bestandsnaam.</value></data>
+  <data name="ReviewErrReviewAtMost300TopLevel" xml:space="preserve"><value>Controleer maximaal 300 tekstbestanden op het hoogste niveau per batch.</value></data>
+  <data name="ReviewErrSystemClockMovedBackwardsReviewJournal" xml:space="preserve"><value>De systeemklok is teruggezet. Controleer de logboekgeschiedenis voordat u doorgaat.</value></data>
+  <data name="ReviewErrTextExceedsSupportedSize" xml:space="preserve"><value>Tekst overschrijdt de ondersteunde grootte.</value></data>
+  <data name="ReviewErrTextFileExceedsByteLimit" xml:space="preserve"><value>Tekstbestand overschrijdt de bytelimiet.</value></data>
+  <data name="ReviewErrUnrecognizedJournalFolderInspectManually" xml:space="preserve"><value>Niet-herkende logboekmap; controleer handmatig.</value></data>
+  <data name="ReviewErrUnsafeDestinationFolder" xml:space="preserve"><value>Onveilige doelmap.</value></data>
+  <data name="ReviewErrUnsupportedFileType" xml:space="preserve"><value>Niet-ondersteund bestandstype.</value></data>
+  <data name="ReviewRecoveryBothPathsExistNothingWillBe" xml:space="preserve"><value>Beide paden bestaan; er wordt niets overschreven.</value></data>
+  <data name="ReviewRecoveryDestinationMatchesJournalOriginalPathIs" xml:space="preserve"><value>Bestemming komt overeen met het logboek; oorspronkelijk pad is vrij.</value></data>
+  <data name="ReviewRecoveryMissingOrChangedFileReviewManually" xml:space="preserve"><value>Ontbrekend of gewijzigd bestand; controleer handmatig.</value></data>
+  <data name="ReviewRecoveryOriginalIsPresentAndVerified" xml:space="preserve"><value>Origineel is aanwezig en geverifieerd.</value></data>
+  <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Op het oorspronkelijke pad</value></data>
+  <data name="RecoveryStateMoved" xml:space="preserve"><value>Verplaatst; kan worden teruggezet</value></data>
+  <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Heeft uw controle nodig</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
+</root>

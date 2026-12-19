@@ -209,4 +209,5 @@
   <data name="RecoveryStateOriginalPresent" xml:space="preserve"><value>Am ursprünglichen Pfad</value></data>
   <data name="RecoveryStateMoved" xml:space="preserve"><value>Verschoben; kann wiederhergestellt werden</value></data>
   <data name="RecoveryStateNeedsReview" xml:space="preserve"><value>Erfordert Ihre Prüfung</value></data>
+  <data name="Root.FlowDirection" xml:space="preserve"><value>LeftToRight</value></data>
 </root>
