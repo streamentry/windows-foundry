@@ -1,6 +1,8 @@
 ---
 import '../styles/site.css';
-import { absolute, href, parentName, parentUrl, repoUrl, siteName, siteOrigin, tagline } from '../data/site';
+import { absolute, href, parentName, parentUrl, repoUrl, siteName, siteOrigin } from '../data/site';
+import { ogLocale } from '../data/locales';
+import { alternates, builtLocales, escapeHtml, isPreview, localeAbsolute, localeHref, sourceLocale, strings, type Locale } from '../i18n';
 
 interface Crumb {
   readonly name: string;
@@ -10,36 +12,54 @@ interface Crumb {
 interface Props {
   title: string;
   description: string;
-  /** Path under /windows, such as `/port-doctor/`. */
+  /** Path under /windows in its en-US form, such as `/port-doctor/`. The locale prefix is added here. */
   path?: string;
+  locale?: Locale;
   /** Absolute or /windows-relative social image; omitted pages use a summary card. */
   image?: { url: string; alt: string };
   /** Extra schema.org nodes for this page; Organization, WebSite and WebPage are added here. */
   schema?: readonly Record<string, unknown>[];
   pageType?: 'WebPage' | 'CollectionPage' | 'ItemPage';
+  /** Breadcrumbs after the home page, with en-US form paths. */
   crumbs?: readonly Crumb[];
   noindex?: boolean;
   /** Optional accent pair for app pages: light, dark. */
   hue?: readonly [string, string];
 }
 
-const { title, description, path = '/', image, schema = [], pageType = 'WebPage', crumbs = [], noindex = false, hue } = Astro.props;
-const canonical = absolute(path);
+const { title, description, path = '/', locale = sourceLocale, image, schema = [], pageType = 'WebPage', crumbs = [], noindex = false, hue } = Astro.props;
+const s = strings(locale);
+const canonical = localeAbsolute(locale, path);
 const fullTitle = title.includes('RunLumi') ? title : `${title} | ${siteName}`;
+const alts = noindex ? [] : alternates(path);
+const preview = isPreview(locale);
+const home = (p = '/') => localeHref(locale, p);
 
 // The parent organization is defined by the root site; reference the same node without adding properties to it.
 const org = { '@type': 'Organization', '@id': `${siteOrigin}/#organization`, name: parentName, url: parentUrl };
-const website = { '@type': 'WebSite', '@id': `${absolute('/')}#website`, name: siteName, url: absolute('/'), description: tagline, inLanguage: 'en', publisher: { '@id': org['@id'] }, sameAs: [repoUrl] };
-const page = { '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: 'en', isPartOf: { '@id': website['@id'] }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image.url } } : {}) };
+const website = {
+  '@type': 'WebSite',
+  '@id': `${absolute('/')}#website`,
+  name: siteName,
+  url: absolute('/'),
+  description: strings(sourceLocale).t('site.tagline'),
+  inLanguage: builtLocales.length > 1 ? builtLocales.map((l) => l.tag) : sourceLocale.tag,
+  publisher: { '@id': org['@id'] },
+  sameAs: [repoUrl],
+};
+const page = { '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: locale.tag, isPartOf: { '@id': website['@id'] }, ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image.url } } : {}) };
 const trail = [{ name: siteName, path: '/' }, ...crumbs];
-const breadcrumb = crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absolute(c.path) })) }] : [];
+const breadcrumb = crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: localeAbsolute(locale, c.path) })) }] : [];
 const graph = { '@context': 'https://schema.org', '@graph': noindex ? [org, website] : [org, website, page, ...breadcrumb, ...schema] };
 const robots = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1';
 const hueStyle = hue ? `--hue:${hue[0]};--hue-dark:${hue[1]}` : undefined;
+const parentLink = `<a href="${parentUrl}">${escapeHtml(parentName)}</a>`;
+const footerLine = s.rich('footer.line', { siteName: `<strong>${escapeHtml(siteName)}</strong>`, parent: parentLink });
+const switcher = alts.filter((a) => a.hreflang !== 'x-default');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale.tag} dir={locale.dir}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,15 +67,17 @@ const hueStyle = hue ? `--hue:${hue[0]};--hue-dark:${hue[1]}` : undefined;
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     {!noindex && <link rel="canonical" href={canonical} />}
+    {alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.url} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href={href('/sitemap.xml')} />
-    <link rel="alternate" type="text/plain" href={href('/llms.txt')} title="Plain-text summary for language models" />
+    <link rel="alternate" type="text/plain" href={home('/llms.txt')} title={s.t('llms.linkTitle')} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale(locale)} />
+    {switcher.filter((a) => a.locale !== locale).map((a) => <meta property="og:locale:alternate" content={ogLocale(a.locale)} />)}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -68,25 +90,45 @@ const hueStyle = hue ? `--hue:${hue[0]};--hue-dark:${hue[1]}` : undefined;
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body style={hueStyle}>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{s.t('skip')}</a>
+    {preview && <p class="preview-banner" data-preview-banner>{s.t('preview.banner')}</p>}
     <header class="masthead">
-      <a class="brand" href={href('/')}>
+      <a class="brand" href={home()} dir="ltr" translate="no">
         <span class="brand-parent">RunLumi</span>
         <span class="brand-slash" aria-hidden="true">/</span>
         <span class="brand-child">Windows</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href={`${href('/')}#apps`}>Apps</a>
-        <a href={`${href('/')}#status`}>Status</a>
-        <a href={`${href('/')}#questions`}>Questions</a>
+      <nav aria-label={s.t('nav.label')}>
+        <a href={`${home()}#apps`}>{s.t('nav.apps')}</a>
+        <a href={`${home()}#status`}>{s.t('nav.status')}</a>
+        <a href={`${home()}#questions`}>{s.t('nav.questions')}</a>
       </nav>
+      {
+        switcher.length > 1 && (
+          <details class="lang-switch">
+            <summary>
+              <span class="visually-hidden">{s.t('lang.label')}: </span>
+              <span lang={locale.tag}>{locale.name}</span>
+            </summary>
+            <ul role="list" aria-label={s.t('lang.label')}>
+              {switcher.map((a) => (
+                <li>
+                  <a href={a.url} hreflang={a.locale.tag} lang={a.locale.tag} dir={a.locale.dir} aria-current={a.locale === locale ? 'true' : undefined}>
+                    {a.locale.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
     </header>
     {
       crumbs.length > 0 && (
-        <nav class="crumbs" aria-label="Breadcrumb">
+        <nav class="crumbs" aria-label={s.t('crumbs.label')}>
           <ol>
             {trail.map((c, i) => (
-              <li>{i < trail.length - 1 ? <a href={href(c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+              <li translate="no">{i < trail.length - 1 ? <a href={home(c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
             ))}
           </ol>
         </nav>
@@ -94,16 +136,14 @@ const hueStyle = hue ? `--hue:${hue[0]};--hue-dark:${hue[1]}` : undefined;
     }
     <main id="main"><slot /></main>
     <footer class="site-footer">
-      <p class="footer-line">
-        <strong>{siteName}</strong> is the Windows side of <a href={parentUrl}>{parentName}</a>.
-      </p>
-      <nav aria-label="Footer navigation">
-        <a href="/mac-apps/">Mac apps</a>
-        <a href="/apps/">Mobile apps</a>
-        <a href={href('/llms.txt')}>llms.txt</a>
-        <a href={href('/sitemap.xml')}>Sitemap</a>
+      <p class="footer-line" set:html={footerLine} />
+      <nav aria-label={s.t('footer.label')}>
+        <a href="/mac-apps/">{s.t('footer.mac')}</a>
+        <a href="/apps/">{s.t('footer.mobile')}</a>
+        <a href={home('/llms.txt')}>llms.txt</a>
+        <a href={href('/sitemap.xml')}>{s.t('footer.sitemap')}</a>
       </nav>
-      <p class="footer-note">This site sets no cookies and runs no analytics or third-party scripts.</p>
+      <p class="footer-note">{s.t('footer.note')}</p>
     </footer>
   </body>
 </html>

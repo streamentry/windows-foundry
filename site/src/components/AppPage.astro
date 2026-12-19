@@ -1,0 +1,112 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../data/manifests';
+import { absolute, href, repoUrl } from '../data/site';
+import { content, localeAbsolute, localeHref, sourceLocale, strings, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  id: string;
+}
+
+const { locale, id } = Astro.props;
+const s = strings(locale);
+const { apps, categories } = content(locale);
+const app = apps.find((a) => a.id === id)!;
+const category = categories.find((c) => c.id === app.category);
+const siblings = apps.filter((a) => a.category === app.category && a.id !== app.id);
+const path = `/${app.path}/`;
+const title = `${app.phrase}: ${app.name}`;
+const description = s.t('app.description', { tagline: app.tagline, name: app.name });
+const icon = absolute(`/icons/${app.id}.png`);
+const notesUrl = `${repoUrl}/blob/main/apps/${app.id}/PRODUCT.md`;
+const notesLink = `<a href="${notesUrl}">${s.rich('app.notesLinkText')}</a>`;
+
+const software = {
+  '@type': 'SoftwareApplication',
+  '@id': `${localeAbsolute(locale, path)}#app`,
+  name: app.name,
+  description: app.summary,
+  url: localeAbsolute(locale, path),
+  image: icon,
+  applicationCategory: app.schemaCategory,
+  operatingSystem: 'Windows 11',
+  softwareHelp: { '@type': 'CreativeWork', url: notesUrl },
+  creativeWorkStatus: 'Prototype',
+  publisher: { '@id': 'https://runlumi.app/#organization' },
+  audience: { '@type': 'Audience', audienceType: app.audience },
+};
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  path={path}
+  locale={locale}
+  pageType="ItemPage"
+  image={{ url: icon, alt: s.t('app.iconAlt', { name: app.name }) }}
+  crumbs={[{ name: app.name, path }]}
+  schema={[software]}
+  hue={app.hue}
+>
+  <article class="product">
+    <header class="product-head">
+      <img src={href(`/icons/${app.id}.svg`)} alt="" width="96" height="96" />
+      <div>
+        <p class="eyebrow">{s.t('app.eyebrow', { category: category?.name ?? '' })}</p>
+        <h1 translate="no">{app.name}</h1>
+        <p class="lede">{app.tagline}</p>
+      </div>
+    </header>
+
+    <p class="summary">{app.summary}</p>
+    <p class="audience"><span>{s.t('app.for')}</span> {app.audience}</p>
+
+    <div class="spec">
+      <section aria-labelledby="today-heading">
+        <h2 id="today-heading">{s.t('app.todayHeading')}</h2>
+        <ul>{app.today.map((t) => <li>{t}</li>)}</ul>
+      </section>
+      <section class="never" aria-labelledby="never-heading">
+        <h2 id="never-heading">{s.t('app.neverHeading')}</h2>
+        <ul>{app.never.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </div>
+
+    {
+      app.evidence && (
+        <section class="evidence" aria-labelledby="evidence-heading">
+          <h2 id="evidence-heading">{s.t('app.measuredHeading')}</h2>
+          <p class="evidence-result">{app.evidence.result}</p>
+          <p class="evidence-caveat">
+            <strong>{s.t('app.caveat')}</strong> {app.evidence.caveat}
+          </p>
+        </section>
+      )
+    }
+
+    <section class="availability" aria-labelledby="avail-heading">
+      <h2 id="avail-heading">{s.t('app.availHeading')}</h2>
+      <p set:html={s.rich('app.avail', { notesLink }, { name: app.name })} />
+      {locale !== sourceLocale && <p set:html={s.rich('app.uiLanguages', { notesLink })} />}
+    </section>
+
+    {
+      siblings.length > 0 && (
+        <nav class="siblings" aria-labelledby="sib-heading">
+          <h2 id="sib-heading">{s.t('app.alsoIn', { category: category?.name ?? '' })}</h2>
+          <ul role="list">
+            {siblings.map((sib) => (
+              <li style={`--hue:${sib.hue[0]};--hue-dark:${sib.hue[1]}`}>
+                <a href={localeHref(locale, `/${sib.path}/`)}>
+                  <img src={href(`/icons/${sib.id}.svg`)} alt="" width="32" height="32" loading="lazy" />
+                  <span translate="no">{sib.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </article>
+</SiteLayout>

@@ -10,6 +10,46 @@ by an assets-only Cloudflare Worker (`runlumi-windows`). The Worker claims only 
 - `/windows/`: hub with the status ledger, app shelves and FAQ (`ItemList` and `FAQPage` JSON-LD).
 - `/windows/<product>/`: one page per listed app (`SoftwareApplication`, `BreadcrumbList`).
 - `/windows/sitemap.xml`, `/windows/llms.txt`, `/windows/llms-full.txt`: for search and answer engines.
+- `/windows/<locale>/…`: the same pages, `llms.txt` and `llms-full.txt` in each published language.
+  Today only en-US is published.
+
+## Languages
+
+The site targets 60 locales (AGENTS.md, "Site languages: top 60"). The list, its draft
+ranking, URL paths and each locale's review and publish status live in `src/data/locales.ts`.
+Everything else is generated from it: routes, `<html lang dir>`, canonicals, reciprocal
+`hreflang` with `x-default`, `og:locale`, JSON-LD `inLanguage`, the sitemap's
+`xhtml:link` alternates, per-locale llms files, and the language switcher, which appears
+once a second language is built.
+
+- **Source strings:** interface text is in `src/i18n/ui.ts`; catalog and FAQ text stay in
+  `src/data/apps.ts` and `src/data/faq.ts`. Never hard-code visible text in a page or layout.
+  Product names are marked `translate="no"` and stay in English.
+- **Translations:** `src/i18n/translations/<tag>.json`, one entry per key with the English it
+  was translated from (`en`) and the translation (`text`). `{placeholders}` and `<em>`/`<strong>`
+  must match the English. Set `"same": true` when a string is intentionally identical.
+- **Workflow:**
+  - `npm run i18n -- status` shows coverage for every locale.
+  - `npm run i18n -- sync de-DE` creates or updates a file: it adds new keys, drops removed ones,
+    and keeps translations. When the English changes, the entry becomes stale until a
+    translator updates both `en` and `text`.
+  - `npm run i18n -- check de-DE` lists everything blocking publication.
+  - Machine drafts are allowed: set `review: 'machine'` in `locales.ts` and get human review
+    for the busiest locales first.
+- **Preview:** `SITE_PREVIEW_LOCALES=de-DE npm run build`, or `=pseudo` for the Windows
+  pseudo-locales `qps-ploc` (accented, ~40% longer) and `qps-plocm` (mirrored right-to-left),
+  then `npm run check:preview`. Preview pages show a banner, and plain `npm run check` fails on
+  them, so a preview build cannot be deployed. Use the pseudo-locales to find clipping, RTL
+  layout bugs and hard-coded English: the check fails if any English sentence survives on a
+  pseudo page.
+- **Publishing:** set `published: true` for the locale. The build fails if any string is
+  missing, stale, untranslated or has mismatched placeholders, and `npm run check` fails on
+  wrong `lang`/`dir`, broken `hreflang` reciprocity, English left on the page, or titles and
+  descriptions past the hard limits (100 and 230 characters, East Asian wide characters
+  counted twice). Width above 70 and 160 is reported as a warning. Several English pages
+  already exceed that soft limit.
+- A translated page states the app's own languages by pointing to its product notes. Never
+  imply the app's interface is available in the page's language.
 
 ## Keeping it true
 
@@ -22,7 +62,9 @@ by an assets-only Cloudflare Worker (`runlumi-windows`). The Worker claims only 
   update the copy before changing its status.
 - Icons are copied from `apps/<slug>/assets/` at build time; the site keeps no copy.
 - `npm run check` fails on a missing title, description or canonical, invalid JSON-LD,
-  a broken internal link, an unresolvable sitemap URL, or any download or Store claim.
+  a broken internal link, an unresolvable sitemap URL, any download or Store claim, or
+  any of the language checks above. It runs with Node's TypeScript stripping (Node 22.13+) so it can
+  read `src/data/locales.ts`.
 
 ## Local use
 

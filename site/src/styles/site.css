@@ -117,7 +117,7 @@ h2 {
 
 .skip-link {
   position: absolute;
-  left: var(--gutter);
+  inset-inline-start: var(--gutter);
   top: -4rem;
   padding: 0.5rem 1rem;
   background: var(--ink);
@@ -195,7 +195,7 @@ main,
 
 .crumbs li + li::before {
   content: '/';
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 
 /* ── Hero and ledger ──────────────────────────────────────── */
@@ -243,16 +243,17 @@ main,
 }
 
 .ledger div {
-  padding: 1rem 1rem 1.25rem 0;
-  border-right: 1px solid var(--rule);
+  padding-block: 1rem 1.25rem;
+  padding-inline: 0 1rem;
+  border-inline-end: 1px solid var(--rule);
 }
 
 .ledger div + div {
-  padding-left: 1rem;
+  padding-inline-start: 1rem;
 }
 
 .ledger div:last-child {
-  border-right: 0;
+  border-inline-end: 0;
 }
 
 .ledger dt {
@@ -359,7 +360,7 @@ main,
 .app-row::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 1.25rem;
   bottom: 1.25rem;
   width: 4px;
@@ -480,7 +481,7 @@ main,
 .faq summary::after {
   content: '+';
   position: absolute;
-  right: 0.25rem;
+  inset-inline-end: 0.25rem;
   font-family: var(--font-mono);
   transition: transform var(--duration-fast) var(--ease-out);
 }
@@ -538,7 +539,7 @@ main,
   letter-spacing: 0.04em;
   border: 1px solid var(--rule);
   padding: 0.1rem 0.4rem;
-  margin-right: 0.4rem;
+  margin-inline-end: 0.4rem;
 }
 
 .spec {
@@ -584,7 +585,7 @@ main,
   margin-top: 3.5rem;
   padding: 1.75rem;
   background: var(--paper-raised);
-  border-left: 6px solid var(--accent);
+  border-inline-start: 6px solid var(--accent);
 }
 
 .evidence h2 {
@@ -692,11 +693,11 @@ main,
   }
 
   .ledger div:nth-child(2) {
-    border-right: 0;
+    border-inline-end: 0;
   }
 
   .ledger div:nth-child(3) {
-    padding-left: 0;
+    padding-inline-start: 0;
     border-top: 1px solid var(--rule);
   }
 
@@ -757,5 +758,84 @@ main,
 
   .app-row::before {
     background: CanvasText;
+  }
+}
+
+/* ── Languages ────────────────────────────────────────────── */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lang-switch {
+  position: relative;
+  font-size: var(--text-small);
+}
+
+.lang-switch summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--rule);
+}
+
+.lang-switch ul {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(9rem, 1fr));
+  gap: 0.25rem 1rem;
+  width: max-content;
+  max-width: min(32rem, calc(100vw - 2 * var(--gutter)));
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 0.4rem 0 0;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+}
+
+.lang-switch a {
+  color: var(--ink);
+}
+
+.lang-switch a[aria-current] {
+  font-weight: 700;
+}
+
+.preview-banner {
+  margin: 0;
+  padding: 0.5rem var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+/* Letter-spacing and small caps styling break connected and CJK scripts. */
+:lang(ar) .masthead nav a,
+:lang(fa) .masthead nav a,
+:lang(ur) .masthead nav a,
+:lang(he) .masthead nav a,
+:lang(zh) .masthead nav a,
+:lang(ja) .masthead nav a,
+:lang(ko) .masthead nav a {
+  letter-spacing: 0;
+}
+
+/* On narrow screens the switcher wraps to the start of the line, so the list flows in the page instead of floating off an edge. */
+@media (max-width: 52rem) {
+  .lang-switch ul {
+    position: static;
+    width: auto;
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

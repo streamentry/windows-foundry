@@ -1,0 +1,25 @@
+---
+// One segment under /windows/: an en-US app page (/windows/<app>/) or a locale's
+// home page (/windows/<locale>/). Both share this route so their paths cannot clash;
+// locales.ts rejects a locale path that equals an app path.
+import type { GetStaticPaths } from 'astro';
+import AppPage from '../../components/AppPage.astro';
+import HomePage from '../../components/HomePage.astro';
+import { apps } from '../../data/apps';
+import { otherLocales, sourceLocale, type Locale } from '../../i18n';
+
+export const getStaticPaths = (() => [
+  ...apps.map((app) => ({ params: { first: app.path }, props: { kind: 'app' as const, id: app.id, locale: sourceLocale } })),
+  ...otherLocales.map((locale) => ({ params: { first: locale.path }, props: { kind: 'home' as const, id: '', locale } })),
+]) satisfies GetStaticPaths;
+
+interface Props {
+  kind: 'app' | 'home';
+  id: string;
+  locale: Locale;
+}
+
+const { kind, id, locale } = Astro.props;
+---
+
+{kind === 'app' ? <AppPage locale={locale} id={id} /> : <HomePage locale={locale} />}

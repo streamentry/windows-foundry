@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import AppPage from '../../../components/AppPage.astro';
+import { apps } from '../../../data/apps';
+import { otherLocales, type Locale } from '../../../i18n';
+
+export const getStaticPaths = (() =>
+  otherLocales.flatMap((locale) => apps.map((app) => ({ params: { locale: locale.path, app: app.path }, props: { locale, id: app.id } })))) satisfies GetStaticPaths;
+
+interface Props {
+  locale: Locale;
+  id: string;
+}
+
+const { locale, id } = Astro.props;
+---
+
+<AppPage locale={locale} id={id} />
