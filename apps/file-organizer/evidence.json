@@ -43,6 +43,14 @@
       "date": "2026-12-20",
       "source": "PRODUCT.md#focus-after-launch-filing-and-undo-2026-12-20",
       "public": false
+    },
+    {
+      "id": "keyboard-focus-after-preview-move-export-handoff",
+      "result": "In the app built by CI, keyboard focus moves to Move after Preview, to Undo batches after a move, and back to the pressed button after saving or cancelling Save handoff and Reconciliation CSV and after cancelling Move (3 of 4 keyboard-only runs pass on a GitHub Windows runner; the fourth failed at an unexplained extra Tab stop in the Save handoff dialog; the pre-fix build fails).",
+      "caveat": "GitHub Windows Server runner, not a Windows 11 PC; window maximized; four synthetic text invoices; unpackaged x64 Native AOT exe without telemetry values; en-US, light theme, 96 dpi; the overflow menu in a narrow window is not covered.",
+      "date": "2026-12-21",
+      "source": "PRODUCT.md#focus-after-preview-move-export-and-save-handoff-2026-12-21",
+      "public": false
     }
   ]
 }
