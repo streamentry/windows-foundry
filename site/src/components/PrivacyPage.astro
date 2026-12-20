@@ -58,7 +58,7 @@ const updated = s.rich('privacy.updated', { date: `<time datetime="${updatedOn}"
 
     <section aria-labelledby="site-heading">
       <h2 id="site-heading">{s.t('privacy.siteHeading')}</h2>
-      <p>{s.t('footer.note')}</p>
+      <p>{s.t('privacy.websiteAnalytics')} <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
       <p set:html={s.rich('privacy.questions', { repoLink })} />
     </section>
   </article>

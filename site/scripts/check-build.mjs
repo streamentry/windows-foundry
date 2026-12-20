@@ -60,6 +60,8 @@ for (const file of pages) {
   const rel = file.slice(dist.length);
   const locale = localeOf(rel);
   const need = (re, what) => re.test(html) || errors.push(`${rel}: missing ${what}`);
+  if (!html.includes('landing-analytics.js')) errors.push(`${rel}: missing sitewide Google Analytics tag`);
+  if (!/<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/.test(html)) errors.push(`${rel}: missing analytics disclosure inside main`);
   need(/<title>[^<]{10,}<\/title>/, 'title');
   need(/<meta name="description" content="[^"]{50,}"/, 'description of 50+ characters');
   const noindex = /<meta name="robots" content="noindex/.test(html);

@@ -64,9 +64,7 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
 <!doctype html>
 <html lang={locale.tag} dir={locale.dir}>
   <head>
-    {path === '/' && !noindex && (
-      <script is:inline defer src={href('/landing-analytics.js')}></script>
-    )}
+    <script is:inline defer src={href('/landing-analytics.js')}></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
@@ -141,7 +139,7 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
       )
     }
     <main id="main"><slot />
-      {path === '/' && !noindex && <p class="analytics-disclosure">This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>}
+      <p class="analytics-disclosure">This site uses Google Analytics on every page to count visits. Page URLs are sent without query or fragment values. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
     </main>
     <footer class="site-footer">
       <p class="footer-line" set:html={footerLine} />
@@ -152,7 +150,6 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
         <a href={href('/sitemap.xml')}>{s.t('footer.sitemap')}</a>
         <a href={home('/privacy/')}>{s.t('footer.privacy')}</a>
       </nav>
-      <p class="footer-note">{s.t('footer.note')}</p>
     </footer>
   </body>
 </html>
