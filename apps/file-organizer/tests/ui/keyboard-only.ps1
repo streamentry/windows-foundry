@@ -125,12 +125,14 @@ function Wait-Focus($app, [string]$id, [string]$after, [int]$timeoutMs = 2000) {
 
 function Tab-To($app, [string]$id, [int]$max = 25) {
   <# Tab (forward) until the control with this AutomationId has focus; every stop is checked. Returns the tab count. #>
+  $seen = [Collections.Generic.List[string]]::new()
   for ($i = 0; $i -le $max; $i++) {
     if ((Get-FocusId $app) -eq $id) { return $i }
     Press $app Tab
-    [void](Assert-Focus $app "Tab towards $id")
+    $f = Assert-Focus $app "Tab towards $id"
+    $seen.Add($(if ($f.AutomationId) { $f.AutomationId } else { "$($f.Type):$($f.Name)" }))
   }
-  throw "$id was not reached within $max Tab presses"
+  throw "$id was not reached within $max Tab presses (stops: $($seen -join ' > '))"
 }
 
 function Wait-Until([scriptblock]$condition, [string]$what, [int]$timeoutMs = 60000) {
