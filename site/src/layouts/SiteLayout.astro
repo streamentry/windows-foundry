@@ -140,8 +140,9 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
         </nav>
       )
     }
-    <main id="main"><slot /></main>
-    {path === '/' && !noindex && <p>This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>}
+    <main id="main"><slot />
+      {path === '/' && !noindex && <p class="analytics-disclosure">This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>}
+    </main>
     <footer class="site-footer">
       <p class="footer-line" set:html={footerLine} />
       <nav aria-label={s.t('footer.label')}>
