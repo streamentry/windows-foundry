@@ -100,6 +100,7 @@ function Get-FoundryAccessibilityIssues {
   $all = $App.Window.FindAll($script:Scope::Descendants, [Windows.Automation.Condition]::TrueCondition)
   foreach ($e in $all) {
     $c = $e.Current
+    if (-not $c.ControlType) { continue }   # Some WinUI parts report no control type; strict mode would throw.
     $type = $c.ControlType.ProgrammaticName -replace '^ControlType\.', ''
     if ($type -notmatch "^($interactive)$" -or $c.IsOffscreen) { continue }
     if (-not $c.Name.Trim()) { [pscustomobject]@{ Issue = 'NoAccessibleName'; Type = $type; AutomationId = $c.AutomationId } }
@@ -153,5 +154,98 @@ function Restore-FoundryAppTheme {
   else { Set-ItemProperty -Path $key -Name AppsUseLightTheme -Value $Previous -Type DWord }
 }
 
+# Real keyboard input (SendInput), for keyboard-only drives. Every call first checks that the app's window is in the
+# foreground, so keystrokes never land in another program.
+Add-Type -Namespace FoundryUi -Name Keys -MemberDefinition @'
+[StructLayout(LayoutKind.Sequential)] public struct MOUSEINPUT { public int dx, dy; public uint mouseData, dwFlags, time; public IntPtr dwExtraInfo; }
+[StructLayout(LayoutKind.Sequential)] public struct KEYBDINPUT { public ushort wVk, wScan; public uint dwFlags, time; public IntPtr dwExtraInfo; }
+[StructLayout(LayoutKind.Explicit)] public struct UNION { [FieldOffset(0)] public MOUSEINPUT mi; [FieldOffset(0)] public KEYBDINPUT ki; }
+[StructLayout(LayoutKind.Sequential)] public struct INPUT { public uint type; public UNION u; }
+[DllImport("user32.dll", SetLastError = true)] static extern uint SendInput(uint n, INPUT[] inputs, int size);
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+[DllImport("user32.dll")] static extern bool AttachThreadInput(uint a, uint b, bool attach);
+[DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hWnd);
+[DllImport("user32.dll")] static extern bool BringWindowToTop(IntPtr hWnd);
+[DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+// Windows refuses SetForegroundWindow to a background process; sharing the foreground thread's input state for the
+// call is the usual workaround. No input is sent to the other window.
+public static bool Activate(IntPtr hWnd) {
+  uint ignored;
+  uint fg = GetWindowThreadProcessId(GetForegroundWindow(), out ignored), me = GetCurrentThreadId();
+  bool attached = fg != 0 && fg != me && AttachThreadInput(me, fg, true);
+  try { BringWindowToTop(hWnd); return SetForegroundWindow(hWnd); }
+  finally { if (attached) AttachThreadInput(me, fg, false); }
+}
+static INPUT Key(ushort vk, ushort scan, uint flags) { var i = new INPUT { type = 1 }; i.u.ki = new KEYBDINPUT { wVk = vk, wScan = scan, dwFlags = flags }; return i; }
+public static void Press(ushort[] modifiers, ushort vk) {
+  var list = new System.Collections.Generic.List<INPUT>();
+  foreach (var m in modifiers) list.Add(Key(m, 0, 0));
+  list.Add(Key(vk, 0, 0)); list.Add(Key(vk, 0, 2));
+  for (int k = modifiers.Length - 1; k >= 0; k--) list.Add(Key(modifiers[k], 0, 2));
+  Send(list.ToArray());
+}
+public static void Type(string text) {
+  foreach (char c in text) Send(new[] { Key(0, c, 4), Key(0, c, 6) });   // KEYEVENTF_UNICODE (| KEYUP)
+}
+static void Send(INPUT[] inputs) {
+  if (SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(INPUT))) != inputs.Length)
+    throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "SendInput was blocked (locked desktop or a higher-integrity window in front)");
+}
+'@
+
+$script:VirtualKeys = @{
+  Tab = 0x09; Enter = 0x0D; Escape = 0x1B; Space = 0x20; Left = 0x25; Up = 0x26; Right = 0x27; Down = 0x28
+  Home = 0x24; End = 0x23; F6 = 0x75; A = 0x41; Shift = 0x10; Ctrl = 0x11; Alt = 0x12
+}
+
+function Assert-FoundryForeground {
+  <# Brings the app window to the front and throws unless the foreground window belongs to the app's process. #>
+  param([Parameter(Mandatory)]$App)
+  $hwnd = [IntPtr]$App.Window.Current.NativeWindowHandle
+  for ($i = 0; $i -lt 20; $i++) {
+    $pid2 = [uint32]0
+    [void][FoundryUi.Keys]::GetWindowThreadProcessId([FoundryUi.Keys]::GetForegroundWindow(), [ref]$pid2)
+    if ($pid2 -eq $App.Process.Id) { return }
+    [void][FoundryUi.Keys]::Activate($hwnd)
+    Start-Sleep -Milliseconds 100
+  }
+  throw "The app window is not in the foreground; refusing to send keys to another program"
+}
+
+function Send-FoundryKey {
+  <# Presses one key with optional modifiers, e.g. Send-FoundryKey $app Tab -Shift. Waits briefly for the app to react. #>
+  param([Parameter(Mandatory)]$App, [Parameter(Mandatory)][string]$Key, [switch]$Shift, [switch]$Ctrl, [switch]$Alt, [int]$SettleMs = 150)
+  if (-not $script:VirtualKeys.ContainsKey($Key)) { throw "Unknown key: $Key" }
+  Assert-FoundryForeground $App
+  $mods = [Collections.Generic.List[uint16]]::new()
+  if ($Ctrl) { $mods.Add($script:VirtualKeys.Ctrl) }; if ($Alt) { $mods.Add($script:VirtualKeys.Alt) }; if ($Shift) { $mods.Add($script:VirtualKeys.Shift) }
+  [FoundryUi.Keys]::Press($mods.ToArray(), [uint16]$script:VirtualKeys[$Key])
+  Start-Sleep -Milliseconds $SettleMs
+}
+
+function Send-FoundryText {
+  <# Types text as Unicode key presses into whatever has keyboard focus in the app. #>
+  param([Parameter(Mandatory)]$App, [Parameter(Mandatory)][string]$Text, [int]$SettleMs = 150)
+  Assert-FoundryForeground $App
+  [FoundryUi.Keys]::Type($Text)
+  Start-Sleep -Milliseconds $SettleMs
+}
+
+function Get-FoundryFocus {
+  <# The element with keyboard focus, described for a focus-order log. InApp is false when focus left the app's process. #>
+  param([Parameter(Mandatory)]$App)
+  $e = $script:U::FocusedElement
+  if (-not $e) { return [pscustomobject]@{ InApp = $false; AutomationId = ''; Name = ''; Type = ''; Enabled = $false; Offscreen = $true; Rect = '' } }
+  $c = $e.Current
+  $r = $c.BoundingRectangle
+  [pscustomobject]@{
+    InApp = ($c.ProcessId -eq $App.Process.Id); AutomationId = $c.AutomationId; Name = $c.Name
+    Type = if ($c.ControlType) { $c.ControlType.ProgrammaticName -replace '^ControlType\.', '' } else { '' }; Enabled = $c.IsEnabled; Offscreen = $c.IsOffscreen
+    Rect = if ($r.IsEmpty) { '' } else { '{0},{1},{2},{3}' -f [int]$r.X, [int]$r.Y, [int]$r.Width, [int]$r.Height }
+  }
+}
+
 Export-ModuleMember -Function Start-FoundryApp, Stop-FoundryApp, Find-FoundryElement, Set-FoundryValue, Get-FoundryValue,
-  Invoke-FoundryButton, Wait-FoundryText, Get-FoundryAccessibilityIssues, Save-FoundryWindowImage, Set-FoundryAppTheme, Restore-FoundryAppTheme
+  Invoke-FoundryButton, Wait-FoundryText, Get-FoundryAccessibilityIssues, Save-FoundryWindowImage, Set-FoundryAppTheme, Restore-FoundryAppTheme,
+  Assert-FoundryForeground, Send-FoundryKey, Send-FoundryText, Get-FoundryFocus

@@ -47,6 +47,15 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         Foundry.UsageStatistics.Bind(ShareUsageToggle);
         Title = L("WindowTitle");
+        // A TextBox swallows Enter, so the Confirm button's Enter accelerator never fired while a field had focus:
+        // after typing a missing value, Enter did nothing. Enter in any field now confirms, as the status line says.
+        foreach (var box in Boxes)
+            box.KeyDown += (s, e) =>
+            {
+                if (e.Key != global::Windows.System.VirtualKey.Enter || !ConfirmButton.IsEnabled) return;
+                e.Handled = true;
+                ConfirmClicked(s, new RoutedEventArgs());
+            };
     }
 
     private static SupplierMemory LoadMemory()
@@ -159,6 +168,7 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
         finally { Busy(false); }
+        FocusForm();
     }
 
     /// <summary>Shows a core review message in the UI language; text that no template matches is shown as is.</summary>
@@ -206,8 +216,25 @@ public sealed partial class MainWindow : Window
             .Concat(doc.Issues().Where(p => why is null || !p.StartsWith("Supplier: not labeled", StringComparison.Ordinal)).Select(p => "• " + Review(p)))
             .Concat(why is not null ? [why] : []));
         Busy(false);
-        if (current.CanConfirm) Boxes.FirstOrDefault(b => b.Text.Length == 0)?.Focus(FocusState.Programmatic);
     }
+
+    /// <summary>
+    /// Puts keyboard focus on the next thing to do for the selected invoice: its first empty field, otherwise
+    /// "Confirm and next". Called after reading a batch and after each confirm or skip, so Enter always confirms.
+    /// Without it, disabling the pressed button while busy sent focus to the Settings button, and Enter opened Settings.
+    /// Not called on selection changes, so arrowing through the list keeps focus in the list.
+    /// </summary>
+    private void FocusForm(int attempt = 0) =>
+        // Queued and checked: right after a batch is read the panel has only just become visible, and WinUI may still
+        // move focus away from the button that was disabled while busy. Retried a few times until focus holds.
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (busyNow || current is not { CanConfirm: true } || ConfirmPanel.Visibility != Visibility.Visible) return;
+            Root.UpdateLayout();
+            Control target = Boxes.FirstOrDefault(b => b.Text.Length == 0) ?? (Control)ConfirmButton;
+            target.Focus(FocusState.Keyboard);
+            if (attempt < 10 && !ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(Root.XamlRoot), target)) FocusForm(attempt + 1);
+        });
 
     private void ConfirmClicked(object sender, RoutedEventArgs e)
     {
@@ -234,6 +261,7 @@ public sealed partial class MainWindow : Window
         int done = rows.Count(r => r.Confirmed is not null), open = rows.Count(r => r.CanConfirm && r.Confirmed is null);
         Status.Text = L(edited ? "StatusConfirmedEdited" : "StatusConfirmed", row.File, done, open) + (open == 0 ? " " + L("StatusAllConfirmed") : "");
         Busy(false);
+        FocusForm();
     }
 
     private void SkipClicked(object sender, RoutedEventArgs e)
@@ -246,6 +274,7 @@ public sealed partial class MainWindow : Window
         RefreshRows(next ?? row);
         Status.Text = L(withdrawn ? "StatusWithdrawn" : "StatusSkipped", row.File);
         Busy(false);
+        FocusForm();
     }
 
     private bool SameFolder(string root)
