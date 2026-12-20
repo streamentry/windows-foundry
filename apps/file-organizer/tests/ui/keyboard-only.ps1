@@ -4,6 +4,7 @@ Release checklist item 4 (docs/releases/file-organizer.md): the core invoice tas
 Drives the published Invoice Inbox exe with real key presses (SendInput: Tab, Shift+Tab, Enter, Escape, Ctrl+A and
 typed text). No UI Automation pattern is invoked; UI Automation is used only to read which element has focus, the
 status line and whether a control is enabled. Steps:
+  0. At launch focus must already be on Folder, the first thing to fill in.
   1. Tab through the whole window and back with Shift+Tab: the order must be a closed loop (no trap), the reverse
      order must match, and every stop must be named, enabled and on screen. A PNG of the window is saved per stop
      for a person to check that the focus rectangle is visible (not judged by this script).
@@ -11,8 +12,10 @@ status line and whether a control is enabled. Steps:
      field, otherwise "Confirm and next".
   3. Confirm every invoice with Enter, typing the supplier where the document has none. After each Enter focus must
      stay in the confirm form.
-  4. File invoices (Enter); Escape must close the dialog with nothing filed; reopen, Tab to File, Enter.
-  5. Undo batches (Enter), Tab to the undo button, Enter: every invoice must be back.
+  4. File invoices (Enter); Escape must close the dialog with nothing filed and return focus to File invoices;
+     Enter reopens it; Tab to File, Enter. Focus must then be on Save handoff, the next step.
+  5. Undo batches (Enter, within a few Tabs of Save handoff), Tab to the undo button, Enter: every invoice must be
+     back and focus must be on Undo batches again.
   6. Settings (Enter): focus must enter the flyout (on the usage switch when it is enabled; a build without telemetry
      values disables it) and reach the privacy link; Escape must return focus to Settings.
      The switch and the link are never activated.
@@ -104,6 +107,13 @@ function Press($app, [string]$key, [switch]$Shift, [switch]$Ctrl, [int]$SettleMs
 
 function Get-FocusId($app) { (Get-FoundryFocus $app).AutomationId }
 
+function Wait-Focus($app, [string]$id, [string]$after, [int]$timeoutMs = 2000) {
+  <# The app moves focus once its work is done; allow it up to two seconds, then return the checked focus. #>
+  $c = [Diagnostics.Stopwatch]::StartNew()
+  while ((Get-FocusId $app) -ne $id -and $c.ElapsedMilliseconds -lt $timeoutMs) { Start-Sleep -Milliseconds 50 }
+  Assert-Focus $app $after
+}
+
 function Tab-To($app, [string]$id, [int]$max = 25) {
   <# Tab (forward) until the control with this AutomationId has focus; every stop is checked. Returns the tab count. #>
   for ($i = 0; $i -le $max; $i++) {
@@ -173,6 +183,11 @@ try {
   Assert-FoundryForeground $app
   Start-Sleep -Milliseconds 500
 
+  # 0. Focus at launch.
+  $f = Wait-Focus $app 'Folder' 'launch'
+  Write-Step 'launch' @{ focus = $f.AutomationId }
+  if ($f.AutomationId -ne 'Folder') { throw "At launch focus is on '$($f.Name)' ($($f.AutomationId)), not on Folder" }
+
   # 1. Focus order, forward and backward.
   $forward = Get-TabCycle $app -shots (Join-Path $Out 'focus')
   $backward = Get-TabCycle $app -Backward
@@ -226,26 +241,29 @@ try {
   Wait-Until { -not (Test-Element $app 'PrimaryButton') } 'Escape to close the filing dialog' 5000
   $p = Get-Placement
   if ($p.Filed -ne 0) { throw "Escape on the filing dialog filed $($p.Filed) invoices" }
-  $f = Assert-Focus $app 'Escape on the filing dialog'
+  $f = Wait-Focus $app 'FileInvoices' 'Escape on the filing dialog'
   $focusAfterEscape = $f.AutomationId
-  Tab-To $app 'FileInvoices' | Out-Null
+  if ($focusAfterEscape -ne 'FileInvoices') { throw "Escape on the filing dialog left focus on '$($f.Name)' ($focusAfterEscape), not on File invoices" }
   Press $app Enter
   Wait-Until { Test-Element $app 'PrimaryButton' } 'the filing dialog'
   $dialogTabs = Tab-To $app 'PrimaryButton' 6
   Press $app Enter
   Wait-Until { (Get-Placement).Filed -eq $count -and (Test-Enabled $app 'Recovery') } 'every invoice to be filed'
-  $f = Assert-Focus $app 'filing'
+  $f = Wait-Focus $app 'Handoff' 'filing'
   Write-Step 'filed' @{ tabsToFile = $tabs; dialogFocus = $dialogFocus; focusAfterEscape = $focusAfterEscape; tabsToFileButton = $dialogTabs; focusAfter = $f.AutomationId }
+  if ($f.AutomationId -ne 'Handoff') { throw "After filing focus is on '$($f.Name)' ($($f.AutomationId)), not on Save handoff" }
 
   # 5. Undo batches.
   $tabs = Tab-To $app 'Recovery'
+  if ($tabs -gt 5) { throw "Undo batches is $tabs Tabs from Save handoff after filing" }
   Press $app Enter
   Wait-Until { Test-Element $app 'PrimaryButton' } 'the undo dialog'
   $dialogTabs = Tab-To $app 'PrimaryButton' 6
   Press $app Enter
   Wait-Until { (Get-Placement).Original -eq $count -and (Test-Enabled $app 'Recovery') } 'every invoice to be restored'
-  $f = Assert-Focus $app 'undo'
+  $f = Wait-Focus $app 'Recovery' 'undo'
   Write-Step 'undone' @{ tabsToUndo = $tabs; tabsToUndoButton = $dialogTabs; focusAfter = $f.AutomationId }
+  if ($f.AutomationId -ne 'Recovery') { throw "After the undo focus is on '$($f.Name)' ($($f.AutomationId)), not on Undo batches" }
 
   # 6. Settings flyout: in and out by keyboard, nothing activated.
   Tab-To $app 'SettingsButton' | Out-Null

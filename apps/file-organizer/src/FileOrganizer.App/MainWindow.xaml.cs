@@ -56,6 +56,8 @@ public sealed partial class MainWindow : Window
                 e.Handled = true;
                 ConfirmClicked(s, new RoutedEventArgs());
             };
+        // Nothing had focus until the first Tab; the folder is the first thing to fill in.
+        Root.Loaded += (_, _) => FocusWhenReady(() => [Folder]);
     }
 
     private static SupplierMemory LoadMemory()
@@ -224,17 +226,42 @@ public sealed partial class MainWindow : Window
     /// Without it, disabling the pressed button while busy sent focus to the Settings button, and Enter opened Settings.
     /// Not called on selection changes, so arrowing through the list keeps focus in the list.
     /// </summary>
-    private void FocusForm(int attempt = 0) =>
-        // Queued and checked: right after a batch is read the panel has only just become visible, and WinUI may still
-        // move focus away from the button that was disabled while busy. Retried a few times until focus holds.
-        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+    private void FocusForm() => FocusWhenReady(() =>
+        current is not { CanConfirm: true } || ConfirmPanel.Visibility != Visibility.Visible ? []
+            : [Boxes.FirstOrDefault(b => b.Text.Length == 0) ?? (Control)ConfirmButton]);
+
+    /// <summary>
+    /// Moves keyboard focus to the first of the candidates that is enabled, visible and takes focus. Every command
+    /// button is disabled while busy, so WinUI moved focus to the first focusable control (Settings), and Enter then
+    /// opened Settings. Callers name the next useful command for when the work is done.
+    /// Waits for open dialogs and flyouts to close, because a closing dialog puts focus back where it was afterwards,
+    /// and checks that focus holds on two checks 25 ms apart: a panel may only just have become visible, and WinUI
+    /// may still move focus away from a button that was disabled while busy. Gives up after about a second.
+    /// </summary>
+    private async void FocusWhenReady(Func<Control[]> candidates)
+    {
+        int held = 0;
+        for (int attempt = 0; attempt < 40 && held < 2; attempt++)
         {
-            if (busyNow || current is not { CanConfirm: true } || ConfirmPanel.Visibility != Visibility.Visible) return;
+            await Task.Delay(25);
+            if (busyNow || Root.XamlRoot is not { } root) return;
+            // A tooltip is a popup too and can stay open for seconds; only a dialog or flyout is waited for.
+            if (Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Any(p => p.Child is not ToolTip)) { held = 0; continue; }
+            var target = candidates().FirstOrDefault(c => c.IsEnabled && c.Visibility == Visibility.Visible);
+            if (target is null) return;
+            if (ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(root), target)) { held++; continue; }
+            held = 0;
             Root.UpdateLayout();
-            Control target = Boxes.FirstOrDefault(b => b.Text.Length == 0) ?? (Control)ConfirmButton;
-            target.Focus(FocusState.Keyboard);
-            if (attempt < 10 && !ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(Root.XamlRoot), target)) FocusForm(attempt + 1);
-        });
+            if (!target.Focus(FocusState.Keyboard))
+            {
+                // Not focusable (for example in the command bar's overflow menu): try the next candidate once.
+                var rest = candidates().SkipWhile(c => !ReferenceEquals(c, target)).Skip(1)
+                    .FirstOrDefault(c => c.IsEnabled && c.Visibility == Visibility.Visible && c.Focus(FocusState.Keyboard));
+                if (rest is null) return;
+                candidates = () => [rest];
+            }
+        }
+    }
 
     private void ConfirmClicked(object sender, RoutedEventArgs e)
     {
@@ -289,6 +316,7 @@ public sealed partial class MainWindow : Window
         if (batch is null) return;
         var toFile = rows.Where(r => r.Confirmed is not null && r.Filed is null).Select(r => r.Confirmed!).ToArray();
         if (toFile.Length == 0) return;
+        int moved = 0;
         Busy(true);
         try
         {
@@ -320,11 +348,17 @@ public sealed partial class MainWindow : Window
             filedResults = filedResults.Concat(results).ToArray();
             filingProblems = filing.Problems;
             RefreshRows(current);
-            int moved = results.Count(r => r.Moved);
+            moved = results.Count(r => r.Moved);
             Status.Text = L(moved == 1 ? "StatusFiledOne" : "StatusFiledOther", moved, toFile.Length - moved);
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = L("StatusErrorReviewBatch", Review(ex.Message)); }
-        finally { Busy(false); }
+        finally
+        {
+            Busy(false);
+            // After filing, the next step is the handoff; after a cancel, File invoices again. Save handoff can sit
+            // in the command bar's overflow menu in a narrow window, so the others follow as fallbacks.
+            FocusWhenReady(() => moved > 0 ? [Handoff, FileInvoices, Recovery] : [FileInvoices, Handoff, Recovery]);
+        }
     }
 
     private async Task<string?> AskForCsv(string title, string body, string suggested)
@@ -443,6 +477,10 @@ public sealed partial class MainWindow : Window
             ShowRecovery(recovered);
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
-        finally { Busy(false); }
+        finally
+        {
+            Busy(false);
+            FocusWhenReady(() => [Recovery, Folder]);
+        }
     }
 }

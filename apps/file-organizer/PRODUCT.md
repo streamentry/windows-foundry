@@ -375,9 +375,21 @@ After every key press, focus must be inside the app on a named control. After fi
 
 Result: 3 of 3 runs pass on the fixed build (`foundry.py publish file-organizer --rid win-x64 --version 0.1.12`, Native AOT; Windows 11 Pro 10.0.26300 x64, standard user, en-US UI, 100% scale, light theme), with 153 key presses each, about 75 of them typed text. The pre-fix build from main 76e343f fails at step 2 (focus on Settings). A build with only the focus fix fails at step 3: invoice 2 stays unconfirmed, and only invoice 1 is filed. `supplier-memory.tsv` was unchanged in every run. One focus capture was checked by eye: the focus rectangle on Invoice review is clearly visible.
 
-Not fixed, recorded:
+Not fixed at the time, recorded (all three fixed later the same day; see the next section):
 - After filing, focus sits on an element with no AutomationId (named), and it takes 13 Tabs to reach Undo batches.
 - After an undo, focus jumps to Settings (the same disabled-while-busy cause).
 - At launch, nothing has focus until the first Tab.
 
 Not covered, so release checklist item 4 stays open: Narrator (speech order and announcements, not only names), high contrast, dark theme, 150% and 200% scale, other languages, PDF and scanned invoices, the Export and Handoff dialogs, and the usage switch, which is disabled in a build without telemetry values and so was not reachable by Tab. The script needs an unlocked desktop that nobody is using: it waits until the desktop has been idle for `-IdleSeconds`, and it refuses to send a key unless the app window is in front. It is local only and not in CI.
+
+## Focus after launch, filing and undo (2026-12-20)
+The three focus gaps recorded above are fixed in `MainWindow.xaml.cs`, and `tests/ui/keyboard-only.ps1` now asserts each one (it allows the app up to 2 seconds to move focus):
+- At launch, focus is on Folder, the first thing to fill in. Before, nothing had focus until the first Tab.
+- After filing, focus is on Save handoff, the next step; Undo batches is 3 or 4 Tabs away (13 before). Escape on the filing dialog returns focus to File invoices, so Enter reopens it.
+- After an undo, and after cancelling it, focus is back on Undo batches instead of Settings.
+
+One helper, `FocusWhenReady`, now moves focus for these cases and for the confirm form (`FocusForm`). It waits until any dialog or flyout has closed, because a closing dialog puts focus back where it was, and it checks that focus holds on two checks 25 ms apart. It gives up after about a second. If Save handoff is not focusable, for example in the command bar's overflow menu in a narrow window, it falls back to File invoices, then Undo batches. A first draft placed the focus call after the `finally` block, so the dialog-cancel path (`return` inside `try`) skipped it. The drive caught this at step 4, and the call now sits inside `finally`.
+
+Result: 3 of 3 runs pass on the fixed build (`foundry.py publish file-organizer --rid win-x64 --version 0.1.24`, Native AOT; Windows 11 Pro 10.0.26300 x64, standard user, en-US UI, 100% scale, light theme), with 132 key presses each. The pre-fix build from main d47721f fails at the new launch check (focus on an unnamed pane). Every run of the drafts with the focus call after `finally` failed at the Escape check (focus on the last invoice row). Each run checks every invoice by path and SHA-256 after filing and after the undo. `foundry check file-organizer`: 155 core and 59 Windows tests pass.
+
+Not covered: the same focus gap after Preview, Move, Export and Save handoff, which use the same disabled-while-busy buttons, is not fixed or driven yet. Also not covered: narrow windows, where Save handoff moves to the overflow menu (the fallback is untested), Narrator speech, high contrast, dark theme and 150% and 200% scale.

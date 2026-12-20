@@ -35,6 +35,14 @@
       "date": "2026-12-20",
       "source": "PRODUCT.md#keyboard-only-core-task-2026-12-20",
       "public": false
+    },
+    {
+      "id": "keyboard-focus-after-launch-filing-undo",
+      "result": "In the published app, keyboard focus starts on Folder at launch, moves to Save handoff after filing, returns to File invoices when the filing dialog is cancelled, and returns to Undo batches after an undo (3 of 3 keyboard-only runs; the pre-fix build fails).",
+      "caveat": "Four synthetic text invoices, unpackaged x64 Native AOT exe, en-US, light theme, 100% scale, default window size, one Windows 11 PC; Preview, Move, Export and Save handoff not covered.",
+      "date": "2026-12-20",
+      "source": "PRODUCT.md#focus-after-launch-filing-and-undo-2026-12-20",
+      "public": false
     }
   ]
 }
