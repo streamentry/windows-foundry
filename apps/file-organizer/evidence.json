@@ -11,6 +11,14 @@
       "date": "2026-12-20",
       "source": "PRODUCT.md#real-app-killed-mid-batch-through-its-window-2026-12-20",
       "public": false
+    },
+    {
+      "id": "no-traffic-without-telemetry",
+      "result": "The published app built without telemetry values opened no network socket during launch, invoice filing, CSV export, undo, restart and 10 s idle (4 of 4 runs); a control build pointed at an unreachable endpoint was caught on every launch.",
+      "caveat": "Socket-table polling (mean 16 ms) on an unpackaged x64 exe on one Windows 11 PC; text invoices only; not a networking-blocked run, not the release build with telemetry, not ARM64.",
+      "date": "2026-12-20",
+      "source": "PRODUCT.md#outbound-traffic-during-launch-use-and-recovery-2026-12-20",
+      "public": false
     }
   ]
 }
