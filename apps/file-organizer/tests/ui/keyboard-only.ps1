@@ -30,13 +30,17 @@ after filing and after the undo. The script restores supplier-memory.tsv if a ru
 Needs an interactive, unlocked desktop that nobody is using: the app window must be in the foreground, and the
 script refuses to send a key when it is not. It waits for the desktop to be idle for -IdleSeconds first.
 
-Usage: powershell -File keyboard-only.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-IdleSeconds 60]
+-Maximize maximizes the window before step 0 (default on GitHub Actions, where the window opens 754 px wide and
+Undo batches and the CSV commands sit in the command bar's overflow menu, which this drive does not cover).
+
+Usage: powershell -File keyboard-only.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-IdleSeconds 60] [-Maximize]
 Exit code 0 means every check passed; the summary is written to <Out>\keyboard-only.json.
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
   [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-keyboard-only-ui'),
-  [int]$IdleSeconds = 60
+  [int]$IdleSeconds = 60,
+  [switch]$Maximize = [bool]$env:GITHUB_ACTIONS
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
@@ -186,6 +190,11 @@ try {
   if ([IO.Directory]::Exists($journal)) { throw "A journal already exists for the temporary inbox: $journal" }
   $app = Start-FoundryApp -Exe $Exe
   Assert-FoundryForeground $app
+  if ($Maximize) {
+    $app.Window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).SetWindowVisualState([Windows.Automation.WindowVisualState]::Maximized)
+    Start-Sleep -Milliseconds 500
+    Assert-FoundryForeground $app
+  }
   Start-Sleep -Milliseconds 500
 
   # 0. Focus at launch.
@@ -372,7 +381,7 @@ try {
   }
   $summary = [ordered]@{
     result = $result; failure = $failure; invoices = $count; keystrokes = $script:keys; exe = $Exe; supplierMemoryChanged = $memoryChanged
-    os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
+    maximized = [bool]$Maximize; os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'keyboard-only.json')
   if ($result -eq 'passed') {
