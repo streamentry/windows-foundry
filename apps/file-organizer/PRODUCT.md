@@ -343,3 +343,17 @@ Control: the same source built with telemetry pointed at the unreachable test ad
 What this shows: the build that has no telemetry values contacts nothing during launch, invoice filing, CSV export, recovery, restart and idle. A release build is configured with telemetry and is expected to connect only to the telemetry endpoint; run the script with `-AllowRemote` set to that endpoint's addresses on the release candidate.
 
 Not covered, so release checklist item 3 stays open: networking blocked before launch (item 3.1: blocking outbound traffic for a process needs a firewall rule, which needs admin; an owner step on a clean machine), the signed or installed package, ARM64, PDF and scanned invoices (OCR is local, but this run read text files only), the Store review request (it runs only in Store-signed installs and contacts the Store by design), DNS lookups (made by the Windows DNS Client service, not attributed to the app), and connections shorter than one poll interval. The run is local only; it needs an interactive desktop and is not in CI.
+
+## Real app killed during invoice filing (2026-12-20)
+New drive script `tests/ui/kill-mid-filing.ps1` covers the invoice path of the same journal: each confirmed invoice is renamed to `Filed\YYYY-MM\YYYY-MM-DD Supplier InvoiceID.ext`, so source and destination names differ and the month folder is new. It drives the published Native AOT exe (`foundry.py publish file-organizer --rid win-x64 --version 0.1.7`, from main at 2472d7c) through UI Automation on 250 synthetic plain-text invoices (one supplier, November 2026, every field labeled) and kills it with `Stop-Process -Force` (TerminateProcess):
+1. Invoices; confirm all 250 as pre-filled; File invoices, confirm; kill once 40% are filed.
+2. Relaunch; Undo batches must say the batch is interrupted with exactly the filed invoices recoverable and none to review; the batch must not be marked finished. Confirm the undo; kill once half are back.
+3. Relaunch; Undo batches must offer exactly the invoices still filed; the undo then finishes.
+4. Read, confirm and file all 250 again; Undo batches must offer all 250 and restore every one; no unfinished batch is left in the journal.
+After every step each invoice must be at exactly one of its two paths (original name or filed name) with its original SHA-256, and no other file may appear. The script reads only buttons, dialogs, the file system and the numbers in the status line. It restores `supplier-memory.tsv` if a run changed it and records whether it did (unchanged in every run).
+
+Result: 3 of 3 runs pass (Windows 11 Pro 10.0.26300 x64, standard user, en-US UI, fixed NTFS drive in %TEMP%). Kill points: 107 of 250 filed then 29 left filed during undo; 104 then 22; 105 then 29. Mutation check: with the intent write removed from `MoveJournal.Apply` in a separate build, the run fails at step 2 (122 invoices filed, 0 offered for undo). No app code change; no bug found.
+
+Found while writing it: one invoice batch reads at most 300 documents (`InvoiceReconciliation.MaxFiles`, by design); a 400-invoice first draft of the script failed for that reason, so the script now refuses more than 300.
+
+Not covered, so release checklist item 2.2 stays open: an installed package (MSIX or Velopack; this was the unpackaged published exe), ARM64, PDF and scanned invoices (same journal, different reader), power loss and disk write caching. The run is local only; it needs an interactive desktop and is not in CI.
