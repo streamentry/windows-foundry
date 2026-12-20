@@ -51,6 +51,14 @@
       "date": "2026-12-21",
       "source": "PRODUCT.md#focus-after-preview-move-export-and-save-handoff-2026-12-21",
       "public": false
+    },
+    {
+      "id": "keyboard-save-dialogs-tab-order",
+      "result": "In the app built by CI, Save is the next Tab stop after the CSV path box in both the Save handoff and the Reconciliation CSV dialogs (4 of 4 keyboard-only runs on a GitHub Windows runner). The extra Tab stops reported earlier were a drive timing fault (Tabs sent before the typed path arrived), not stops in the app.",
+      "caveat": "GitHub Windows Server runner, not a Windows 11 PC; window maximized; unpackaged x64 Native AOT exe without telemetry values; en-US, light theme, 96 dpi; Narrator and the overflow menu not covered.",
+      "date": "2026-12-21",
+      "source": "PRODUCT.md#save-handoff-dialog-tab-stops-explained-2026-12-21",
+      "public": false
     }
   ]
 }
