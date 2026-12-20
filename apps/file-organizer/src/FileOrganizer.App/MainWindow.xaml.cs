@@ -127,7 +127,12 @@ public sealed partial class MainWindow : Window
             Status.Text = L("StatusPreview", count, snapshot.Items.Count - count);
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
-        finally { Busy(false); }
+        finally
+        {
+            Busy(false);
+            // After a preview the next step is Move; with nothing to move (or an error), Preview again.
+            FocusWhenReady(() => [Move, Scan, Folder]);
+        }
     }
 
     private async void InvoicesClicked(object sender, RoutedEventArgs e)
@@ -391,7 +396,13 @@ public sealed partial class MainWindow : Window
             StoreReview.HandoffSaved(this, IsIdle);
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
-        finally { Busy(false); }
+        finally
+        {
+            Busy(false);
+            // Saved or cancelled, focus returns to the button that was pressed. In a narrow window it sits in the
+            // overflow menu, so the always-visible commands follow as fallbacks.
+            FocusWhenReady(() => [Handoff, FileInvoices, Recovery, Folder]);
+        }
     }
 
     private async void ExportClicked(object sender, RoutedEventArgs e)
@@ -414,7 +425,12 @@ public sealed partial class MainWindow : Window
             Status.Text = L("StatusSnapshotSaved", batch.Documents.Count, saved);
         }
         catch (Exception ex) when (ExpectedFailure(ex)) { Status.Text = Review(ex.Message); }
-        finally { Busy(false); }
+        finally
+        {
+            Busy(false);
+            // Back to the pressed button. If the folder changed, Export is disabled and the batch must be read again.
+            FocusWhenReady(() => [Export, Invoices, Folder]);
+        }
     }
 
     private async void MoveClicked(object sender, RoutedEventArgs e)
@@ -422,6 +438,7 @@ public sealed partial class MainWindow : Window
         var snapshot = plan;
         if (snapshot is null) return;
         invoiceBatch = null;
+        int moved = 0;
         Busy(true);
         try
         {
@@ -437,11 +454,17 @@ public sealed partial class MainWindow : Window
             Status.Text = L("StatusMoving");
             var outcomes = await Task.Run(() => Journal().Apply(snapshot));
             Results.ItemsSource = outcomes.Select(x => x.Moved ? L("MoveRowMoved", x.File, x.Message) : L("MoveRowSkipped", x.File, Review(x.Message))).ToArray();
-            Status.Text = L("StatusMoved", outcomes.Count(x => x.Moved), outcomes.Count(x => !x.Moved));
+            moved = outcomes.Count(x => x.Moved);
+            Status.Text = L("StatusMoved", moved, outcomes.Count(x => !x.Moved));
         }
         catch (Exception ex) when (ExpectedFailure(ex))
         { plan = null; Status.Text = L("StatusErrorReviewBatch", Review(ex.Message)); }
-        finally { Busy(false); }
+        finally
+        {
+            Busy(false);
+            // After a move the next useful command is Undo batches; after a cancel, Move again (still enabled).
+            FocusWhenReady(() => moved > 0 ? [Recovery, Scan, Folder] : [Move, Scan, Folder]);
+        }
     }
 
     private void ShowRecovery(RecoveryBatch report)

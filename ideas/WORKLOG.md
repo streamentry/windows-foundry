@@ -142,3 +142,6 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.1, 2.2 remainder, 2.3, 3, 4 (Narrator, high contrast, dark, 150/200%, focus after Preview, Move, Export and Save handoff), 5 (launch locales), 6.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional, about 10 minutes: run the core task with Narrator on (Win+Ctrl+Enter) and note anything read out of order or not announced (item 4); (3) optional, needs admin: the networking-blocked (3.1) and disk-full (2.3) runs; (4) optional: switch the main checkout's `origin` to HTTPS.
 - Next run: item 4's dark theme and high-contrast captures through `Set-FoundryAppTheme` plus the 150% DPI check; or extend `FocusWhenReady` to Preview, Move, Export and Save handoff with matching drive steps.
+
+## 2026-12-21 00:11 (local) — improvement — IN PROGRESS
+- Started 00:11. Taking Invoice Inbox release checklist item 4: keyboard focus after Preview, Move, Export and Save handoff (last run's next action). Worktree `wf-loop-1221`, branch `idea-loop/2026-12-21-invoice-inbox-focus-commands`.
