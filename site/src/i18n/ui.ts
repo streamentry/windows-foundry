@@ -21,7 +21,7 @@ export const ui = {
   'footer.mobile': 'Mobile apps',
   'footer.sitemap': 'Sitemap',
   'footer.privacy': 'Privacy',
-  'footer.note': 'This site sets no cookies and runs no analytics or third-party scripts.',
+  'footer.note': 'The home page uses Google Analytics. Other pages do not load Google Analytics.',
   'llms.linkTitle': 'Plain-text summary for language models',
   'preview.banner': 'Preview build: this language is not published, and its text may be unreviewed or incomplete.',
   'site.tagline': 'Small Windows utilities that do one job, work offline, and show their evidence.',

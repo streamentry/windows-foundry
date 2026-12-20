@@ -64,6 +64,9 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
 <!doctype html>
 <html lang={locale.tag} dir={locale.dir}>
   <head>
+    {path === '/' && !noindex && (
+      <script is:inline defer src={href('/landing-analytics.js')}></script>
+    )}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
@@ -138,6 +141,7 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
       )
     }
     <main id="main"><slot /></main>
+    {path === '/' && !noindex && <p>This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>}
     <footer class="site-footer">
       <p class="footer-line" set:html={footerLine} />
       <nav aria-label={s.t('footer.label')}>
