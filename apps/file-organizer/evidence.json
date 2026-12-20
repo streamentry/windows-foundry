@@ -13,6 +13,14 @@
       "public": false
     },
     {
+      "id": "app-killed-mid-invoice-filing",
+      "result": "The published app, killed while filing 250 invoices into Filed\\YYYY-MM and again while undoing the filing, lost or changed no file; after relaunch, undo restored every invoice to its original name (3 of 3 runs).",
+      "caveat": "Synthetic plain-text invoices, unpackaged x64 Native AOT exe on one Windows 11 PC; not an installed package, ARM64, or PDF and scanned invoices.",
+      "date": "2026-12-20",
+      "source": "PRODUCT.md#real-app-killed-during-invoice-filing-2026-12-20",
+      "public": false
+    },
+    {
       "id": "no-traffic-without-telemetry",
       "result": "The published app built without telemetry values opened no network socket during launch, invoice filing, CSV export, undo, restart and 10 s idle (4 of 4 runs); a control build pointed at an unreachable endpoint was caught on every launch.",
       "caveat": "Socket-table polling (mean 16 ms) on an unpackaged x64 exe on one Windows 11 PC; text invoices only; not a networking-blocked run, not the release build with telemetry, not ARM64.",
