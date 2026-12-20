@@ -14,7 +14,7 @@ The focus app (see [one release at a time](../agents/product-selection.md#one-re
 
 ## 3. Offline and privacy (required before any offline or privacy claim)
 - [ ] [Offline release checks](../ROADMAP.md#offline-release-checks) on the signed package: fresh install with networking blocked, standard user, cold start, full flow, restart, recovery and export.
-- [ ] Outbound-traffic capture during launch, use and recovery shows no unexpected endpoint; record it in PRODUCT.md.
+- [ ] Outbound-traffic capture during launch, use and recovery shows no unexpected endpoint; record it in PRODUCT.md. The published x64 app built without telemetry values opened no socket through invoice filing, both CSV exports, undo, restart and idle (4 runs, 2026-12-20, [PRODUCT.md](../../apps/file-organizer/PRODUCT.md#outbound-traffic-during-launch-use-and-recovery-2026-12-20)); a control build pointed at an unreachable endpoint is caught. Remaining: the release candidate with its telemetry endpoint allowed, the installed package, ARM64 and PDF/scan invoices.
 
 ## 4. Accessibility and design
 - [ ] Keyboard-only core task, visible focus, Narrator order, light/dark/high contrast at 100/150/200% ([DESIGN_SYSTEM acceptance](../DESIGN_SYSTEM.md)).
