@@ -15,7 +15,7 @@ status line and whether a control is enabled. Steps:
   4. File invoices (Enter); Escape must close the dialog with nothing filed and return focus to File invoices;
      Enter reopens it; Tab to File, Enter. Focus must then be on Save handoff, the next step.
   4b. Save handoff (Enter): Escape must return focus to Save handoff; Enter again, type a CSV path outside the inbox,
-     Tab to Save, Enter: the CSV must exist and focus must be back on Save handoff. The same for Reconciliation CSV
+     wait until the box holds it, Tab once to Save (the next stop), Enter: the CSV must exist and focus must be back on Save handoff. The same for Reconciliation CSV
      (Export): focus back on it after Escape and after saving.
   5. Undo batches (Enter, within a few Tabs of Reconciliation CSV), Tab to the undo button, Enter: every invoice must be
      back and focus must be on Undo batches again.
@@ -112,6 +112,19 @@ function Assert-Focus($app, [string]$after) {
 function Press($app, [string]$key, [switch]$Shift, [switch]$Ctrl, [int]$SettleMs = 150) {
   Send-FoundryKey $app $key -Shift:$Shift -Ctrl:$Ctrl -SettleMs $SettleMs
   $script:keys++
+}
+
+function Wait-Typed([string]$text, [string]$what, [int]$timeoutMs = 10000) {
+  <# Typed keys are processed asynchronously. Wait until the focused box holds the whole text, so the next key
+     (Tab) is not handled while the text is still arriving and the focus log shows stale stops. #>
+  $c = [Diagnostics.Stopwatch]::StartNew()
+  while ($true) {
+    $e = [Windows.Automation.AutomationElement]::FocusedElement
+    $v = $null
+    if ($e -and $e.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$v) -and $v.Current.Value -eq $text) { return $c.ElapsedMilliseconds }
+    if ($c.ElapsedMilliseconds -gt $timeoutMs) { throw "The $what box did not hold the typed text within $timeoutMs ms" }
+    Start-Sleep -Milliseconds 50
+  }
 }
 
 function Get-FocusId($app) { (Get-FoundryFocus $app).AutomationId }
@@ -296,11 +309,14 @@ try {
     if ($f.Type -ne 'Edit') { throw "The CSV path box in the $id dialog was not reached with Tab" }
     Press $app A -Ctrl
     Send-FoundryText $app $target; $script:keys += $target.Length
+    $typedMs = Wait-Typed $target "$id path"
     $dialogTabs = Tab-To $app 'PrimaryButton' 6
+    # Path box, Save, Cancel: Save is the next stop. More stops would mean focus left the box's dialog order.
+    if ($dialogTabs -ne 1) { throw "Save is $dialogTabs Tabs from the path box in the $id dialog, not 1 (stops: $script:lastStops)" }
     Press $app Enter
     Wait-Until { [IO.File]::Exists($target) -and (Test-Enabled $app $id) } "the $id CSV to be saved" 20000
     $f = Wait-Focus $app $id "saving the $id CSV"
-    Write-Step "saved-$id" @{ tabsTo = $tabs; focusAfterEscape = $focusAfterEscape; tabsToSave = $dialogTabs; stopsToPath = ($pathStops -join ' > '); stopsToSave = $script:lastStops; focusAfter = $f.AutomationId }
+    Write-Step "saved-$id" @{ tabsTo = $tabs; focusAfterEscape = $focusAfterEscape; tabsToSave = $dialogTabs; stopsToPath = ($pathStops -join ' > '); stopsToSave = $script:lastStops; typedMs = $typedMs; focusAfter = $f.AutomationId }
     if ($f.AutomationId -ne $id) { throw "After saving the $id CSV focus is on '$($f.Name)' ($($f.AutomationId)), not back on it" }
   }
   $p = Get-Placement
