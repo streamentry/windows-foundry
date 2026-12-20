@@ -29,6 +29,7 @@ Also read, when relevant: app `PRODUCT.md` and `DESIGN.md`, [ARCHITECTURE](docs/
 - **Free safety.** Never put safety, recovery, accessibility or export behind a paywall.
 - **Original art only, from Codex.** Never stock art, clip art, emoji, another generator or placeholders; store screenshots are real captures.
 - **Owner authorization** is required to create release tags, publish installers, submit to a Store or delist.
+- **Clever return nudges (mobile apps & games).** Every RunLumi **mobile app and game** must ship **very clever, smart, authentic — and, where fitting, unconventional — local return nudges** that invite users back naturally every few days (grounded in real local state, opt-in, capped, respecting quiet hours, zero AI slop or guilt). Applies to any mobile app or game companion, not standalone desktop utilities by default.
 
 ## Telemetry: how to set it up the right way
 
