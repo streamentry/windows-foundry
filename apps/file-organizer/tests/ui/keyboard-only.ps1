@@ -127,7 +127,7 @@ function Tab-To($app, [string]$id, [int]$max = 25) {
   <# Tab (forward) until the control with this AutomationId has focus; every stop is checked. Returns the tab count. #>
   $seen = [Collections.Generic.List[string]]::new()
   for ($i = 0; $i -le $max; $i++) {
-    if ((Get-FocusId $app) -eq $id) { return $i }
+    if ((Get-FocusId $app) -eq $id) { $script:lastStops = $seen -join ' > '; return $i }
     Press $app Tab
     $f = Assert-Focus $app "Tab towards $id"
     $seen.Add($(if ($f.AutomationId) { $f.AutomationId } else { "$($f.Type):$($f.Name)" }))
@@ -284,7 +284,14 @@ try {
     if ($focusAfterEscape -ne $id) { throw "Escape on the $id dialog left focus on '$($f.Name)' ($focusAfterEscape)" }
     Press $app Enter
     Wait-Until { Test-Element $app 'PrimaryButton' } "the $id dialog"
-    for ($i = 0; $i -lt 6 -and (Get-FoundryFocus $app).Type -ne 'Edit'; $i++) { Press $app Tab; [void](Assert-Focus $app "Tab to the $id path") }
+    $pathStops = [Collections.Generic.List[string]]::new()
+    $f = Assert-Focus $app "the $id dialog"
+    $pathStops.Add($(if ($f.AutomationId) { $f.AutomationId } else { "$($f.Type):$($f.Name)" }))
+    for ($i = 0; $i -lt 6 -and (Get-FoundryFocus $app).Type -ne 'Edit'; $i++) {
+      Press $app Tab
+      $f = Assert-Focus $app "Tab to the $id path"
+      $pathStops.Add($(if ($f.AutomationId) { $f.AutomationId } else { "$($f.Type):$($f.Name)" }))
+    }
     $f = Assert-Focus $app "the $id dialog"
     if ($f.Type -ne 'Edit') { throw "The CSV path box in the $id dialog was not reached with Tab" }
     Press $app A -Ctrl
@@ -293,7 +300,7 @@ try {
     Press $app Enter
     Wait-Until { [IO.File]::Exists($target) -and (Test-Enabled $app $id) } "the $id CSV to be saved" 20000
     $f = Wait-Focus $app $id "saving the $id CSV"
-    Write-Step "saved-$id" @{ tabsTo = $tabs; focusAfterEscape = $focusAfterEscape; tabsToSave = $dialogTabs; focusAfter = $f.AutomationId }
+    Write-Step "saved-$id" @{ tabsTo = $tabs; focusAfterEscape = $focusAfterEscape; tabsToSave = $dialogTabs; stopsToPath = ($pathStops -join ' > '); stopsToSave = $script:lastStops; focusAfter = $f.AutomationId }
     if ($f.AutomationId -ne $id) { throw "After saving the $id CSV focus is on '$($f.Name)' ($($f.AutomationId)), not back on it" }
   }
   $p = Get-Placement
