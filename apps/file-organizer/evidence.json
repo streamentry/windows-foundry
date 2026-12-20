@@ -27,6 +27,14 @@
       "date": "2026-12-20",
       "source": "PRODUCT.md#outbound-traffic-during-launch-use-and-recovery-2026-12-20",
       "public": false
+    },
+    {
+      "id": "keyboard-only-core-task",
+      "result": "The published app completed the core invoice task with the keyboard only (read, confirm with Enter including a typed missing supplier, cancel with Escape, file, undo, Settings in and out), with focus always on a named control and every invoice restored by path and SHA-256 (3 of 3 runs). Two keyboard defects were found and fixed in the process.",
+      "caveat": "Four synthetic text invoices, unpackaged x64 Native AOT exe, en-US, light theme, 100% scale, one Windows 11 PC; not Narrator speech, high contrast, dark theme, 150-200% scale, PDFs or scans.",
+      "date": "2026-12-20",
+      "source": "PRODUCT.md#keyboard-only-core-task-2026-12-20",
+      "public": false
     }
   ]
 }

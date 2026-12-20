@@ -357,3 +357,27 @@ Result: 3 of 3 runs pass (Windows 11 Pro 10.0.26300 x64, standard user, en-US UI
 Found while writing it: one invoice batch reads at most 300 documents (`InvoiceReconciliation.MaxFiles`, by design); a 400-invoice first draft of the script failed for that reason, so the script now refuses more than 300.
 
 Not covered, so release checklist item 2.2 stays open: an installed package (MSIX or Velopack; this was the unpackaged published exe), ARM64, PDF and scanned invoices (same journal, different reader), power loss and disk write caching. The run is local only; it needs an interactive desktop and is not in CI.
+
+## Keyboard-only core task (2026-12-20)
+New drive script `tests/ui/keyboard-only.ps1` does the core invoice task with real key presses only (SendInput: Tab, Shift+Tab, Enter, Escape, Ctrl+A and typed text). UI Automation only reads which control has focus, the status line and whether a control is enabled; no button is invoked through it. On a synthetic inbox of four plain-text invoices, one with no supplier label, it checks:
+1. The Tab order is a closed loop with no trap, and Shift+Tab visits the same stops. Every stop has a name, is enabled and is on screen. Start screen: Settings > Folder > Numeric dates > Invoice review > Preview > Undo batches. One PNG per stop is saved so a person can check that the focus rectangle is visible.
+2. After typing the folder and pressing Enter on Invoice review, focus is in the confirm form.
+3. Each invoice is confirmed with Enter, and the missing supplier is typed first. After each Enter, focus stays in the form.
+4. File confirmed: Escape closes the dialog and files nothing. Tab to File, then Enter, files all four.
+5. Undo batches: Tab to the undo button, then Enter, restores all four.
+6. In Settings, focus enters the flyout and reaches the privacy link, and Escape returns it to Settings. Neither the switch nor the link is activated.
+
+After every key press, focus must be inside the app on a named control. After filing and after the undo, every invoice is checked by path and SHA-256.
+
+**Two real keyboard defects found and fixed** (`MainWindow.xaml.cs`):
+- After Invoice review, focus jumped to the Settings button. The pressed button is disabled while the batch is read, and WinUI moved focus to the first focusable control. The status line says "confirm each with Enter", but Enter then opened Settings. Now, after a batch is read and after each confirm or skip, focus moves to the first empty field or else to Confirm and next (`FocusForm`). The move is queued after layout and checked. A first version without the check lost focus again whenever the user had used Shift+Tab before. The form no longer takes focus when the user arrows through the list, as it used to when the selected invoice had an empty field.
+- Enter inside a form field did nothing: the TextBox swallowed it, so Confirm's Enter accelerator never fired. After typing a missing value, the documented Enter did not confirm. Enter in any of the five fields now confirms. The 2026-12-15 drive had recorded that the Enter accelerator was never exercised, and this is what was missed.
+
+Result: 3 of 3 runs pass on the fixed build (`foundry.py publish file-organizer --rid win-x64 --version 0.1.12`, Native AOT; Windows 11 Pro 10.0.26300 x64, standard user, en-US UI, 100% scale, light theme), with 153 key presses each, about 75 of them typed text. The pre-fix build from main 76e343f fails at step 2 (focus on Settings). A build with only the focus fix fails at step 3: invoice 2 stays unconfirmed, and only invoice 1 is filed. `supplier-memory.tsv` was unchanged in every run. One focus capture was checked by eye: the focus rectangle on Invoice review is clearly visible.
+
+Not fixed, recorded:
+- After filing, focus sits on an element with no AutomationId (named), and it takes 13 Tabs to reach Undo batches.
+- After an undo, focus jumps to Settings (the same disabled-while-busy cause).
+- At launch, nothing has focus until the first Tab.
+
+Not covered, so release checklist item 4 stays open: Narrator (speech order and announcements, not only names), high contrast, dark theme, 150% and 200% scale, other languages, PDF and scanned invoices, the Export and Handoff dialogs, and the usage switch, which is disabled in a build without telemetry values and so was not reachable by Tab. The script needs an unlocked desktop that nobody is using: it waits until the desktop has been idle for `-IdleSeconds`, and it refuses to send a key unless the app window is in front. It is local only and not in CI.
