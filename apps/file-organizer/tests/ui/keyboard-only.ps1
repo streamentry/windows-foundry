@@ -14,24 +14,33 @@ status line and whether a control is enabled. Steps:
      stay in the confirm form.
   4. File invoices (Enter); Escape must close the dialog with nothing filed and return focus to File invoices;
      Enter reopens it; Tab to File, Enter. Focus must then be on Save handoff, the next step.
-  5. Undo batches (Enter, within a few Tabs of Save handoff), Tab to the undo button, Enter: every invoice must be
+  4b. Save handoff (Enter): Escape must return focus to Save handoff; Enter again, type a CSV path outside the inbox,
+     Tab to Save, Enter: the CSV must exist and focus must be back on Save handoff. The same for Reconciliation CSV
+     (Export): focus back on it after Escape and after saving.
+  5. Undo batches (Enter, within a few Tabs of Reconciliation CSV), Tab to the undo button, Enter: every invoice must be
      back and focus must be on Undo batches again.
   6. Settings (Enter): focus must enter the flyout (on the usage switch when it is enabled; a build without telemetry
      values disables it) and reach the privacy link; Escape must return focus to Settings.
      The switch and the link are never activated.
+  7. Preview (Enter): focus must land on Move. Move (Enter), Escape: nothing moved and focus back on Move; Enter, Tab
+     to Move in the dialog, Enter: every file moved and focus on Undo batches; undo it as in step 5, focus on Undo batches.
 After every key press focus must be inside the app, on a named control. Each invoice is checked by path and SHA-256
 after filing and after the undo. The script restores supplier-memory.tsv if a run changed it and records whether it did.
 
 Needs an interactive, unlocked desktop that nobody is using: the app window must be in the foreground, and the
 script refuses to send a key when it is not. It waits for the desktop to be idle for -IdleSeconds first.
 
-Usage: powershell -File keyboard-only.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-IdleSeconds 60]
+-Maximize maximizes the window before step 0 (default on GitHub Actions, where the window opens 754 px wide and
+Undo batches and the CSV commands sit in the command bar's overflow menu, which this drive does not cover).
+
+Usage: powershell -File keyboard-only.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-IdleSeconds 60] [-Maximize]
 Exit code 0 means every check passed; the summary is written to <Out>\keyboard-only.json.
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
   [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-keyboard-only-ui'),
-  [int]$IdleSeconds = 60
+  [int]$IdleSeconds = 60,
+  [switch]$Maximize = [bool]$env:GITHUB_ACTIONS
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
@@ -116,12 +125,14 @@ function Wait-Focus($app, [string]$id, [string]$after, [int]$timeoutMs = 2000) {
 
 function Tab-To($app, [string]$id, [int]$max = 25) {
   <# Tab (forward) until the control with this AutomationId has focus; every stop is checked. Returns the tab count. #>
+  $seen = [Collections.Generic.List[string]]::new()
   for ($i = 0; $i -le $max; $i++) {
     if ((Get-FocusId $app) -eq $id) { return $i }
     Press $app Tab
-    [void](Assert-Focus $app "Tab towards $id")
+    $f = Assert-Focus $app "Tab towards $id"
+    $seen.Add($(if ($f.AutomationId) { $f.AutomationId } else { "$($f.Type):$($f.Name)" }))
   }
-  throw "$id was not reached within $max Tab presses"
+  throw "$id was not reached within $max Tab presses (stops: $($seen -join ' > '))"
 }
 
 function Wait-Until([scriptblock]$condition, [string]$what, [int]$timeoutMs = 60000) {
@@ -181,6 +192,11 @@ try {
   if ([IO.Directory]::Exists($journal)) { throw "A journal already exists for the temporary inbox: $journal" }
   $app = Start-FoundryApp -Exe $Exe
   Assert-FoundryForeground $app
+  if ($Maximize) {
+    $app.Window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).SetWindowVisualState([Windows.Automation.WindowVisualState]::Maximized)
+    Start-Sleep -Milliseconds 500
+    Assert-FoundryForeground $app
+  }
   Start-Sleep -Milliseconds 500
 
   # 0. Focus at launch.
@@ -253,9 +269,39 @@ try {
   Write-Step 'filed' @{ tabsToFile = $tabs; dialogFocus = $dialogFocus; focusAfterEscape = $focusAfterEscape; tabsToFileButton = $dialogTabs; focusAfter = $f.AutomationId }
   if ($f.AutomationId -ne 'Handoff') { throw "After filing focus is on '$($f.Name)' ($($f.AutomationId)), not on Save handoff" }
 
+  # 4b. Save handoff and Reconciliation CSV: Escape, then save to a path outside the inbox.
+  foreach ($csv in @(@{ Id = 'Handoff'; File = 'handoff.csv' }, @{ Id = 'Export'; File = 'reconciliation.csv' })) {
+    $id = $csv.Id
+    $target = Join-Path $sandbox $csv.File
+    $tabs = Tab-To $app $id
+    Press $app Enter
+    Wait-Until { Test-Element $app 'PrimaryButton' } "the $id dialog"
+    Press $app Escape -SettleMs 400
+    Wait-Until { -not (Test-Element $app 'PrimaryButton') } "Escape to close the $id dialog" 5000
+    if ([IO.File]::Exists($target)) { throw "Escape on the $id dialog saved $target" }
+    $f = Wait-Focus $app $id "Escape on the $id dialog"
+    $focusAfterEscape = $f.AutomationId
+    if ($focusAfterEscape -ne $id) { throw "Escape on the $id dialog left focus on '$($f.Name)' ($focusAfterEscape)" }
+    Press $app Enter
+    Wait-Until { Test-Element $app 'PrimaryButton' } "the $id dialog"
+    for ($i = 0; $i -lt 6 -and (Get-FoundryFocus $app).Type -ne 'Edit'; $i++) { Press $app Tab; [void](Assert-Focus $app "Tab to the $id path") }
+    $f = Assert-Focus $app "the $id dialog"
+    if ($f.Type -ne 'Edit') { throw "The CSV path box in the $id dialog was not reached with Tab" }
+    Press $app A -Ctrl
+    Send-FoundryText $app $target; $script:keys += $target.Length
+    $dialogTabs = Tab-To $app 'PrimaryButton' 6
+    Press $app Enter
+    Wait-Until { [IO.File]::Exists($target) -and (Test-Enabled $app $id) } "the $id CSV to be saved" 20000
+    $f = Wait-Focus $app $id "saving the $id CSV"
+    Write-Step "saved-$id" @{ tabsTo = $tabs; focusAfterEscape = $focusAfterEscape; tabsToSave = $dialogTabs; focusAfter = $f.AutomationId }
+    if ($f.AutomationId -ne $id) { throw "After saving the $id CSV focus is on '$($f.Name)' ($($f.AutomationId)), not back on it" }
+  }
+  $p = Get-Placement
+  if ($p.Filed -ne $count) { throw "Saving the CSV files changed the filed invoices: $($p.Filed) of $count filed" }
+
   # 5. Undo batches.
   $tabs = Tab-To $app 'Recovery'
-  if ($tabs -gt 5) { throw "Undo batches is $tabs Tabs from Save handoff after filing" }
+  if ($tabs -gt 5) { throw "Undo batches is $tabs Tabs from Reconciliation CSV" }
   Press $app Enter
   Wait-Until { Test-Element $app 'PrimaryButton' } 'the undo dialog'
   $dialogTabs = Tab-To $app 'PrimaryButton' 6
@@ -285,6 +331,41 @@ try {
   Write-Step 'settings' @{ order = ($inFlyout -join ' > '); usageSwitchEnabled = $switchEnabled; focusAfterEscape = $f.AutomationId }
   if ($f.AutomationId -ne 'SettingsButton') { throw "Escape from Settings left focus on '$($f.Name)'" }
 
+  # 7. Preview, Move (Escape, then move), undo.
+  $tabs = Tab-To $app 'Scan'
+  Press $app Enter
+  Wait-Until { (Test-Enabled $app 'Move') -and (Test-Enabled $app 'Scan') } 'the preview'
+  $f = Wait-Focus $app 'Move' 'Preview'
+  $focusAfterPreview = $f.AutomationId
+  if ($focusAfterPreview -ne 'Move') { throw "After Preview focus is on '$($f.Name)' ($focusAfterPreview), not on Move" }
+  Press $app Enter
+  Wait-Until { Test-Element $app 'PrimaryButton' } 'the move dialog'
+  Press $app Escape -SettleMs 400
+  Wait-Until { -not (Test-Element $app 'PrimaryButton') } 'Escape to close the move dialog' 5000
+  if ((Get-Placement).Original -ne $count) { throw "Escape on the move dialog moved files" }
+  $f = Wait-Focus $app 'Move' 'Escape on the move dialog'
+  $focusAfterEscape = $f.AutomationId
+  if ($focusAfterEscape -ne 'Move') { throw "Escape on the move dialog left focus on '$($f.Name)' ($focusAfterEscape), not on Move" }
+  Press $app Enter
+  Wait-Until { Test-Element $app 'PrimaryButton' } 'the move dialog'
+  $dialogTabs = Tab-To $app 'PrimaryButton' 6
+  Press $app Enter
+  $left = { @($expected.Keys | Where-Object { [IO.File]::Exists((Join-Path $inbox $_)) }).Count }
+  Wait-Until { (& $left) -eq 0 -and (Test-Enabled $app 'Recovery') } 'every file to be moved'
+  $f = Wait-Focus $app 'Recovery' 'Move'
+  $focusAfterMove = $f.AutomationId
+  if ($focusAfterMove -ne 'Recovery') { throw "After Move focus is on '$($f.Name)' ($focusAfterMove), not on Undo batches" }
+  Press $app Enter
+  Wait-Until { Test-Element $app 'PrimaryButton' } 'the undo dialog after Move'
+  $undoTabs = Tab-To $app 'PrimaryButton' 6
+  Press $app Enter
+  Wait-Until { (& $left) -eq $count -and (Test-Enabled $app 'Recovery') } 'every moved file to be restored'
+  $p = Get-Placement
+  if ($p.Original -ne $count) { throw "After undoing the move $($p.Original) of $count files are back" }
+  $f = Wait-Focus $app 'Recovery' 'undoing the move'
+  Write-Step 'preview-move-undo' @{ tabsToPreview = $tabs; focusAfterPreview = $focusAfterPreview; focusAfterEscape = $focusAfterEscape; tabsToMove = $dialogTabs; focusAfterMove = $focusAfterMove; tabsToUndo = $undoTabs; focusAfterUndo = $f.AutomationId }
+  if ($f.AutomationId -ne 'Recovery') { throw "After undoing the move focus is on '$($f.Name)' ($($f.AutomationId)), not on Undo batches" }
+
   Stop-FoundryApp $app
   $unfinished = @(Get-ChildItem $journal -Directory -ErrorAction SilentlyContinue | Where-Object { -not (Test-Path (Join-Path $_.FullName 'finished')) })
   if ($unfinished.Count) { throw "Unfinished batches left in the journal: $($unfinished.Name -join ', ')" }
@@ -302,7 +383,7 @@ try {
   }
   $summary = [ordered]@{
     result = $result; failure = $failure; invoices = $count; keystrokes = $script:keys; exe = $Exe; supplierMemoryChanged = $memoryChanged
-    os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
+    maximized = [bool]$Maximize; os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'keyboard-only.json')
   if ($result -eq 'passed') {
