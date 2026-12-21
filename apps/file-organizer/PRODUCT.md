@@ -496,3 +496,24 @@ Result on GitHub's Windows runner (`ui-capture.yml`, 96 dpi, 720 x 720):
 - Local: `foundry validate` (19 apps), `tools/tests` (42 OK), `foundry check file-organizer` (155 core and 59 Windows tests pass; 0 build errors).
 
 Not covered: hi-IN (its labels are longer; next run); a title that wraps to a second line, which would need about 27 px more and would scroll the Total box out of view at 720 px (not tested); Narrator; 150% and 200% scale; the other high contrast schemes; and windows narrower than about 650 px, where Skip is cut off again (at 500 px the form column is about 270 px). The confirm form's gate is 720 px. A Windows 11 PC was not used: the local desktop was locked.
+
+## Confirm form with a long file name and seven languages at 720 px (2026-12-22)
+Problem, measured. The confirm form's title is the invoice's file name, and no test had used a long one: every test invoice had a short name. Control run [50901067997](https://github.com/streamentry/windows-foundry/actions/runs/50901067997) (pre-fix build, en-US, first invoice named with 139 characters): the title wrapped to 107 px, pushed the fields down and left 4 of the Total box's 59 px visible, so the drive fails on it. The same run crashed in the other six languages: a control with no bounds reported an infinite rectangle. That drive fault is fixed (such a control is now a reported failure), so those languages were not measured on the pre-fix build.
+
+Changes:
+- The title is one line (`NoWrap`, trimmed with an ellipsis at the end, like the list rows). Its full name is the tooltip (`ToolTipService`) and the title's accessible name, which the drive checks.
+- The form column takes 2 parts beside the list's 1 (was 1.6), and Confirm and Skip have 8 px side padding (was 11). Run [50901891111](https://github.com/streamentry/windows-foundry/actions/runs/50901891111) showed el-GR's Skip running past the form's right edge with its label cut off, at the old width.
+- A wrapping Skip was ruled out, not tried: it adds about 18 px to the pinned row, and at 720 px most languages leave only 7 px between the Total box and the panel's bottom edge, so the Total box would scroll out of view.
+- The drive no longer checks pixels just above the field panel's bottom edge. In en-US the scrolled help text runs under that edge and read as a field (228 of 255, run 50901891111). Fields are judged by geometry instead: each must be inside the panel and as tall as the tallest one.
+
+Result, GitHub's Windows runner (`ui-capture.yml`, 96 dpi, 720 × 720, four synthetic text invoices):
+- [`long-labels-locales.ps1`, run 50903279213](https://github.com/streamentry/windows-foundry/actions/runs/50903279213): passes in all seven languages, en-US, de-DE, el-GR, fr-FR, nl-NL, hi-IN and qps-ploc (the pseudo-locale). The title is 27 px tall (one line) in each. The Total box ends 7 px above the panel's edge in six languages and 25 px above it in en-US, where the status line takes two lines instead of three. Confirm and Skip are on one line in each language, inside the form column, with no pixel of the pinned row at its right edge.
+- Regression drives on the same app code, run [50904035787](https://github.com/streamentry/windows-foundry/actions/runs/50904035787) (one job, through a temporary wrapper that is removed before merge): `themes.ps1` (light, dark and high contrast), `keyboard-only.ps1` (the core task with real key presses) and `narrow-window.ps1` (683 and 500 px) all pass, exit 0.
+
+Local, this PC (2026-12-22): `foundry validate` passes (19 apps). `foundry check file-organizer`: 0 warnings and 0 errors; 155 core tests and 59 Windows tests pass (run on the final code). `foundry affected --base origin/main` lists all 19 apps, because `ideas/WORKLOG.md` is outside the app-scoped paths, so CI runs every app's shard as on earlier idea-loop PRs; the app's own changes are all under `apps/file-organizer/`.
+
+Trade-offs, accepted for now (owner review):
+- Two names that differ only at the end look alike in the title, as they do in the list. The start of the name is what shows. Showing the full name in the scrolling area would need a new localized label in every locale.
+- Keyboard-only users cannot reach the tooltip, so they read the trimmed name unless Narrator is on. The tooltip is not in UI Automation, so the drive does not test it.
+
+Not covered: Narrator speech order; 150% and 200% scale (the runner is fixed at 96 dpi); the other high contrast schemes; windows shorter than 720 px. At 683 px the form is about 413 px wide and el-GR's Confirm and Skip need about 418 px, so el-GR's Skip is expected to be cut off again (an estimate, not measured; the narrow-window drive covers keyboard flow at 683 and 500 px, not this geometry). Store: not submitted; the Partner Center status is not checked by this run (`docs/STORE_ACCOUNT_SETUP.md`, last checked 2026-12-18, still pending).
