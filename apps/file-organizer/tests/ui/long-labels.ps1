@@ -4,7 +4,10 @@ Release checklist item 4 (docs/releases/file-organizer.md): the confirm form wit
 Launches the published Invoice Inbox exe in one display language (FOUNDRY_UI_LANGUAGE, a QA-only override read in
 App.xaml.cs, default de-DE: its labels are among the longest of the shipped locales), resized to -Width x -Height
 (default 720 x 720, the narrowest width the release gate names for the confirm form), with four invoices read so the
-confirm form is open. With real UI Automation geometry (no key presses, no typing) it checks that:
+confirm form is open. The first invoice's file name is 139 characters long, and the form's title is that file name.
+With real UI Automation geometry (no key presses, no typing) it checks that:
+  - the title is one line, inside the form column (a long file name is trimmed with an ellipsis, so it cannot push the
+    fields down), and its accessible name is the full file name;
   - the form's title and all five fields (SupplierBox, IdBox, DateBox, CurrencyBox, TotalBox) are on screen, fully
     inside the scrolling field panel (ConfirmScroll), so a value to confirm is never hidden by layout;
   - Confirm and Skip are pinned below that panel (their top edge is at or below the panel's bottom edge), on screen,
@@ -37,8 +40,12 @@ $sandbox = Join-Path ([IO.Path]::GetTempPath()) ('invoice-labels-' + [Guid]::New
 $inbox = Join-Path $sandbox 'inbox'
 New-Item -ItemType Directory -Force -Path $inbox | Out-Null
 $inbox = (Get-Item $inbox).FullName
+# The first name sorts first, so its invoice is the one the form opens on. Synthetic, 139 characters: long enough that a
+# wrapped title would take five lines at 720 px.
+$longName = 'invoice-1-Musterlieferanten-Gesellschaft-mit-beschraenkter-Haftung-LL-2026-1-Rechnung-vom-2026-11-01-Zahlungsziel-30-Tage-Scan-final-v2.txt'
+$names = @($longName) + (2..4 | ForEach-Object { "invoice-$_.txt" })
 foreach ($i in 1..4) {
-  [IO.File]::WriteAllText((Join-Path $inbox "invoice-$i.txt"), "Supplier: Langwierige Musterlieferanten Gesellschaft mit beschränkter Haftung $i`nInvoice ID: LL-2026-$i`nDate: 2026-11-0$i`nCurrency: EUR`nTotal: 1234.56`n")
+  [IO.File]::WriteAllText((Join-Path $inbox $names[$i - 1]), "Supplier: Langwierige Musterlieferanten Gesellschaft mit beschränkter Haftung $i`nInvoice ID: LL-2026-$i`nDate: 2026-11-0$i`nCurrency: EUR`nTotal: 1234.56`n")
 }
 
 # Pixel helpers for the PNG. They are local to this drive; the shared module is not changed.
@@ -102,6 +109,14 @@ try {
   $hidden = @('ConfirmTitle', 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox' | Where-Object { -not (& $inPanel $_) })
   if ($hidden.Count) { $failures.Add("${Language} at ${Width} px: not fully inside the field panel: $($hidden -join ', ') (panel $panel)") }
 
+  # The title is one line: a long file name is trimmed at the end (the full name stays its accessible name and tooltip),
+  # so it neither pushes the fields below the panel nor runs past the form column.
+  $titleHeight = $geo['ConfirmTitle'].bottom - $geo['ConfirmTitle'].top
+  if ($titleHeight -gt 40) { $failures.Add("${Language} at ${Width} px: the title is $titleHeight px tall (one line is about 30 px), so a long file name wraps and pushes the fields down") }
+  if ($geo['ConfirmTitle'].right -gt $panel.Right + 1) { $failures.Add("${Language} at ${Width} px: the title runs past the form column") }
+  $titleName = [string](Find-FoundryElement $app 'ConfirmTitle').Current.Name
+  if ($titleName -cne $longName) { $failures.Add("${Language} at ${Width} px: the title's accessible name is not the full file name (it is '$titleName')") }
+
   $confirm = (& $rect 'ConfirmButton').BoundingRectangle
   $skip = (& $rect 'SkipButton').BoundingRectangle
   foreach ($pair in @(@('ConfirmButton', $confirm), @('SkipButton', $skip))) {
@@ -158,7 +173,7 @@ try {
   $summary = [ordered]@{
     language = $Language; requestedWidth = $Width; windowWidth = [math]::Round($win.Width); windowHeight = [math]::Round($win.Height)
     dpi = $shot.Dpi; image = (Split-Path $shot.Path -Leaf); panel = [ordered]@{ top = [math]::Round($panel.Top); bottom = [math]::Round($panel.Bottom); height = [math]::Round($panel.Height) }
-    controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count
+    controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count; title = [ordered]@{ height = $titleHeight; name = $titleName }
     pixels = [ordered]@{ frame = "$($frame.Left),$($frame.Top)"; pinnedRowEdgeDelta = $edgeInk; totalFieldBottomDelta = $fieldInk }
   }
 } finally {
