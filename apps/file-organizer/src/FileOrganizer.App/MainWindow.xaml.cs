@@ -96,7 +96,8 @@ public sealed partial class MainWindow : Window
     private void ShowInvoiceMode(bool on)
     {
         ConfirmPanel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-        ConfirmColumn.Width = on ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        // The form takes 1.6 parts beside the list's 1, so Confirm and Skip fit on one line at 720 px in de-DE.
+        ConfirmColumn.Width = on ? new GridLength(1.6, GridUnitType.Star) : new GridLength(0);
         Results.SelectionMode = on ? ListViewSelectionMode.Single : ListViewSelectionMode.None;
         if (!on) { rows = []; current = null; }
     }
