@@ -91,6 +91,22 @@
       "date": "2026-12-22",
       "source": "PRODUCT.md#confirm-form-in-de-de-at-720-px-fits-2026-12-22",
       "public": false
+    },
+    {
+      "id": "confirm-form-long-file-name-one-line",
+      "result": "With a 139-character file name, the confirm form's title stays on one line at 720 px (trimmed; the full name is its tooltip and accessible name). The title, five values, Confirm and Skip stay visible in seven languages (en-US, de-DE, el-GR, fr-FR, nl-NL, hi-IN, qps-ploc; one run). The pre-fix title was 107 px tall and left 4 of 59 Total-box px visible (en-US).",
+      "caveat": "GitHub Windows Server runner, 96 dpi, one window size (720 x 720), four synthetic plain-text invoices, unpackaged x64 Native AOT exe without telemetry values; Narrator, 150% and 200% scale, other high contrast schemes, windows shorter than 720 px and tooltips not covered.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#confirm-form-with-a-long-file-name-and-seven-languages-at-720-px-2026-12-22",
+      "public": false
+    },
+    {
+      "id": "confirm-form-layout-regression-drives",
+      "result": "On the same build, the three regression drives pass in one CI job: themes (light, dark and high contrast), the keyboard-only core task with real key presses, and narrow-window at 683 and 500 px.",
+      "caveat": "GitHub Windows Server runner, 96 dpi, en-US labels, synthetic invoices; high contrast checked in one scheme at 96 dpi only; Narrator not covered; the three drives ran through a temporary wrapper that is removed before the merge.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#confirm-form-with-a-long-file-name-and-seven-languages-at-720-px-2026-12-22",
+      "public": false
     }
   ]
 }

@@ -96,8 +96,8 @@ public sealed partial class MainWindow : Window
     private void ShowInvoiceMode(bool on)
     {
         ConfirmPanel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-        // The form takes 1.6 parts beside the list's 1, so Confirm and Skip fit on one line at 720 px in de-DE.
-        ConfirmColumn.Width = on ? new GridLength(1.6, GridUnitType.Star) : new GridLength(0);
+        // The form takes 2 parts beside the list's 1, so Confirm and Skip fit on one line at 720 px in the longest tested language (el-GR; long-labels-locales.ps1).
+        ConfirmColumn.Width = on ? new GridLength(2, GridUnitType.Star) : new GridLength(0);
         Results.SelectionMode = on ? ListViewSelectionMode.Single : ListViewSelectionMode.None;
         if (!on) { rows = []; current = null; }
     }
@@ -213,6 +213,7 @@ public sealed partial class MainWindow : Window
     private void ResultsSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         current = Results.SelectedItem as DocRow;
+        ToolTipService.SetToolTip(ConfirmTitle, current?.File); // The title trims a long file name; the tooltip shows all of it.
         if (current is null) { ConfirmTitle.Text = ""; SourceText.Text = ""; Busy(false); return; }
         var doc = current.Document;
         ConfirmTitle.Text = current.File;

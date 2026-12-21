@@ -4,7 +4,10 @@ Release checklist item 4 (docs/releases/file-organizer.md): the confirm form wit
 Launches the published Invoice Inbox exe in one display language (FOUNDRY_UI_LANGUAGE, a QA-only override read in
 App.xaml.cs, default de-DE: its labels are among the longest of the shipped locales), resized to -Width x -Height
 (default 720 x 720, the narrowest width the release gate names for the confirm form), with four invoices read so the
-confirm form is open. With real UI Automation geometry (no key presses, no typing) it checks that:
+confirm form is open. The first invoice's file name is 139 characters long, and the form's title is that file name.
+With real UI Automation geometry (no key presses, no typing) it checks that:
+  - the title is one line, inside the form column (a long file name is trimmed with an ellipsis, so it cannot push the
+    fields down), and its accessible name is the full file name;
   - the form's title and all five fields (SupplierBox, IdBox, DateBox, CurrencyBox, TotalBox) are on screen, fully
     inside the scrolling field panel (ConfirmScroll), so a value to confirm is never hidden by layout;
   - Confirm and Skip are pinned below that panel (their top edge is at or below the panel's bottom edge), on screen,
@@ -12,9 +15,8 @@ confirm form is open. With real UI Automation geometry (no key presses, no typin
   - every interactive control in the window has an accessible name.
 UI Automation reports a control that is cut off with only its visible part, so the drive also compares each field's
 height with the tallest one, and checks that Confirm and Skip end well inside the form column. It then reads the
-window's PNG pixels, mapped from the window's visible frame: the pinned row must not show ink at the form's right edge,
-and no field may show text or a border just above the field panel's bottom edge. A window PNG is saved for review;
-whether a label wraps or fits inside its button is still judged from that PNG by eye.
+window's PNG pixels, mapped from the window's visible frame: the pinned row must not show ink at the form's right edge.
+A window PNG is saved for review; whether a label wraps or fits inside its button is still judged from that PNG by eye.
 It does not change any Windows setting, so it runs on any desktop of the GitHub runner or a local session.
 
 Usage: pwsh -File long-labels.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-Language de-DE] [-Width 720] [-Height 720]
@@ -37,8 +39,12 @@ $sandbox = Join-Path ([IO.Path]::GetTempPath()) ('invoice-labels-' + [Guid]::New
 $inbox = Join-Path $sandbox 'inbox'
 New-Item -ItemType Directory -Force -Path $inbox | Out-Null
 $inbox = (Get-Item $inbox).FullName
+# The first name sorts first, so its invoice is the one the form opens on. Synthetic, 139 characters: long enough that a
+# wrapped title would take five lines at 720 px.
+$longName = 'invoice-1-Musterlieferanten-Gesellschaft-mit-beschraenkter-Haftung-LL-2026-1-Rechnung-vom-2026-11-01-Zahlungsziel-30-Tage-Scan-final-v2.txt'
+$names = @($longName) + (2..4 | ForEach-Object { "invoice-$_.txt" })
 foreach ($i in 1..4) {
-  [IO.File]::WriteAllText((Join-Path $inbox "invoice-$i.txt"), "Supplier: Langwierige Musterlieferanten Gesellschaft mit beschränkter Haftung $i`nInvoice ID: LL-2026-$i`nDate: 2026-11-0$i`nCurrency: EUR`nTotal: 1234.56`n")
+  [IO.File]::WriteAllText((Join-Path $inbox $names[$i - 1]), "Supplier: Langwierige Musterlieferanten Gesellschaft mit beschränkter Haftung $i`nInvoice ID: LL-2026-$i`nDate: 2026-11-0$i`nCurrency: EUR`nTotal: 1234.56`n")
 }
 
 # Pixel helpers for the PNG. They are local to this drive; the shared module is not changed.
@@ -95,12 +101,27 @@ try {
   foreach ($id in 'ConfirmTitle', 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox', 'ConfirmButton', 'SkipButton') {
     $c = & $rect $id
     $r = $c.BoundingRectangle
-    $geo[$id] = [ordered]@{ top = [math]::Round($r.Top); bottom = [math]::Round($r.Bottom); left = [math]::Round($r.Left); right = [math]::Round($r.Right); offscreen = [bool]$c.IsOffscreen; enabled = [bool]$c.IsEnabled }
+    # A control with no bounds (for example one scrolled out of its panel) reports an empty rectangle whose edges are
+    # infinite, so it is recorded without numbers and the failure says so.
+    if ($r.IsEmpty) {
+      $failures.Add("${Language} at ${Width} px: $id has no bounds on screen")
+      $geo[$id] = [ordered]@{ top = $null; bottom = $null; left = $null; right = $null; offscreen = [bool]$c.IsOffscreen; enabled = [bool]$c.IsEnabled }
+    } else {
+      $geo[$id] = [ordered]@{ top = [math]::Round($r.Top); bottom = [math]::Round($r.Bottom); left = [math]::Round($r.Left); right = [math]::Round($r.Right); offscreen = [bool]$c.IsOffscreen; enabled = [bool]$c.IsEnabled }
+    }
   }
 
   $inPanel = { param($id) $c = & $rect $id; $r = $c.BoundingRectangle; -not $c.IsOffscreen -and -not $r.IsEmpty -and $r.Top -ge $panel.Top - 1 -and $r.Bottom -le $panel.Bottom + 1 }
   $hidden = @('ConfirmTitle', 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox' | Where-Object { -not (& $inPanel $_) })
   if ($hidden.Count) { $failures.Add("${Language} at ${Width} px: not fully inside the field panel: $($hidden -join ', ') (panel $panel)") }
+
+  # The title is one line: a long file name is trimmed at the end (the full name stays its accessible name and tooltip),
+  # so it neither pushes the fields below the panel nor runs past the form column.
+  $titleHeight = $geo['ConfirmTitle'].bottom - $geo['ConfirmTitle'].top
+  if ($titleHeight -gt 40) { $failures.Add("${Language} at ${Width} px: the title is $titleHeight px tall (one line is about 30 px), so a long file name wraps and pushes the fields down") }
+  if ($geo['ConfirmTitle'].right -gt $panel.Right + 1) { $failures.Add("${Language} at ${Width} px: the title runs past the form column") }
+  $titleName = [string](Find-FoundryElement $app 'ConfirmTitle').Current.Name
+  if ($titleName -cne $longName) { $failures.Add("${Language} at ${Width} px: the title's accessible name is not the full file name (it is '$titleName')") }
 
   $confirm = (& $rect 'ConfirmButton').BoundingRectangle
   $skip = (& $rect 'SkipButton').BoundingRectangle
@@ -130,13 +151,16 @@ try {
 
   # Pixels. The PNG starts at the window's visible frame (DWM), so UI Automation screen coordinates map to it by that
   # origin. Right edge: the pinned row must stay inside the window's padding, so its pixels match the left padding on
-  # the same rows. Field bottoms: the rows just above the field panel's bottom edge must be background, not a field.
+  # the same rows. Fields are not judged by pixels: the help text scrolls under the panel's bottom edge, so ink there
+  # is expected; a field cut off by that edge is caught by its geometry above.
   $frame = [FoundryUi.Native+RECT]::new()
   if ([FoundryUi.Native]::DwmGetWindowAttribute([IntPtr]$app.Window.Current.NativeWindowHandle, 9, [ref]$frame, 16) -ne 0) { throw 'DwmGetWindowAttribute failed' }
-  $edgeInk = $null; $fieldInk = $null
+  $edgeInk = $null
   $bmp = [Drawing.Bitmap]::new($shot.Path)
   try {
-    if ($bmp.Width -ne $frame.Right - $frame.Left -or $bmp.Height -ne $frame.Bottom - $frame.Top) {
+    if ($confirm.IsEmpty) {
+      $failures.Add("${Language} at ${Width} px: the pixel checks were skipped, because a control on the form has no bounds")
+    } elseif ($bmp.Width -ne $frame.Right - $frame.Left -or $bmp.Height -ne $frame.Bottom - $frame.Top) {
       $failures.Add("${Language} at ${Width} px: the capture is $($bmp.Width) x $($bmp.Height), not the window's visible frame")
     } else {
       $ox = $frame.Left; $oy = $frame.Top
@@ -146,20 +170,14 @@ try {
       $colRight = [int]($panel.Right - $ox)
       $edgeInk = Get-PixelMaxDelta $bmp ($colRight - 6) ($colRight - 1) $rowTop $rowBottom $paper
       if ($edgeInk -gt 40) { $failures.Add("${Language} at ${Width} px: the pinned row runs into the form's right edge (a pixel differs from the background by $([math]::Round($edgeInk)) of 255)") }
-      # Just above the field panel's bottom edge there must be background: a field cut off there shows its text or border.
-      $total = (& $rect 'TotalBox').BoundingRectangle
-      $bandTop = [int]($panel.Bottom - $oy) - 6; $bandBottom = [int]($panel.Bottom - $oy) - 1
-      $paperBand = Get-PixelMean $bmp 8 16 $bandTop $bandBottom
-      $fieldInk = Get-PixelMaxDelta $bmp ([int]($total.Left - $ox) + 10) ([int]($total.Right - $ox) - 10) $bandTop $bandBottom $paperBand
-      if ($fieldInk -gt 40) { $failures.Add("${Language} at ${Width} px: a field runs into the pinned row (the Total box is cut off at the field panel's bottom edge; a pixel differs by $([math]::Round($fieldInk)) of 255)") }
     }
   } finally { $bmp.Dispose() }
 
   $summary = [ordered]@{
     language = $Language; requestedWidth = $Width; windowWidth = [math]::Round($win.Width); windowHeight = [math]::Round($win.Height)
     dpi = $shot.Dpi; image = (Split-Path $shot.Path -Leaf); panel = [ordered]@{ top = [math]::Round($panel.Top); bottom = [math]::Round($panel.Bottom); height = [math]::Round($panel.Height) }
-    controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count
-    pixels = [ordered]@{ frame = "$($frame.Left),$($frame.Top)"; pinnedRowEdgeDelta = $edgeInk; totalFieldBottomDelta = $fieldInk }
+    controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count; title = [ordered]@{ height = $titleHeight; name = $titleName }
+    pixels = [ordered]@{ frame = "$($frame.Left),$($frame.Top)"; pinnedRowEdgeDelta = $edgeInk }
   }
 } finally {
   if ($app) { Stop-FoundryApp $app }

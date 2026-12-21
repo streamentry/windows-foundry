@@ -21,7 +21,7 @@ Green marks reviewed rows and the evidence rule. Items to review use the caution
 
 ## Layout and type
 - Ledger table: supplier, date, invoice no., total, state. The evidence pane stays docked on the right.
-- Confirm form: beside the list it takes 1.6 parts of the width to the list's 1, so at 720 px its title, the five values, and Confirm and Skip on one line all show without scrolling (checked in de-DE).
+- Confirm form: beside the list it takes 2 parts of the width to the list's 1. At 720 px its title (the file name on one line, trimmed at the end, with the full name in a tooltip), the five values, and Confirm and Skip all show without scrolling, in every language tested (seven languages, `tests/ui/long-labels-locales.ps1`).
 - Amounts are right-aligned with tabular figures and keep their original currency. No invented totals across currencies.
 - Rows that need review come first, then approved, then unreadable. Unreadable rows stay in the count.
 - Moving files is a separate step with its own preview: from, to, conflict.
