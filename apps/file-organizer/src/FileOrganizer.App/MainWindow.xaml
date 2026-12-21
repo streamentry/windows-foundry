@@ -29,7 +29,7 @@
                 <ComboBoxItem x:Uid="DateMonthFirst" />
             </ComboBox>
         </Grid>
-        <CommandBar Grid.Row="2" DefaultLabelPosition="Right" IsOpen="False">
+        <CommandBar x:Name="Commands" Grid.Row="2" DefaultLabelPosition="Right" IsOpen="False">
             <AppBarButton x:Name="Invoices" x:Uid="Invoices" Icon="Document" Click="InvoicesClicked" />
             <AppBarButton x:Name="FileInvoices" x:Uid="FileInvoices" Icon="MoveToFolder" IsEnabled="False" Click="FileInvoicesClicked" />
             <AppBarButton x:Name="Handoff" x:Uid="Handoff" Icon="Save" IsEnabled="False" Click="HandoffClicked" />

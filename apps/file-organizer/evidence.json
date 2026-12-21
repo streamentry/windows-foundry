@@ -75,6 +75,14 @@
       "date": "2026-12-21",
       "source": "PRODUCT.md#confirm-form-opens-at-its-title-2026-12-21",
       "public": false
+    },
+    {
+      "id": "narrow-window-overflow-menu",
+      "result": "At 683 px and 500 px windows, every command in the command bar's overflow menu is reached by keyboard (Tab to More, Enter, Down), and after filing, saving the handoff and undoing, focus lands on the command or on the More button that holds it. The pre-fix build left focus on Folder after Undo batches from the menu.",
+      "caveat": "GitHub Windows Server runner, not a Windows 11 PC; 96 dpi; en-US labels; two widths at 720 px height; three synthetic invoices; unpackaged x64 Native AOT exe without telemetry values; Narrator not covered.",
+      "date": "2026-12-21",
+      "source": "PRODUCT.md#overflow-menu-in-a-narrow-window-2026-12-21",
+      "public": false
     }
   ]
 }
