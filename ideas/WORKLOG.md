@@ -215,3 +215,18 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.1, 2.2 remainder, 2.3, 3, 4 (Narrator, 150/200%, other high contrast schemes, long localized labels, windows shorter than 720 px), 5 (launch locales), 6.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional, about 10 minutes: Narrator run of the core task (item 4); (3) optional, needs admin: networking-blocked (3.1) and disk-full (2.3) runs; (4) optional: switch the main checkout's `origin` to HTTPS.
 - Next run: the confirm form and narrow window with long localized labels (de-DE, hi-IN) at 720 px; or item 2.1/3 evidence that does not need admin rights.
+
+## 2026-12-21 20:11 (local) — improvement — DONE (PR and merge state below)
+- Overlap guard: no open idea-loop PR; newest entry DONE (PR #71 merged). The main checkout is still on `site/i18n-batch1` with another session's uncommitted site work and its `origin` still uses SSH; this run fetched and pushed over HTTPS from worktree `wf-loop-1221g` (origin/main 52b8f3d).
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) item 4, confirm form with long localized labels (de-DE) at 720 px — taken (last run's next action; focus app). Extension of existing work; no registry record.
+  - Item 4, hi-IN labels and other widths — not taken this run.
+  - Item 4 150%/200% scale, item 2.2 installed-MSIX, 2.3 disk full, 3.1 networking — not taken: admin rights or fixed 96 dpi runner.
+  - OFL-11 offline budget — not advanced (one-release-at-a-time rule); no new evidence. No new ideas logged.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). A bookkeeper who cannot see the total before confirming cannot check it; this is accessibility and trust evidence, not demand evidence. Hypothesis.
+- Work: `apps/file-organizer/tests/ui/long-labels.ps1` (test only): launches in de-DE (`FOUNDRY_UI_LANGUAGE`) at 720 × 720 and checks through UI Automation geometry that the title and five fields are inside the scrolling panel, Confirm and Skip are pinned below it, and every control is named.
+- Result: run 50808261132 on GitHub's runner: the drive passes (exit 0). But the screenshot from that run shows two defects the geometry check did not catch: the Skip label is cut at the window's right edge, and the Total box is partly under the pinned button row. No app change in this run; both recorded as open in apps/file-organizer/PRODUCT.md with the next steps (fix the pinned row layout, add a pixel check on the capture). Item 4 stays open; this is a finding, not a pass.
+- PR: https://github.com/streamentry/windows-foundry/pull/73 — merged by this run once `Foundry required` was green (merge commit); if this line is on main, the merge happened.
+- Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.1, 2.2 remainder, 2.3, 3, 4 (confirm form layout at 720 px in de-DE, hi-IN; Narrator; 150/200%; other high contrast schemes), 5 (launch locales), 6.
+- Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional: switch the main checkout's `origin` to HTTPS.
+- Next run: fix the confirm form's pinned button row so Skip is not cut at 720 px in de-DE and the Total box clears the buttons; add a pixel check on the window capture (no button fill in the rightmost columns, no field text under the pinned row) to `long-labels.ps1` so these defects fail CI.
