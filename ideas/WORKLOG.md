@@ -215,3 +215,8 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.1, 2.2 remainder, 2.3, 3, 4 (Narrator, 150/200%, other high contrast schemes, long localized labels, windows shorter than 720 px), 5 (launch locales), 6.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional, about 10 minutes: Narrator run of the core task (item 4); (3) optional, needs admin: networking-blocked (3.1) and disk-full (2.3) runs; (4) optional: switch the main checkout's `origin` to HTTPS.
 - Next run: the confirm form and narrow window with long localized labels (de-DE, hi-IN) at 720 px; or item 2.1/3 evidence that does not need admin rights.
+
+## 2026-12-21 20:11 (local) — improvement — IN PROGRESS
+- Overlap guard: no open idea-loop PR; newest entry DONE (PR #71 merged). Main checkout still on `site/i18n-batch1` with another session's uncommitted site work; this run uses worktree `wf-loop-1221g` from origin/main 52b8f3d.
+- Ideas considered: Invoice Inbox (`file-organizer`) item 4, confirm form with long localized labels (de-DE) at 720 px — taken (last run's next action; focus app). Extension of existing work; no registry record.
+- Status: drive script `tests/ui/long-labels.ps1` written; CI run pending.
