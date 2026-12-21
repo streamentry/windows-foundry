@@ -83,6 +83,14 @@
       "date": "2026-12-21",
       "source": "PRODUCT.md#overflow-menu-in-a-narrow-window-2026-12-21",
       "public": false
+    },
+    {
+      "id": "confirm-form-de-de-720-fits",
+      "result": "With de-DE labels in a 720 x 720 window and four invoices read, the CI-built app shows the form's title, all five fields in full, and Confirm and Skip on one line inside the form's column. The pre-fix build cut off Skip and the Total box; the geometry and pixel checks in long-labels.ps1 fail on that build.",
+      "caveat": "GitHub Windows Server runner, 96 dpi, one window size; de-DE only (hi-IN not yet); synthetic invoices; unpackaged x64 Native AOT exe without telemetry values; Narrator and 150%/200% scale not covered.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#confirm-form-in-de-de-at-720-px-fits-2026-12-22",
+      "public": false
     }
   ]
 }

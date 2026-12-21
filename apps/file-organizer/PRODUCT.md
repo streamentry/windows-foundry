@@ -466,7 +466,7 @@ Result on GitHub's Windows runner (`ui-capture.yml`, 96 dpi, en-US, x64 Native A
 
 Not covered: Narrator speech, 150% and 200% scale, long localized labels (more commands overflow, as in hi-IN), a Windows 11 PC (the local desktop was locked during this unattended run).
 
-## Confirm form in de-DE at 720 px (2026-12-21, open defects)
+## Confirm form in de-DE at 720 px (2026-12-21; fixed 2026-12-22, see below)
 `tests/ui/long-labels.ps1` launches the published x64 Native AOT app with `FOUNDRY_UI_LANGUAGE=de-DE`, resizes it to 720 x 720, reads four invoices and checks the form's geometry with UI Automation. Run [50808261132](https://github.com/streamentry/windows-foundry/actions/runs/50808261132) on GitHub's Windows runner (`ui-capture.yml`, 96 dpi): the drive passed (title and five fields inside the scrolling panel, Confirm and Skip below it, no unnamed controls).
 
 The screenshot from the same run shows two defects that this geometry check did not catch, so item 4 stays open:
@@ -475,4 +475,24 @@ The screenshot from the same run shows two defects that this geometry check did 
 
 The capture (`confirm-de-de-720.png`) is in the run's `ui-capture-file-organizer` artifact (14 days). Likely cause, not yet confirmed: the confirm column is narrower than the two pinned buttons side by side at de-DE label lengths, and the pinned row is a horizontal `StackPanel`.
 
-Next: (1) lay the pinned buttons out so both fit the column at 720 px (for example two equal star columns, or stacked full-width buttons below a narrow column); (2) extend the drive with a pixel check on the window image (no button fill in the rightmost columns; no field text under the pinned row) so the screenshot defects fail CI; (3) repeat for hi-IN and at 1024 px.
+Next (done 2026-12-22, see below): (1) lay the pinned buttons out so both fit the column at 720 px; (2) extend the drive with a pixel check on the window image so the screenshot defects fail CI; (3) repeat for hi-IN and at 1024 px.
+
+## Confirm form in de-DE at 720 px fits (2026-12-22)
+Problem, measured on the pre-fix capture of run [50808261132](https://github.com/streamentry/windows-foundry/actions/runs/50808261132) (720 x 720 window, de-DE, four invoices read):
+- The form's column was 320 px wide. Confirm (159 px) and Skip (about 204 px) need about 367 px side by side, so Skip ran past the form's edge into the window's padding and its label was cut off.
+- The title and the five fields need 362 px. The scrolling panel was 343 px, so the Total box was cut off at the panel's bottom edge. UI Automation reported that box at 40 of its 59 px, so the containment check passed.
+
+Fix (`MainWindow.xaml`, `MainWindow.xaml.cs`, `DESIGN.md`):
+- The confirm form takes 1.6 parts of the width beside the list's 1 (was 1 to 1). At 720 px the form is about 395 px wide and the list about 247 px.
+- Spacing between the title and the five fields goes from 8 to 6 px, and root row spacing from 12 to 8 px. The title and five fields (352 px) now fit in the 359 px panel above Confirm and Skip.
+
+Drive: `tests/ui/long-labels.ps1` now also fails when a field is shorter than the tallest one (cut off by the panel), when Confirm or Skip reaches the form's right edge, when the window PNG has ink in the last six columns of the form at the pinned row, or when it has ink in the six rows just above the field panel's bottom edge (a field's text or border). The PNG starts at the window's visible frame (DWM). Both pixel checks compare with the left padding on the same rows and fail above 40 of 255.
+
+Control, offline: the pixel checks on the pre-fix PNG fail at three frame origins (pinned-row edge delta 228; field band delta 228; both of 255), and the height check finds the Total box at 40 of 59 px.
+
+Result on GitHub's Windows runner (`ui-capture.yml`, 96 dpi, 720 x 720):
+- [50859139872](https://github.com/streamentry/windows-foundry/actions/runs/50859139872) passes. Panel 381 to 740 px. The title and the five fields are each whole (59 px) and inside the panel. Confirm is at 450 to 609 px and Skip at 617 to 821 px, on one line inside the form's column. Pixel deltas 0.0 and 0.0; no unnamed controls. The window image shows the title, all five values (Total 1234.56) and both buttons with their full labels.
+- The same build passes the regression drives: `themes.ps1` ([50859770454](https://github.com/streamentry/windows-foundry/actions/runs/50859770454): 1024 x 720, Light, Dark and high contrast; title shown, no hidden field, focus on the Confirm button), `keyboard-only.ps1` ([50860265749](https://github.com/streamentry/windows-foundry/actions/runs/50860265749)) and `narrow-window.ps1` ([50860943279](https://github.com/streamentry/windows-foundry/actions/runs/50860943279), 683 and 500 px). All exit 0.
+- Local: `foundry validate` (19 apps), `tools/tests` (42 OK), `foundry check file-organizer` (155 core and 59 Windows tests pass; 0 build errors).
+
+Not covered: hi-IN (its labels are longer; next run); a title that wraps to a second line, which would need about 27 px more and would scroll the Total box out of view at 720 px (not tested); Narrator; 150% and 200% scale; the other high contrast schemes; and windows narrower than about 650 px, where Skip is cut off again (at 500 px the form column is about 270 px). The confirm form's gate is 720 px. A Windows 11 PC was not used: the local desktop was locked.
