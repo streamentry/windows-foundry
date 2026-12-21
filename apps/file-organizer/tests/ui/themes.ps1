@@ -1,4 +1,4 @@
-<#
+﻿<#
 Release checklist item 4 (docs/releases/file-organizer.md): light theme, dark theme and high contrast.
 
 Launches the published Invoice Inbox exe with four invoices read (list filled, confirm form open) in each mode and:
@@ -12,7 +12,8 @@ Launches the published Invoice Inbox exe with four invoices read (list filled, c
     -MaxOffPalette of the window's pixels are off-palette, or are in filled areas (a 3x3 block of one color) whose
     color is not itself a system color (within 8). Anti-aliased text edges are never such blocks; a pale fixed tint
     would otherwise pass as a blend of white and gray.
-  - Every mode: lists interactive controls without an accessible name (must be none) and saves a PNG.
+  - Every mode: lists interactive controls without an accessible name (must be none), checks that the confirm
+    form shows its title inside the panel with focus in the form, and saves a PNG.
 Restores the app theme and high contrast setting it found, in a finally block.
 
 It changes a Windows display setting while it runs, so it refuses to run outside GitHub Actions unless
@@ -206,7 +207,14 @@ try {
     try {
       $shot = Save-FoundryWindowImage $app (Join-Path $Out "$($mode.ToLower()).png")
       $unnamed = @(Get-FoundryAccessibilityIssues $app)
-      $entry = [ordered]@{ mode = $mode; image = (Split-Path $shot.Path -Leaf); width = $shot.Width; height = $shot.Height; dpi = $shot.Dpi; unnamed = $unnamed.Count }
+      # The confirm form must open at its title, with focus still in the form (first empty field or Confirm).
+      $panel = (Find-FoundryElement $app 'ConfirmPanel').Current.BoundingRectangle
+      $title = (Find-FoundryElement $app 'ConfirmTitle').Current
+      $focus = Get-FoundryFocus $app
+      $titleShown = -not $title.IsOffscreen -and $title.BoundingRectangle.Top -ge $panel.Top - 1 -and $title.BoundingRectangle.Bottom -le $panel.Bottom + 1
+      $entry = [ordered]@{ mode = $mode; image = (Split-Path $shot.Path -Leaf); width = $shot.Width; height = $shot.Height; dpi = $shot.Dpi; unnamed = $unnamed.Count; titleShown = $titleShown; focus = $focus.AutomationId }
+      if (-not $titleShown) { $failures.Add("${mode}: the confirm form's title is not on screen (title $($title.BoundingRectangle), panel $panel)") }
+      if ($focus.AutomationId -notin 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox', 'ConfirmButton') { $failures.Add("${mode}: focus is on '$($focus.AutomationId)', not in the confirm form") }
       if ($unnamed.Count) { $failures.Add("${mode}: $($unnamed.Count) control(s) without an accessible name: $(($unnamed | ForEach-Object { "$($_.Type) $($_.AutomationId)" }) -join ', ')") }
       if ($mode -eq 'HighContrast') {
         $palette = Get-Palette

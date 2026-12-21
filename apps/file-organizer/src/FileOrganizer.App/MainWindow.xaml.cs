@@ -215,6 +215,7 @@ public sealed partial class MainWindow : Window
         if (current is null) { ConfirmTitle.Text = ""; SourceText.Text = ""; Busy(false); return; }
         var doc = current.Document;
         ConfirmTitle.Text = current.File;
+        ConfirmPanel.ChangeView(null, 0, null, true); // Each invoice's form starts at its title.
         var c = current.Confirmed;
         string?[] values = c is not null ? [c.Supplier, c.InvoiceId, c.Date, c.Currency, c.Total] : FieldNames.Select(f => Prefilled(doc, f)).ToArray();
         for (int i = 0; i < Boxes.Length; i++) Boxes[i].Text = values[i] ?? "";
@@ -233,7 +234,19 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private void FocusForm() => FocusWhenReady(() =>
         current is not { CanConfirm: true } || ConfirmPanel.Visibility != Visibility.Visible ? []
-            : [Boxes.FirstOrDefault(b => b.Text.Length == 0) ?? (Control)ConfirmButton]);
+            : [Boxes.FirstOrDefault(b => b.Text.Length == 0) ?? (Control)ConfirmButton], ShowFormTitle);
+
+    /// <summary>
+    /// Scrolls the confirm form back to its title once focus has landed, when the focused control still fits in the
+    /// panel with the title above it. Focusing a field scrolled the panel just far enough to show that field, which cut
+    /// off the title ("Invoice 1 of 4") and the help text at 720 px. A control that only fits scrolled stays in view.
+    /// </summary>
+    private void ShowFormTitle(Control focused)
+    {
+        if (ConfirmPanel.Content is not UIElement content || ConfirmPanel.VerticalOffset == 0) return;
+        double bottom = focused.TransformToVisual(content).TransformPoint(new global::Windows.Foundation.Point(0, focused.ActualHeight)).Y;
+        if (bottom <= ConfirmPanel.ViewportHeight) ConfirmPanel.ChangeView(null, 0, null, true);
+    }
 
     /// <summary>
     /// Moves keyboard focus to the first of the candidates that is enabled, visible and takes focus. Every command
@@ -241,18 +254,19 @@ public sealed partial class MainWindow : Window
     /// opened Settings. Callers name the next useful command for when the work is done.
     /// Waits for open dialogs and flyouts to close, because a closing dialog puts focus back where it was afterwards,
     /// and checks that focus holds on two checks 25 ms apart: a panel may only just have become visible, and WinUI
-    /// may still move focus away from a button that was disabled while busy. Gives up after about a second.
+    /// may still move focus away from a button that was disabled while busy. Gives up after about a second. Once focus holds, calls <paramref name="focused"/> with the control.
     /// </summary>
-    private async void FocusWhenReady(Func<Control[]> candidates)
+    private async void FocusWhenReady(Func<Control[]> candidates, Action<Control>? focused = null)
     {
         int held = 0;
+        Control? target = null;
         for (int attempt = 0; attempt < 40 && held < 2; attempt++)
         {
             await Task.Delay(25);
             if (busyNow || Root.XamlRoot is not { } root) return;
             // A tooltip is a popup too and can stay open for seconds; only a dialog or flyout is waited for.
             if (Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Any(p => p.Child is not ToolTip)) { held = 0; continue; }
-            var target = candidates().FirstOrDefault(c => c.IsEnabled && c.Visibility == Visibility.Visible);
+            target = candidates().FirstOrDefault(c => c.IsEnabled && c.Visibility == Visibility.Visible);
             if (target is null) return;
             if (ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(root), target)) { held++; continue; }
             held = 0;
@@ -266,6 +280,7 @@ public sealed partial class MainWindow : Window
                 candidates = () => [rest];
             }
         }
+        if (held >= 2 && target is not null) focused?.Invoke(target);
     }
 
     private void ConfirmClicked(object sender, RoutedEventArgs e)
