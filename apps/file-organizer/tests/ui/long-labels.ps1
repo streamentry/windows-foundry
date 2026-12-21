@@ -15,9 +15,8 @@ With real UI Automation geometry (no key presses, no typing) it checks that:
   - every interactive control in the window has an accessible name.
 UI Automation reports a control that is cut off with only its visible part, so the drive also compares each field's
 height with the tallest one, and checks that Confirm and Skip end well inside the form column. It then reads the
-window's PNG pixels, mapped from the window's visible frame: the pinned row must not show ink at the form's right edge,
-and no field may show text or a border just above the field panel's bottom edge. A window PNG is saved for review;
-whether a label wraps or fits inside its button is still judged from that PNG by eye.
+window's PNG pixels, mapped from the window's visible frame: the pinned row must not show ink at the form's right edge.
+A window PNG is saved for review; whether a label wraps or fits inside its button is still judged from that PNG by eye.
 It does not change any Windows setting, so it runs on any desktop of the GitHub runner or a local session.
 
 Usage: pwsh -File long-labels.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-Language de-DE] [-Width 720] [-Height 720]
@@ -152,14 +151,14 @@ try {
 
   # Pixels. The PNG starts at the window's visible frame (DWM), so UI Automation screen coordinates map to it by that
   # origin. Right edge: the pinned row must stay inside the window's padding, so its pixels match the left padding on
-  # the same rows. Field bottoms: the rows just above the field panel's bottom edge must be background, not a field.
+  # the same rows. Fields are not judged by pixels: the help text scrolls under the panel's bottom edge, so ink there
+  # is expected; a field cut off by that edge is caught by its geometry above.
   $frame = [FoundryUi.Native+RECT]::new()
   if ([FoundryUi.Native]::DwmGetWindowAttribute([IntPtr]$app.Window.Current.NativeWindowHandle, 9, [ref]$frame, 16) -ne 0) { throw 'DwmGetWindowAttribute failed' }
-  $edgeInk = $null; $fieldInk = $null
+  $edgeInk = $null
   $bmp = [Drawing.Bitmap]::new($shot.Path)
-  $total = (& $rect 'TotalBox').BoundingRectangle
   try {
-    if ($confirm.IsEmpty -or $total.IsEmpty) {
+    if ($confirm.IsEmpty) {
       $failures.Add("${Language} at ${Width} px: the pixel checks were skipped, because a control on the form has no bounds")
     } elseif ($bmp.Width -ne $frame.Right - $frame.Left -or $bmp.Height -ne $frame.Bottom - $frame.Top) {
       $failures.Add("${Language} at ${Width} px: the capture is $($bmp.Width) x $($bmp.Height), not the window's visible frame")
@@ -171,11 +170,6 @@ try {
       $colRight = [int]($panel.Right - $ox)
       $edgeInk = Get-PixelMaxDelta $bmp ($colRight - 6) ($colRight - 1) $rowTop $rowBottom $paper
       if ($edgeInk -gt 40) { $failures.Add("${Language} at ${Width} px: the pinned row runs into the form's right edge (a pixel differs from the background by $([math]::Round($edgeInk)) of 255)") }
-      # Just above the field panel's bottom edge there must be background: a field cut off there shows its text or border.
-      $bandTop = [int]($panel.Bottom - $oy) - 6; $bandBottom = [int]($panel.Bottom - $oy) - 1
-      $paperBand = Get-PixelMean $bmp 8 16 $bandTop $bandBottom
-      $fieldInk = Get-PixelMaxDelta $bmp ([int]($total.Left - $ox) + 10) ([int]($total.Right - $ox) - 10) $bandTop $bandBottom $paperBand
-      if ($fieldInk -gt 40) { $failures.Add("${Language} at ${Width} px: a field runs into the pinned row (the Total box is cut off at the field panel's bottom edge; a pixel differs by $([math]::Round($fieldInk)) of 255)") }
     }
   } finally { $bmp.Dispose() }
 
@@ -183,7 +177,7 @@ try {
     language = $Language; requestedWidth = $Width; windowWidth = [math]::Round($win.Width); windowHeight = [math]::Round($win.Height)
     dpi = $shot.Dpi; image = (Split-Path $shot.Path -Leaf); panel = [ordered]@{ top = [math]::Round($panel.Top); bottom = [math]::Round($panel.Bottom); height = [math]::Round($panel.Height) }
     controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count; title = [ordered]@{ height = $titleHeight; name = $titleName }
-    pixels = [ordered]@{ frame = "$($frame.Left),$($frame.Top)"; pinnedRowEdgeDelta = $edgeInk; totalFieldBottomDelta = $fieldInk }
+    pixels = [ordered]@{ frame = "$($frame.Left),$($frame.Top)"; pinnedRowEdgeDelta = $edgeInk }
   }
 } finally {
   if ($app) { Stop-FoundryApp $app }

@@ -72,10 +72,10 @@
                 </StackPanel>
                 </ScrollViewer>
                 <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-                    <Button x:Name="ConfirmButton" x:Uid="ConfirmButton" Style="{StaticResource AccentButtonStyle}" Click="ConfirmClicked">
+                    <Button x:Name="ConfirmButton" x:Uid="ConfirmButton" Style="{StaticResource AccentButtonStyle}" Padding="8,5,8,6" Click="ConfirmClicked">
                         <Button.KeyboardAccelerators><KeyboardAccelerator Key="Enter" /></Button.KeyboardAccelerators>
                     </Button>
-                    <Button x:Name="SkipButton" x:Uid="SkipButton" Click="SkipClicked" />
+                    <Button x:Name="SkipButton" x:Uid="SkipButton" Padding="8,5,8,6" Click="SkipClicked" />
                 </StackPanel>
             </Grid>
         </Grid>
