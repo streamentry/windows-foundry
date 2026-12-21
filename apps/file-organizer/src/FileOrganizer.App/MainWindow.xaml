@@ -59,12 +59,12 @@
                 <ScrollViewer x:Name="ConfirmScroll" VerticalScrollBarVisibility="Auto">
                 <StackPanel Spacing="8" Padding="0,0,12,0">
                     <TextBlock x:Name="ConfirmTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.AutomationId="ConfirmTitle" />
-                    <TextBlock x:Uid="ConfirmHelp" TextWrapping="Wrap" />
                     <TextBox x:Name="SupplierBox" x:Uid="SupplierBox" />
                     <TextBox x:Name="IdBox" x:Uid="IdBox" />
                     <TextBox x:Name="DateBox" x:Uid="DateBox" />
                     <TextBox x:Name="CurrencyBox" x:Uid="CurrencyBox" />
                     <TextBox x:Name="TotalBox" x:Uid="TotalBox" />
+                    <TextBlock x:Uid="ConfirmHelp" TextWrapping="Wrap" />
                     <TextBlock x:Name="SourceText" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.AutomationId="SourceText" />
                 </StackPanel>
                 </ScrollViewer>

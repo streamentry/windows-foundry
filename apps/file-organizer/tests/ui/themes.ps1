@@ -13,7 +13,7 @@ Launches the published Invoice Inbox exe with four invoices read (list filled, c
     color is not itself a system color (within 8). Anti-aliased text edges are never such blocks; a pale fixed tint
     would otherwise pass as a blend of white and gray.
   - Every mode: lists interactive controls without an accessible name (must be none), checks that the confirm
-    form shows its title inside the panel with focus in the form, and saves a PNG.
+    form shows its title and all five fields inside the panel with focus in the form, and saves a PNG.
 Restores the app theme and high contrast setting it found, in a finally block.
 
 It changes a Windows display setting while it runs, so it refuses to run outside GitHub Actions unless
@@ -211,9 +211,13 @@ try {
       $panel = (Find-FoundryElement $app 'ConfirmScroll').Current.BoundingRectangle
       $title = (Find-FoundryElement $app 'ConfirmTitle').Current
       $focus = Get-FoundryFocus $app
-      $titleShown = -not $title.IsOffscreen -and $title.BoundingRectangle.Top -ge $panel.Top - 1 -and $title.BoundingRectangle.Bottom -le $panel.Bottom + 1
-      $entry = [ordered]@{ mode = $mode; image = (Split-Path $shot.Path -Leaf); width = $shot.Width; height = $shot.Height; dpi = $shot.Dpi; unnamed = $unnamed.Count; titleShown = $titleShown; focus = $focus.AutomationId }
+      $inPanel = { param($c) -not $c.IsOffscreen -and -not $c.BoundingRectangle.IsEmpty -and $c.BoundingRectangle.Top -ge $panel.Top - 1 -and $c.BoundingRectangle.Bottom -le $panel.Bottom + 1 }
+      $titleShown = & $inPanel $title
+      # Every value to confirm must be fully visible with the title, so nobody confirms a total they cannot see.
+      $hiddenFields = @('SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox' | Where-Object { -not (& $inPanel (Find-FoundryElement $app $_).Current) })
+      $entry = [ordered]@{ mode = $mode; image = (Split-Path $shot.Path -Leaf); width = $shot.Width; height = $shot.Height; dpi = $shot.Dpi; unnamed = $unnamed.Count; titleShown = $titleShown; hiddenFields = ($hiddenFields -join ' '); focus = $focus.AutomationId }
       if (-not $titleShown) { $failures.Add("${mode}: the confirm form's title is not on screen (title $($title.BoundingRectangle), panel $panel)") }
+      if ($hiddenFields.Count) { $failures.Add("${mode}: form fields not fully on screen with the title: $($hiddenFields -join ', ') (panel $panel)") }
       if ($focus.AutomationId -notin 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox', 'ConfirmButton') { $failures.Add("${mode}: focus is on '$($focus.AutomationId)', not in the confirm form") }
       if ($unnamed.Count) { $failures.Add("${mode}: $($unnamed.Count) control(s) without an accessible name: $(($unnamed | ForEach-Object { "$($_.Type) $($_.AutomationId)" }) -join ', ')") }
       if ($mode -eq 'HighContrast') {
