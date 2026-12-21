@@ -429,6 +429,25 @@ Result on GitHub's Windows runner (`ui-capture.yml`, 96 dpi, en-US): runs 507077
 
 Control: a branch that only adds `Background="#E6F5EC"` (the design's light tint) to the root grid fails the drive. Dark fails at median luminance 0.945; high contrast fails the filled-area rule at 52.8% (run 50708611166, final script). The first version of the script, with only the blend rule, passed that tint in high contrast (run 50708119068); the filled-area rule was added because of it. The control branch was deleted afterwards.
 
-Found, not fixed: in every mode the confirm form opens scrolled down, so its title (`Invoice 1 of 4`) and the first line of the help text are cut off at the top of the panel at 720 px height. Focus on the first field brings that field into view, past the heading. Next step: scroll the panel to the top when it opens and then focus the field, and assert the title is on screen.
+Found here and fixed on 2026-12-21 (see [Confirm form opens at its title](#confirm-form-opens-at-its-title-2026-12-21)): in every mode the confirm form opened scrolled down, so its title (`Invoice 1 of 4`) and the first line of the help text are cut off at the top of the panel at 720 px height. Focus on the first field brings that field into view, past the heading. Next step: scroll the panel to the top when it opens and then focus the field, and assert the title is on screen.
 
 Not covered: 150% and 200% scale (the runner's display is fixed at 96 dpi; changing it needs a sign-out or an undocumented API), the other three high contrast themes, Narrator speech, the overflow menu in a narrow window, and a Windows 11 PC (the local desktop was locked during this run).
+
+## Confirm form opens at its title (2026-12-21)
+
+Problem: with invoices read, the confirm form opened scrolled down at 720 px window height, so the invoice's title and the help text were cut off. Cause: focus goes to the first empty field or, when every value is pre-filled, to Confirm and next. Confirm sat at the bottom of the scrolling panel, below the help text and five fields; the panel is 417 px tall at 720 px, too short for all of it, so focusing Confirm scrolled the title away.
+
+Fix (`MainWindow.xaml`, `MainWindow.xaml.cs`):
+- Confirm and next and Skip are pinned below the scrolling area (`ConfirmScroll`), so focusing them never scrolls the form.
+- The help text moved below the five fields, just above the source rows it refers to, so the title and all five values fit together at 720 px.
+- Each newly selected invoice's form starts at its title, and once focus lands on a field (`FocusWhenReady` now calls back when focus holds) the form scrolls back to the title if that field still fits below it.
+
+Drive: `tests/ui/themes.ps1` now also requires, in Light, Dark and high contrast, that the title and all five fields are fully inside the scrolling area and that focus is in the form.
+
+Result on GitHub's Windows runner (`ui-capture.yml`, 96 dpi, 1024×720 window, en-US):
+- Before the fix (origin/main app with the new drive), run [50734824369](https://github.com/streamentry/windows-foundry/actions/runs/50734824369): fails in all three modes, title not on screen, focus on Confirm.
+- A first attempt that only scrolled back to the title after focus, run [50734819397](https://github.com/streamentry/windows-foundry/actions/runs/50734819397): still fails; the scroll-back correctly refused because Confirm and the title cannot both fit. That led to pinning the buttons.
+- Buttons pinned, help text still above the fields, run [50735751999](https://github.com/streamentry/windows-foundry/actions/runs/50735751999): the title shows, but the window image shows the Total box below the fold. That led to moving the help text and adding the five-field check.
+- Final: run [50736920182](https://github.com/streamentry/windows-foundry/actions/runs/50736920182) passes every check in all three modes (title shown, no hidden fields, focus on Confirm and next, theme checks unchanged). The keyboard-only drive (`tests/ui/keyboard-only.ps1`) also passes on the final build, run [50737326557](https://github.com/streamentry/windows-foundry/actions/runs/50737326557), so the new layout keeps the Tab order and focus checks.
+
+Not covered: 150% and 200% scale and windows shorter than 720 px, where the fields scroll again (the buttons stay put); long localized labels; a Windows 11 PC (the local desktop was locked during this unattended run).
