@@ -186,7 +186,7 @@ try {
     Wait-Until { Test-Element 'PrimaryButton' } 'the filing dialog'
     Tab-To 'PrimaryButton' 6 | Out-Null
     Press Enter
-    Wait-Until { (& $countIn) -eq 0 -and (Test-Enabled 'Recovery') } 'every invoice to be filed'
+    Wait-Until { (& $countIn) -eq 0 -and (Test-Enabled 'Invoices') } 'every invoice to be filed'
 
     # 3. Focus after filing: Save handoff, or the More button that holds it.
     $want = Expected-Home 'Handoff'
@@ -211,7 +211,7 @@ try {
     Wait-Typed $target 'CSV path'
     $saveTabs = Tab-To 'PrimaryButton' 6
     Press Enter
-    Wait-Until { [IO.File]::Exists($target) -and (Test-Enabled 'Handoff') } 'the handoff CSV to be saved' 20000
+    Wait-Until { [IO.File]::Exists($target) -and (Test-Enabled 'Invoices') } 'the handoff CSV to be saved' 20000
     $f = Wait-FocusKey $want 'saving the handoff CSV'
     Write-Step "w$width-handoff" @{ route = $handoffRoute; tabsToSave = $saveTabs; focusAfter = (Key-Of $f); expected = $want }
     if ((Key-Of $f) -ne $want) { throw "At $width px after saving the handoff focus is on '$($f.Name)' ($(Key-Of $f)), not on $want" }
@@ -221,7 +221,7 @@ try {
     Wait-Until { Test-Element 'PrimaryButton' } 'the undo dialog'
     Tab-To 'PrimaryButton' 6 | Out-Null
     Press Enter
-    Wait-Until { (& $countIn) -eq 3 -and (Test-Enabled 'Recovery') } 'every invoice to be restored'
+    Wait-Until { (& $countIn) -eq 3 -and (Test-Enabled 'Invoices') } 'every invoice to be restored'
     foreach ($k in $hashes.Keys) { if ((Get-Hash (Join-Path $inbox $k)) -ne $hashes[$k]) { throw "$k changed content after the undo" } }
     $wantUndo = Expected-Home 'Recovery'
     $f = Wait-FocusKey $wantUndo 'undo'
