@@ -59,6 +59,14 @@
       "date": "2026-12-21",
       "source": "PRODUCT.md#save-handoff-dialog-tab-stops-explained-2026-12-21",
       "public": false
+    },
+    {
+      "id": "light-dark-high-contrast",
+      "result": "With invoices read, the CI-built app follows the light and dark app theme and, in Windows high contrast, uses only system colors apart from the title-bar icon; no unnamed controls in any mode (3 of 3 runs on a GitHub Windows runner). A build with one fixed background tint fails the dark and high contrast checks.",
+      "caveat": "GitHub Windows Server runner, not a Windows 11 PC; 96 dpi only (150% and 200% not checked); one high contrast scheme; window maximized; unpackaged x64 Native AOT exe without telemetry values; en-US; Narrator not covered.",
+      "date": "2026-12-21",
+      "source": "PRODUCT.md#light-dark-and-high-contrast-2026-12-21",
+      "public": false
     }
   ]
 }
