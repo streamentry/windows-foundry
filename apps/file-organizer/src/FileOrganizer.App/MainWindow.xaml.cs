@@ -213,6 +213,7 @@ public sealed partial class MainWindow : Window
     private void ResultsSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         current = Results.SelectedItem as DocRow;
+        ToolTipService.SetToolTip(ConfirmTitle, current?.File); // The title trims a long file name; the tooltip shows all of it.
         if (current is null) { ConfirmTitle.Text = ""; SourceText.Text = ""; Busy(false); return; }
         var doc = current.Document;
         ConfirmTitle.Text = current.File;

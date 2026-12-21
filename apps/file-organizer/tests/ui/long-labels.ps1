@@ -102,7 +102,14 @@ try {
   foreach ($id in 'ConfirmTitle', 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox', 'ConfirmButton', 'SkipButton') {
     $c = & $rect $id
     $r = $c.BoundingRectangle
-    $geo[$id] = [ordered]@{ top = [math]::Round($r.Top); bottom = [math]::Round($r.Bottom); left = [math]::Round($r.Left); right = [math]::Round($r.Right); offscreen = [bool]$c.IsOffscreen; enabled = [bool]$c.IsEnabled }
+    # A control with no bounds (for example one scrolled out of its panel) reports an empty rectangle whose edges are
+    # infinite, so it is recorded without numbers and the failure says so.
+    if ($r.IsEmpty) {
+      $failures.Add("${Language} at ${Width} px: $id has no bounds on screen")
+      $geo[$id] = [ordered]@{ top = $null; bottom = $null; left = $null; right = $null; offscreen = [bool]$c.IsOffscreen; enabled = [bool]$c.IsEnabled }
+    } else {
+      $geo[$id] = [ordered]@{ top = [math]::Round($r.Top); bottom = [math]::Round($r.Bottom); left = [math]::Round($r.Left); right = [math]::Round($r.Right); offscreen = [bool]$c.IsOffscreen; enabled = [bool]$c.IsEnabled }
+    }
   }
 
   $inPanel = { param($id) $c = & $rect $id; $r = $c.BoundingRectangle; -not $c.IsOffscreen -and -not $r.IsEmpty -and $r.Top -ge $panel.Top - 1 -and $r.Bottom -le $panel.Bottom + 1 }
@@ -150,8 +157,11 @@ try {
   if ([FoundryUi.Native]::DwmGetWindowAttribute([IntPtr]$app.Window.Current.NativeWindowHandle, 9, [ref]$frame, 16) -ne 0) { throw 'DwmGetWindowAttribute failed' }
   $edgeInk = $null; $fieldInk = $null
   $bmp = [Drawing.Bitmap]::new($shot.Path)
+  $total = (& $rect 'TotalBox').BoundingRectangle
   try {
-    if ($bmp.Width -ne $frame.Right - $frame.Left -or $bmp.Height -ne $frame.Bottom - $frame.Top) {
+    if ($confirm.IsEmpty -or $total.IsEmpty) {
+      $failures.Add("${Language} at ${Width} px: the pixel checks were skipped, because a control on the form has no bounds")
+    } elseif ($bmp.Width -ne $frame.Right - $frame.Left -or $bmp.Height -ne $frame.Bottom - $frame.Top) {
       $failures.Add("${Language} at ${Width} px: the capture is $($bmp.Width) x $($bmp.Height), not the window's visible frame")
     } else {
       $ox = $frame.Left; $oy = $frame.Top
@@ -162,7 +172,6 @@ try {
       $edgeInk = Get-PixelMaxDelta $bmp ($colRight - 6) ($colRight - 1) $rowTop $rowBottom $paper
       if ($edgeInk -gt 40) { $failures.Add("${Language} at ${Width} px: the pinned row runs into the form's right edge (a pixel differs from the background by $([math]::Round($edgeInk)) of 255)") }
       # Just above the field panel's bottom edge there must be background: a field cut off there shows its text or border.
-      $total = (& $rect 'TotalBox').BoundingRectangle
       $bandTop = [int]($panel.Bottom - $oy) - 6; $bandBottom = [int]($panel.Bottom - $oy) - 1
       $paperBand = Get-PixelMean $bmp 8 16 $bandTop $bandBottom
       $fieldInk = Get-PixelMaxDelta $bmp ([int]($total.Left - $ox) + 10) ([int]($total.Right - $ox) - 10) $bandTop $bandBottom $paperBand
