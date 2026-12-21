@@ -267,7 +267,7 @@ public sealed partial class MainWindow : Window
             if (busyNow || Root.XamlRoot is not { } root) return;
             // A tooltip is a popup too and can stay open for seconds; only a dialog or flyout is waited for.
             if (Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Any(p => p.Child is not ToolTip)) { held = 0; continue; }
-            target = candidates().FirstOrDefault(c => c.IsEnabled && c.Visibility == Visibility.Visible);
+            target = candidates().Where(c => c.IsEnabled && c.Visibility == Visibility.Visible).Select(Reachable).FirstOrDefault();
             if (target is null) return;
             if (ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(root), target)) { held++; continue; }
             held = 0;
@@ -275,13 +275,33 @@ public sealed partial class MainWindow : Window
             if (!target.Focus(FocusState.Keyboard))
             {
                 // Not focusable (for example in the command bar's overflow menu): try the next candidate once.
-                var rest = candidates().SkipWhile(c => !ReferenceEquals(c, target)).Skip(1)
+                var rest = candidates().Select(Reachable).SkipWhile(c => !ReferenceEquals(c, target)).Skip(1)
                     .FirstOrDefault(c => c.IsEnabled && c.Visibility == Visibility.Visible && c.Focus(FocusState.Keyboard));
                 if (rest is null) return;
                 candidates = () => [rest];
             }
         }
         if (held >= 2 && target is not null) focused?.Invoke(target);
+    }
+
+    /// <summary>
+    /// The control that takes keyboard focus for a command. In a narrow window a command bar button moves into the
+    /// overflow menu, where it cannot take focus while the menu is closed; the More button that opens the menu stands
+    /// in for it, so Enter leads to the next step instead of focus staying on an unrelated control.
+    /// </summary>
+    private Control Reachable(Control c) =>
+        c is AppBarButton { IsInOverflow: true } && MoreButton() is { IsEnabled: true, Visibility: Visibility.Visible } more ? more : c;
+
+    private Button? MoreButton() => Descendants(Commands).OfType<Button>().FirstOrDefault(b => b.Name == "MoreButton");
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        for (int i = 0; i < Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(root, i);
+            yield return child;
+            foreach (var d in Descendants(child)) yield return d;
+        }
     }
 
     private void ConfirmClicked(object sender, RoutedEventArgs e)
