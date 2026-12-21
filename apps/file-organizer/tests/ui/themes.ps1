@@ -208,7 +208,7 @@ try {
       $shot = Save-FoundryWindowImage $app (Join-Path $Out "$($mode.ToLower()).png")
       $unnamed = @(Get-FoundryAccessibilityIssues $app)
       # The confirm form must open at its title, with focus still in the form (first empty field or Confirm).
-      $panel = (Find-FoundryElement $app 'ConfirmPanel').Current.BoundingRectangle
+      $panel = (Find-FoundryElement $app 'ConfirmScroll').Current.BoundingRectangle
       $title = (Find-FoundryElement $app 'ConfirmTitle').Current
       $focus = Get-FoundryFocus $app
       $titleShown = -not $title.IsOffscreen -and $title.BoundingRectangle.Top -ge $panel.Top - 1 -and $title.BoundingRectangle.Bottom -le $panel.Bottom + 1

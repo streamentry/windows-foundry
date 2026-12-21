@@ -215,7 +215,7 @@ public sealed partial class MainWindow : Window
         if (current is null) { ConfirmTitle.Text = ""; SourceText.Text = ""; Busy(false); return; }
         var doc = current.Document;
         ConfirmTitle.Text = current.File;
-        ConfirmPanel.ChangeView(null, 0, null, true); // Each invoice's form starts at its title.
+        ConfirmScroll.ChangeView(null, 0, null, true); // Each invoice's form starts at its title.
         var c = current.Confirmed;
         string?[] values = c is not null ? [c.Supplier, c.InvoiceId, c.Date, c.Currency, c.Total] : FieldNames.Select(f => Prefilled(doc, f)).ToArray();
         for (int i = 0; i < Boxes.Length; i++) Boxes[i].Text = values[i] ?? "";
@@ -237,15 +237,16 @@ public sealed partial class MainWindow : Window
             : [Boxes.FirstOrDefault(b => b.Text.Length == 0) ?? (Control)ConfirmButton], ShowFormTitle);
 
     /// <summary>
-    /// Scrolls the confirm form back to its title once focus has landed, when the focused control still fits in the
-    /// panel with the title above it. Focusing a field scrolled the panel just far enough to show that field, which cut
-    /// off the title ("Invoice 1 of 4") and the help text at 720 px. A control that only fits scrolled stays in view.
+    /// Scrolls the confirm form back to its title once focus has landed, when the focused field still fits below the
+    /// title. Focusing a control scrolled the form just far enough to show it, which cut off the title and the help text
+    /// in a 720 px window. Confirm and Skip sit below the scrolling area, so they never scroll; a field that only fits
+    /// scrolled stays in view.
     /// </summary>
     private void ShowFormTitle(Control focused)
     {
-        if (ConfirmPanel.Content is not UIElement content || ConfirmPanel.VerticalOffset == 0) return;
+        if (ConfirmScroll.Content is not UIElement content || ConfirmScroll.VerticalOffset == 0) return;
         double bottom = focused.TransformToVisual(content).TransformPoint(new global::Windows.Foundation.Point(0, focused.ActualHeight)).Y;
-        if (bottom <= ConfirmPanel.ViewportHeight) ConfirmPanel.ChangeView(null, 0, null, true);
+        if (bottom <= ConfirmScroll.ViewportHeight) ConfirmScroll.ChangeView(null, 0, null, true);
     }
 
     /// <summary>
