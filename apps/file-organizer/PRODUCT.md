@@ -465,3 +465,14 @@ Result on GitHub's Windows runner (`ui-capture.yml`, 96 dpi, en-US, x64 Native A
 - After the fix, run [50771218155](https://github.com/streamentry/windows-foundry/actions/runs/50771218155) passes every check at both widths, and so does run [50773918278](https://github.com/streamentry/windows-foundry/actions/runs/50773918278) (2 of 2). The keyboard-only drive passes on the fixed build, run [50772578635](https://github.com/streamentry/windows-foundry/actions/runs/50772578635), so the change keeps the maximized focus checks. Local: `foundry check file-organizer` (155 core and 59 Windows tests pass), `foundry validate` (19 apps), `tools/tests` OK; the drive did not run locally (desktop locked).
 
 Not covered: Narrator speech, 150% and 200% scale, long localized labels (more commands overflow, as in hi-IN), a Windows 11 PC (the local desktop was locked during this unattended run).
+
+## Confirm form in de-DE at 720 px (2026-12-21, open defects)
+`tests/ui/long-labels.ps1` launches the published x64 Native AOT app with `FOUNDRY_UI_LANGUAGE=de-DE`, resizes it to 720 x 720, reads four invoices and checks the form's geometry with UI Automation. Run [50808261132](https://github.com/streamentry/windows-foundry/actions/runs/50808261132) on GitHub's Windows runner (`ui-capture.yml`, 96 dpi): the drive passed (title and five fields inside the scrolling panel, Confirm and Skip below it, no unnamed controls).
+
+The screenshot from the same run shows two defects that this geometry check did not catch, so item 4 stays open:
+- The Skip button's label is cut off at the window's right edge ("Überspringen (nicht ab…").
+- The Total box is partly covered by the pinned Confirm and Skip row; the scrolling panel does not hold the title and all five fields at this height.
+
+The capture (`confirm-de-de-720.png`) is in the run's `ui-capture-file-organizer` artifact (14 days). Likely cause, not yet confirmed: the confirm column is narrower than the two pinned buttons side by side at de-DE label lengths, and the pinned row is a horizontal `StackPanel`.
+
+Next: (1) lay the pinned buttons out so both fit the column at 720 px (for example two equal star columns, or stacked full-width buttons below a narrow column); (2) extend the drive with a pixel check on the window image (no button fill in the rightmost columns; no field text under the pinned row) so the screenshot defects fail CI; (3) repeat for hi-IN and at 1024 px.
