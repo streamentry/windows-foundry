@@ -67,6 +67,14 @@
       "date": "2026-12-21",
       "source": "PRODUCT.md#light-dark-and-high-contrast-2026-12-21",
       "public": false
+    },
+    {
+      "id": "confirm-form-title-and-fields-visible",
+      "result": "With invoices read, the CI-built app opens the confirm form with the invoice title and all five fields fully visible and focus on Confirm and next, in light, dark and high contrast at a 1024x720 window. The pre-fix build fails the same check (title scrolled out of view).",
+      "caveat": "GitHub Windows Server runner, not a Windows 11 PC; 96 dpi only; en-US labels; one window size; unpackaged x64 Native AOT exe without telemetry values.",
+      "date": "2026-12-21",
+      "source": "PRODUCT.md#confirm-form-opens-at-its-title-2026-12-21",
+      "public": false
     }
   ]
 }
