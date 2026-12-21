@@ -230,3 +230,11 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Open: item 1 (user study, benchmark), 2.1, 2.2 remainder, 2.3, 3, 4 (confirm form layout at 720 px in de-DE, hi-IN; Narrator; 150/200%; other high contrast schemes), 5 (launch locales), 6.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) optional: switch the main checkout's `origin` to HTTPS.
 - Next run: fix the confirm form's pinned button row so Skip is not cut at 720 px in de-DE and the Total box clears the buttons; add a pixel check on the window capture (no button fill in the rightmost columns, no field text under the pinned row) to `long-labels.ps1` so these defects fail CI.
+
+## 2026-12-22 00:12 (local) — improvement — IN PROGRESS
+- Overlap guard: no open PR, newest entry DONE (PR #73 merged, 2026-12-21 20:11). The main checkout is still on `site/i18n-batch1` with another session's uncommitted site work and its `origin` still uses SSH; this run fetched over HTTPS and works in a separate worktree (`wf-loop-1222`, branch `idea-loop/2026-12-22-invoice-inbox-confirm-pinned-row`) from origin/main b0771ca, leaving that checkout untouched.
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) item 4, confirm form at 720 px in de-DE: Skip label cut at the right edge and Total box under the pinned row (open defects from 2026-12-21 20:11) — taken (last run's next action; focus app). Extension of existing work; no registry record.
+  - OFL-11 offline budget — not advanced (one-release-at-a-time rule); no new evidence. No new ideas logged.
+- Work: in progress — pinned button row layout fix in `MainWindow.xaml`, and a pixel check added to `tests/ui/long-labels.ps1`.
+- Store, PR, owner action and next run: to be recorded at the end of this run.

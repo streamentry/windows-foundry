@@ -10,9 +10,11 @@ confirm form is open. With real UI Automation geometry (no key presses, no typin
   - Confirm and Skip are pinned below that panel (their top edge is at or below the panel's bottom edge), on screen,
     inside the window, and do not overlap each other, so a pinned button never covers a field or another button;
   - every interactive control in the window has an accessible name.
-A window PNG is saved for review. UI Automation reports geometry, not text clipping, so this check does not prove a
-label is wrapped or unclipped by eye; the PNG is kept for that. The first pass also measures each field's height
-so a field that shrinks below one line of text is visible in the summary.
+UI Automation reports a control that is cut off with only its visible part, so the drive also compares each field's
+height with the tallest one, and checks that Confirm and Skip end well inside the form column. It then reads the
+window's PNG pixels, mapped from the window's visible frame: the pinned row must not show ink at the form's right edge,
+and no field may show text or a border just above the field panel's bottom edge. A window PNG is saved for review;
+whether a label wraps or fits inside its button is still judged from that PNG by eye.
 It does not change any Windows setting, so it runs on any desktop of the GitHub runner or a local session.
 
 Usage: pwsh -File long-labels.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-Language de-DE] [-Width 720] [-Height 720]
@@ -37,6 +39,33 @@ New-Item -ItemType Directory -Force -Path $inbox | Out-Null
 $inbox = (Get-Item $inbox).FullName
 foreach ($i in 1..4) {
   [IO.File]::WriteAllText((Join-Path $inbox "invoice-$i.txt"), "Supplier: Langwierige Musterlieferanten Gesellschaft mit beschränkter Haftung $i`nInvoice ID: LL-2026-$i`nDate: 2026-11-0$i`nCurrency: EUR`nTotal: 1234.56`n")
+}
+
+# Pixel helpers for the PNG. They are local to this drive; the shared module is not changed.
+function Get-PixelDelta([double[]]$A, [double[]]$B) {
+  [Math]::Max([Math]::Abs($A[0] - $B[0]), [Math]::Max([Math]::Abs($A[1] - $B[1]), [Math]::Abs($A[2] - $B[2])))
+}
+function Get-PixelMean([Drawing.Bitmap]$Bitmap, [int]$X0, [int]$X1, [int]$Y0, [int]$Y1) {
+  $sum = [double[]]@(0.0, 0.0, 0.0); $n = 0
+  for ($y = $Y0; $y -le $Y1; $y++) {
+    for ($x = $X0; $x -le $X1; $x++) {
+      $c = $Bitmap.GetPixel($x, $y)
+      $sum[0] += $c.R; $sum[1] += $c.G; $sum[2] += $c.B; $n++
+    }
+  }
+  if ($n -eq 0) { throw "No pixels in $X0..$X1 x $Y0..$Y1" }
+  , [double[]]@(($sum[0] / $n), ($sum[1] / $n), ($sum[2] / $n))
+}
+function Get-PixelMaxDelta([Drawing.Bitmap]$Bitmap, [int]$X0, [int]$X1, [int]$Y0, [int]$Y1, [double[]]$Reference) {
+  $max = 0.0
+  for ($y = $Y0; $y -le $Y1; $y++) {
+    for ($x = $X0; $x -le $X1; $x++) {
+      $c = $Bitmap.GetPixel($x, $y)
+      $d = Get-PixelDelta ([double[]]@($c.R, $c.G, $c.B)) $Reference
+      if ($d -gt $max) { $max = $d }
+    }
+  }
+  $max
 }
 
 $failures = [Collections.Generic.List[string]]::new()
@@ -86,10 +115,51 @@ try {
   $unnamed = @(Get-FoundryAccessibilityIssues $app)
   if ($unnamed.Count) { $failures.Add("${Language} at ${Width} px: $($unnamed.Count) control(s) without an accessible name: $(($unnamed | ForEach-Object { "$($_.Type) $($_.AutomationId)" }) -join ', ')") }
 
+  # Each field must be as tall as the tallest one (a field cut off by the panel reports only its visible part), and
+  # Confirm and Skip must end inside the form column.
+  $fieldIds = 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox'
+  $tallest = ($fieldIds | ForEach-Object { $geo[$_].bottom - $geo[$_].top } | Measure-Object -Maximum).Maximum
+  foreach ($id in $fieldIds) {
+    $h = $geo[$id].bottom - $geo[$id].top
+    if ($h -lt $tallest - 2) { $failures.Add("${Language} at ${Width} px: $id is cut off by the field panel (visible $h of $tallest px)") }
+  }
+  foreach ($id in 'ConfirmButton', 'SkipButton') {
+    # A button cut off by the window's layout reports a rectangle that ends at the form's edge.
+    if ((& $rect $id).BoundingRectangle.Right -gt $panel.Right - 2) { $failures.Add("${Language} at ${Width} px: $id reaches the form column's right edge, so its label may be cut off") }
+  }
+
+  # Pixels. The PNG starts at the window's visible frame (DWM), so UI Automation screen coordinates map to it by that
+  # origin. Right edge: the pinned row must stay inside the window's padding, so its pixels match the left padding on
+  # the same rows. Field bottoms: the rows just above the field panel's bottom edge must be background, not a field.
+  $frame = [FoundryUi.Native+RECT]::new()
+  if ([FoundryUi.Native]::DwmGetWindowAttribute([IntPtr]$app.Window.Current.NativeWindowHandle, 9, [ref]$frame, 16) -ne 0) { throw 'DwmGetWindowAttribute failed' }
+  $edgeInk = $null; $fieldInk = $null
+  $bmp = [Drawing.Bitmap]::new($shot.Path)
+  try {
+    if ($bmp.Width -ne $frame.Right - $frame.Left -or $bmp.Height -ne $frame.Bottom - $frame.Top) {
+      $failures.Add("${Language} at ${Width} px: the capture is $($bmp.Width) x $($bmp.Height), not the window's visible frame")
+    } else {
+      $ox = $frame.Left; $oy = $frame.Top
+      # The pinned row at the form column's right edge: a button cut off there leaves its label's ink in those columns.
+      $rowTop = [int]($confirm.Top - $oy) + 3; $rowBottom = [int]($confirm.Bottom - $oy) - 3
+      $paper = Get-PixelMean $bmp 8 16 $rowTop $rowBottom
+      $colRight = [int]($panel.Right - $ox)
+      $edgeInk = Get-PixelMaxDelta $bmp ($colRight - 6) ($colRight - 1) $rowTop $rowBottom $paper
+      if ($edgeInk -gt 40) { $failures.Add("${Language} at ${Width} px: the pinned row runs into the form's right edge (a pixel differs from the background by $([math]::Round($edgeInk)) of 255)") }
+      # Just above the field panel's bottom edge there must be background: a field cut off there shows its text or border.
+      $total = (& $rect 'TotalBox').BoundingRectangle
+      $bandTop = [int]($panel.Bottom - $oy) - 6; $bandBottom = [int]($panel.Bottom - $oy) - 1
+      $paperBand = Get-PixelMean $bmp 8 16 $bandTop $bandBottom
+      $fieldInk = Get-PixelMaxDelta $bmp ([int]($total.Left - $ox) + 10) ([int]($total.Right - $ox) - 10) $bandTop $bandBottom $paperBand
+      if ($fieldInk -gt 40) { $failures.Add("${Language} at ${Width} px: a field runs into the pinned row (the Total box is cut off at the field panel's bottom edge; a pixel differs by $([math]::Round($fieldInk)) of 255)") }
+    }
+  } finally { $bmp.Dispose() }
+
   $summary = [ordered]@{
     language = $Language; requestedWidth = $Width; windowWidth = [math]::Round($win.Width); windowHeight = [math]::Round($win.Height)
     dpi = $shot.Dpi; image = (Split-Path $shot.Path -Leaf); panel = [ordered]@{ top = [math]::Round($panel.Top); bottom = [math]::Round($panel.Bottom); height = [math]::Round($panel.Height) }
     controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count
+    pixels = [ordered]@{ frame = "$($frame.Left),$($frame.Top)"; pinnedRowEdgeDelta = $edgeInk; totalFieldBottomDelta = $fieldInk }
   }
 } finally {
   if ($app) { Stop-FoundryApp $app }
