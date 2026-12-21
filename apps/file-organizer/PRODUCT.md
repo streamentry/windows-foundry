@@ -415,3 +415,20 @@ Fix (test only, no app change): `keyboard-only.ps1` waits until the focused box 
 Result: 4 of 4 runs on GitHub's Windows runner through `ui-capture.yml` pass every check, with Save 1 Tab from the path box in both dialogs (runs [50680929108](https://github.com/streamentry/windows-foundry/actions/runs/50680929108), [50681207927](https://github.com/streamentry/windows-foundry/actions/runs/50681207927), [50681510614](https://github.com/streamentry/windows-foundry/actions/runs/50681510614), [50681833573](https://github.com/streamentry/windows-foundry/actions/runs/50681833573)). Path arrival: Save handoff 581 to 887 ms, Reconciliation CSV 2 to 129 ms. Before the wait, run [50680561879](https://github.com/streamentry/windows-foundry/actions/runs/50680561879) logged the stops as path box, path box, path box, Save. Same environment and caveats as the section above. The local desktop was locked during this unattended run, so the drive did not run locally.
 
 Still open from item 4: the overflow menu in a narrow window, Narrator speech, high contrast, dark theme, 150% and 200% scale, and the local Windows 11 run. Other text typed by the drive (Folder, the missing supplier) still uses the fixed 150 ms wait; it has not failed, but `Wait-Typed` is the fix if it does.
+
+## Light, dark and high contrast (2026-12-21)
+
+`tests/ui/themes.ps1` opens the published x64 Native AOT app with four invoices read (list filled, confirm form open, window maximized) in three modes and checks each from the real window image:
+- Light and Dark: sets the per-user app theme; the window must follow it (median luminance above 0.75 in Light, below 0.25 in Dark).
+- High contrast: turns on Windows high contrast (SPI_SETHIGHCONTRAST, per user, no admin), reads the system colors it set, and requires the window to be drawn in those colors. A pixel passes when it is near a system color or a blend of two (anti-aliased text). A filled area (a 3×3 block of one color) must be a system color itself, so a pale fixed tint cannot pass as a blend of white and gray. Limit: 0.5% of pixels for each rule.
+- Every mode: no interactive control without an accessible name.
+
+It switches a Windows display setting while it runs, so it refuses to run outside GitHub Actions unless `-AllowSystemChanges` is given, and restores the theme and high contrast setting it found.
+
+Result on GitHub's Windows runner (`ui-capture.yml`, 96 dpi, en-US): runs 50707700794 and 50708110784 (blend rule only) and 50708608133 (final script, both rules) pass every check. Light median luminance 1.0, Dark 0.0. In high contrast, Windows applied its black scheme (yellow title bar); 0.014% of pixels are off-palette, all of them the app icon in the title bar (the icon's own greens, expected), and filled off-palette areas are 0.0003%. 0 unnamed controls in each mode. The app uses only system theme resources (no fixed colors in XAML or code), which this confirms in the built app.
+
+Control: a branch that only adds `Background="#E6F5EC"` (the design's light tint) to the root grid fails the drive. Dark fails at median luminance 0.945; high contrast fails the filled-area rule at 52.8% (run 50708611166, final script). The first version of the script, with only the blend rule, passed that tint in high contrast (run 50708119068); the filled-area rule was added because of it. The control branch was deleted afterwards.
+
+Found, not fixed: in every mode the confirm form opens scrolled down, so its title (`Invoice 1 of 4`) and the first line of the help text are cut off at the top of the panel at 720 px height. Focus on the first field brings that field into view, past the heading. Next step: scroll the panel to the top when it opens and then focus the field, and assert the title is on screen.
+
+Not covered: 150% and 200% scale (the runner's display is fixed at 96 dpi; changing it needs a sign-out or an undocumented API), the other three high contrast themes, Narrator speech, the overflow menu in a narrow window, and a Windows 11 PC (the local desktop was locked during this run).
