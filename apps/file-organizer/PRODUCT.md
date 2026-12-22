@@ -607,3 +607,30 @@ Windows App Certification Kit on the same test package (informational for the te
 Owner decision: an interrupted batch's undo history lives in the package's `LocalCache`. Whether uninstalling the package removes it was not checked (the smoke test uninstalls with `Remove-AppxPackage`, which deletes package data unless told to keep it). Decide whether that is acceptable for the Store build, or keep the journal outside the package.
 
 Not covered, so release checklist item 2.2 stays open for ARM64: the installed ARM64 package (no ARM64 hardware or runner here); the Store-signed package and Store install path; the Velopack installer; disk full; power loss and disk write caching; PDF and scanned invoices. The test package is signed with a temporary CI certificate, is not Store-signed, is not uploadable, and the certificate is removed after the step. The runs use GitHub's runner (96 dpi, an administrator account), not a Windows 11 PC.
+
+## Networking blocked before launch, installed x64 test package (2026-12-22)
+
+Release checklist item 3.1 (ROADMAP, offline release checks: "Block outbound traffic before launch"). `tests/ui/networking-blocked.ps1` runs on the test-flavor x64 MSIX that `msix-package.yml` installs on GitHub's runner, through `tools/msix-smoke.ps1 -Drive`, between the first launch and the in-place update. It needs an administrator session to add firewall rules, which the runner has. Run it from a branch with:
+
+```powershell
+gh workflow run msix-package.yml --ref <branch> -f slug=file-organizer -f version=0.1.0 -f flavor=test -f drive=apps/file-organizer/tests/ui/networking-blocked.ps1
+```
+
+What the drive does:
+- Positive control first. `System32\curl.exe` reaches `https://github.com` (exit 0), is stopped by an outbound Windows Firewall rule for its own path (exit 7, could not connect), and reaches it again once that rule is removed (exit 0). If any of the three fails, the run fails instead of reporting that the app worked offline.
+- Before the app's first launch, an outbound block rule is created for the installed executable (`-Program`, all profiles). The drive checks that the rule names that executable; after the run it removes the rule and checks the removal.
+- Four launches under that rule, through the app's window and package activation:
+  1. Read and confirm 6 synthetic invoices, file them into `Filed\YYYY-MM`, save the handoff and reconciliation CSV files; close.
+  2. Relaunch; undo the filing; close.
+  3. Relaunch; Scan, Move, then undo; close.
+  4. Relaunch; nothing left to restore; 10 s idle; close.
+- Checks after the last launch: each of the 26 synthetic files (6 invoices and 20 notes) is back at its original path with its original SHA-256; the inbox holds no file other than those 26 and the CSV exports; the handoff CSV names all 6 suppliers.
+
+Results:
+- Passed in [run 51069832368](https://github.com/streamentry/windows-foundry/actions/runs/51069832368) (commit f864626, x64 job, Windows Server 2025 runner). The drive's summary: control exits 0, 7 and 0; the app rule named the installed executable; 6 of 6 suppliers in the handoff CSV; rule removed; app startup 812 ms. The smoke test passed every step: both signatures valid, install, launch and responsive after 2 s, this drive, in-place update 0.1.0.0 to 0.1.1.0, relaunch and responsive, uninstall. The journal was found under the package's `LocalCache`, as in the installed kill runs above. The ARM64 job built its package and passed; nothing was installed on ARM64.
+- Failed in [run 51067994651](https://github.com/streamentry/windows-foundry/actions/runs/51067994651) (commit aa2209d), at the control: `Get-Command curl.exe` found two copies on the runner (System32 and Git's `ucrt64`), so the path joined both and the call failed. No rule had been created. Fixed by naming the System32 copy in full.
+- On this PC, not elevated: the drive refuses to run without an elevated session, writes its summary with `result: failed`, leaves no firewall rule, and exits 1.
+
+Limits: the block covers this executable's connections only, so the run shows that the invoice task completes with the app's network stopped, not which connections the app attempted. The drive does not watch sockets; `tests/ui/outbound-traffic.ps1` does that for the unpackaged exe (2026-12-20). The source has no update check: a search for Velopack, UpdateManager and CheckForUpdates finds only the manifest's packaging list and a comment in `StoreReview.cs`.
+
+Not covered, so release checklist item 3 stays open: a standard user account under the block (the runner is an administrator); the signed or Store-signed package; ARM64; PDF and scanned invoices; real OneDrive placeholders; disk full.

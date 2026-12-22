@@ -155,6 +155,14 @@
       "date": "2026-12-22",
       "source": "PRODUCT.md#installed-msix-package-killed-mid-batch-and-mid-filing-2026-12-22",
       "public": false
+    },
+    {
+      "id": "installed-msix-app-networking-blocked",
+      "result": "A firewall block on the installed x64 test MSIX's executable, from its first launch, left the core invoice task complete: invoices read, confirmed, filed and exported to CSV, filing undone, 26 files moved and undone. Every file was restored with its original SHA-256; the handoff CSV named all 6 suppliers. Passed in 1 CI run.",
+      "caveat": "Test-flavor package signed by a temporary CI certificate (not Store-signed) on GitHub's Windows Server 2025 runner, administrator account; synthetic text files; no socket watch; standard user, signed package, ARM64, PDF and scanned invoices, OneDrive placeholders and disk full not covered; no update check exists yet.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#networking-blocked-before-launch-installed-x64-test-package-2026-12-22",
+      "public": false
     }
   ]
 }
