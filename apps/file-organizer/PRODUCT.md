@@ -634,3 +634,38 @@ Results:
 Limits: the block covers this executable's connections only, so the run shows that the invoice task completes with the app's network stopped, not which connections the app attempted. The drive does not watch sockets; `tests/ui/outbound-traffic.ps1` does that for the unpackaged exe (2026-12-20). The source has no update check: a search for Velopack, UpdateManager and CheckForUpdates finds only the manifest's packaging list and a comment in `StoreReview.cs`.
 
 Not covered, so release checklist item 3 stays open: a standard user account under the block (the runner is an administrator); the signed or Store-signed package; ARM64; PDF and scanned invoices; real OneDrive placeholders; disk full.
+
+## Disk full on a 64 MB NTFS volume (2026-12-23)
+Release checklist item 2.3, the disk-full half. New drive `tests/ui/disk-full.ps1` attaches a 64 MB fixed virtual disk on a free drive letter, formats it NTFS and fills it with zeros in shrinking chunks until a write is refused. It is a positive control: a 64 KB write must be refused, or the run fails. The invoice task then runs through the app's window on that volume, in three launches:
+1. Full volume: read and confirm 12 synthetic text invoices, File invoices, Save handoff, then Undo batches.
+2. Space freed (the filler is deleted): Undo batches until nothing is filed; read, confirm and file all 12; Save handoff; close.
+3. Undo batches until every invoice is back at its original path.
+
+After every step each invoice must be at exactly one of its two paths (its original name, or `Filed\2026-11\<date> <supplier> <id>.txt`) with its original SHA-256. The inbox may hold no other file except the CSV exports, so a partial CSV or a temporary report fails the run.
+
+Results (GitHub's Windows runner, Windows Server 2025, administrator account, 96 dpi, en-US):
+
+| Run | Build | Result |
+| --- | --- | --- |
+| [51121911148](https://github.com/streamentry/windows-foundry/actions/runs/51121911148) (`ui-capture.yml`) | cef3d4e, published x64 Native AOT exe | drive exit 0 in 15.7 s |
+| [51124412013](https://github.com/streamentry/windows-foundry/actions/runs/51124412013) (`ui-capture.yml`) | 1e74ed1, same exe; logs the filing status | drive exit 0 in 16.6 s |
+| [51124427040](https://github.com/streamentry/windows-foundry/actions/runs/51124427040) (`msix-package.yml`) | 1e74ed1, x64 test MSIX installed | drive exit 0 against the installed `FileOrganizer.App.exe`; signature, in-place update 0.1.0.0 to 0.1.1.0 and uninstall pass |
+
+What the runs show (the counts are identical in all three; the installed-package summary is quoted):
+- Volume: a fixed NTFS volume of 65,990,656 bytes. Free space reaches 0 bytes and a 64 KB write is refused with `0x80070070` (ERROR_DISK_FULL).
+- Full volume, File invoices: "Filed 4 invoices; 8 held back." Every invoice was at exactly one of its two paths with its SHA-256, and the 8 held back stayed in place.
+- Save handoff on the full volume: refused with "There is not enough space on the disk." No handoff CSV and no `.invoice-report-*.tmp` was left in the inbox.
+- Undo batches on the full volume: all 12 back at their original paths (the 4 moved ones restored while the volume was still full).
+- Space freed (53,624,832 bytes free): File invoices filed 12 of 12; Save handoff wrote one CSV that names all 12 suppliers; Undo batches restored all 12 and the drive's final check passed.
+- The installed package's journal was found under its `LocalCache` (`...\Packages\WindowsFoundry.LocalTest.FileOrganizer_kg29vda0cvs3c\LocalCache\...\move-journal`), as in the earlier installed-package runs.
+
+Findings, for owner review (none is fixed in this change):
+1. A filing batch on a full volume moves part of the batch: 4 of 12 here, with 8 held back and a per-file reason. Nothing was lost or overwritten, but that month's handoff stays partial until space is freed. The drive checks the files, not the reason text shown on each row.
+2. The export error shows the .NET runtime's message with the temporary report's name (`.invoice-report-<guid>.tmp`), not the file the user chose. It is English in every locale. A localized message that names the chosen file would fix it, but it needs new strings in all 31 locales.
+3. The filing status reads "Filed 4 invoices; 8 held back. Undo batches undoes this. Export handoff CSV lists every file." The middle sentence is awkward English. It is an existing string, so the copy needs review in every locale.
+
+Not covered: the category Move (Scan, then Move) on a full volume, which uses the same journal but creates category folders; a standard user account; a real OneDrive placeholder (the other half of item 2.3); ARM64 (the drive ran on x64 only; the ARM64 job built its package); PDF and scanned invoices; and any disk that is not a virtual disk. The drive needs an elevated session, so it did not run on this PC's desktop. Non-elevated check on this PC: the drive refuses before it creates a disk, writes its summary with `result: failed`, and exits 1.
+
+Local checks (2026-12-23): `foundry validate` passes (19 apps); `tools/tests` 42 OK; `foundry affected --base origin/main` lists all 19 apps, because the work log sits outside the app-scoped paths; `foundry check file-organizer` on this PC: build succeeded with 0 warnings and 0 errors; 155 core and 59 Windows tests pass (the Windows tests took about 13 minutes here).
+
+Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).

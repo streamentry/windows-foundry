@@ -163,6 +163,14 @@
       "date": "2026-12-22",
       "source": "PRODUCT.md#networking-blocked-before-launch-installed-x64-test-package-2026-12-22",
       "public": false
+    },
+    {
+      "id": "disk-full-volume",
+      "result": "On a 64 MB NTFS volume that refused a 64 KB write, filing 12 synthetic invoices moved 4 and held 8 with per-file reasons; the handoff export was refused with no file left behind; undo restored all 12 on the full volume; after space was freed, all 12 were filed, exported and undone. No file was lost or overwritten (3 of 3 runs).",
+      "caveat": "Synthetic text invoices on one virtual NTFS volume, GitHub's Windows runner, administrator account, 96 dpi, en-US; the category Move on a full volume, a standard user, ARM64 install, PDF and scanned invoices and a real OneDrive placeholder are not covered; the drive checks the files and does not read the per-file reasons shown in the results list.",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#disk-full-on-a-64-mb-ntfs-volume-2026-12-23",
+      "public": false
     }
   ]
 }

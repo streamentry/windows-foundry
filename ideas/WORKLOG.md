@@ -323,7 +323,7 @@ Entry format:
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md), which still blocks all publishing; (2) decide whether the MSIX undo journal may live in the package's `LocalCache` (the 16:12 entry); (3) optional: switch the main checkout's `origin` to HTTPS and commit or discard its `site/i18n-batch1` work, which this run left alone.
 - Next run: Invoice Inbox item 2.3, disk full. The runner is an administrator, so a small VHD or quota-limited volume can hold the destination: fill it, check that Move refuses without losing or moving a file and that undo still works, and run it as a drive of `msix-package.yml` on the installed package. If that is not possible, a standard-user variant of `networking-blocked.ps1`.
 
-## 2026-12-23 00:12 (local) — improvement — IN PROGRESS
+## 2026-12-23 00:12 (local) — improvement — DONE (PR and merge state below)
 - Overlap guard: `gh pr list` returned no open PR; the newest entry was DONE (2026-12-22 20:19, PR #79 merged). Fetched origin over HTTPS (origin/main a0f6b16). Worked in a worktree inside this repo folder (`.claude/wt1223`), branch `idea-loop/2026-12-23-invoice-inbox-disk-full`. The main checkout (branch `site/i18n-batch1`) still has another session's uncommitted work and was not touched.
 - Plan: Invoice Inbox (`file-organizer`) checklist item 2.3, disk full (the 20:19 entry's next step). A new installed-package drive, `tests/ui/disk-full.ps1`, fills a small NTFS volume that the runner's administrator session creates, then checks filing, handoff export and undo on it. Focus app; extension of existing work, no registry record.
 - Ideas considered:
@@ -332,7 +332,11 @@ Entry format:
   - Item 4, running state: not taken; needs a test-only pause hook in the shipped app (owner decision).
   - OFL-11 offline budget and new ideas: not taken; one release at a time, no new evidence.
 - MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Data safety on a full disk gates any Store listing; this run adds safety evidence, not demand evidence. Hypothesis.
-- PR: pending.
-- Store: `file-organizer` not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (not verified live by this run).
-- Owner action needed: pending.
-- Next run: pending.
+- Work: `tests/ui/disk-full.ps1` (new). It attaches a 64 MB NTFS virtual disk, zero-fills it until a 64 KB write is refused (0x80070070), then runs the invoice task on that volume in three launches: filing and a refused handoff export on the full volume, undo; then, with space freed, undo, filing, handoff export and undo again. Every invoice is checked at exactly one path with its SHA-256 after each step. No app code changed. Not elevated, it refuses before creating a disk, writes its summary and exits 1 (checked on this PC).
+- Verification (CI): `ui-capture.yml` run 51121911148 (cef3d4e) and run 51124412013 (1e74ed1): drive exit 0 in 15.7 s and 16.6 s. `msix-package.yml` run 51124427040 (1e74ed1): the installed x64 test package passed the drive (exit 0), signature, in-place update 0.1.0.0 to 0.1.1.0 and uninstall; the ARM64 package built (the drive did not run on ARM64); the x64 job's 155 core and 59 Windows tests passed.
+- Verification (this PC): `foundry validate` passes (19 apps); `tools/tests` 42 OK; `foundry affected --base origin/main` lists all 19 apps (the work log is outside the app-scoped paths, as before); `foundry check file-organizer`: build 0 warnings, 0 errors; 155 core and 59 Windows tests pass.
+- Findings for owner review (PRODUCT.md, disk-full section): a filing batch on a full volume moved 4 of 12 and held 8 with per-file reasons; the export error names the temporary report file in English; the status sentence "Undo batches undoes this." is awkward.
+- PR: PR_LINK_PENDING.
+- Store: `file-organizer` not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run). Checklist item 2.3 stays open for a real OneDrive placeholder and the category Move on a full volume; items 1, 2.1, 2.2 (ARM64), 3, 4, 5 and 6 stay open as before.
+- Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md), which still blocks all publishing; (2) optional: a real OneDrive placeholder check (make a file online-only in a OneDrive folder, then run Preview), which closes the placeholder half of 2.3; (3) optional: decide whether the awkward status sentence and the English export error need the localized-string work (new keys in all 31 locales).
+- Next run: the category Move (Scan, then Move) on a full volume as its own drive, using the same virtual-disk setup as `disk-full.ps1`, since it creates category folders that the invoice filing does not; the real OneDrive placeholder stays an owner check.
