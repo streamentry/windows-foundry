@@ -12,7 +12,7 @@ After every step each file must be at exactly one of its two paths with its orig
 
 Language-neutral: it waits on buttons, dialogs and the file system, and reads only the numbers in the status line.
 The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal, one folder per inbox. An installed
-MSIX app keeps it in its package's LocalCache instead; InvoiceJournal.psm1 looks in both places.
+MSIX app may keep it in its package's LocalCache instead; InvoiceJournal.psm1 looks in both places.
 The script removes only the journal folder of its own temporary inbox, and only after the batch is finished.
 Each launch is maximized first: on GitHub's runner a new window is 754 px wide, where Move and Undo batches sit in the
 command bar's overflow menu, and the drive does not open that menu.
@@ -202,7 +202,7 @@ try {
 } finally {
   if ($app -and -not $app.Process.HasExited) { Stop-Hard $app }
   $summary = [ordered]@{
-    result = $result; failure = $failure; files = $Files; exe = $Exe; appUserModelId = $AppUserModelId
+    result = $result; failure = $failure; files = $Files; exe = $Exe; appUserModelId = $AppUserModelId; journal = (Get-Journal)
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'kill-mid-batch.json')

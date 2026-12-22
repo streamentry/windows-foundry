@@ -17,7 +17,7 @@ original SHA-256, and no other file may appear in the inbox.
 
 Language-neutral: it waits on buttons, dialogs and the file system, and reads only the numbers in the status line.
 The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal, one folder per inbox; an installed
-MSIX app keeps it in its package's LocalCache instead (InvoiceJournal.psm1 looks in both places).
+MSIX app may keep it in its package's LocalCache instead (InvoiceJournal.psm1 looks in both places).
 Confirming an invoice can add its supplier to supplier-memory.tsv beside that folder when the document carries sender
 keys; these fixtures carry none. The script still restores that file in each place if a run changed it, and records whether it did.
 The script removes only the journal folder of its own temporary inbox, and only after a pass.
@@ -245,7 +245,7 @@ try {
     }
   }
   $summary = [ordered]@{
-    result = $result; failure = $failure; invoices = $Invoices; exe = $Exe; appUserModelId = $AppUserModelId; supplierMemoryChanged = $memoryChanged
+    result = $result; failure = $failure; invoices = $Invoices; exe = $Exe; appUserModelId = $AppUserModelId; supplierMemoryChanged = $memoryChanged; journal = (Get-Journal)
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'kill-mid-filing.json')

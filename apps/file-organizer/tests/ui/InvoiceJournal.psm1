@@ -1,6 +1,7 @@
 # Where Invoice Inbox keeps its move journal, for the UI drives that kill the app mid-batch (kill-mid-batch.ps1 and
 # kill-mid-filing.ps1). The journal folder is named by the SHA-256 of the inbox path in upper case.
-# An app installed from an MSIX package writes %LOCALAPPDATA% through its package's LocalCache, so when a drive is
+# An app installed from an MSIX package may write %LOCALAPPDATA% through its package's LocalCache (file system
+# virtualization), so when a drive is
 # given -AppUserModelId both places are searched. A published (unpackaged) exe uses the real %LOCALAPPDATA% only.
 Set-StrictMode -Version Latest
 
