@@ -322,3 +322,17 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run). Checklist item 3 stays open for the signed package, a standard user, ARM64 and a socket capture on the installed package. Items 1, 2.1, 2.2 (ARM64), 2.3, 4, 5 and 6 are open as before.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md), which still blocks all publishing; (2) decide whether the MSIX undo journal may live in the package's `LocalCache` (the 16:12 entry); (3) optional: switch the main checkout's `origin` to HTTPS and commit or discard its `site/i18n-batch1` work, which this run left alone.
 - Next run: Invoice Inbox item 2.3, disk full. The runner is an administrator, so a small VHD or quota-limited volume can hold the destination: fill it, check that Move refuses without losing or moving a file and that undo still works, and run it as a drive of `msix-package.yml` on the installed package. If that is not possible, a standard-user variant of `networking-blocked.ps1`.
+
+## 2026-12-23 00:12 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list` returned no open PR; the newest entry was DONE (2026-12-22 20:19, PR #79 merged). Fetched origin over HTTPS (origin/main a0f6b16). Worked in a worktree inside this repo folder (`.claude/wt1223`), branch `idea-loop/2026-12-23-invoice-inbox-disk-full`. The main checkout (branch `site/i18n-batch1`) still has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) checklist item 2.3, disk full (the 20:19 entry's next step). A new installed-package drive, `tests/ui/disk-full.ps1`, fills a small NTFS volume that the runner's administrator session creates, then checks filing, handoff export and undo on it. Focus app; extension of existing work, no registry record.
+- Ideas considered:
+  - Invoice Inbox item 2.3, disk full: taken (last run's next action; focus app).
+  - Item 2.3, real OneDrive placeholder: not taken; needs a person with a OneDrive folder (owner step).
+  - Item 4, running state: not taken; needs a test-only pause hook in the shipped app (owner decision).
+  - OFL-11 offline budget and new ideas: not taken; one release at a time, no new evidence.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Data safety on a full disk gates any Store listing; this run adds safety evidence, not demand evidence. Hypothesis.
+- PR: pending.
+- Store: `file-organizer` not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (not verified live by this run).
+- Owner action needed: pending.
+- Next run: pending.
