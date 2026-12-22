@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 >
-    <Grid x:Name="Root" x:Uid="Root" Padding="24" RowSpacing="8">
+    <Grid x:Name="Root" x:Uid="Root" Padding="24" RowSpacing="8" SizeChanged="RootSizeChanged">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <Grid ColumnSpacing="12">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -50,11 +50,11 @@
                 </ListView.ItemTemplate>
             </ListView>
             <!-- The fields and evidence scroll; Confirm and Skip stay pinned below them, so focusing Confirm never
-                 scrolls the invoice's title out of view in a short window. At 720 px the title and the five fields
-                 fit above the pinned row, and Confirm and Skip fit on one line in every language tested
-                 (tests/ui/long-labels-locales.ps1). The title is the file name on one line: a long name is trimmed at
-                 the end, and its full name is the tooltip and the title's accessible name, so a long name never pushes
-                 the fields down. -->
+                 scrolls the invoice's title out of view in a short window. At 720 and 683 px the title and the five
+                 fields fit above the pinned row, and Confirm and Skip fit on one line in every language tested
+                 (tests/ui/long-labels-locales.ps1); the form keeps at least 440 px for that (MainWindow.xaml.cs). The
+                 title is the file name on one line: a long name is trimmed at the end, and its full name is the
+                 tooltip and the title's accessible name, so a long name never pushes the fields down. -->
             <Grid x:Name="ConfirmPanel" Grid.Column="1" Visibility="Collapsed" RowSpacing="8">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
