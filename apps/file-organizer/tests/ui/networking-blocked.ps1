@@ -1,0 +1,249 @@
+<#
+Release checklist item 3.1 (docs/releases/file-organizer.md): networking blocked before launch.
+
+Adds a Windows Firewall rule that blocks outbound connections of the app's own executable before its first launch. Then
+the core invoice task runs through the app's window in four launches, with the rule in place for all of them:
+  1. Launch; read the invoices (Invoices), confirm every one, file them (Filed\YYYY-MM), save the handoff and the
+     reconciliation CSV files; close the window.
+  2. Relaunch; Undo batches undoes the invoice filing; close.
+  3. Relaunch; Scan, Move, then Undo batches; close.
+  4. Relaunch; Undo batches has nothing left to restore; wait 10 s idle; close.
+After step 4 every file is back at its original path with its original SHA-256, both CSV files exist, and the handoff CSV
+names every invoice's supplier. The rule is removed afterwards and the removal is checked.
+
+Positive control, first: the same firewall mechanism must stop a separate program. curl.exe must reach https://github.com,
+must fail while a block rule for its path exists, and must reach it again once that rule is removed. If not, the run fails
+instead of reporting that the app worked offline.
+
+Limits (state them with any result): the rule blocks outbound connections of this executable only; this drive does not
+watch sockets (outbound-traffic.ps1 does, on an unpackaged exe); it runs on one x64 GitHub runner with a test-flavor
+package signed by a temporary certificate; the standard-user and unreachable-update-endpoint variants are not covered.
+
+Needs an elevated session, because it adds firewall rules. The exe is the app of an installed MSIX package when
+-AppUserModelId is given (tools/msix-smoke.ps1 passes it), or the published exe otherwise.
+
+Usage: powershell -File networking-blocked.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Invoices 6] [-Out <folder>]
+Exit code 0 means every check passed; the summary is written to <Out>\networking-blocked.json.
+#>
+param(
+  [Parameter(Mandatory)][string]$Exe,
+  [string]$AppUserModelId = '',
+  [int]$Invoices = 6,
+  [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-networking-blocked-ui')
+)
+$ErrorActionPreference = 'Stop'
+$repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
+Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
+New-Item -ItemType Directory -Force -Path $Out | Out-Null
+$Exe = (Resolve-Path $Exe).Path
+
+$tag = [Guid]::NewGuid().ToString('N').Substring(0, 8)
+# Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
+$sandbox = Join-Path $env:USERPROFILE "invoice-networking-$tag"
+$inbox = Join-Path $sandbox 'inbox'
+New-Item -ItemType Directory -Force -Path $inbox | Out-Null
+$inbox = (Get-Item $inbox).FullName
+$sha = [Security.Cryptography.SHA256]::Create()
+function Get-Hash([string]$path) { [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($path))) }
+
+# Synthetic invoices with every field labeled (so each one can be confirmed as pre-filled), plus plain notes for the move.
+$expected = @{}
+$suppliers = [ordered]@{}
+for ($i = 1; $i -le $Invoices; $i++) {
+  $name = 'invoice-{0:D3}.txt' -f $i
+  $supplier = "Networking Check Supplier $i"
+  [IO.File]::WriteAllText((Join-Path $inbox $name), "Supplier: $supplier`nInvoice ID: NC-$i`nDate: 2026-11-$('{0:D2}' -f $i)`nCurrency: EUR`nTotal: $($i * 10).25`n")
+  $suppliers[$name] = $supplier
+}
+for ($i = 1; $i -le 20; $i++) { [IO.File]::WriteAllText((Join-Path $inbox ('note-{0:D3}.md' -f $i)), "Synthetic note $i`n$([Guid]::NewGuid())") }
+foreach ($f in Get-ChildItem -LiteralPath $inbox -File) { $expected[$f.Name] = Get-Hash $f.FullName }
+
+$journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId)
+$journalName = Get-InvoiceJournalName -Inbox $inbox
+function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
+
+$log = [Collections.Generic.List[object]]::new()
+function Write-Step([string]$step, $data = @{}) {
+  $entry = [ordered]@{ step = $step; at = (Get-Date).ToString('o') }
+  foreach ($k in $data.Keys) { $entry[$k] = $data[$k] }
+  $log.Add($entry)
+  Write-Host ("{0}: {1}" -f $step, (($data.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ', '))
+}
+
+function Get-Files([string]$filter) { @(Get-ChildItem -LiteralPath $inbox -Recurse -File -Filter $filter) }
+
+function Wait-Until([scriptblock]$condition, [string]$what, [int]$timeoutMs = 60000) {
+  $clock = [Diagnostics.Stopwatch]::StartNew()
+  while (-not (& $condition)) {
+    if ($clock.ElapsedMilliseconds -gt $timeoutMs) { throw "Timed out waiting for $what" }
+    Start-Sleep -Milliseconds 50
+  }
+}
+
+function Confirm-Dialog($app) { Invoke-FoundryButton $app 'PrimaryButton' }
+
+function Open-App {
+  $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  Maximize-FoundryWindow $app
+  Set-FoundryValue $app 'Folder' $inbox
+  $app
+}
+
+function Test-Placement {
+  <# Every synthetic file back at its original path with its original content, and no file other than the CSV exports. #>
+  foreach ($name in $expected.Keys) {
+    $path = Join-Path $inbox $name
+    if (-not [IO.File]::Exists($path)) { throw "$name is not back at $path" }
+    if ((Get-Hash $path) -ne $expected[$name]) { throw "$name changed content" }
+  }
+  $extra = @(Get-ChildItem -LiteralPath $inbox -Recurse -File | Where-Object { -not $expected.ContainsKey($_.Name) -and $_.Extension -ne '.csv' })
+  if ($extra.Count) { throw "Unexpected files in the inbox: $($extra.FullName -join ', ')" }
+}
+
+function Invoke-Curl([int]$maxSeconds) {
+  <# Exit code of one HTTPS request to github.com made by curl.exe; 0 means it was reached. Writes nothing to the pipeline. #>
+  & $script:Curl --silent --output NUL --max-time $maxSeconds 'https://github.com/'
+  $LASTEXITCODE
+}
+
+$result = 'failed'
+$failure = $null
+$app = $null
+$appRule = $null
+$controlRule = $null
+$firewall = [ordered]@{}
+try {
+  $principal = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+  if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    throw 'This drive adds Windows Firewall rules, so it must run in an elevated (administrator) PowerShell.'
+  }
+  if (Get-Journal) { throw 'A journal already exists for the temporary inbox' }
+
+  # 0. Positive control: a block rule must stop a separate program's connections, and stop doing so only while it exists.
+  $script:Curl = (Get-Command curl.exe -CommandType Application).Source
+  $baseline = Invoke-Curl 30
+  if ($baseline -ne 0) { throw "Control baseline: curl.exe could not reach https://github.com (exit $baseline), so the control cannot run" }
+  $controlRule = New-NetFirewallRule -DisplayName "Foundry networking control $tag" -Direction Outbound -Program $script:Curl -Action Block -Profile Any
+  $blocked = Invoke-Curl 15
+  if ($blocked -eq 0) { throw 'Control failed: curl.exe reached https://github.com while a block rule for its path existed' }
+  Remove-NetFirewallRule -Name $controlRule.Name
+  $controlRule = $null
+  $restored = Invoke-Curl 30
+  if ($restored -ne 0) { throw "Control failed: curl.exe could not reach https://github.com after its rule was removed (exit $restored)" }
+  $firewall['controlBaselineExit'] = $baseline
+  $firewall['controlBlockedExit'] = $blocked
+  $firewall['controlRestoredExit'] = $restored
+  Write-Step 'control' @{ baselineExit = $baseline; blockedExit = $blocked; restoredExit = $restored }
+
+  # 1. Block the app's own outbound connections before its first launch.
+  $appRule = New-NetFirewallRule -DisplayName "Foundry networking gate $tag (file-organizer)" -Direction Outbound -Program $Exe -Action Block -Profile Any
+  $programs = @(Get-NetFirewallRule -Name $appRule.Name | Get-NetFirewallApplicationFilter | ForEach-Object { $_.Program })
+  if ($programs.Count -ne 1 -or -not [string]::Equals($programs[0], $Exe, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "The block rule does not name the app's executable: $($programs -join ', ')"
+  }
+  $firewall['appRuleProgram'] = $programs[0]
+  Write-Step 'app-blocked' @{ exe = $Exe }
+
+  # 2. Launch 1: read, confirm and file the invoices, then save both CSV files.
+  $app = Open-App
+  Write-Step 'launched' @{ startupMs = $app.StartupMs }
+  Invoke-FoundryButton $app 'Invoices'
+  Wait-FoundryEnabled $app 'Invoices'
+  for ($i = 0; $i -lt $Invoices; $i++) {
+    Wait-FoundryEnabled $app 'ConfirmButton' 10000
+    Invoke-FoundryButton $app 'ConfirmButton'
+  }
+  Wait-FoundryEnabled $app 'FileInvoices'
+  Write-Step 'invoices-confirmed' @{ status = (Get-FoundryValue $app 'Status') }
+  Invoke-FoundryButton $app 'FileInvoices'
+  Confirm-Dialog $app
+  Wait-Until { (Get-Files '*.txt' | Where-Object { $_.DirectoryName -ne $inbox }).Count -eq $Invoices } 'every invoice to be filed'
+  Wait-FoundryEnabled $app 'Handoff'
+  Write-Step 'invoices-filed' @{ filed = (Get-Files '*.txt' | Where-Object { $_.DirectoryName -ne $inbox }).Count }
+  Invoke-FoundryButton $app 'Handoff'
+  Confirm-Dialog $app
+  Wait-Until { (Get-Files 'invoice-handoff-*.csv').Count -eq 1 } 'the handoff CSV'
+  Wait-FoundryEnabled $app 'Export'
+  Invoke-FoundryButton $app 'Export'
+  Confirm-Dialog $app
+  Wait-Until { (Get-Files 'invoice-reconciliation-*.csv').Count -eq 1 } 'the reconciliation CSV'
+  Wait-FoundryEnabled $app 'Recovery'
+  Write-Step 'csv-saved'
+  Close-FoundryApp $app
+
+  # 3. Launch 2: undo the invoice filing.
+  $app = Open-App
+  Invoke-FoundryButton $app 'Recovery'
+  Confirm-Dialog $app
+  Wait-Until { (Get-Files 'invoice-*.txt' | Where-Object { $_.DirectoryName -eq $inbox }).Count -eq $Invoices } 'the invoice filing to be undone'
+  Wait-FoundryEnabled $app 'Recovery'
+  Write-Step 'filing-undone'
+  Close-FoundryApp $app
+
+  # 4. Launch 3: preview and move every file, then undo the move.
+  $app = Open-App
+  Invoke-FoundryButton $app 'Scan'
+  Wait-FoundryEnabled $app 'Move'
+  Invoke-FoundryButton $app 'Move'
+  Confirm-Dialog $app
+  Wait-Until { -not (Get-Files '*' | Where-Object { $_.DirectoryName -eq $inbox -and $_.Extension -ne '.csv' }) } 'every file to move'
+  Wait-FoundryEnabled $app 'Recovery'
+  Write-Step 'moved'
+  Invoke-FoundryButton $app 'Recovery'
+  Confirm-Dialog $app
+  Wait-Until { (Get-Files '*' | Where-Object { $_.DirectoryName -eq $inbox -and $_.Extension -ne '.csv' }).Count -eq $expected.Count } 'the move to be undone'
+  Wait-FoundryEnabled $app 'Recovery'
+  Write-Step 'move-undone'
+  Close-FoundryApp $app
+
+  # 5. Launch 4: nothing left to restore; stay idle so delayed work has time to run.
+  $app = Open-App
+  Invoke-FoundryButton $app 'Recovery'
+  Wait-FoundryEnabled $app 'Recovery'
+  $numbers = @([regex]::Matches((Get-FoundryValue $app 'Status'), '\d+') | ForEach-Object { [int]$_.Value })
+  if ($numbers.Count -lt 1 -or $numbers[0] -ne 0) { throw "Expected nothing left to restore; status: $(Get-FoundryValue $app 'Status')" }
+  Start-Sleep -Seconds 10
+  Write-Step 'idle-after-recovery'
+  Close-FoundryApp $app
+  $app = $null
+
+  # 6. Every file is back, and both CSV files exist and name every supplier.
+  Test-Placement
+  $handoff = @(Get-Files 'invoice-handoff-*.csv')
+  $reconciliation = @(Get-Files 'invoice-reconciliation-*.csv')
+  if ($handoff.Count -ne 1 -or $reconciliation.Count -ne 1) { throw "Expected one handoff and one reconciliation CSV; found $($handoff.Count) and $($reconciliation.Count)" }
+  $csv = Get-Content -LiteralPath $handoff[0].FullName -Raw
+  foreach ($supplier in $suppliers.Values) {
+    if (-not $csv.Contains($supplier)) { throw "The handoff CSV does not name $supplier" }
+  }
+  $firewall['suppliersInHandoff'] = $suppliers.Count
+  Write-Step 'verified' @{ invoices = $Invoices; suppliersInHandoff = $suppliers.Count }
+  $result = 'passed'
+} catch {
+  $failure = $_.Exception.Message
+  Write-Host "FAILED: $failure"
+} finally {
+  if ($app) { Stop-FoundryApp $app }
+  $rules = @($appRule, $controlRule) | Where-Object { $_ }
+  foreach ($rule in $rules) { Remove-NetFirewallRule -Name $rule.Name -ErrorAction SilentlyContinue }
+  $left = @($rules | ForEach-Object { Get-NetFirewallRule -Name $_.Name -ErrorAction SilentlyContinue } | Where-Object { $_ })
+  $firewall['rulesRemoved'] = ($left.Count -eq 0)
+  if ($left.Count) {
+    $result = 'failed'
+    $failure = @($failure, "Firewall rule still present after the run: $($left.DisplayName -join ', ')" | Where-Object { $_ }) -join '; '
+  }
+  $summary = [ordered]@{
+    result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices
+    firewall = $firewall; journal = (Get-Journal)
+    os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
+  }
+  $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'networking-blocked.json')
+  if ($result -eq 'passed') {
+    foreach ($root in $journalRoots) { Remove-Item -LiteralPath (Join-Path $root $journalName) -Recurse -Force -ErrorAction SilentlyContinue }
+    Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue
+  } else {
+    Write-Host "Kept for inspection: $sandbox (journal folder $journalName)"
+  }
+}
+if ($result -ne 'passed') { exit 1 }

@@ -304,3 +304,14 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run).
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md), which still blocks all publishing; (2) decide whether the MSIX undo journal may live in the package's `LocalCache`, which an uninstall may remove (PRODUCT.md, owner decision); (3) optional: an ARM64 installed run needs an ARM64 device or runner; (4) optional: switch the main checkout's `origin` to HTTPS and commit or discard its `site/i18n-batch1` work, which this run left alone.
 - Next run: item 3.1, networking blocked before launch. The notes gave it to an owner step because it needs admin rights; the windows-2025 runner is an administrator, so a firewall rule for the installed or published exe can be added in a drive and removed afterwards. Check that launch, the core task, undo and recovery work with networking blocked. If that is not possible unattended, item 4's running state, which needs a test-only pause hook (an owner decision).
+
+## 2026-12-22 20:19 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list --state open` returned no open PR; the newest entry was DONE (2026-12-22 16:12, PR #78 merged). No entry was IN PROGRESS. Fetched origin over HTTPS (origin/main f3513a7). Worked in a worktree inside this repo folder (`.claude/wt1222f`), branch `idea-loop/2026-12-22-invoice-inbox-offline-launch`. The main checkout (branch `site/i18n-batch1`) still has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) checklist item 3.1, networking blocked before launch (the 16:12 entry's next step). New drive `tests/ui/networking-blocked.ps1` adds a firewall block for the installed exe before its first launch, then runs the core invoice task through four relaunches; a curl.exe control proves the block mechanism first. Focus app; extension of existing work, no registry record.
+- Ideas considered:
+  - Invoice Inbox item 3.1, networking blocked before launch — taken (the 16:12 entry's next step; focus app).
+  - Invoice Inbox item 4 running state — not taken: needs a test-only pause hook in the shipped app, an owner decision (12:17 and 16:12 entries).
+  - Invoice Inbox item 2.3 disk full — not taken this run: would need a VHD or quota volume on the runner; a candidate for a later run.
+  - OFL-11 offline budget and new ideas — not taken: one release at a time; no new evidence.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Offline behaviour gates any offline or privacy claim in a Store listing; this run adds offline-launch evidence, not demand evidence. Hypothesis.
+- Status: in progress. The final status replaces this entry before the PR merges.

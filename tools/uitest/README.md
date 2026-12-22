@@ -16,6 +16,8 @@ Shared PowerShell for driving Windows Foundry apps through UI Automation. Use it
 | `Save-FoundryWindowImage $app <png>` | Window-only screenshot (covering windows excluded) |
 | `Set-FoundryAppTheme` / `Restore-FoundryAppTheme` | Switch the per-user light/dark app theme |
 | `Stop-FoundryApp $app` | Stop the process |
+| `Close-FoundryApp $app` | Close the window as a user does (`CloseMainWindow`) and wait for the process to exit; throws if it stays open |
+| `Wait-FoundryEnabled $app <AutomationId>` | Wait until a control is enabled (a command that a batch disables while it runs) |
 | `Send-FoundryKey $app Tab [-Shift] [-Ctrl] [-Alt]` / `Send-FoundryText $app <text>` | Real key presses (SendInput) for keyboard-only drives; refuses unless the app's window is in the foreground |
 | `Get-FoundryFocus $app` | The focused element (id, name, type, rectangle) and whether focus is still inside the app |
 
