@@ -287,3 +287,17 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Checklist item 4 stays open for the running state, Narrator, 150% and 200% scale, the other high contrast schemes, and windows shorter than 720 px. Items 1, 2.1, 2.2 remainder, 2.3, 3, 5 and 6 are open as before. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run).
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md), which still blocks all publishing; (2) decide the wording after a batch that moved nothing, and whether the error text should become a localized template (PRODUCT.md findings 1 and 3); (3) optional: switch the main checkout's `origin` to HTTPS, and commit or discard its `site/i18n-batch1` work, including the AGENTS.md change that drops the telemetry rules (origin/main still has them). This run left that checkout alone.
 - Next run: the running state needs a batch that stays busy long enough to capture, so a test-only pause hook (like the kill harness's checkpoint) or a slow fixture. If that is not possible unattended, item 2.2 on an installed Velopack package, if it installs per user without admin rights.
+
+## 2026-12-22 16:12 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list` (open and all states) shows no open PR with the idea-loop label; the newest entry is DONE (2026-12-22 12:17, PR #77 merged). No entry is IN PROGRESS. Fetched origin over HTTPS (origin/main f0ef394) and work in worktree `wf-loop-1222e`, branch `idea-loop/2026-12-22-invoice-inbox-installed-kill`. The main checkout (branch `site/i18n-batch1`) still has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) checklist item 2.2, the remainder "on an installed package": run `kill-mid-batch.ps1` and `kill-mid-filing.ps1` against the test-flavor MSIX installed on GitHub's Windows runner (x64), launched through the package's activation, inside the existing install, launch, update and uninstall smoke test. Focus app; extension of existing work, no registry record.
+- Ideas considered:
+  - Invoice Inbox item 2.2 on an installed MSIX package — taken (the 12:17 entry's fallback; focus app).
+  - Invoice Inbox item 4 running state — not taken: needs a test-only pause hook in the shipped app, a design choice for the owner.
+  - Invoice Inbox item 3 networking blocked before launch — not taken this run; a firewall rule on the runner (admin) is a candidate for a later run.
+  - OFL-11 offline budget and new ideas — not taken: one release at a time; no new evidence.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Crash safety of the move journal gates any Store listing; this run adds install-path safety evidence, not demand evidence. Hypothesis.
+- PR: pending.
+- Store: `file-organizer` — not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run).
+- Owner action needed: pending.
+- Next run: pending.

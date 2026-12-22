@@ -4,12 +4,16 @@
 .DESCRIPTION
   Writes a JSON report. Only processes this script launches are stopped. Fails if the identity is already installed
   unless -ReplaceExisting is passed. This is packaging evidence only, not a UI, accessibility or workflow test.
+  -Drive runs UI drive scripts (for example apps/<slug>/tests/ui/kill-mid-batch.ps1) against the installed first version,
+  each called with -Exe <installed exe>, -AppUserModelId <PackageFamilyName>!App and -Out <DriveOut>. Exit code 0 passes.
 #>
 param(
   [Parameter(Mandatory)][string]$Package,
   [Parameter(Mandatory)][string]$Update,
   [Parameter(Mandatory)][string]$IdentityName,
   [Parameter(Mandatory)][string]$Report,
+  [string[]]$Drive = @(),
+  [string]$DriveOut = '',
   [switch]$ReplaceExisting
 )
 $ErrorActionPreference = 'Stop'
@@ -64,6 +68,15 @@ try {
   $v1 = Get-Installed
   Add-Step 'install' $v1 "$($v1.PackageFullName) status=$($v1.Status)"
   Test-Launch $v1.Version
+  foreach ($driveScript in $Drive) {
+    $exe = Join-Path $v1.InstallLocation (Get-AppxPackageManifest $v1).Package.Applications.Application.Executable
+    $driveArgs = @{ Exe = $exe; AppUserModelId = "$($v1.PackageFamilyName)!App" }
+    if ($DriveOut) { $driveArgs.Out = $DriveOut }
+    $global:LASTEXITCODE = 0
+    & $driveScript @driveArgs
+    $driveExit = $LASTEXITCODE
+    Add-Step "installed drive $(Split-Path $driveScript -Leaf)" ($driveExit -eq 0) "exit=$driveExit exe=$exe"
+  }
   Add-AppxPackage -Path $Update
   $v2 = Get-Installed
   Add-Step 'update in place' ($v2 -and [version]$v2.Version -gt [version]$v1.Version -and $v2.PackageFamilyName -eq $v1.PackageFamilyName) "$($v1.Version) -> $($v2.Version) family=$($v2.PackageFamilyName)"

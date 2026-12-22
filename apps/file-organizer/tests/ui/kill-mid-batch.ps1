@@ -1,7 +1,8 @@
 <#
 Release checklist item 2.2 (docs/releases/file-organizer.md): kill the real app while its window runs a batch.
 
-Drives the published Invoice Inbox exe through UI Automation on a synthetic inbox of plain text files:
+Drives the Invoice Inbox exe through UI Automation on a synthetic inbox of plain text files. The exe is the published
+build, or the app of an installed MSIX package when -AppUserModelId is given (tools/msix-smoke.ps1 passes it):
   1. Preview and move; kill the process (TerminateProcess) part-way through the move.
   2. Relaunch; Undo batches must report the batch as interrupted with exactly the moved files recoverable.
      Start the undo and kill the process part-way through it.
@@ -10,24 +11,28 @@ Drives the published Invoice Inbox exe through UI Automation on a synthetic inbo
 After every step each file must be at exactly one of its two paths with its original SHA-256.
 
 Language-neutral: it waits on buttons, dialogs and the file system, and reads only the numbers in the status line.
-The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal, one folder per inbox.
+The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal, one folder per inbox. An installed
+MSIX app keeps it in its package's LocalCache instead; InvoiceJournal.psm1 looks in both places.
 The script removes only the journal folder of its own temporary inbox, and only after the batch is finished.
 
-Usage: powershell -File kill-mid-batch.ps1 -Exe <FileOrganizer.App.exe> [-Files 1500] [-Out <folder>]
+Usage: powershell -File kill-mid-batch.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Files 1500] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\kill-mid-batch.json.
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
+  [string]$AppUserModelId = '',
   [int]$Files = 1500,
   [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-kill-ui')
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
 
-$sandbox = Join-Path ([IO.Path]::GetTempPath()) ('invoice-kill-ui-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+# Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
+$sandbox = Join-Path $env:USERPROFILE ('invoice-kill-ui-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
 $inbox = Join-Path $sandbox 'inbox'
 $filed = Join-Path $inbox 'Documents'
 New-Item -ItemType Directory -Force -Path $inbox | Out-Null
@@ -43,8 +48,9 @@ for ($i = 1; $i -le $Files; $i++) {
   $expected[$name] = Get-Hash $path
 }
 
-$journalRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'WindowsFoundry\file-organizer\move-journal'
-$journal = Join-Path $journalRoot ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($inbox.ToUpperInvariant()))).Replace('-', ''))
+$journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId)
+$journalName = Get-InvoiceJournalName -Inbox $inbox
+function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
 
 $log = [Collections.Generic.List[object]]::new()
 function Write-Step([string]$step, $data) {
@@ -73,7 +79,7 @@ function Get-Placement {
 function Get-FiledCount { if ([IO.Directory]::Exists($filed)) { @([IO.Directory]::EnumerateFiles($filed)).Count } else { 0 } }
 
 function Open-Inbox {
-  $app = Start-FoundryApp -Exe $Exe
+  $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
   Set-FoundryValue $app 'Folder' $inbox
   $app
 }
@@ -118,7 +124,7 @@ $result = 'failed'
 $failure = $null
 $app = $null
 try {
-  if ([IO.Directory]::Exists($journal)) { throw "A journal already exists for the temporary inbox: $journal" }
+  if (Get-Journal) { throw 'A journal already exists for the temporary inbox' }
 
   # 1. Move, killed part-way.
   $app = Open-Inbox
@@ -140,7 +146,9 @@ try {
   $numbers = Open-Recovery $app
   Write-Step 'recovery-after-move-kill' @{ status = (Get-FoundryValue $app 'Status'); recoverable = $numbers[0]; review = $numbers[1] }
   if ($numbers[0] -ne $movedAtKill -or $numbers[1] -ne 0) { throw "Expected $movedAtKill recoverable and 0 to review; status numbers: $($numbers -join ', ')" }
-  if ([IO.File]::Exists((Join-Path (Get-ChildItem $journal -Directory | Select-Object -Last 1).FullName 'finished'))) { throw 'The killed batch is marked finished' }
+  $journalFolder = Get-Journal
+  if (-not $journalFolder) { throw 'The killed batch wrote no journal' }
+  if ([IO.File]::Exists((Join-Path (Get-ChildItem $journalFolder -Directory | Select-Object -Last 1).FullName 'finished'))) { throw 'The killed batch is marked finished' }
   Confirm-Dialog $app
   $undoTarget = [int]($movedAtKill / 2)
   Wait-FiledCount { param($n) $n -le $undoTarget }
@@ -182,7 +190,7 @@ try {
   $p = Get-Placement
   Write-Step 'second-batch-undone' @{ filed = $p.Filed; original = $p.Original }
   if ($p.Original -ne $Files) { throw 'Second batch was not fully undone' }
-  $unfinished = @(Get-ChildItem $journal -Directory | Where-Object { -not (Test-Path (Join-Path $_.FullName 'finished')) })
+  $unfinished = @(Get-ChildItem (Get-Journal) -Directory | Where-Object { -not (Test-Path (Join-Path $_.FullName 'finished')) })
   if ($unfinished.Count) { throw "Unfinished batches left in the journal: $($unfinished.Name -join ', ')" }
   $result = 'passed'
 } catch {
@@ -191,15 +199,15 @@ try {
 } finally {
   if ($app -and -not $app.Process.HasExited) { Stop-Hard $app }
   $summary = [ordered]@{
-    result = $result; failure = $failure; files = $Files; exe = $Exe
+    result = $result; failure = $failure; files = $Files; exe = $Exe; appUserModelId = $AppUserModelId
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'kill-mid-batch.json')
   if ($result -eq 'passed') {
-    Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ($root in $journalRoots) { Remove-Item -LiteralPath (Join-Path $root $journalName) -Recurse -Force -ErrorAction SilentlyContinue }
     Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue
   } else {
-    Write-Host "Kept for inspection: $sandbox and $journal"
+    Write-Host "Kept for inspection: $sandbox (journal folder $journalName)"
   }
 }
 if ($result -ne 'passed') { exit 1 }
