@@ -539,6 +539,6 @@ Trade-offs, accepted for now (owner review):
 
 Not covered: windows narrower than about 658 px (estimate: el-GR's pinned row needs 418 px and the form gets the window width minus 240 px, so Skip is cut off again below that); 150% and 200% scale (the runner is fixed at 96 dpi; at 150% a 683 px physical window is about 455 DIPs, so Skip is cut off there too, an estimate); 40% text growth, the design system's layout rule (el-GR has about 22 px to spare at 683 px); Narrator speech order; the other high contrast schemes; windows shorter than 720 px.
 
-Local, this PC (2026-12-22): `foundry validate` and `foundry check file-organizer` are recorded in the work log entry for this run.
+Local, this PC (2026-12-22): `foundry validate` passes (19 apps). `foundry check file-organizer` on the final code: 0 warnings, 0 errors; 155 core and 59 Windows tests pass.
 
 Store: not submitted. Partner Center enrollment is pending per docs/STORE_ACCOUNT_SETUP.md (last checked 2026-12-18; not verified live by this run).
