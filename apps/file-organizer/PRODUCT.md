@@ -669,3 +669,39 @@ Not covered: the category Move (Scan, then Move) on a full volume, which uses th
 Local checks (2026-12-23): `foundry validate` passes (19 apps); `tools/tests` 42 OK; `foundry affected --base origin/main` lists all 19 apps, because the work log sits outside the app-scoped paths; `foundry check file-organizer` on this PC: build succeeded with 0 warnings and 0 errors; 155 core and 59 Windows tests pass (the Windows tests took about 13 minutes here).
 
 Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).
+
+## Category Move on a full 64 MB NTFS volume (2026-12-23)
+Release checklist item 2.3, the category half. New drive `tests/ui/category-move-full.ps1` runs the category Move (Scan, then Move) on the same kind of volume as `disk-full.ps1`. The virtual-disk helpers that both drives use now live in `tests/ui/FullVolume.psm1`; `disk-full.ps1` imports them and its checks are unchanged.
+
+The drive makes a 64 MB fixed NTFS volume, writes 12 synthetic files (four each for Images, Documents and Archives, by extension) into an inbox on it, and fills the volume until it refuses a 64 KB write. Then it drives the app's window in two launches:
+1. Full volume. Scan lists 12 eligible files with no conflicts. Move: each file must be at exactly one of its two paths (the inbox root, or its category folder) with its original SHA-256; the batch must have one journal entry per file; the results list must show one row per file (a moved file names its category, a held file gives a reason); the status line counts must equal the disk. If anything moved, Undo batches must offer the same number and restore it.
+2. Space freed (the filler is deleted). Undo until nothing is in a category folder; Scan and Move, where all 12 must move; undo until every file is back at the inbox root with its SHA-256; no journal batch left unfinished.
+
+The file names are about 125 characters, a realistic long name. The first version of the drive used short names (`photo-01.jpg`), which is the first row below.
+
+Results (GitHub's Windows runner, Windows Server 2025, administrator account, 96 dpi, en-US):
+
+| Run | Build | Result |
+| --- | --- | --- |
+| [51173178271](https://github.com/streamentry/windows-foundry/actions/runs/51173178271) (`ui-capture.yml`) | 56d53f8, short names, published x64 exe | drive exit 0 in 13.2 s; full volume: 12 of 12 moved; undo on the full volume restored 12; space freed: 12 of 12 moved, and undo restored all 12 |
+| [51174553931](https://github.com/streamentry/windows-foundry/actions/runs/51174553931) (`ui-capture.yml`) | 6bd8df3, long names, published x64 exe | drive exit 0 in 13.1 s; full volume: 0 moved, 12 held, each row "Skipped: There is not enough space on the disk."; space freed: 12 of 12 moved, and undo restored all 12 |
+| [51174578305](https://github.com/streamentry/windows-foundry/actions/runs/51174578305) (`msix-package.yml`) | 6bd8df3, long names, x64 test MSIX installed by `msix-smoke.ps1`, both drives run in its install | disk-full.ps1 (now on FullVolume.psm1) and category-move-full.ps1 both exit 0; signature, in-place update 0.1.0.0 to 0.1.1.0 and uninstall pass |
+
+What the runs show:
+- Volume: a fixed NTFS volume of 65,990,656 bytes. Free space reaches 0 bytes and a 64 KB write is refused with `0x80070070`.
+- Short names: the category folders were created, and all 12 files moved on the full volume. Undo on the full volume restored all 12.
+- Long names: none of the 12 files moved. Creating each category folder failed with "There is not enough space on the disk.", and the message names the folder. Each file stayed in place, and its row gives that reason. No file was lost, overwritten or changed.
+- Space freed (53,575,680 bytes free): all 12 files moved, and undo restored all 12. The journal batches were finished.
+- Installed package (run 51174578305): the same results as the published exe, and no category folder was left behind on the full volume. After the final undo the inbox keeps the three empty category folders the Move created (Archives, Documents, Images). The journal was found under the package's `LocalCache`, as in the earlier installed-package runs.
+
+Findings, for owner review (none is fixed in this change):
+1. On a full volume the category Move depends on whether the category folder can be created. In the long-name run it could not, so every file was held, and nothing was filed until space returned. Mixed outcomes (some files moved, some held) were not observed.
+2. The row reason is the .NET message, which names the folder path (`'V:\...\inbox\Images'`). It is English in every locale, like the export error in the disk-full section.
+3. The long-name version did not exercise undo on the full volume, because nothing moved. The short-name version did (run 51173178271).
+4. Undo leaves the category folders in place. After the final undo the inbox keeps its three empty category folders (Archives, Documents, Images), which the Move created. Undo restores files only; whether it should also remove folders it created is an owner decision.
+
+Not covered: a standard user; a real OneDrive placeholder (the other half of item 2.3); ARM64; a full volume with mixed outcomes; any disk that is not a virtual disk.
+
+Local checks (2026-12-23): `foundry validate` passes (19 apps); `tools/tests` 42 OK; `foundry check file-organizer` on this PC: build succeeded with 0 warnings and 0 errors, 155 core and 59 Windows tests pass; the drives' PowerShell parses with 0 errors; both drives run without elevation, refuse before they create a disk, write their summary with `result: failed` and exit 1. `foundry affected --base origin/main` lists all 19 apps because the work log sits outside the app-scoped paths, as before.
+
+Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).

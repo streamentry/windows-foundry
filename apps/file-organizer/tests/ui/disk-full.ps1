@@ -32,6 +32,7 @@ $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'FullVolume.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
 
@@ -74,70 +75,9 @@ $filler = $null
 $journalName = $null
 $journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId)
 
-function Invoke-DiskPart([string[]]$lines) {
-  <# Runs one diskpart script and throws when it fails. Returns its output lines. #>
-  $scriptPath = Join-Path $env:TEMP ("invoice-diskpart-$tag-" + [Guid]::NewGuid().ToString('N').Substring(0, 6) + '.txt')
-  [IO.File]::WriteAllLines($scriptPath, $lines, [Text.Encoding]::ASCII)
-  try {
-    $output = @(& diskpart.exe /s $scriptPath)
-    $code = $LASTEXITCODE
-  } finally {
-    Remove-Item -LiteralPath $scriptPath -Force -ErrorAction SilentlyContinue
-  }
-  if ($code -ne 0 -or ($output -match 'DiskPart has encountered an error')) {
-    throw "diskpart failed (exit $code): $($output -join ' | ')"
-  }
-  $output
-}
-
-function Remove-TestVolume {
-  <# Detaches the virtual disk and deletes its file; the volume's contents go with it. #>
-  try { Dismount-DiskImage -ImagePath $vhd -ErrorAction Stop | Out-Null }
-  catch {
-    try { Invoke-DiskPart @("select vdisk file=`"$vhd`"", 'detach vdisk') | Out-Null }
-    catch { Write-Host "Could not detach ${vhd}: $($_.Exception.Message)" }
-  }
-  Remove-Item -LiteralPath $vhd -Force -ErrorAction SilentlyContinue
-}
-
 function Get-OriginalPath($inv) { Join-Path $inbox $inv.Name }
 function Get-FiledPath($inv) { Join-Path $inbox ('Filed\2026-11\{0} {1} {2}.txt' -f $inv.Date, $inv.Supplier, $inv.Id) }
 function Get-InvoiceText($inv) { "Supplier: $($inv.Supplier)`nInvoice ID: $($inv.Id)`nDate: $($inv.Date)`nCurrency: EUR`nTotal: $($inv.Total)`n" }
-
-function Fill-Volume {
-  <# Writes zeros into the filler file until the volume refuses a write. Shrinking chunks use the last free clusters too. #>
-  $stream = [IO.File]::Open($filler, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
-  try {
-    foreach ($size in @(1MB, 64KB, 4KB, 512)) {
-      $chunk = New-Object byte[] $size
-      $refused = $false
-      while (-not $refused) {
-        if ($stream.Length -gt 512MB) { throw 'The filler passed 512 MB without the volume refusing a write; this is not the 64 MB test volume.' }
-        try {
-          $stream.Write($chunk, 0, $size)
-          $stream.Flush()
-        } catch [IO.IOException] {
-          $refused = $true
-        }
-      }
-    }
-  } finally {
-    try { $stream.Dispose() } catch [IO.IOException] { }
-  }
-}
-
-function Get-RefusedWrite {
-  <# The HRESULT of a refused 64 KB write to the full volume, or $null when the volume accepts it. #>
-  $probe = Join-Path $sandbox 'probe.bin'
-  try {
-    [IO.File]::WriteAllBytes($probe, (New-Object byte[] 65536))
-    return $null
-  } catch [IO.IOException] {
-    return ('0x{0:X8}' -f $_.Exception.HResult)
-  } finally {
-    Remove-Item -LiteralPath $probe -Force -ErrorAction SilentlyContinue
-  }
-}
 
 function Get-Placement {
   <# Each invoice's place: 'original' or 'filed'. Throws unless every invoice is at exactly one of its two paths with its
@@ -228,30 +168,9 @@ try {
     throw 'This drive attaches a virtual disk and assigns it a drive letter, so it must run in an elevated (administrator) PowerShell.'
   }
 
-  # 0. A 64 MB NTFS volume on a free drive letter, made from a virtual disk.
-  $taken = @([IO.DriveInfo]::GetDrives() | ForEach-Object { $_.Name.Substring(0, 1).ToUpperInvariant() })
-  $letter = @('V', 'W', 'X', 'Y', 'Z', 'U', 'T', 'S', 'R', 'Q', 'P', 'O', 'N', 'M') | Where-Object { $taken -notcontains $_ } | Select-Object -First 1
-  if (-not $letter) { throw 'No free drive letter for the test volume.' }
+  # 0. A 64 MB NTFS volume on a free drive letter, made from a virtual disk (FullVolume.psm1).
   $vhdCreated = $true
-  Invoke-DiskPart @(
-    "create vdisk file=`"$vhd`" maximum=64 type=fixed",
-    "select vdisk file=`"$vhd`"",
-    'attach vdisk'
-  ) | Out-Null
-  $image = $null
-  $clock = [Diagnostics.Stopwatch]::StartNew()
-  while (-not $image -or -not $image.Attached) {
-    if ($clock.Elapsed.TotalSeconds -gt 30) { throw "The virtual disk did not attach within 30 s: $vhd" }
-    Start-Sleep -Milliseconds 300
-    $image = Get-DiskImage -ImagePath $vhd
-  }
-  $number = ($image | Get-Disk).Number
-  if ((Get-Disk -Number $number).IsOffline) { Set-Disk -Number $number -IsOffline $false }
-  if ((Get-Disk -Number $number).IsReadOnly) { Set-Disk -Number $number -IsReadOnly $false }
-  if ((Get-Disk -Number $number).PartitionStyle -eq 'RAW') { Initialize-Disk -Number $number -PartitionStyle MBR }
-  New-Partition -DiskNumber $number -UseMaximumSize -DriveLetter $letter | Out-Null
-  Start-Sleep -Seconds 2
-  Format-Volume -DriveLetter $letter -FileSystem NTFS -NewFileSystemLabel "FOUNDRYFULL$tag" -Force -Confirm:$false | Out-Null
+  $letter = New-FullTestVolume -ImagePath $vhd -Label "FOUNDRYFULL$tag"
   $drive = New-Object -TypeName IO.DriveInfo -ArgumentList "$letter`:\"
   if ($drive.DriveType -ne [IO.DriveType]::Fixed -or $drive.DriveFormat -ne 'NTFS') {
     throw "The test volume is $($drive.DriveType) $($drive.DriveFormat), not a fixed NTFS volume"
@@ -277,8 +196,8 @@ try {
 
   # 1. Fill the volume, then check that it refuses a write (the positive control for everything below).
   $facts.freeBytesBeforeFill = $drive.AvailableFreeSpace
-  Fill-Volume
-  $refused = Get-RefusedWrite
+  Write-FullTestFiller -Filler $filler
+  $refused = Get-FullTestRefusedWrite -Folder $sandbox
   if (-not $refused) { throw 'The volume still accepts a 64 KB write after the fill, so the run cannot show disk-full behaviour.' }
   $facts.refusedWriteHResult = $refused
   $facts.freeBytesAfterFill = $drive.AvailableFreeSpace
@@ -357,7 +276,7 @@ try {
       '{0} ({1} bytes)' -f $_.FullName.Substring($inbox.Length + 1), $_.Length })
   }
   if ($journalName) { $facts.journalFound = Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
-  if ($vhdCreated) { Remove-TestVolume }
+  if ($vhdCreated) { Remove-FullTestVolume -ImagePath $vhd }
   $summary = [ordered]@{
     result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices
     facts = $facts; os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE
