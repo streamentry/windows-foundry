@@ -107,6 +107,22 @@
       "date": "2026-12-22",
       "source": "PRODUCT.md#confirm-form-with-a-long-file-name-and-seven-languages-at-720-px-2026-12-22",
       "public": false
+    },
+    {
+      "id": "confirm-form-683-px-seven-languages",
+      "result": "At 683 px (a half-screen snap on a 1366 px laptop) the confirm form shows its title, five fields, Confirm and Skip in seven languages. Before the fix el-GR's Skip was cut off (pinned row 418 px, column about 403 px).",
+      "caveat": "GitHub Windows Server runner, 96 dpi, one window height (720 px), synthetic text invoices, unpackaged x64 Native AOT exe without telemetry values; 150% and 200% scale, Narrator, other high contrast schemes, windows narrower than about 658 px (estimate) and the list's width (derived, not measured) not covered.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#confirm-form-at-683-px-2026-12-22",
+      "public": false
+    },
+    {
+      "id": "confirm-form-683-px-regression-drives",
+      "result": "On commit 2fd01f1, one CI job passes the confirm-form drives: long-labels-locales at 720 and 683 px in seven languages (14 of 14), narrow-window at 683 and 500 px, themes and keyboard-only.",
+      "caveat": "GitHub Windows Server runner, 96 dpi, en-US labels in themes and keyboard-only, synthetic invoices; high contrast checked in one scheme at 96 dpi only; Narrator not covered; the four drives ran through a temporary wrapper that is removed before the merge.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#confirm-form-at-683-px-2026-12-22",
+      "public": false
     }
   ]
 }

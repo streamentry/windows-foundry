@@ -517,3 +517,28 @@ Trade-offs, accepted for now (owner review):
 - Keyboard-only users cannot reach the tooltip, so they read the trimmed name unless Narrator is on. The tooltip is not in UI Automation, so the drive does not test it.
 
 Not covered: Narrator speech order; 150% and 200% scale (the runner is fixed at 96 dpi); the other high contrast schemes; windows shorter than 720 px. At 683 px the form is about 413 px wide and el-GR's Confirm and Skip need about 418 px, so el-GR's Skip is expected to be cut off again (an estimate, not measured; the narrow-window drive covers keyboard flow at 683 and 500 px, not this geometry). Store: not submitted; the Partner Center status is not checked by this run (`docs/STORE_ACCOUNT_SETUP.md`, last checked 2026-12-18, still pending).
+
+## Confirm form at 683 px (2026-12-22)
+This supersedes the 683 px estimate above: it is now measured, and the layout changed. Release checklist item 4 gates the confirm form at 720 px. A half-screen snap on a 1366 px laptop is 683 px wide.
+
+Problem, measured. Run [50946809725](https://github.com/streamentry/windows-foundry/actions/runs/50946809725) (pre-fix build, `long-labels-locales.ps1` at 683 px, GitHub's Windows runner, 96 dpi): el-GR's Confirm (180 px) and Skip (230 px, measured at 720 px) need 418 px side by side. At 683 px the confirm column is about 403 px wide, because the 2 : 1 split leaves that much, so Skip ran into the column's edge and its label was cut off (the edge pixel check measured 228 of 255). The other six languages passed at 683 px, with pinned rows of 253 to 359 px. All seven passed at 720 px.
+
+Change (`MainWindow.xaml.cs`, `UpdateConfirmMinWidth`):
+- The confirm column takes 2 parts beside the list's 1, but at least 440 px, and the list keeps at least 160 px. The floor follows the window width (`Root.SizeChanged`) and is 0 while the form is hidden. Wider windows keep the 2 : 1 split.
+- `long-labels-locales.ps1` runs each language at 720 and 683 px (14 runs), so both widths are gated.
+- DESIGN.md states the rule.
+
+Result, GitHub's runner. Run [50947919254](https://github.com/streamentry/windows-foundry/actions/runs/50947919254) on commit 2fd01f1, one job through the temporary `ci-regression-wrapper.ps1`, which runs the four drives below in order: exit 0 in 167.7 s.
+- `long-labels-locales.ps1`: passes at 720 and 683 px in all seven languages (14 of 14). At 683 px el-GR's pinned row is 418 px and sits inside the form column (edge pixel delta 0.0). The title, all five fields and the Total box are inside the panel in every run.
+- `narrow-window.ps1` (683 and 500 px), `themes.ps1` (light, dark and high contrast) and `keyboard-only.ps1` pass in the same job.
+- Derived from the layout rules, not measured: at 683 px the list is about 163 px wide (was about 201 px), and at 720 px about 200 px (was about 213 px). At 683 px the 440 px floor leaves el-GR's pinned row about 22 px to spare.
+
+Trade-offs, accepted for now (owner review):
+- At 683 px the list gives up about 38 px, so file names in it are trimmed sooner. The two numbers to change are `ConfirmFormMinWidth` (440) and `ResultsMinWidth` (160).
+- The drive does not measure the list's width, so the list floor is a design rule, not a test yet.
+
+Not covered: windows narrower than about 658 px (estimate: el-GR's pinned row needs 418 px and the form gets the window width minus 240 px, so Skip is cut off again below that); 150% and 200% scale (the runner is fixed at 96 dpi; at 150% a 683 px physical window is about 455 DIPs, so Skip is cut off there too, an estimate); 40% text growth, the design system's layout rule (el-GR has about 22 px to spare at 683 px); Narrator speech order; the other high contrast schemes; windows shorter than 720 px.
+
+Local, this PC (2026-12-22): `foundry validate` and `foundry check file-organizer` are recorded in the work log entry for this run.
+
+Store: not submitted. Partner Center enrollment is pending per docs/STORE_ACCOUNT_SETUP.md (last checked 2026-12-18; not verified live by this run).
