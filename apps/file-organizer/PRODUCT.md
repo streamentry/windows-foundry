@@ -571,3 +571,39 @@ Not covered: the running state; Narrator; 150% and 200% scale; the installed pac
 `long-labels.ps1` now asserts that the results list is at least 150 px wide beside the confirm form, so the form's 440 px minimum cannot squeeze the list below that. This turns the trade-off in the section above from a derived number into a test. `ResultsMinWidth` is 160 DIPs in `MainWindow.xaml.cs`.
 
 Measured, GitHub's Windows runner ([run 50980628168](https://github.com/streamentry/windows-foundry/actions/runs/50980628168), commit 55b2d3c, 96 dpi): `long-labels-locales.ps1` passed all 14 runs (seven languages at 720 and 683 px). The results list is **163 px** wide at 683 px and **200 px** at 720 px, the same in every language, and the form keeps its 440 px minimum at both widths. The pre-fix widths were derived, not measured (about 201 px at 683 px and about 213 px at 720 px), so the trade-off at 683 px is about 38 px, as the section above estimated. The list keeps 13 px above the 150 px floor. Windows narrower than 683 px are not measured.
+
+## Installed MSIX package killed mid-batch and mid-filing (2026-12-22)
+
+The two kill drives also run against the test-flavor x64 MSIX that `msix-package.yml` installs on GitHub's Windows runner (Windows Server 2025, x64). `tools/msix-smoke.ps1 -Drive` runs them between the first launch and the in-place update; the update and uninstall steps are unchanged. Run it from a branch with:
+
+```powershell
+gh workflow run msix-package.yml --ref <branch> -f slug=file-organizer -f version=0.1.0 -f flavor=test -f drive=apps/file-organizer/tests/ui/kill-mid-batch.ps1,apps/file-organizer/tests/ui/kill-mid-filing.ps1
+```
+
+What the drives do differently on an installed package:
+- The app starts through the package's activation (`shell:AppsFolder\WindowsFoundry.LocalTest.FileOrganizer_kg29vda0cvs3c!App`), so it runs with its package identity. `Start-FoundryApp -AppUserModelId` finds the process by the installed executable's path.
+- Each launch is maximized (`Maximize-FoundryWindow`). On GitHub's runner a new window opens 754 px wide, where Move and Undo batches sit in the command bar's overflow menu (see `keyboard-only.ps1`).
+- The journal folder is looked for under `%LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal` and under the package's `LocalCache` (`tests/ui/InvoiceJournal.psm1`). Each summary records the folder it found. The supplier memory is restored in each place, as before.
+- The sandbox folder is in the user profile root, not under `%TEMP%` or `%LOCALAPPDATA%`.
+
+Results (the x64 job of each run; the ARM64 job built its package and passed, but nothing was installed on ARM64):
+
+| Run | Commit | Result |
+| --- | --- | --- |
+| [51021232269](https://github.com/streamentry/windows-foundry/actions/runs/51021232269) | 8cdf474 | Failed at the first Move of `kill-mid-batch.ps1`: `Element not found: Move`. The new window was 754 px wide and Move was in the overflow menu. Nothing had been moved or killed. Fixed by maximizing each launch. |
+| [51023684763](https://github.com/streamentry/windows-foundry/actions/runs/51023684763) | e1b6013 | Pass, both drives |
+| [51025659405](https://github.com/streamentry/windows-foundry/actions/runs/51025659405) | 1b58bf5 | Pass, both drives; journal location recorded |
+| [51028018063](https://github.com/streamentry/windows-foundry/actions/runs/51028018063) | 1b58bf5 | Pass, both drives; journal location recorded |
+
+In each passing run, the smoke test passed every step: both packages' signatures valid, install, launch and responsive after 2 s, the two drives, in-place update 0.1.0.0 to 0.1.1.0, relaunch and responsive, uninstall.
+
+- `kill-mid-batch.ps1` (1,500 synthetic text files): killed after 600 to 601 files were filed. After relaunch the interrupted batch showed exactly those files recoverable and 0 to review. The undo was killed with 273 to 278 still filed; after relaunch it finished with all 1,500 back at their original paths and SHA-256 hashes. A second batch then filed 1,500 and undid them all.
+- `kill-mid-filing.ps1` (250 synthetic invoices): killed after 101 to 102 invoices were filed into `Filed\2026-11`. The undo was killed with 19 to 39 still filed; after relaunch it finished with all 250 back at their original names. A second filing filed 250 and undid them all. The supplier memory was unchanged in every run.
+
+Where the installed app keeps its journal (runs 51025659405 and 51028018063, both drives): the drive found the folder under `C:\Users\runneradmin\AppData\Local\Packages\WindowsFoundry.LocalTest.FileOrganizer_kg29vda0cvs3c\LocalCache\Local\WindowsFoundry\file-organizer\move-journal\<hash>`, not under the real `%LOCALAPPDATA%`. So the installed app's writes to `%LOCALAPPDATA%` were redirected into the package's `LocalCache` (MSIX file system virtualization). The unpackaged exe keeps its journal in the real `%LOCALAPPDATA%`. Run 51023684763 predates the field that records the folder, so its location is not recorded.
+
+Windows App Certification Kit on the same test package (informational for the test flavor, as the workflow describes): overall PASS. Two optional tests failed, "General metadata correctness" and "Blocked executables". They were not analysed in this run.
+
+Owner decision: an interrupted batch's undo history lives in the package's `LocalCache`. Whether uninstalling the package removes it was not checked (the smoke test uninstalls with `Remove-AppxPackage`, which deletes package data unless told to keep it). Decide whether that is acceptable for the Store build, or keep the journal outside the package.
+
+Not covered, so release checklist item 2.2 stays open for ARM64: the installed ARM64 package (no ARM64 hardware or runner here); the Store-signed package and Store install path; the Velopack installer; disk full; power loss and disk write caching; PDF and scanned invoices. The test package is signed with a temporary CI certificate, is not Store-signed, is not uploadable, and the certificate is removed after the step. The runs use GitHub's runner (96 dpi, an administrator account), not a Windows 11 PC.

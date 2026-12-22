@@ -6,7 +6,8 @@ Shared PowerShell for driving Windows Foundry apps through UI Automation. Use it
 
 | Function | Purpose |
 | --- | --- |
-| `Start-FoundryApp -Exe <path>` | Start the app, wait for its window, return `{ Process, Window, StartupMs }` |
+| `Start-FoundryApp -Exe <path> [-AppUserModelId <PackageFamilyName>!App]` | Start the app, wait for its window, return `{ Process, Window, StartupMs }`. With `-AppUserModelId`, an installed MSIX app is started through its activation, so it runs with its package identity |
+| `Maximize-FoundryWindow $app` | Maximize the window. On GitHub's runner a new window is 754 px wide, where the command bar moves commands into its overflow menu |
 | `Find-FoundryElement $app <AutomationId>` | Wait for a control by AutomationId (`-ByName` for Name) |
 | `Set-FoundryValue` / `Get-FoundryValue` | Value pattern set and get (falls back to Name) |
 | `Invoke-FoundryButton` | Invoke pattern |
