@@ -12,6 +12,7 @@ With real UI Automation geometry (no key presses, no typing) it checks that:
     inside the scrolling field panel (ConfirmScroll), so a value to confirm is never hidden by layout;
   - Confirm and Skip are pinned below that panel (their top edge is at or below the panel's bottom edge), on screen,
     inside the window, and do not overlap each other, so a pinned button never covers a field or another button;
+  - the results list beside the form is at least 150 px wide, so the form's minimum width never squeezes the list;
   - every interactive control in the window has an accessible name.
 UI Automation reports a control that is cut off with only its visible part, so the drive also compares each field's
 height with the tallest one, and checks that Confirm and Skip end well inside the form column. It then reads the
@@ -96,6 +97,7 @@ try {
   $shot = Save-FoundryWindowImage $app (Join-Path $Out "confirm-$($Language.ToLower())-$($Width).png")
   $win = $app.Window.Current.BoundingRectangle
   $panel = (Find-FoundryElement $app 'ConfirmScroll').Current.BoundingRectangle
+  $results = (Find-FoundryElement $app 'Results').Current.BoundingRectangle
   $rect = { param($id) (Find-FoundryElement $app $id).Current }
   $geo = [ordered]@{}
   foreach ($id in 'ConfirmTitle', 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox', 'ConfirmButton', 'SkipButton') {
@@ -114,6 +116,9 @@ try {
   $inPanel = { param($id) $c = & $rect $id; $r = $c.BoundingRectangle; -not $c.IsOffscreen -and -not $r.IsEmpty -and $r.Top -ge $panel.Top - 1 -and $r.Bottom -le $panel.Bottom + 1 }
   $hidden = @('ConfirmTitle', 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox' | Where-Object { -not (& $inPanel $_) })
   if ($hidden.Count) { $failures.Add("${Language} at ${Width} px: not fully inside the field panel: $($hidden -join ', ') (panel $panel)") }
+  # The results list keeps at least 150 px beside the form. ResultsMinWidth is 160 DIPs (MainWindow.xaml.cs); the measured
+  # width is in physical pixels, and 150 leaves room for rounding and window borders. A narrower list is a layout regression.
+  if ($results.IsEmpty -or $results.Width -lt 150) { $failures.Add("${Language} at ${Width} px: the results list is $([math]::Round($results.Width)) px wide beside the form (at least 150 px)") }
 
   # The title is one line: a long file name is trimmed at the end (the full name stays its accessible name and tooltip),
   # so it neither pushes the fields below the panel nor runs past the form column.
@@ -177,6 +182,7 @@ try {
     language = $Language; requestedWidth = $Width; windowWidth = [math]::Round($win.Width); windowHeight = [math]::Round($win.Height)
     dpi = $shot.Dpi; image = (Split-Path $shot.Path -Leaf); panel = [ordered]@{ top = [math]::Round($panel.Top); bottom = [math]::Round($panel.Bottom); height = [math]::Round($panel.Height) }
     controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count; title = [ordered]@{ height = $titleHeight; name = $titleName }
+    results = [ordered]@{ width = [math]::Round($results.Width) }
     pixels = [ordered]@{ frame = "$($frame.Left),$($frame.Top)"; pinnedRowEdgeDelta = $edgeInk }
   }
 } finally {

@@ -123,6 +123,22 @@
       "date": "2026-12-22",
       "source": "PRODUCT.md#confirm-form-at-683-px-2026-12-22",
       "public": false
+    },
+    {
+      "id": "batch-states-from-real-window",
+      "result": "The published x64 app, driven through its window, shows the finished (4 moved), partial (3 moved, 1 skipped because another program held that file open), failed (nothing moved, 4 skipped) and error (the batch could not start, nothing moved) states. Each batch that started leaves one finished journal entry, and every file is at exactly one of its two paths with its original SHA-256.",
+      "caveat": "GitHub Windows Server runner, 96 dpi, en-US, synthetic text files, unpackaged x64 Native AOT exe; the running state is not captured; the error state is forced by a file where the journal folder must be; not an installed package, ARM64 or invoice PDFs.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#batch-states-and-the-results-list-at-683-px-2026-12-22",
+      "public": false
+    },
+    {
+      "id": "results-list-width-683-and-720-px",
+      "result": "The results list beside the confirm form is 163 px wide at 683 px and 200 px at 720 px, the same in each of seven languages, while the form keeps its 440 px minimum.",
+      "caveat": "GitHub Windows Server runner, 96 dpi, one window height (720 px), synthetic text invoices, unpackaged x64 Native AOT exe; not measured below 683 px, at 150% or 200% scale, or with many rows; the pre-fix width was derived, not measured.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#batch-states-and-the-results-list-at-683-px-2026-12-22",
+      "public": false
     }
   ]
 }

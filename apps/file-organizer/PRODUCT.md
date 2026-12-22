@@ -535,10 +535,39 @@ Result, GitHub's runner. Run [50947919254](https://github.com/streamentry/window
 
 Trade-offs, accepted for now (owner review):
 - At 683 px the list gives up about 38 px, so file names in it are trimmed sooner. The two numbers to change are `ConfirmFormMinWidth` (440) and `ResultsMinWidth` (160).
-- The drive does not measure the list's width, so the list floor is a design rule, not a test yet.
+- The drive did not measure the list's width when this was written. Since 2026-12-22 `long-labels.ps1` asserts at least 150 px and measures 163 px at 683 px ([Batch states and the results list at 683 px](#batch-states-and-the-results-list-at-683-px-2026-12-22)).
 
 Not covered: windows narrower than about 658 px (estimate: el-GR's pinned row needs 418 px and the form gets the window width minus 240 px, so Skip is cut off again below that); 150% and 200% scale (the runner is fixed at 96 dpi; at 150% a 683 px physical window is about 455 DIPs, so Skip is cut off there too, an estimate); 40% text growth, the design system's layout rule (el-GR has about 22 px to spare at 683 px); Narrator speech order; the other high contrast schemes; windows shorter than 720 px.
 
 Local, this PC (2026-12-22): `foundry validate` passes (19 apps). `foundry check file-organizer` on the final code: 0 warnings, 0 errors; 155 core and 59 Windows tests pass.
 
 Store: not submitted. Partner Center enrollment is pending per docs/STORE_ACCOUNT_SETUP.md (last checked 2026-12-18; not verified live by this run).
+
+## Batch states and the results list at 683 px (2026-12-22)
+Release checklist item 4 asks for every state (empty, running, partial, failed, finished) captured from the real build. This section covers four of the five. "Empty" is the first-launch capture that `ui-capture` writes on every run. "Running" stays open: a synthetic batch finishes in milliseconds, so a capture would depend on timing. It needs a hook that pauses a batch, which the test-only kill harness has and the app does not.
+
+Drive: [tests/ui/batch-states.ps1](tests/ui/batch-states.ps1). Each state is a fresh launch in en-US on its own inbox of four text files. The drive scans, then moves through the real window (UI Automation invoke, no key presses):
+
+| State | Status line (en-US) | Result rows | Files |
+| --- | --- | --- | --- |
+| finished | `4 moved; 0 skipped. Undo batches to inspect or undo.` | four "Moved to Documents" | four in `Documents` |
+| partial | `3 moved; 1 skipped. Undo batches to inspect or undo.` | three "Moved to"; `invoice-2.txt` "Skipped:" with the Windows reason | three in `Documents`; `invoice-2.txt` in place |
+| failed | `0 moved; 4 skipped. Undo batches to inspect or undo.` | four "Skipped:" | all four in place |
+| error | `Cannot create '…\move-journal\<hash>' because a file or directory with the same name already exists. Review the last batch before continuing.` | the preview rows, unchanged | all four in place, no batch |
+
+Partial holds `invoice-2.txt` open with no sharing, so the app's read of it fails and that file is skipped. Failed holds all four. Error puts a file where the inbox's journal folder has to be (`MoveJournal.Store`), so the batch never starts. For the three batches that started, the journal holds one batch marked finished, so none would open as "Interrupted batch" on the next launch. Every file is at exactly one of its two paths with its original SHA-256.
+
+Result, GitHub's Windows runner: [run 50980081827](https://github.com/streamentry/windows-foundry/actions/runs/50980081827) on commit 55b2d3c. Exit 0 in 9.2 s; the drive log reads PASS for finished, partial, failed and error. The four PNGs and `batch-states.json` are in the run's `ui-capture-file-organizer` artifact under `file-organizer/batch-states/`.
+
+What the captures show. These are findings for owner review; none is fixed in this change:
+1. After a batch that moved nothing, the status still says "Undo batches to inspect or undo." The batch is recorded as finished with no files, so Undo batches opens an empty batch. Nothing is lost, but the advice is misleading. Fixing the wording needs a new localized string in all 31 locales.
+2. In the error state the preview rows stay on the list, with arrows (`invoice-1.txt → Documents\invoice-1.txt`), under the error text. They read like moves still to come. Move is disabled until a new preview.
+3. The error text is the .NET runtime's message, with the internal journal path and a hash. The app shows it unchanged (it is not a `ReviewText` template), so it stays English in other languages. A template would fix that and hide the path.
+4. Long skip reasons are cut off with an ellipsis at the window's 886 px visible width. The file name and "Skipped:" stay visible.
+
+Not covered: the running state; Narrator; 150% and 200% scale; the installed package; ARM64; and how often the error state happens in use (the drive forces it).
+
+### Results list width
+`long-labels.ps1` now asserts that the results list is at least 150 px wide beside the confirm form, so the form's 440 px minimum cannot squeeze the list below that. This turns the trade-off in the section above from a derived number into a test. `ResultsMinWidth` is 160 DIPs in `MainWindow.xaml.cs`.
+
+Measured, GitHub's Windows runner ([run 50980628168](https://github.com/streamentry/windows-foundry/actions/runs/50980628168), commit 55b2d3c, 96 dpi): `long-labels-locales.ps1` passed all 14 runs (seven languages at 720 and 683 px). The results list is **163 px** wide at 683 px and **200 px** at 720 px, the same in every language, and the form keeps its 440 px minimum at both widths. The pre-fix widths were derived, not measured (about 201 px at 683 px and about 213 px at 720 px), so the trade-off at 683 px is about 38 px, as the section above estimated. The list keeps 13 px above the 150 px floor. Windows narrower than 683 px are not measured.
