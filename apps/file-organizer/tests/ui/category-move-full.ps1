@@ -52,16 +52,21 @@ function Write-Step([string]$step, $data = @{}) {
   Write-Host ("{0}: {1}" -f $step, (($data.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ', '))
 }
 
-# Synthetic files: one name pattern per category that the app files by extension (Organizer.Categories in FileOrganizer.Core).
+# Synthetic files: one stem per category that the app files by extension (Organizer.Categories in FileOrganizer.Core).
+# The names are long, about 125 characters, as scanned invoices often are. A long name makes each entry of the category
+# folder's index large, so the folder fits only a few entries in its file record; the next entry needs a new cluster, and
+# a full volume refuses that. This is the case the drive is for (short names all moved on a full volume in the first run).
+$longPart = '-Musterlieferant-Gesellschaft-mit-beschraenkter-Haftung-Rechnung-vom-2026-11-Zahlungsziel-30-Tage-Scan-final-v2'
 $kinds = @(
-  @{ Pattern = 'photo-{0:D2}.jpg'; Category = 'Images' },
-  @{ Pattern = 'statement-{0:D2}.txt'; Category = 'Documents' },
-  @{ Pattern = 'backup-{0:D2}.zip'; Category = 'Archives' }
+  @{ Stem = 'photo'; Extension = '.jpg'; Category = 'Images' },
+  @{ Stem = 'statement'; Extension = '.txt'; Category = 'Documents' },
+  @{ Stem = 'backup'; Extension = '.zip'; Category = 'Archives' }
 )
 $files = [Collections.Generic.List[object]]::new()
 foreach ($kind in $kinds) {
   for ($n = 1; $n -le $PerCategory; $n++) {
-    $files.Add([pscustomobject]@{ Name = ($kind.Pattern -f $n); Category = $kind.Category; Seed = $files.Count + 1; Hash = $null })
+    $name = '{0}-{1:D2}{2}{3}' -f $kind.Stem, $n, $longPart, $kind.Extension
+    $files.Add([pscustomobject]@{ Name = $name; Category = $kind.Category; Seed = $files.Count + 1; Hash = $null })
   }
 }
 
@@ -274,6 +279,9 @@ try {
     throw "The status line says $($counts.First) moved and $($counts.Second) skipped; the disk shows $moved and $held. Status: $($counts.Status)"
   }
   Assert-ResultRows $app $places 'after Move on the full volume'
+  $rows = @(Get-ResultRows $app)
+  $facts.resultRowsFullVolume = $rows
+  Write-Step 'result-rows-full-volume' @{ rows = ($rows -join ' | ') }
   $facts.intentsOnFullVolume = $intents
   $facts.movedOnFullVolume = $moved
   $facts.heldOnFullVolume = $held
