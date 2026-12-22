@@ -121,7 +121,9 @@ try {
   if (Get-Journal) { throw 'A journal already exists for the temporary inbox' }
 
   # 0. Positive control: a block rule must stop a separate program's connections, and stop doing so only while it exists.
-  $script:Curl = (Get-Command curl.exe -CommandType Application).Source
+  # System32's copy, by full path: the runner's PATH also finds Git's curl.exe, and two matches break the control.
+  $script:Curl = Join-Path $env:SystemRoot 'System32\curl.exe'
+  if (-not (Test-Path -LiteralPath $script:Curl)) { throw "The control needs $($script:Curl)" }
   $baseline = Invoke-Curl 30
   if ($baseline -ne 0) { throw "Control baseline: curl.exe could not reach https://github.com (exit $baseline), so the control cannot run" }
   $controlRule = New-NetFirewallRule -DisplayName "Foundry networking control $tag" -Direction Outbound -Program $script:Curl -Action Block -Profile Any
