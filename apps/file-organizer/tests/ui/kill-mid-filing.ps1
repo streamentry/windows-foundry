@@ -21,6 +21,8 @@ MSIX app keeps it in its package's LocalCache instead (InvoiceJournal.psm1 looks
 Confirming an invoice can add its supplier to supplier-memory.tsv beside that folder when the document carries sender
 keys; these fixtures carry none. The script still restores that file in each place if a run changed it, and records whether it did.
 The script removes only the journal folder of its own temporary inbox, and only after a pass.
+Each launch is maximized first: on GitHub's runner a new window is 754 px wide, where Move and Undo batches sit in the
+command bar's overflow menu, and the drive does not open that menu.
 
 Usage: powershell -File kill-mid-filing.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Invoices 250] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\kill-mid-filing.json.
@@ -97,6 +99,7 @@ function Get-FiledCount { if ([IO.Directory]::Exists($month)) { @([IO.Directory]
 
 function Open-Inbox {
   $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  Maximize-FoundryWindow $app
   Set-FoundryValue $app 'Folder' $inbox
   $app
 }

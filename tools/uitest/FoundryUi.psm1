@@ -59,6 +59,14 @@ function Start-FoundryApp {
   [pscustomobject]@{ Process = $process; Window = $window; StartupMs = [int]$clock.Elapsed.TotalMilliseconds }
 }
 
+function Maximize-FoundryWindow {
+  <# Maximizes the app's window. GitHub's runner opens a new window 754 px wide, where the command bar moves Move, Undo
+     batches and the CSV commands into its overflow menu; a maximized window shows every command. #>
+  param([Parameter(Mandatory)]$App)
+  $App.Window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).SetWindowVisualState([Windows.Automation.WindowVisualState]::Maximized)
+  Start-Sleep -Milliseconds 500
+}
+
 function Stop-FoundryApp {
   param([Parameter(Mandatory)]$App)
   if (-not $App.Process.HasExited) { Stop-Process -Id $App.Process.Id -ErrorAction SilentlyContinue; $App.Process.WaitForExit(5000) | Out-Null }
@@ -263,4 +271,4 @@ function Get-FoundryFocus {
 
 Export-ModuleMember -Function Start-FoundryApp, Stop-FoundryApp, Find-FoundryElement, Set-FoundryValue, Get-FoundryValue,
   Invoke-FoundryButton, Wait-FoundryText, Get-FoundryAccessibilityIssues, Save-FoundryWindowImage, Set-FoundryAppTheme, Restore-FoundryAppTheme,
-  Assert-FoundryForeground, Send-FoundryKey, Send-FoundryText, Get-FoundryFocus
+  Assert-FoundryForeground, Send-FoundryKey, Send-FoundryText, Get-FoundryFocus, Maximize-FoundryWindow

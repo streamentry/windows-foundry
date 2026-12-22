@@ -14,6 +14,8 @@ Language-neutral: it waits on buttons, dialogs and the file system, and reads on
 The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal, one folder per inbox. An installed
 MSIX app keeps it in its package's LocalCache instead; InvoiceJournal.psm1 looks in both places.
 The script removes only the journal folder of its own temporary inbox, and only after the batch is finished.
+Each launch is maximized first: on GitHub's runner a new window is 754 px wide, where Move and Undo batches sit in the
+command bar's overflow menu, and the drive does not open that menu.
 
 Usage: powershell -File kill-mid-batch.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Files 1500] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\kill-mid-batch.json.
@@ -80,6 +82,7 @@ function Get-FiledCount { if ([IO.Directory]::Exists($filed)) { @([IO.Directory]
 
 function Open-Inbox {
   $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  Maximize-FoundryWindow $app
   Set-FoundryValue $app 'Folder' $inbox
   $app
 }
