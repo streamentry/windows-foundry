@@ -293,7 +293,7 @@ try {
   $places = Get-Placement 'after File invoices on the full volume'
   $facts.filedOnFullVolume = Count-Place $places 'filed'
   $facts.heldOnFullVolume = Count-Place $places 'original'
-  Write-Step 'filed-on-full-volume' @{ filed = $facts.filedOnFullVolume; held = $facts.heldOnFullVolume }
+  Write-Step 'filed-on-full-volume' @{ filed = $facts.filedOnFullVolume; held = $facts.heldOnFullVolume; status = $facts.filingStatusFullVolume }
 
   $facts.exportStatusFullVolume = Save-Handoff $app
   if ((Get-Files 'invoice-handoff-*.csv').Count) { throw 'A handoff CSV was written to the full volume' }
