@@ -20,16 +20,31 @@ public struct RECT { public int Left, Top, Right, Bottom; }
 [void][FoundryUi.Native]::SetProcessDpiAwarenessContext([IntPtr]::new(-4))
 
 function Start-FoundryApp {
-  <# Starts an app and waits for its top-level UI Automation window. Returns @{ Process; Window; StartupMs }. #>
-  param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @(), [hashtable]$Environment = @{}, [int]$TimeoutSeconds = 30)
+  <# Starts an app and waits for its top-level UI Automation window. Returns @{ Process; Window; StartupMs }.
+     With -AppUserModelId (<PackageFamilyName>!App of an installed MSIX package) the app is activated through the shell,
+     so it runs with its package identity, and its process is the one whose executable path is -Exe. #>
+  param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @(), [hashtable]$Environment = @{}, [int]$TimeoutSeconds = 30, [string]$AppUserModelId = '')
   if (-not (Test-Path $Exe)) { throw "App executable not found: $Exe" }
   $saved = @{}
   foreach ($k in $Environment.Keys) { $saved[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $Environment[$k]) }
   try {
     $clock = [Diagnostics.Stopwatch]::StartNew()
-    $start = @{ FilePath = $Exe; PassThru = $true }
-    if ($Arguments.Count) { $start.ArgumentList = $Arguments }
-    $process = Start-Process @start
+    if ($AppUserModelId) {
+      if ($Arguments.Count) { throw 'Arguments cannot be passed with -AppUserModelId.' }
+      $name = [IO.Path]::GetFileNameWithoutExtension($Exe)
+      $before = @(Get-Process -Name $name -ErrorAction SilentlyContinue | ForEach-Object Id)
+      Start-Process "shell:AppsFolder\$AppUserModelId"
+      $process = $null
+      while (-not $process -and $clock.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
+        Start-Sleep -Milliseconds 100
+        $process = Get-Process -Name $name -ErrorAction SilentlyContinue | Where-Object { $_.Id -notin $before -and $_.Path -eq $Exe } | Select-Object -First 1
+      }
+      if (-not $process) { throw "No process for $AppUserModelId within $TimeoutSeconds s: $Exe" }
+    } else {
+      $start = @{ FilePath = $Exe; PassThru = $true }
+      if ($Arguments.Count) { $start.ArgumentList = $Arguments }
+      $process = Start-Process @start
+    }
   } finally {
     foreach ($k in $saved.Keys) { [Environment]::SetEnvironmentVariable($k, $saved[$k]) }
   }
@@ -42,6 +57,14 @@ function Start-FoundryApp {
   }
   if (-not $window) { Stop-Process -Id $process.Id -ErrorAction SilentlyContinue; throw "No window within $TimeoutSeconds s: $Exe" }
   [pscustomobject]@{ Process = $process; Window = $window; StartupMs = [int]$clock.Elapsed.TotalMilliseconds }
+}
+
+function Maximize-FoundryWindow {
+  <# Maximizes the app's window. GitHub's runner opens a new window 754 px wide, where the command bar moves Move, Undo
+     batches and the CSV commands into its overflow menu; a maximized window shows every command. #>
+  param([Parameter(Mandatory)]$App)
+  $App.Window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).SetWindowVisualState([Windows.Automation.WindowVisualState]::Maximized)
+  Start-Sleep -Milliseconds 500
 }
 
 function Stop-FoundryApp {
@@ -248,4 +271,4 @@ function Get-FoundryFocus {
 
 Export-ModuleMember -Function Start-FoundryApp, Stop-FoundryApp, Find-FoundryElement, Set-FoundryValue, Get-FoundryValue,
   Invoke-FoundryButton, Wait-FoundryText, Get-FoundryAccessibilityIssues, Save-FoundryWindowImage, Set-FoundryAppTheme, Restore-FoundryAppTheme,
-  Assert-FoundryForeground, Send-FoundryKey, Send-FoundryText, Get-FoundryFocus
+  Assert-FoundryForeground, Send-FoundryKey, Send-FoundryText, Get-FoundryFocus, Maximize-FoundryWindow

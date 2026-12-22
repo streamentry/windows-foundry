@@ -139,6 +139,22 @@
       "date": "2026-12-22",
       "source": "PRODUCT.md#batch-states-and-the-results-list-at-683-px-2026-12-22",
       "public": false
+    },
+    {
+      "id": "installed-msix-app-killed-mid-batch",
+      "result": "The x64 test MSIX installed on GitHub's Windows runner, killed while moving 1,500 synthetic files and again while undoing them, lost or changed no file; after relaunch, undo restored every file (3 of 3 installed runs).",
+      "caveat": "Test-flavor package signed with a temporary CI certificate (not Store-signed, not uploadable), launched through package activation on GitHub's Windows Server 2025 runner at 96 dpi; synthetic text files; x64 only, not ARM64, not the release candidate.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#installed-msix-package-killed-mid-batch-and-mid-filing-2026-12-22",
+      "public": false
+    },
+    {
+      "id": "installed-msix-app-killed-mid-invoice-filing",
+      "result": "The x64 test MSIX installed on GitHub's Windows runner, killed while filing 250 synthetic invoices into Filed\\YYYY-MM and again while undoing the filing, lost or changed no file; after relaunch, undo restored every invoice to its original name (3 of 3 installed runs).",
+      "caveat": "Test-flavor package signed with a temporary CI certificate (not Store-signed, not uploadable), launched through package activation on GitHub's Windows Server 2025 runner at 96 dpi; synthetic plain-text invoices; x64 only, not ARM64, not the release candidate; PDF and scanned invoices not covered.",
+      "date": "2026-12-22",
+      "source": "PRODUCT.md#installed-msix-package-killed-mid-batch-and-mid-filing-2026-12-22",
+      "public": false
     }
   ]
 }

@@ -26,6 +26,11 @@ on:
         type: choice
         options: [test, store]
         default: test
+      drive:
+        description: Optional drive scripts under apps/<slug>/tests/ui, comma-separated, run against the installed x64 test package (test flavor only)
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -43,6 +48,7 @@ jobs:
       SLUG: ${{ inputs.slug || 'reference-counter' }}
       VERSION: ${{ inputs.version || '0.1.0' }}
       FLAVOR: ${{ inputs.flavor || 'test' }}
+      DRIVE: ${{ inputs.drive }}
       RID: ${{ matrix.rid }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -133,8 +139,18 @@ jobs:
             "### Windows App Certification Kit (test package): $wack" | Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8
             $global:LASTEXITCODE = 0
             $report = Join-Path $base 'msix-smoke.json'
+            # Drive scripts run against the installed x64 test package. Each must be a .ps1 file inside apps/<slug>/tests/ui.
+            $drives = @()
+            foreach ($driveItem in @($env:DRIVE -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+              $driveFolder = (Resolve-Path "apps/$env:SLUG/tests/ui").Path
+              $driveFull = (Resolve-Path $driveItem).Path
+              if ($driveFull -notlike '*.ps1' -or -not $driveFull.StartsWith($driveFolder + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+                throw "Drive scripts must be .ps1 files inside apps/$env:SLUG/tests/ui: $driveItem"
+              }
+              $drives += $driveFull
+            }
             & .\tools\msix-smoke.ps1 -Package $basePackages[0].FullName -Update $updatePackages[0].FullName `
-              -IdentityName $identity -Report $report
+              -IdentityName $identity -Report $report -Drive $drives -DriveOut (Join-Path $base 'drive')
           }
           finally {
             if ($thumbprint) {
@@ -160,6 +176,7 @@ jobs:
             artifacts/**/package/**/*.msixupload
             artifacts/**/msix-smoke.json
             artifacts/**/wack-report.xml
+            artifacts/**/drive/**
             artifacts/SHA256SUMS.txt
           if-no-files-found: ignore
           retention-days: 14
