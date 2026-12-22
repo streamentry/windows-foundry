@@ -258,3 +258,15 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Checklist item 4 is open for Narrator, 150%/200% scale, the other high contrast schemes, and windows shorter than 720 px (at 683 px el-GR's Skip is estimated to be cut off; not measured). Items 1, 2.1, 2.2 remainder, 2.3, 3, 5 and 6 are open as before. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run).
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) decide whether a long file name should show in full in the scrolling area (it needs a new localized label; see PRODUCT.md trade-offs); (3) optional, about 10 minutes: a Narrator run of the core task (item 4); (4) optional: switch the main checkout's `origin` to HTTPS.
 - Next run: measure `long-labels-locales.ps1` at 683 px (the snapped width the narrow-window drive uses). If el-GR's Skip is cut off there, let Skip wrap only at widths where it does not fit, and assert it. Then check whether the runner can set another high contrast scheme for `themes.ps1`.
+
+## 2026-12-22 08:35 (local) — improvement — IN PROGRESS
+- Overlap guard: no open idea-loop PR (`gh pr list`: none open); newest entry DONE (2026-12-22 04:15). Fetched origin over HTTPS (origin/main 40d8770) and worked in a clean worktree on branch `idea-loop/2026-12-22-invoice-inbox-confirm-683`. The main checkout (branch `site/i18n-batch1`) has uncommitted work from another session and was not touched.
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) item 4, the confirm form at 683 px (a half-screen snap on a 1366 px laptop) in the seven long-label languages — taken (last run's next action; focus app). Extension of existing work; no registry record.
+  - OFL-11 offline budget and new ideas — not taken: one release at a time, one item per run; no new evidence.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). A clipped Skip label in a snapped window hits every monthly confirm for users on small laptops. Layout evidence, not demand evidence. Hypothesis.
+- Work in progress: `long-labels-locales.ps1` now measures 720 and 683 px in each language. The first CI run measures the current build; any layout fix follows from its numbers.
+- PR: pending.
+- Store: `file-organizer` — not submitted, still prototype. Partner Center enrollment is pending per docs/STORE_ACCOUNT_SETUP.md (last checked 2026-12-18; not verified live by this run).
+- Owner action needed: pending.
+- Next run: pending.
