@@ -273,3 +273,14 @@ Entry format:
 - Store: `file-organizer` — not submitted, still prototype. Checklist item 4 remains open for Narrator, 150%/200% scale, the other high contrast schemes, windows shorter than 720 px and windows narrower than about 658 px. Items 1, 2.1, 2.2 remainder, 2.3, 3, 5 and 6 are open as before. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run). If enrollment is still pending, product-selection.md's fallback (propose switching focus after a gate has been blocked outside the repo for four weeks) comes due around 2027-01-15.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md) — still blocks all publishing; (2) review the list-width trade-off at 683 px (`ConfirmFormMinWidth` 440 and `ResultsMinWidth` 160 in `MainWindow.xaml.cs`); (3) optional, about 15 minutes on a Windows 11 PC: a Narrator run of the core task and a 150% scale check (item 4); (4) optional: switch the main checkout's `origin` to HTTPS and commit or discard its `site/i18n-batch1` work, which this run left alone.
 - Next run: Invoice Inbox item 4's state captures ("every state (empty, running, partial, failed, finished) captured from the real build"): the empty state is already in the ui-capture; start with the failed and partial states, which are deterministic. Also add a list-width assertion to `long-labels.ps1` (at least 150 px at 683 px) so the trade-off is tested, not only derived.
+
+## 2026-12-22 12:17 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list --state open` returned no open PR; the newest entry was DONE (2026-12-22 08:35, PR #76 merged) and no entry was IN PROGRESS. Fetched origin over HTTPS (origin/main fd21b47) and worked in a new worktree (`wf-loop-1222d`, branch `idea-loop/2026-12-22-invoice-inbox-state-captures`). The main checkout is still on `site/i18n-batch1` with another session's uncommitted work, and its uncommitted AGENTS.md omits the telemetry rules that origin/main has; it was not touched.
+- Ideas considered:
+  - Invoice Inbox (`file-organizer`) item 4: the batch states (every state captured) and the results list beside the confirm form at 683 px (the 08:35 entry's next action; focus app). Extension of existing work; no registry record.
+  - OFL-11 offline budget and new ideas: not taken (one release at a time; one item per run). No new evidence; no new ideas logged.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). This run adds state and layout evidence, not demand evidence. Hypothesis.
+- PR: pending.
+- Store: `file-organizer` not submitted; still prototype. Partner Center enrollment not verified by this run (docs/STORE_ACCOUNT_SETUP.md, checked 2026-12-18).
+- Owner action needed: pending.
+- Next run: pending.
