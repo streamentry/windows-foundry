@@ -93,11 +93,24 @@ public sealed partial class MainWindow : Window
         ConfirmButton.IsEnabled = SkipButton.IsEnabled = !busy && current is not null && current.CanConfirm;
     }
 
+    // Confirm and Skip need 418 px at 96 dpi in el-GR, the longest pinned row measured, but at a 683 px window the 2 : 1
+    // split leaves about 402 px, so Skip was cut off (long-labels-locales.ps1). The form takes 2 parts beside the list's
+    // 1 but at least ConfirmFormMinWidth, while the list keeps at least ResultsMinWidth.
+    private const double ConfirmFormMinWidth = 440, ResultsMinWidth = 160, RootColumnSpacing = 16;
+
+    private void RootSizeChanged(object sender, SizeChangedEventArgs e) => UpdateConfirmMinWidth(e.NewSize.Width);
+
+    private void UpdateConfirmMinWidth(double windowWidth)
+    {
+        double room = windowWidth - Root.Padding.Left - Root.Padding.Right - RootColumnSpacing - ResultsMinWidth;
+        ConfirmColumn.MinWidth = ConfirmPanel.Visibility == Visibility.Visible ? Math.Clamp(room, 0, ConfirmFormMinWidth) : 0;
+    }
+
     private void ShowInvoiceMode(bool on)
     {
         ConfirmPanel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-        // The form takes 2 parts beside the list's 1, so Confirm and Skip fit on one line at 720 px in the longest tested language (el-GR; long-labels-locales.ps1).
         ConfirmColumn.Width = on ? new GridLength(2, GridUnitType.Star) : new GridLength(0);
+        UpdateConfirmMinWidth(Root.ActualWidth);
         Results.SelectionMode = on ? ListViewSelectionMode.Single : ListViewSelectionMode.None;
         if (!on) { rows = []; current = null; }
     }
