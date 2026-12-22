@@ -72,6 +72,25 @@ function Stop-FoundryApp {
   if (-not $App.Process.HasExited) { Stop-Process -Id $App.Process.Id -ErrorAction SilentlyContinue; $App.Process.WaitForExit(5000) | Out-Null }
 }
 
+function Close-FoundryApp {
+  <# Closes the window as a user does (CloseMainWindow), so shutdown work runs and is observed. Throws if it stays open. #>
+  param([Parameter(Mandatory)]$App, [int]$TimeoutMs = 15000)
+  [void]$App.Process.CloseMainWindow()
+  if (-not $App.Process.WaitForExit($TimeoutMs)) { Stop-Process -Id $App.Process.Id -Force; throw "The app did not close within $TimeoutMs ms" }
+  Start-Sleep -Milliseconds 200
+}
+
+function Wait-FoundryEnabled {
+  <# Waits until the element with the AutomationId is enabled, for example a command that a batch disables while it runs. #>
+  param([Parameter(Mandatory)]$App, [Parameter(Mandatory)][string]$Id, [int]$TimeoutMs = 60000)
+  $e = Find-FoundryElement $App $Id
+  $clock = [Diagnostics.Stopwatch]::StartNew()
+  while (-not $e.Current.IsEnabled) {
+    if ($clock.ElapsedMilliseconds -gt $TimeoutMs) { throw "$Id stayed disabled for $TimeoutMs ms" }
+    Start-Sleep -Milliseconds 50
+  }
+}
+
 function Find-FoundryElement {
   <# Waits for a descendant by AutomationId (default) or Name. Throws with the id when it never appears. #>
   param([Parameter(Mandatory)]$App, [Parameter(Mandatory)][string]$Id, [switch]$ByName, [int]$TimeoutMs = 10000)
@@ -271,4 +290,4 @@ function Get-FoundryFocus {
 
 Export-ModuleMember -Function Start-FoundryApp, Stop-FoundryApp, Find-FoundryElement, Set-FoundryValue, Get-FoundryValue,
   Invoke-FoundryButton, Wait-FoundryText, Get-FoundryAccessibilityIssues, Save-FoundryWindowImage, Set-FoundryAppTheme, Restore-FoundryAppTheme,
-  Assert-FoundryForeground, Send-FoundryKey, Send-FoundryText, Get-FoundryFocus, Maximize-FoundryWindow
+  Assert-FoundryForeground, Send-FoundryKey, Send-FoundryText, Get-FoundryFocus, Maximize-FoundryWindow, Close-FoundryApp, Wait-FoundryEnabled
