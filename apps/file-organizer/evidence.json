@@ -171,6 +171,14 @@
       "date": "2026-12-23",
       "source": "PRODUCT.md#disk-full-on-a-64-mb-ntfs-volume-2026-12-23",
       "public": false
+    },
+    {
+      "id": "category-move-full-volume",
+      "result": "On a 64 MB NTFS volume that refused a 64 KB write, a category Move of 12 synthetic files with names of about 125 characters moved none: each file stayed in place with its own reason, and on the installed package no category folder was left behind. Once space was freed, all 12 moved, and undo restored all 12. With short names, all 12 moved on the full volume and undo restored them there. No file was lost, overwritten or changed.",
+      "caveat": "Synthetic binary files on one virtual NTFS volume, GitHub's Windows runner, administrator account, 96 dpi, en-US; the result rows and the status line are read in English; the short-name result comes from an earlier drive version (run 51173178271); a standard user, a real OneDrive placeholder, ARM64 and a full volume with mixed outcomes are not covered.",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#category-move-on-a-full-64-mb-ntfs-volume-2026-12-23",
+      "public": false
     }
   ]
 }
