@@ -340,3 +340,17 @@ Entry format:
 - Store: `file-organizer` not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run). Checklist item 2.3 stays open for a real OneDrive placeholder and the category Move on a full volume; items 1, 2.1, 2.2 (ARM64), 3, 4, 5 and 6 stay open as before.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md), which still blocks all publishing; (2) optional: a real OneDrive placeholder check (make a file online-only in a OneDrive folder, then run Preview), which closes the placeholder half of 2.3; (3) optional: decide whether the awkward status sentence and the English export error need the localized-string work (new keys in all 31 locales); (4) decide whether the MSIX undo journal may live in the package's `LocalCache`, carried forward from the 2026-12-22 16:12 entry (PRODUCT.md, installed-package section; this run's installed package kept its journal there again).
 - Next run: the category Move (Scan, then Move) on a full volume as its own drive, using the same virtual-disk setup as `disk-full.ps1`, since it creates category folders that the invoice filing does not; the real OneDrive placeholder stays an owner check.
+
+## 2026-12-23 04:13 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list --state open` returned no open PR; the newest entry is DONE (2026-12-23 00:12, PR #80 merged). No entry is IN PROGRESS. Fetched origin over HTTPS (origin/main 8f65bcf). Worked in a worktree inside this repo folder (`.claude/wt1223b`), branch `idea-loop/2026-12-23-invoice-inbox-category-move`. The main checkout (branch `site/i18n-batch1`) still has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) checklist item 2.3, the category Move (Scan, then Move) on a full volume (the 00:12 entry's next step). A new installed-package drive, `tests/ui/category-move-full.ps1`, runs Scan and Move on a 64 MB NTFS volume that refuses writes, checks every file's placement and hash, the per-file results rows and undo, then frees the space and checks that every file moves. The virtual-disk helpers that `disk-full.ps1` had inline move to a shared `tests/ui/FullVolume.psm1`, which both drives import. Focus app; extension of existing work, no registry record.
+- Ideas considered:
+  - Invoice Inbox item 2.3, category Move on a full volume — taken (last run's next action; focus app).
+  - Item 2.3, real OneDrive placeholder — not taken: needs a person with a OneDrive folder (owner step).
+  - Item 4, running state — not taken: needs a test-only pause hook in the shipped app (owner decision).
+  - OFL-11 offline budget and new ideas — not taken: one release at a time, no new evidence.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Data safety on a full disk gates any Store listing; this run adds safety evidence, not demand evidence. Hypothesis.
+- PR: pending.
+- Store: `file-organizer` not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run).
+- Owner action needed: pending (final entry to follow).
+- Next run: pending.
