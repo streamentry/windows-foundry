@@ -7,12 +7,18 @@ Two flavors:
 - ``store``: requires the identity assigned by Partner Center (apps/<slug>/store/identity.json) and original
   artwork (apps/<slug>/store/assets). It fails closed when either is missing; identity values are never
   derived from ``appId``. Microsoft signs Store packages after certification, so nothing is signed here.
+
+Both flavors use the shared Windows App Runtime framework package instead of bundling the Windows App SDK: the Store
+installs and services it, and each package stays small. Unpackaged (Velopack) builds still bundle it.
 """
 import html
+import io
 import json
 from pathlib import Path
 import re
 import struct
+import xml.etree.ElementTree as ET
+import zipfile
 import zlib
 
 UNSIGNED_OID = "OID.2.25.311729368913984317654407730594956997722=1"
@@ -109,7 +115,18 @@ def stage_assets(flavor, app_folder, dest):
         (dest / name).write_bytes(path.read_bytes())
 
 
-def render_manifest(template, identity, version, description):
+# Windows keeps a packaged app's HKCU\\Software writes in a private copy that other programs cannot see. These apps exist
+# to change a setting File Explorer reads, so their packages opt out. The capability is restricted: add an app only when
+# its feature is broken without it, with a drive that checks the registry from outside the app.
+REAL_REGISTRY_APPS = {"context-menu-manager"}
+
+
+def render_manifest(template, identity, version, description, real_registry=False):
+    template = template.replace(
+        "__REGISTRY_PROPERTY__",
+        "    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>\n" if real_registry else "",
+    ).replace("__REGISTRY_CAPABILITY__",
+              '    <rescap:Capability Name="unvirtualizedResources" />\n' if real_registry else "")
     values = {
         "__IDENTITY_NAME__": identity["identityName"],
         "__PUBLISHER__": identity["publisher"],
@@ -134,7 +151,8 @@ def stage(root, manifest, flavor, version, stage_dir):
     identity = test_identity(manifest) if flavor == "test" else store_identity(app_folder, manifest)
     template = (root / "templates" / "msix" / "Package.appxmanifest.tpl").read_text(encoding="utf-8")
     stage_dir.mkdir(parents=True, exist_ok=True)
-    text = render_manifest(template, identity, version, manifest["displayName"])
+    text = render_manifest(template, identity, version, manifest["displayName"],
+                           manifest["slug"] in REAL_REGISTRY_APPS)
     (stage_dir / "Package.appxmanifest").write_text(text, encoding="utf-8")
     stage_assets(flavor, app_folder, stage_dir / "Assets")
     return identity
@@ -153,4 +171,51 @@ def msbuild_properties(flavor, rid, version, stage_dir, out_dir):
         "-p:UapAppxPackageBuildMode=" + ("StoreUpload" if flavor == "store" else "SideloadOnly"),
         "-p:AppxPackageDir=" + str(out_dir) + "\\",
         "-p:Version=" + version,
+        "-p:WindowsAppSDKSelfContained=false",
+        # The startup deployment call installs the Main and Singleton packages (push notifications and similar), which
+        # no app here uses. The framework package dependency in the manifest is enough. Remove this if an app needs them.
+        "-p:WindowsAppSdkDeploymentManagerInitialize=false",
     ]
+
+
+def built_packages(out_dir):
+    """The app's own packages; the packaging tools may also copy framework packages into Dependencies/."""
+    return sorted(p for p in out_dir.rglob("*") if p.suffix in {".msix", ".msixupload"}
+                  and "Dependencies" not in p.relative_to(out_dir).parts)
+
+
+def open_package(package):
+    """The .msix as a ZipFile, taken out of its .msixupload when needed."""
+    data = package.read_bytes()
+    if package.suffix == ".msixupload":
+        with zipfile.ZipFile(io.BytesIO(data)) as upload:
+            _require(upload.testzip() is None, f"{package.name} is damaged")
+            inner = [n for n in upload.namelist() if n.endswith(".msix")]
+            _require(len(inner) == 1, f"Expected one .msix in {package.name}, found {len(inner)}")
+            data = upload.read(inner[0])
+    return zipfile.ZipFile(io.BytesIO(data))
+
+
+def verify_programs(package):
+    """Fail when a program's json files are packaged without its exe.
+
+    Native AOT packaging drops the exe of a referenced helper project and keeps its json files. Explorer Doctor's
+    menu timer was lost this way (2026-12-23), and install and launch tests still passed.
+    """
+    with open_package(package) as msix:
+        names = {n.lower() for n in msix.namelist()}
+    suffix = ".runtimeconfig.json"
+    missing = sorted(n for n in names if n.endswith(suffix) and n.removesuffix(suffix) + ".exe" not in names)
+    _require(not missing, f"{package.name} lacks the exe for: {missing}")
+
+
+def verify_runtime_dependency(package):
+    """Fail unless the package declares the Windows App Runtime framework and does not also bundle it."""
+    with open_package(package) as msix:
+        names = {n.lower() for n in msix.namelist()}
+        manifest = ET.fromstring(msix.read("AppxManifest.xml"))
+    dependencies = [e.get("Name", "") for e in manifest.iter() if e.tag.endswith("}PackageDependency")]
+    _require(any(n.startswith("Microsoft.WindowsAppRuntime.") for n in dependencies),
+             f"{package.name} does not declare the Windows App Runtime framework: {dependencies}")
+    bundled = sorted(names & {"microsoft.ui.xaml.dll", "onnxruntime.dll", "directml.dll"})
+    _require(not bundled, f"{package.name} also bundles the Windows App SDK: {bundled}")

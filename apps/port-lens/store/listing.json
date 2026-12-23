@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "DeveloperTools",
+  "price": "free",
+  "shortDescription": "Find out why a local port cannot be used or reached on Windows.",
+  "description": "Port Doctor answers a specific question: why can't my program use or reach this port? Enter an address and port. It checks the programs that are listening, addresses that overlap and the port ranges Windows reserves, then gives a verdict with the evidence. It says so when it does not know.\n\nMade for developers who run local servers, containers and WSL.\n\nGOOD TO KNOW\nPort Doctor looks at this PC only. It does not test remote computers.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. The ports, addresses and programs it lists are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Shows which process is using a port",
+    "Checks the port ranges Windows reserves, which netstat does not list",
+    "Spots localhost mix-ups between IPv4 and IPv6",
+    "Gives a clear verdict, including unknown",
+    "Copies a plain-text report when you ask",
+    "Never ends a process or changes your firewall"
+  ],
+  "keywords": [
+    "port in use",
+    "netstat",
+    "localhost port",
+    "TCP ports",
+    "error 10013"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Port Doctor is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It runs the Windows tools netstat and netsh, read-only, to list listening programs and reserved port ranges, and shows why a port is unavailable. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

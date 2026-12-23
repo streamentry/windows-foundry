@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "DeveloperTools",
+  "price": "free",
+  "shortDescription": "Build a step-by-step bug report from one window, with private areas masked in the picture.",
+  "description": "Bug Report Capsule helps testers and support staff write a clear bug report. Pick one window, capture each step with a caption, cover private areas with solid masks and export a ZIP with the report and pictures.\n\nMasks are part of the exported picture, so the hidden area is not in the file.\n\nGOOD TO KNOW\nThe app cannot recognise private information inside a picture. Mask it yourself and check each step before you share.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your captures and reports are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Captures only the window you choose",
+    "Asks for a caption for every step",
+    "Masks by dragging or by typing coordinates",
+    "Removes picture metadata from the export",
+    "Stops the export if your Windows user name or PC name appears in the text",
+    "Checks the ZIP after it is written and never overwrites a file"
+  ],
+  "keywords": [
+    "bug report",
+    "screenshot redact",
+    "steps to reproduce",
+    "mask screenshot",
+    "QA testing"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Bug Report Capsule is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It lists open windows and captures the one window the user picks, so the user can mask private areas and export a bug report as a ZIP file. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

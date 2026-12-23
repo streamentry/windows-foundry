@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "UtilitiesAndTools",
+  "price": "free",
+  "shortDescription": "Find an invoice or order number inside scanned PDFs and pictures, and see the page it is printed on.",
+  "description": "Scanned Document Finder searches scanned PDFs, TIFFs, PNGs and JPEGs in a folder you choose, even when the files contain no searchable text. Type an invoice, order or claim number and see the page image with the match highlighted.\n\nIt also tells you which pages could not be read, so you know when a search was complete.\n\nGOOD TO KNOW\nText recognition can miss text on poor scans. Network folders and files stored only in the cloud are not searched.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your documents and the recognised text stay on your PC and are never uploaded. Saved page text can be cleared at any time.\n\nFree, with no ads and no account.",
+  "features": [
+    "Reads scanned pages with the text recognition built into Windows",
+    "Finds numbers regardless of spaces, capitals and punctuation",
+    "Lists exact matches first, then clearly labelled look-alike matches such as O and 0",
+    "Shows the page with the match highlighted",
+    "Reports every page as read, empty or failed",
+    "Exports a CSV of the matches with file, page and checksum"
+  ],
+  "keywords": [
+    "search scanned PDF",
+    "find in scans",
+    "OCR search",
+    "document finder",
+    "invoice search"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Scanned Document Finder is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It uses standard Windows file access to read scanned documents in the folder the user chooses, recognises their text on the PC, and opens a document in its default app when the user asks. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

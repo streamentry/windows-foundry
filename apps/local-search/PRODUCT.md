@@ -1,4 +1,4 @@
-# Document Finder
+# Scanned Document Finder
 
 Status: prototype. No signed installer, release approval, incumbent benchmark or user study.
 

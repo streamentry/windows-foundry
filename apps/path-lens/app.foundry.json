@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "path-lens",
-  "displayName": "Path Lens",
+  "displayName": "Command Doctor",
   "appId": "WindowsFoundry.PathLens",
   "wingetId": "WindowsFoundry.PathLens",
   "solution": "PathLens.slnx",
@@ -14,8 +14,9 @@
     "win-arm64"
   ],
   "packaging": [
-    "velopack"
+    "velopack",
+    "msix"
   ],
   "nativeCrates": [],
-  "status": "prototype"
+  "status": "beta"
 }

@@ -64,7 +64,7 @@ The site follows the Lumi brand ([RunLumi/brand.runlumi DESIGN.md](https://githu
   `src/data/site.ts` when you re-check.
 - `src/data/manifests.ts` reads every `apps/*/app.foundry.json` at build time. The build
   fails if an app is missing from the site (or from `unlisted`), or if a listed app's
-  status is no longer `prototype`. When an app is released, add its download and
+  status is no longer `beta`. When an app is released, add its download and
   update the copy before changing its status.
 - Icons are copied from `apps/<slug>/assets/` at build time; the site keeps no copy.
 - `npm run check` fails on a missing title, description or canonical, invalid JSON-LD,

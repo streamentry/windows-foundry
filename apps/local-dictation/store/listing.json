@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "Productivity",
+  "price": "free",
+  "shortDescription": "Transcribe WAV recordings on your PC with your own whisper.cpp setup, and fix names with a glossary.",
+  "description": "YOU NEED whisper.cpp FIRST\nBilingual Dictation does not include a speech engine. You must install whisper.cpp (whisper-cli.exe) and a compatible model yourself before you can transcribe.\n\nPoint the app at your engine, model and a WAV recording, and choose English, Vietnamese or automatic. A glossary then corrects the names and technical terms that speech recognition often gets wrong. You can also use the glossary on any text you paste.\n\nGOOD TO KNOW\nThere is no live microphone dictation. Accuracy depends on your model and recording, so review every transcript.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your recordings, transcripts and glossary are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Transcribes local WAV files with your own whisper.cpp engine and model",
+    "English, Vietnamese or automatic language",
+    "Fixes multi-word terms from your glossary, with one-click undo",
+    "Suggests single-word fixes and never applies them silently",
+    "Learns a correction only after you confirm it twice",
+    "Saves the glossary as a plain text file"
+  ],
+  "keywords": [
+    "whisper",
+    "transcribe WAV",
+    "speech to text",
+    "Vietnamese dictation",
+    "glossary"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Bilingual Dictation is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It starts the speech engine (whisper-cli.exe) that the user installed and selected, to transcribe a WAV file the user chooses, and reads the result. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

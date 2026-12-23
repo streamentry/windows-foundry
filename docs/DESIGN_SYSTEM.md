@@ -65,7 +65,7 @@ No two apps may share an idea, silhouette or signature. Related hues are allowed
 | [Intentional Focus](../apps/focus-blocker/DESIGN.md) | The thread back | Dusk mauve `#6B5278` / `#D9BFE6` | Open ring with a dot returning through the gap | Next-action line |
 | [Document Change Evidence](../apps/local-ai-workbench/DESIGN.md) | The proofreader's margin | Blue pencil `#1D5CB8` / `#9DC5FF` | Two pages joined by one stepped link | Twin margin |
 | [Bilingual Dictation](../apps/local-dictation/DESIGN.md) | Two voices, one weave | Brass `#6A6000` / `#DDD04F` | Two ribbons crossing once, then running side by side | Language weave |
-| [Document Finder](../apps/local-search/DESIGN.md) | The highlighter | Highlighter chartreuse `#4C6900` / `#BADB5E` | Highlighter stroke slanting between two text bars | Evidence strip |
+| [Scanned Document Finder](../apps/local-search/DESIGN.md) | The highlighter | Highlighter chartreuse `#4C6900` / `#BADB5E` | Highlighter stroke slanting between two text bars | Evidence strip |
 | [Reliable Checklist Macro](../apps/macro-recorder/DESIGN.md) | The interlock key | Brick `#8A4733` / `#F0B49E` | Slanted key on a square plate with one notch | Interlock step |
 | [Command Doctor](../apps/path-lens/DESIGN.md) | The signal box | Signal jade `#00694F` / `#63DBB8` | Branching track with one route thrown | Resolution route |
 | [Port Doctor](../apps/port-lens/DESIGN.md) | The harbour board | Harbour slate `#43607A` / `#AFCBE6` | One pointed hull inside a square dock | Berth diagram |

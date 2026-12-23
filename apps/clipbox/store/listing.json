@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "Productivity",
+  "price": "free",
+  "shortDescription": "Keep text snippets for minutes, not forever. They are never saved to disk.",
+  "description": "Private ClipBox holds pieces of text you need for a short time. Add a snippet, choose 5, 30 or 60 minutes, and it is removed from the list when the time is up or when you close the app.\n\nCapture from other apps is off by default. If you turn it on, it works only for the apps you name.\n\nGOOD TO KNOW\nDo not store passwords in this app. Other apps can still read the clipboard after you copy, and removed text may stay in memory for a short time.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your snippets are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Snippets expire after 5, 30 or 60 minutes",
+    "Nothing is saved to disk",
+    "Capture is off by default and limited to apps you name",
+    "Asks Windows to keep copied snippets out of clipboard history and sync",
+    "Search your snippets",
+    "Clear all with one button"
+  ],
+  "keywords": [
+    "clipboard manager",
+    "temporary notes",
+    "text snippets",
+    "clipboard history",
+    "copy paste"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Private ClipBox is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It reads and writes clipboard text with the Windows clipboard functions. Capture from other apps is off by default and works only for the apps the user names. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

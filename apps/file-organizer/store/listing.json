@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "Business",
+  "price": "free",
+  "shortDescription": "Turn a folder of invoices into a checked, filed monthly handoff. Reads PDFs and scans on your PC and shows you every rename before anything moves.",
+  "description": "Invoice Inbox reads the PDFs and scans in a folder, fills in supplier, date, invoice number and total where it has evidence, and files each invoice you confirm by month.\n\nIt is made for freelancers and small offices that hand a month of invoices to a bookkeeper. Anything unclear goes to you for review instead of being guessed.\n\nGOOD TO KNOW\nText recognition can misread, so check each value before you confirm it. Invoice Inbox does not give accounting advice.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your documents are read on your PC and are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Reads PDFs (up to 5 pages) and scanned images with the text recognition built into Windows",
+    "Fills in a value only when two readings agree; unclear dates, currencies and totals go to review",
+    "Shows every rename before anything moves",
+    "Files confirmed invoices by month as date, supplier and invoice number",
+    "Remembers suppliers by their email address or website",
+    "Never deletes or overwrites a file"
+  ],
+  "keywords": [
+    "invoice organizer",
+    "scan invoices",
+    "rename invoices",
+    "bookkeeping",
+    "invoice OCR"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Invoice Inbox is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It uses standard Windows file access to read PDFs and scans in the folder the user chooses, recognise their text on the PC, and move only the invoices the user confirms into month folders, with undo. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

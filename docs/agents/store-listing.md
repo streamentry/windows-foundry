@@ -57,3 +57,5 @@ Every app sends anonymous usage statistics ([telemetry](telemetry.md)). In each 
 - In the data collection questions, declare usage data (product interaction: app opens, session length, app version, Windows version, language, country) that is not linked to the user's identity and not used for tracking or advertising. Declare no other data.
 - Keep the `internetClient` capability; it exists only for these statistics.
 - Description text may say: "Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings." Keep the true promises: no ads, no account, your files and text are never uploaded, works offline.
+
+The submission steps themselves are in [store-submission](store-submission.md).

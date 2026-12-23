@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "Productivity",
+  "price": "free",
+  "shortDescription": "Save a project checkpoint and reopen what is missing after a restart.",
+  "description": "Project Recovery keeps a small checkpoint for each project: your next action, its files and folders, and links. After a restart, Resume checks what is already open, opens only what is missing and confirms that each item appeared.\n\nThe checkpoint is a file you save where you like, so you can keep it with the project.\n\nGOOD TO KNOW\nIt recognises items already open in File Explorer and Notepad. Links are not opened by Resume. Window positions are not restored. Checkpoints are plain text, so do not put passwords in them.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your checkpoints are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Saves your next action, files, folders and links",
+    "Opens only what is not already open",
+    "Shows each item as opened, already open, missing or not confirmed",
+    "Retries only the items that were not confirmed",
+    "Never closes or moves a window",
+    "Never overwrites a checkpoint"
+  ],
+  "keywords": [
+    "reopen files",
+    "restore workspace",
+    "project checkpoint",
+    "after restart",
+    "open folders"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Project Recovery is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It opens the files and folders the user saved in a project checkpoint, and uses Windows UI Automation to check which are already open. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

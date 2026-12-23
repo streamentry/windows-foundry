@@ -34,7 +34,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: msix-${{ github.ref }}-${{ inputs.slug || 'reference-counter' }}
+  group: msix-${{ github.ref }}-${{ inputs.slug || 'reference-counter' }}-${{ inputs.flavor || 'test' }}
   cancel-in-progress: true
 jobs:
   package:
@@ -114,11 +114,15 @@ jobs:
 
             $base = Join-Path $PWD "artifacts/$env:SLUG/$env:VERSION/msix-test/win-x64"
             $update = Join-Path $PWD "artifacts/$env:SLUG/$env:UPDATE_VERSION/msix-test/win-x64"
-            $basePackages = @(Get-ChildItem $base -Recurse -Filter '*.msix' -File)
-            $updatePackages = @(Get-ChildItem $update -Recurse -Filter '*.msix' -File)
+            $basePackages = @(Get-ChildItem $base -Recurse -Filter '*.msix' -File | Where-Object FullName -notmatch '[\\/]Dependencies[\\/]')
+            $updatePackages = @(Get-ChildItem $update -Recurse -Filter '*.msix' -File | Where-Object FullName -notmatch '[\\/]Dependencies[\\/]')
             if ($basePackages.Count -ne 1 -or $updatePackages.Count -ne 1) {
               throw "Expected one package per version; got $($basePackages.Count) and $($updatePackages.Count)."
             }
+            # The Windows App Runtime framework that the Store would install with the app. Microsoft signs it.
+            $runtime = @(Get-ChildItem $base -Recurse -Filter 'Microsoft.WindowsAppRuntime.*.msix' -File | Where-Object FullName -match '[\\/]Dependencies[\\/]x64[\\/]')
+            if ($runtime.Count -ne 1) { throw "Expected one x64 Windows App Runtime package in the build output, got $($runtime.Count)." }
+            Add-AppxPackage -Path $runtime[0].FullName
             foreach ($package in @($basePackages[0], $updatePackages[0])) {
               & .\tools\msix-test-cert.ps1 -Action Sign -Package $package.FullName
             }
@@ -150,7 +154,7 @@ jobs:
               $drives += $driveFull
             }
             & .\tools\msix-smoke.ps1 -Package $basePackages[0].FullName -Update $updatePackages[0].FullName `
-              -IdentityName $identity -Report $report -Drive $drives -DriveOut (Join-Path $base 'drive')
+              -IdentityName $identity -Report $report -Dependency $runtime[0].FullName -Drive $drives -DriveOut (Join-Path $base 'drive')
           }
           finally {
             if ($thumbprint) {
@@ -162,7 +166,7 @@ jobs:
       - name: Record final package hashes
         shell: pwsh
         run: |
-          $packages = @(Get-ChildItem artifacts -Recurse -File -Include *.msix,*.msixupload)
+          $packages = @(Get-ChildItem artifacts -Recurse -File -Include *.msix,*.msixupload | Where-Object FullName -notmatch '[\\/]Dependencies[\\/]')
           if ($packages.Count -eq 0) { throw 'No MSIX packages were produced.' }
           $packages | ForEach-Object {
             "{0}  {1}  {2}" -f (Get-FileHash $_ -Algorithm SHA256).Hash, $_.Length, $_.FullName.Substring($PWD.Path.Length + 1)
@@ -174,6 +178,7 @@ jobs:
           path: |
             artifacts/**/package/**/*.msix
             artifacts/**/package/**/*.msixupload
+            !artifacts/**/Dependencies/**
             artifacts/**/msix-smoke.json
             artifacts/**/wack-report.xml
             artifacts/**/drive/**

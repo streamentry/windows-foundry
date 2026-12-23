@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "Productivity",
+  "price": "free",
+  "shortDescription": "A focus timer that reminds you of your next step instead of locking you out.",
+  "description": "Write down what you will do next and start a session. If you switch to an app you listed, Intentional Focus comes forward with your own words and two choices: go back, or stay for 5 minutes.\n\nThere is no lockout and no blocked app. You can pause or end a session at any time.\n\nGOOD TO KNOW\nCheck-ins happen only during a running session and only for the apps you list. This app makes no health or productivity promise.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. What you write and the apps you list are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Starts with one next action in your own words",
+    "Optional list of apps that ask you to check in",
+    "Back to it returns you to the window you left",
+    "Stay 5 minutes gives you a break without another reminder",
+    "Pause, resume or end whenever you want",
+    "Never blocks or closes an app"
+  ],
+  "keywords": [
+    "focus timer",
+    "study timer",
+    "distraction reminder",
+    "work timer",
+    "concentration"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Intentional Focus is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. During a session the user starts, it uses a Windows event hook to notice when an app the user listed comes to the front, then shows the user's own reminder. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
+}

@@ -1,12 +1,12 @@
 # Explorer Doctor
 
-Status: prototype; no production release. Finding the add-on that slows a right-click menu is measured below against seeded slow handlers and compared with ShellExView 2.01; no timed user tasks yet.
+Status: beta; submitted to the Microsoft Store 2026-12-23, not released (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)). Finding the add-on that slows a right-click menu is measured below against seeded slow handlers and compared with ShellExView 2.01; no timed user tasks yet.
 
 ## Implemented slice
-Read-only inventory of supported legacy shell verbs and context-menu handlers in selected well-known HKCU/HKLM Classes roots, with scope, class, registry path, display label and valid handler CLSID when present. Search and inspect evidence. Does not load handlers, read/execute command lines, modify registry, claim modern packaged entries are inventoried, or infer causation from presence alone.
+Read-only inventory of supported legacy shell verbs and context-menu handlers in selected well-known HKCU/HKLM Classes roots, with scope, class, registry path, display label and valid handler CLSID when present. Search and inspect evidence. The inventory does not load handlers, read/execute command lines, modify registry, claim modern packaged entries are inventoried, or infer causation from presence alone.
 
 ## Pending
-Measured right-click timings, attribution to publisher, supported edit/restore and portable support profiles (#13). No admin privileges, shell injection or registry modifications.
+Timing for folders, drives and modern packaged entries. No admin privileges or shell injection. Registry changes are limited to the tagged per-user Blocked values described under "Find what slows a right-click menu".
 
 ## Evidence gate
 See [V2 brief](../../docs/products/briefs/04-context-menu-manager.md). Unit-test source is not execution evidence. Qualify actual Windows build, launch, accessibility, both architecture AOT publishes, installer/signing, localization, original assets and comparative task results before promotion. No account, backend, telemetry or payment gate.
@@ -18,7 +18,7 @@ Generate a portable, reviewable JSON profile from observed legacy registrations;
 ## Find what slows a right-click menu (2026-12-16)
 Enter a file and choose **Find what slows its menu**. The app:
 1. **Lists the add-ons that apply.** It finds the legacy context-menu add-ons Windows loads for that file: `*`, `AllFilesystemObjects`, the extension, its ProgIDs (including the user's choice), and `SystemFileAssociations` for the extension and its perceived type. Add-ons already blocked by someone else are left out.
-2. **Times the menu.** A helper process, `ContextMenuManager.MenuTimer.exe`, builds the menu the way Explorer does (`SHParseDisplayName` → `IShellFolder::GetUIObjectOf(IContextMenu)` → `QueryContextMenu`). Third-party add-ons load into that helper, never into the app, and no menu command is ever run. The result is the median of 5 warm builds.
+2. **Times the menu.** A helper process (the app's own exe started with `--time-menu`; a separate helper exe was left out of the Native AOT package, found 2026-12-23) builds the menu the way Explorer does (`SHParseDisplayName` → `IShellFolder::GetUIObjectOf(IContextMenu)` → `QueryContextMenu`). Third-party add-ons load into that helper, never into the app, and no menu command is ever run. The result is the median of 5 warm builds.
 3. **Times it without each add-on.** For each add-on in turn, it adds a value to the **per-user** `Shell Extensions\Blocked` key (no administrator rights needed), times the menu again, and removes the value. Each temporary value is tagged "Explorer Doctor timing test (temporary)". Only values with that tag are ever removed, so values set by others are never touched. Any left behind by an interrupted run are removed when the app next starts.
 4. **Reports the result.** Every add-on that saves at least 100 ms is listed with how much it adds, its CLSID, its file and its publisher. The rest are listed with their times.
 

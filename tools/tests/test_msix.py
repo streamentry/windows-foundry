@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+import zipfile
 
 TOOLS = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("foundry_msix", TOOLS / "foundry_msix.py")
@@ -56,6 +57,20 @@ class MsixTests(unittest.TestCase):
                       visual.find("uap:DefaultTile", NS).get("Wide310x150Logo"), doc.find("m:Properties/m:Logo", NS).text}
         self.assertEqual({"Assets\\" + n for n in x.ASSETS}, referenced)
 
+    def test_only_listed_apps_write_the_real_registry(self):
+        def stage(slug):
+            app = self.root / "apps" / slug
+            if not app.exists():
+                shutil.copytree(self.root / "apps" / self.manifest["slug"], app)
+            x.stage(self.root, {**self.manifest, "slug": slug}, "test", "0.1.0", self.root / ("stage-" + slug))
+            return (self.root / ("stage-" + slug) / "Package.appxmanifest").read_text(encoding="utf-8")
+        plain, real = stage(self.manifest["slug"]), stage("context-menu-manager")
+        self.assertNotIn("unvirtualizedResources", plain)
+        self.assertNotIn("RegistryWriteVirtualization", plain)
+        self.assertIn('<rescap:Capability Name="unvirtualizedResources" />', real)
+        self.assertIn("<desktop6:RegistryWriteVirtualization>disabled<", real)
+        self.assertEqual({"context-menu-manager"}, x.REAL_REGISTRY_APPS)
+
     def test_store_flavor_fails_closed_without_status_identity_or_artwork(self):
         with self.assertRaisesRegex(ValueError, "beta or ready"):
             x.stage(self.root, self.manifest, "store", "1.0.0", self.root / "s1")
@@ -95,6 +110,36 @@ class MsixTests(unittest.TestCase):
         self.assertIn("-p:UapAppxPackageBuildMode=SideloadOnly", x.msbuild_properties("test", "win-x64", "1.0.0", Path("C:/s"), Path("C:/o")))
         with self.assertRaises(ValueError):
             x.msbuild_properties("test", "win-x86", "1.0.0", Path("C:/s"), Path("C:/o"))
+
+    def test_packages_use_the_shared_runtime(self):
+        for flavor in ("test", "store"):
+            props = x.msbuild_properties(flavor, "win-x64", "1.0.0", Path("C:/s"), Path("C:/o"))
+            self.assertIn("-p:WindowsAppSDKSelfContained=false", props)
+        out = self.root / "package"
+        (out / "Dependencies" / "x64").mkdir(parents=True)
+        (out / "Dependencies" / "x64" / "Microsoft.WindowsAppRuntime.2.msix").write_bytes(b"")
+
+        def build(name, dependency, extra=()):
+            body = f'<Package xmlns="{NS["m"]}"><Dependencies>{dependency}</Dependencies></Package>'
+            with zipfile.ZipFile(out / name, "w") as z:
+                z.writestr("AppxManifest.xml", body)
+                for item in extra:
+                    z.writestr(item, "x")
+            return out / name
+        runtime = '<PackageDependency Name="Microsoft.WindowsAppRuntime.2" />'
+        good = build("good.msix", runtime)
+        self.assertEqual([good], x.built_packages(out))
+        x.verify_runtime_dependency(good)
+        with zipfile.ZipFile(out / "good.msixupload", "w") as z:
+            z.write(good, "good.msix")
+        x.verify_runtime_dependency(out / "good.msixupload")
+        with self.assertRaisesRegex(ValueError, "does not declare"):
+            x.verify_runtime_dependency(build("none.msix", ""))
+        with self.assertRaisesRegex(ValueError, "also bundles"):
+            x.verify_runtime_dependency(build("both.msix", runtime, ["Microsoft.UI.Xaml.dll"]))
+        x.verify_programs(build("app.msix", runtime, ["App.exe", "App.runtimeconfig.json"]))
+        with self.assertRaisesRegex(ValueError, "helper.runtimeconfig.json"):
+            x.verify_programs(build("helper.msix", runtime, ["App.exe", "App.runtimeconfig.json", "Helper.runtimeconfig.json"]))
 
 
 if __name__ == "__main__":
