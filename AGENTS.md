@@ -1,5 +1,7 @@
 # Windows Foundry agent contract
 
+Read the [Binary Fortress strategy](strategy.md) and [250-app research queue](ideas/top-250.md) before portfolio decisions. Follow [product selection](docs/agents/product-selection.md) for active work. Invoice Inbox remains the sole release focus.
+
 Mission: build genuinely useful, accessible, trustworthy Windows utilities with sustainable maintenance. Shipping 1,000 apps is a capacity goal, not a reason to publish clones.
 
 This file is the always-loaded core. Detailed rules live in `docs/agents/` and are **loaded on demand**: before starting a task, open every guide whose trigger below matches it, and follow it as part of this contract. If you are unsure whether a guide applies, load it. A guide never relaxes a rule in this file.
