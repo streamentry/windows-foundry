@@ -32,7 +32,7 @@
       "freeScope": "One workspace with full recovery report",
       "paidHypothesis": "Multiple projects, reusable adapters and versioned checkpoints",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P1",
       "workflowV2": "Recover a specific project using verified resource identities, not merely window rectangles.",
       "brief": "docs/products/briefs/01-workspace-restore.md"
@@ -46,7 +46,7 @@
       "freeScope": "Clock, battery, CPU, RAM and visual layout",
       "paidHypothesis": "Additional workflow widgets and per-monitor profiles",
       "risk": "medium",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P3",
       "workflowV2": "Adaptive glanceable laptop status with an explicit power and distraction budget.",
       "brief": "docs/products/briefs/02-deskbar.md"
@@ -60,7 +60,7 @@
       "freeScope": "Manual groups and layout recovery",
       "paidHypothesis": "Contextual profiles and rules",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P3",
       "workflowV2": "Reconstruct desktop shortcuts on a replacement PC or clean shell layout, not just dock transitions.",
       "brief": "docs/products/briefs/03-desktop-organizer.md"
@@ -74,7 +74,7 @@
       "freeScope": "Inventory, safe supported edits and restore",
       "paidHypothesis": "Fleet/profile export and repeatable diagnostics",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P3",
       "workflowV2": "Diagnose a reproducible Explorer right-click slowdown with reversible evidence, not generic menu styling.",
       "brief": "docs/products/briefs/04-context-menu-manager.md"
@@ -88,7 +88,7 @@
       "freeScope": "Manual preview, rules, safe moves, undo and history",
       "paidHypothesis": "Watched folders, advanced conditions, reusable document workflows",
       "risk": "medium",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P0",
       "workflowV2": "Turn an invoice inbox into a reconciled, reviewable monthly handoff, not just sorted folders.",
       "brief": "docs/products/briefs/05-file-organizer.md"
@@ -102,7 +102,7 @@
       "freeScope": "Filename/text/OCR search for selected folder",
       "paidHypothesis": "Saved collections, advanced OCR workflows and indexing profiles",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P1",
       "workflowV2": "Find a clause, serial number or invoice reference with a verifiable page image and clear index coverage.",
       "brief": "docs/products/briefs/06-local-search.md"
@@ -116,7 +116,7 @@
       "freeScope": "Search, pins, exclusions, delete all and retention",
       "paidHypothesis": "Snippet templates and project collections",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P1",
       "workflowV2": "A deliberate project snippet workspace that minimizes capture, instead of keeping everything and hoping to detect secrets.",
       "brief": "docs/products/briefs/07-clipbox.md"
@@ -130,7 +130,7 @@
       "freeScope": "Exact and near-match review, quarantine and restore",
       "paidHypothesis": "Large library sessions and advanced grouping rules",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P1",
       "workflowV2": "Verify a new phone import against the existing archive without silently throwing away distinct originals or edits.",
       "brief": "docs/products/briefs/08-duplicate-finder.md"
@@ -159,7 +159,7 @@
       "freeScope": "Offline dictation, correction and safe insertion",
       "paidHypothesis": "Domain glossaries, model profiles and custom formatting workflows",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P1",
       "workflowV2": "Dictate a bilingual technical message with correct names, identifiers and punctuation, then correct it faster than typing.",
       "brief": "docs/products/briefs/10-local-dictation.md"
@@ -173,7 +173,7 @@
       "freeScope": "Focus timer, interruption prompt, override",
       "paidHypothesis": "Recurring schedules and personal patterns",
       "risk": "medium",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P2",
       "workflowV2": "Return to a self-chosen next action after an unwanted switch, rather than maximize blocked minutes.",
       "brief": "docs/products/briefs/11-focus-blocker.md"
@@ -187,7 +187,7 @@
       "freeScope": "Record, edit and replay one workflow safely",
       "paidHypothesis": "Reusable subflows and advanced conditions",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P3",
       "workflowV2": "Run a small approved workflow as an inspectable checklist that fails safely when UI meaning changes.",
       "brief": "docs/products/briefs/12-macro-recorder.md"
@@ -216,7 +216,7 @@
       "freeScope": "One collection, local questions and citations",
       "paidHypothesis": "Reusable research collections, batch evidence exports",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P2",
       "workflowV2": "Find what changed, which requirement is unsupported, and the precise evidence in both versions.",
       "brief": "docs/products/briefs/14-local-ai-workbench.md"
@@ -230,7 +230,7 @@
       "freeScope": "Diagnosis, conflict explanation, backup, safe edit and undo",
       "paidHypothesis": "Per-project environment profiles and reproducible snapshots",
       "risk": "low",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P0",
       "workflowV2": "Explain and fix a concrete command-resolution problem, not just edit environment variables.",
       "brief": "docs/products/briefs/15-path-lens.md"
@@ -244,7 +244,7 @@
       "freeScope": "Local mock, explicit capture/import, fixture export",
       "paidHypothesis": "Scenario packs and contract regression comparisons",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P2",
       "workflowV2": "Convert one approved development response into a portable, deterministic, secret-free regression test and detect contract drift.",
       "brief": "docs/products/briefs/16-dev-proxy.md"
@@ -258,7 +258,7 @@
       "freeScope": "Capture, trim, redact and local export",
       "paidHypothesis": "Reusable bug-report presets and batch exports",
       "risk": "high",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P2",
       "workflowV2": "Create a small redacted reproduction bundle that another engineer can act on without a follow-up question.",
       "brief": "docs/products/briefs/17-screen-clip.md"
@@ -272,7 +272,7 @@
       "freeScope": "Local batch resize/convert, target constraints, report",
       "paidHypothesis": "Saved delivery profiles and advanced batch pipelines",
       "risk": "medium",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P1",
       "workflowV2": "Deliver a verified folder that passes a client or marketplace's exact image requirements, not just convert media.",
       "brief": "docs/products/briefs/18-batch-converter.md"
@@ -300,7 +300,7 @@
       "freeScope": "Port diagnosis, endpoint snapshot and safe report",
       "paidHypothesis": "Project watchlists and bounded history/diff",
       "risk": "low",
-      "status": "prototype",
+      "status": "beta",
       "priority": "P0",
       "workflowV2": "Explain why a specific local bind or connection failed, with evidence and uncertainty, rather than list sockets.",
       "brief": "docs/products/briefs/20-port-lens.md"

@@ -4,8 +4,8 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="WindowTitle" xml:space="preserve"><value>File Organizer</value></data>
-  <data name="Heading.Text" xml:space="preserve"><value>File Organizer</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Invoice Inbox</value></data>
+  <data name="Heading.Text" xml:space="preserve"><value>Invoice Inbox</value></data>
   <data name="Folder.Header" xml:space="preserve"><value>Klasör</value></data>
   <data name="Folder.PlaceholderText" xml:space="preserve"><value>C:\Users\Siz\Downloads</value></data>
   <data name="DateOrder.Header" xml:space="preserve"><value>03/04/2026 gibi sayısal tarihler</value></data>
