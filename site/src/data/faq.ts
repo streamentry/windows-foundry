@@ -12,7 +12,7 @@ export const faq: readonly Faq[] = [
   {
     id: 'download',
     q: 'Can I download these Windows apps today?',
-    a: `Not yet. All {count} apps are prototypes and none has a public release, signed installer or Microsoft Store listing. Each app page will link to a download only once a signed build has passed its install, update and rollback tests.`,
+    a: `Not yet. All {count} apps are in beta and none has a public release, signed installer or Microsoft Store listing. Each app page will link to a download only once a signed build has passed its install, update and rollback tests.`,
   },
   {
     id: 'offline',

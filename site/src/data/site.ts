@@ -6,7 +6,7 @@ export const parentName = 'RunLumi';
 export const parentUrl = 'https://runlumi.app/';
 export const repoUrl = 'https://github.com/streamentry/windows-foundry';
 /** Last time the facts on this site were checked against the repository. */
-export const factsCheckedOn = '2026-12-19';
+export const factsCheckedOn = '2026-12-23';
 
 /** Absolute public URL for a path under /windows, such as `/port-doctor/`. */
 export const absolute = (path = '/'): string => new URL(basePath + path, siteOrigin).toString();

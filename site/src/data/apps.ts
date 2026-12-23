@@ -28,7 +28,7 @@ export interface AppEntry {
   readonly tagline: string;
   readonly summary: string;
   readonly audience: string;
-  /** What the current prototype actually does. */
+  /** What the current beta actually does. */
   readonly today: readonly string[];
   /** Things it never does. */
   readonly never: readonly string[];
@@ -68,13 +68,13 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
   {
     id: 'local-search',
     path: 'document-finder',
-    name: 'Document Finder',
+    name: 'Scanned Document Finder',
     phrase: 'Search scanned PDFs offline on Windows',
     category: 'documents',
     hue: ['#4C6900', '#BADB5E'],
     tagline: 'Find an invoice or order number inside scanned PDFs, and see the page it is on.',
     summary:
-      'Document Finder reads scanned PDFs, TIFFs, PNGs and JPEGs with Windows OCR and finds identifiers regardless of spacing and punctuation. Each hit shows the page image with the match highlighted, and it says plainly which pages could not be searched.',
+      'Scanned Document Finder reads scanned PDFs, TIFFs, PNGs and JPEGs with Windows OCR and finds identifiers regardless of spacing and punctuation. Each hit shows the page image with the match highlighted, and it says plainly which pages could not be searched.',
     audience: 'Anyone who has to prove a document exists: accounts, claims, audits.',
     today: [
       'Searches one folder you choose; no text layer is needed in the documents.',
@@ -225,18 +225,20 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
     id: 'context-menu-manager',
     path: 'explorer-doctor',
     name: 'Explorer Doctor',
-    phrase: 'Inspect right-click menu entries on Windows',
+    phrase: 'Find what slows the right-click menu on Windows',
     category: 'developer',
     hue: ['#0A6666', '#62D3CF'],
-    tagline: 'See which classic right-click menu entries are registered, and where.',
+    tagline: 'Time the add-ons in your classic right-click menu, and turn off the slowest one.',
     summary:
-      'Explorer Doctor lists legacy shell verbs and context-menu handlers from well-known registry roots, with scope, class, registry path and handler ID, so you can investigate a cluttered or slow menu with evidence.',
+      'Explorer Doctor times the classic right-click menu for a file you choose, with each add-on and without it, and lists what each one adds with its file and publisher. You can turn off the slowest add-on for your account and turn it back on later.',
     audience: 'Power users and IT staff tracing a cluttered or slow Explorer menu.',
     today: [
-      'Read-only inventory across current-user and machine-wide classes, with search.',
-      'Shows the display label, registry path and handler CLSID for each entry.',
+      'Times the menu with repeated measurements, loading add-ons in a separate process, and reports each add-on that adds at least 100 ms.',
+      'While timing, briefly turns add-ons off one at a time in your user registry settings, then restores them.',
+      'Turns off the slowest add-on for your account when you ask, with Turn back on to undo it; no administrator rights needed.',
+      'Lists registered menu entries with search. Folders, drives and new-style Windows 11 menu items are not measured.',
     ],
-    never: ['Loads a handler', 'Modifies the registry', 'Claims an entry caused a problem from its presence alone'],
+    never: ['Runs a menu command', 'Changes add-on settings made by someone else', 'Claims an entry caused a problem from its presence alone'],
     schemaCategory: 'UtilitiesApplication',
   },
   {

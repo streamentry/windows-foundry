@@ -1,12 +1,12 @@
 # Explorer Doctor
 
-Status: prototype; no production release. Finding the add-on that slows a right-click menu is measured below against seeded slow handlers and compared with ShellExView 2.01; no timed user tasks yet.
+Status: beta; submitted to the Microsoft Store 2026-12-23, not released (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)). Finding the add-on that slows a right-click menu is measured below against seeded slow handlers and compared with ShellExView 2.01; no timed user tasks yet.
 
 ## Implemented slice
-Read-only inventory of supported legacy shell verbs and context-menu handlers in selected well-known HKCU/HKLM Classes roots, with scope, class, registry path, display label and valid handler CLSID when present. Search and inspect evidence. Does not load handlers, read/execute command lines, modify registry, claim modern packaged entries are inventoried, or infer causation from presence alone.
+Read-only inventory of supported legacy shell verbs and context-menu handlers in selected well-known HKCU/HKLM Classes roots, with scope, class, registry path, display label and valid handler CLSID when present. Search and inspect evidence. The inventory does not load handlers, read/execute command lines, modify registry, claim modern packaged entries are inventoried, or infer causation from presence alone.
 
 ## Pending
-Measured right-click timings, attribution to publisher, supported edit/restore and portable support profiles (#13). No admin privileges, shell injection or registry modifications.
+Timing for folders, drives and modern packaged entries. No admin privileges or shell injection. Registry changes are limited to the tagged per-user Blocked values described under "Find what slows a right-click menu".
 
 ## Evidence gate
 See [V2 brief](../../docs/products/briefs/04-context-menu-manager.md). Unit-test source is not execution evidence. Qualify actual Windows build, launch, accessibility, both architecture AOT publishes, installer/signing, localization, original assets and comparative task results before promotion. No account, backend, telemetry or payment gate.
