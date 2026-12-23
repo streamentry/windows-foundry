@@ -49,6 +49,15 @@
     <AppxManifest Include="$(FoundryMsixStage)Package.appxmanifest" />
     <Content Include="$(FoundryMsixStage)Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- MSIX packages get the Windows App SDK from the shared framework package. Windows ML native files (about 18 MB
+       compressed) would still be copied next to the app through NuGet; the framework carries them and no app uses them. -->
+  <Target Name="FoundryMsixRemoveWindowsML" AfterTargets="ResolveLockFileCopyLocalFiles" Condition="'$(FoundryApplication)' == 'true' and '$(FoundryMsixStage)' != ''">
+    <ItemGroup>
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" Condition="'%(NativeCopyLocalItems.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning'" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning' and '%(ReferenceCopyLocalPaths.AssetType)' == 'native'" />
+      <_ResolvedCopyLocalBuildAssets Remove="@(_ResolvedCopyLocalBuildAssets)" Condition="'%(_ResolvedCopyLocalBuildAssets.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning' and '%(_ResolvedCopyLocalBuildAssets.AssetType)' == 'native'" />
+    </ItemGroup>
+  </Target>
   <Target Name="FoundryValidatePublish" BeforeTargets="PrepareForBuild" Condition="'$(FoundryApplication)' == 'true' and '$(FoundryNativePublish)' == 'true'">
     <Error Condition="'$(RuntimeIdentifier)' != 'win-x64' and '$(RuntimeIdentifier)' != 'win-arm64'" Text="Foundry Native AOT requires an explicit supported Windows RID." />
     <Error Condition="'$(Configuration)' != 'Release'" Text="Native AOT candidates must use Release configuration." />

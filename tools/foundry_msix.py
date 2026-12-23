@@ -186,4 +186,5 @@ def verify_runtime_dependency(package):
     dependencies = [e.get("Name", "") for e in manifest.iter() if e.tag.endswith("}PackageDependency")]
     _require(any(n.startswith("Microsoft.WindowsAppRuntime.") for n in dependencies),
              f"{package.name} does not declare the Windows App Runtime framework: {dependencies}")
-    _require("microsoft.ui.xaml.dll" not in names, f"{package.name} also bundles the Windows App SDK")
+    bundled = sorted(names & {"microsoft.ui.xaml.dll", "onnxruntime.dll", "directml.dll"})
+    _require(not bundled, f"{package.name} also bundles the Windows App SDK: {bundled}")
