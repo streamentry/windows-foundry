@@ -187,6 +187,30 @@
       "date": "2026-12-23",
       "source": "PRODUCT.md#outbound-traffic-on-the-installed-x64-test-package-2026-12-23",
       "public": false
+    },
+    {
+      "id": "outbound-traffic-pdf-and-scanned-invoices",
+      "result": "The published x64 exe and the installed x64 test MSIX, driven through their windows on GitHub's runner, read two synthetic PDF and two scanned invoices through Windows OCR, filed six text invoices, and opened no network socket during the whole flow. OCR pre-filled the first PDF's total as expected in both runs.",
+      "caveat": "Test-flavor MSIX with no telemetry endpoint and an exe built without telemetry values; one Windows Server 2025 x64 runner, administrator, en-US OCR, 96 dpi, invented invoices. Not the release candidate, not a standard user, not ARM64, not real or phone-photographed invoices; sockets between polls and DNS lookups are not attributed.",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#outbound-traffic-with-pdf-and-scanned-invoices-2026-12-23",
+      "public": false
+    },
+    {
+      "id": "batch-running-state",
+      "result": "The published x64 app's Move batch was captured while it ran: the status line read 'Recording recovery information and moving files...' with Move disabled, and still read it after the capture; the batch then filed its one file with the same SHA-256 (run 51297422620, 2026-12-23).",
+      "caveat": "Synthetic 8 GiB sparse text file (zeros) on one GitHub Windows Server 2025 runner at 96 dpi; unpackaged x64 Native AOT exe; not the installed package, ARM64, a batch of many files, or Narrator.",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#running-batch-state-2026-12-23",
+      "public": false
+    },
+    {
+      "id": "store-claims-source-review",
+      "result": "Source search on 2026-12-23: no sign-in, account, advertising or analytics code in the app source or Directory.Packages.props. The only web, socket or URI-launch match is StoreContext in StoreReview.cs (Store-signed installs); the only other network code is the telemetry library. The only File.Delete removes the app's own temporary CSV after a failed export.",
+      "caveat": "Text searches of the source and package props, not a runtime test; the packaged binary's dependencies and the release build's traffic are not inspected (the outbound runs cover test builds without telemetry values).",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#store-listing-draft-en-us-2026-12-23",
+      "public": false
     }
   ]
 }

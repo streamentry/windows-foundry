@@ -1,0 +1,101 @@
+rank,reference,candidate,disposition,user,task,query_hypothesis,project_or_comparison
+1,V2-5,Invoice Inbox,Release focus,Bookkeepers,"Preview a month of invoice moves, file them and undo the batch without loss.",organize invoice pdf files windows,apps/file-organizer
+2,V2-14,Document Change Evidence,Conditional fallback,Legal reviewers,Compare two document versions and cite the original and revised passage for every change.,compare document versions with citations,apps/local-ai-workbench
+3,V2-15,Command Doctor,Existing research,Developers,Trace which executable a shell resolves and explain the path conflict.,windows path conflict checker,apps/path-lens
+4,V2-20,Port Doctor,Existing research,Developers,Identify the process holding a local port and explain a failed connection.,find process using port windows,apps/port-lens
+5,V2-18,Marketplace Delivery Converter,Existing research,Online sellers,Produce a folder of images that meets a marketplace/client size and dimension contract on first try.,batch resize product photos,apps/batch-converter
+6,V2-17,Bug Report Capsule,Existing research,QA teams,Create a share-ready bug report clip without accidentally leaking notifications or private windows.,record bug report windows,apps/screen-clip
+7,V2-6,Document Finder for Scanned Archives,Existing research,Records clerks,Find the exact page or paragraph inside private scanned documents.,search scanned pdf folder,apps/local-search
+8,V2-10,Bilingual Technical Dictation,Existing research,Bilingual professionals,"Accurate private dictation into work apps, particularly mixed Vietnamese/English technical speech.",offline bilingual dictation windows,apps/local-dictation
+9,V2-8,Photo Rescue Import Review,Existing research,Photographers,Review family photo duplicates without accidentally discarding originals or memories.,review duplicate photos before import,apps/duplicate-finder
+10,V2-1,Project Recovery,Existing research,Project leads,Recover project resources after reboot or a monitor change.,restore project windows after reboot,apps/workspace-restore
+11,V2-7,Private ClipBox,Existing research,Office staff,Retrieve work snippets without building an accidental password archive.,clipboard history exclusions windows,apps/clipbox
+12,V2-12,Reliable Checklist Macro,Existing research,Support engineers,Repeat a desktop workflow robustly after layout changes instead of replaying coordinates blindly.,repeat windows desktop checklist,apps/macro-recorder
+13,V2-16,API Regression Capsule,Existing research,Developers,Turn an explicitly captured development API example into a reproducible offline test fixture.,api replay fixtures,apps/dev-proxy
+14,V2-4,Explorer Doctor,Existing research,Help desks,Diagnose which installed app owns an Explorer menu entry and safely undo supported changes.,identify explorer context menu extension,apps/context-menu-manager
+15,V2-11,Intentional Focus,Existing research,Remote workers,Interrupt habitual app switching without coercive lockouts or brittle system changes.,app distraction blocker windows,apps/focus-blocker
+16,V2-2,QuietBar Travel,Existing research,Laptop users,A useful status bar in 30 seconds without YAML or a scripting runtime.,laptop status bar windows,apps/deskbar
+17,V2-3,Desktop Reset,Existing research,Desktop users,Recover a familiar desktop layout after dock/undock and organize without moving files.,restore desktop icon layout,apps/desktop-organizer
+18,OFL-08,DuckDB-Powered Giant CSV & Parquet Cleaner,Intake research,Operations and data analysts working with large confidential tables,"Filter, deduplicate and join large CSV or Parquet files visually, then export a checked result.",duckdb-powered giant csv & parquet cleaner windows,
+19,OFL-11,Offline Budget from Bank Exports,Intake research,Households who budget monthly on a Windows PC and refuse to give bank logins to an aggregator or pay a budgeting subscription,"Import the month's bank and card exports (CSV, OFX/QFX), categorize transactions with reusable local rules, reconcile against statement balances and see spending against a monthly plan.",offline budget from bank exports windows,
+20,OFL-02,Local PII & Contract Redactor,Intake research,"Small legal, finance and consulting teams sharing sensitive PDFs","Review detected personal and financial information, approve redactions and verify a redacted copy before sharing.",local pii & contract redactor windows,
+21,OFL-01,Windows-Native Air-Gapped Meeting Recorder & Summarizer,Intake research,Law firms and SMB teams handling confidential meetings,"Record a meeting locally, transcribe it and extract reviewable action items without meeting bots or cloud uploads.",windows-native air-gapped meeting recorder & summarizer windows,
+22,OFL-05,Local AI Agent Trace & Prompt-Eval Workbench,Intake research,Developers building local or API-backed AI agent workflows,"Inspect JSONL traces, diff prompt runs, estimate chosen-provider spend and compare local fallback behavior.",local ai agent trace & prompt-eval workbench windows,
+23,WQ-001,Invoice duplicate review,Check overlap,Bookkeepers,Match supplier and amount across renamed invoice copies,invoice duplicate review windows,apps/file-organizer
+24,WQ-002,Purchase order matching,Check overlap,Accounts teams,"Flag differences between deliveries, orders and billed quantities",purchase order matching windows,apps/file-organizer
+25,WQ-003,Remittance matcher,Check overlap,Bookkeepers,Allocate a single payment across open invoice numbers,remittance matcher windows,apps/file-organizer
+26,WQ-004,Vendor statement review,Check overlap,Finance teams,Compare statement rows with a purchase ledger,vendor statement review windows,apps/file-organizer
+27,WQ-005,Scanned packet splitter,Check overlap,Office managers,Separate batches using printed cover sheets and preview exceptions,scanned packet splitter windows,apps/file-organizer
+28,WQ-006,Timesheet exception review,Explore,Payroll clerks,Find overlaps and missing clock entries before payroll export,timesheet exception review windows,
+29,WQ-007,Barcode receiving desk,Explore,Warehouse teams,Compare scanned arrivals with an expected shipment list,barcode receiving desk windows,
+30,WQ-008,Shelf count reconciliation,Explore,Retailers,Turn handheld scanner exports into a variance sheet,shelf count reconciliation windows,
+31,WQ-009,Mail merge proof,Check overlap,Office managers,Check recipient fields against generated individual letters,mail merge proof windows,apps/file-organizer
+32,WQ-010,Excel import preview,Check overlap,Office assistants,Preserve leading zeros and date text when opening CSV files,excel import preview windows,OFL-08
+33,WQ-011,Workbook link audit,Check overlap,Accountants,List spreadsheet links that still point to an old network share,workbook link audit windows,OFL-08
+34,WQ-012,Spreadsheet schema comparison,Check overlap,Operations teams,Show which incoming columns broke a recurring report,spreadsheet schema comparison windows,OFL-08
+35,WQ-013,Fixed width file viewer,Check overlap,Analysts,Map column offsets and isolate malformed rows,fixed width file viewer windows,OFL-08
+36,WQ-014,Legacy encoding repair,Check overlap,Data teams,Preview corrected text before converting archive exports,legacy encoding repair windows,OFL-08
+37,WQ-015,Contact import rehearsal,Check overlap,Sales operations,Detect duplicates and unmapped fields before CRM import,contact import rehearsal windows,OFL-08
+38,WQ-016,Delivery proof matcher,Check overlap,Dispatchers,Connect signed tickets with the outstanding shipment list,delivery proof matcher windows,apps/file-organizer
+39,WQ-017,Service record archive,Explore,Mechanics,Locate prior work orders by equipment serial number,service record archive windows,
+40,WQ-018,Lease deadline register,Explore,Property managers,Extract user-confirmed dates into an offline renewal board,lease deadline register windows,
+41,WQ-019,Claim attachment checklist,Check overlap,Insurance offices,Find missing documents in claim folders before submission,claim attachment checklist windows,apps/file-organizer
+42,WQ-020,Disclosure file index,Check overlap,Legal assistants,Prepare a searchable file manifest with exception notes,disclosure file index windows,apps/file-organizer
+43,WQ-021,Print queue diagnostic,Explore,Office staff,Explain stalled jobs without deleting pending print work,print queue diagnostic windows,
+44,WQ-022,Mapped drive report,Explore,IT support,Identify stale mappings and document unavailable destinations,mapped drive report windows,
+45,WQ-023,Default app comparison,Check overlap,Help desks,Compare file associations between working and affected PCs,default app comparison windows,apps/context-menu-manager
+46,WQ-024,Startup delay review,Check overlap,Desktop support,Correlate exported startup timings with application launches,startup delay review windows,apps/context-menu-manager
+47,WQ-025,Driver inventory diff,Check overlap,IT support,Show device and driver changes between two snapshots,driver inventory diff windows,apps/context-menu-manager
+48,WQ-026,Printer settings transfer review,Check overlap,IT support,Detect missing paper sizes and tray mappings after migration,printer settings transfer review windows,apps/context-menu-manager
+49,WQ-027,Event timeline viewer,Check overlap,Support engineers,Align exported event records with user-reported symptoms,event timeline viewer windows,apps/screen-clip
+50,WQ-028,Support bundle privacy review,Check overlap,Support engineers,Preview personal data before sharing diagnostic files,support bundle privacy review windows,apps/screen-clip
+51,WQ-029,USB disconnect log,Explore,Technicians,Group device arrival and removal events for a support ticket,usb disconnect log windows,
+52,WQ-030,Display configuration report,Explore,IT support,Compare scaling and screen placement before and after docking,display configuration report windows,
+53,WQ-031,Font substitution diagnosis,Explore,IT support,Find missing document fonts on replacement computers,font substitution diagnosis windows,
+54,WQ-032,OneDrive availability audit,Check overlap,Office admins,Identify online-only items before offline travel,onedrive availability audit windows,apps/duplicate-finder
+55,WQ-033,Long path readiness check,Check overlap,Windows users,Preview paths that will exceed a chosen destination limit,long path readiness check windows,apps/duplicate-finder
+56,WQ-034,Folder access explainer,Explore,IT support,Show effective access for a selected local folder,folder access explainer windows,
+57,WQ-035,Windows update history report,Explore,IT support,Build a dated support handoff from installed update history,windows update history report windows,
+58,WQ-036,PC inventory comparison,Explore,Lab managers,Compare classroom workstation specs against a reference,pc inventory comparison windows,
+59,WQ-037,Power plan comparison,Explore,IT support,Highlight changed sleep and battery settings after deployment,power plan comparison windows,
+60,WQ-038,Audio device check,Explore,Remote workers,Verify selected microphone and playback device before calls,audio device check windows,
+61,WQ-039,Disk space change log,Check overlap,IT support,Explain storage growth using two folder snapshots,disk space change log windows,apps/duplicate-finder
+62,WQ-040,Backup restore comparison,Check overlap,IT support,List absent and mismatched files after a test restore,backup restore comparison windows,apps/duplicate-finder
+63,WQ-041,Build log comparison,Explore,Developers,Identify the first changed error across two builds,build log comparison windows,
+64,WQ-042,Package version inventory,Explore,Developers,Find inconsistent dependency versions across project files,package version inventory windows,
+65,WQ-043,Solution reference check,Explore,Developers,Report broken project references after moving a solution,solution reference check windows,
+66,WQ-044,Local config comparison,Check overlap,Developers,Show missing settings without printing private values,local config comparison windows,apps/path-lens
+67,WQ-045,Test result comparison,Explore,QA teams,Group newly failing cases across test result files,test result comparison windows,
+68,WQ-046,Installer footprint report,Explore,QA teams,Compare exported install manifests between versions,installer footprint report windows,
+69,WQ-047,JSON schema drift report,Explore,Data engineers,Find changed field types in a folder of samples,json schema drift report windows,
+70,WQ-048,Database export comparison,Explore,Developers,Review schema changes between two local SQL dumps,database export comparison windows,
+71,WQ-049,Log timestamp alignment,Explore,Developers,Normalize time zones and merge related service timelines,log timestamp alignment windows,
+72,WQ-050,Text resource QA,Explore,Developers,Catch missing translated strings and placeholder mismatches,text resource qa windows,
+73,WQ-051,Build artifact checklist,Explore,Release managers,Pair deliverables with expected versions and architectures,build artifact checklist windows,
+74,WQ-052,UI screenshot comparison,Explore,QA teams,Separate layout shifts from ignored dynamic areas,ui screenshot comparison windows,
+75,WQ-053,Help package validator,Explore,Technical writers,Find missing indexed topics in local help exports,help package validator windows,
+76,WQ-054,Ticket attachment organizer,Check overlap,Help desks,Collect selected logs and screenshots into a case folder,ticket attachment organizer windows,apps/screen-clip
+77,WQ-055,Project disk usage planner,Check overlap,Developers,Report generated outputs grouped by solution and age,project disk usage planner windows,apps/path-lens
+78,WQ-056,Bill of materials comparison,Explore,Manufacturers,Identify changed part quantities across revisions,bill of materials comparison windows,
+79,WQ-057,Drawing revision checker,Explore,Machine shops,Match work orders with approved drawing versions,drawing revision checker windows,
+80,WQ-058,Sheet nesting planner,Explore,Fabricators,Compare material waste across cutting layouts,sheet nesting planner windows,
+81,WQ-059,Cut label printer,Explore,Cabinet shops,Turn part lists into grouped labels with edge markings,cut label printer windows,
+82,WQ-060,Label roll planner,Explore,Print shops,Estimate stock usage and preview label spacing,label roll planner windows,
+83,WQ-061,Pallet load planner,Explore,Warehouse teams,Compare carton patterns for a measured pallet,pallet load planner windows,
+84,WQ-062,Bin location map,Explore,Warehouse leads,Generate pick paths from aisle and shelf lists,bin location map windows,
+85,WQ-063,RMA intake tracker,Explore,Repair depots,Reconcile received serials with return authorizations,rma intake tracker windows,
+86,WQ-064,Vehicle service exceptions,Explore,Fleet managers,Match odometer imports to operator-defined maintenance intervals,vehicle service exceptions windows,
+87,WQ-065,Asset tag register,Explore,Facilities teams,Locate unlabeled assets during a room audit,asset tag register windows,
+88,WQ-066,Loan device return desk,Explore,Schools,Reconcile returned laptops and missing accessories by code,loan device return desk windows,
+89,WQ-067,Catalog import checker,Explore,Libraries,Flag duplicate accession numbers before import,catalog import checker windows,
+90,WQ-068,Camera card transfer audit,Check overlap,Photographers,Compare source media with two destination folders,camera card transfer audit windows,apps/duplicate-finder
+91,WQ-069,Missing media report,Explore,Video editors,Locate missing clips from an exported edit list,missing media report windows,
+92,WQ-070,Caption timing review,Explore,Creators,Find overlapping cues before video delivery,caption timing review windows,
+93,WQ-071,Class handout assembler,Explore,Teachers,Create ordered print packets from selected files,class handout assembler windows,
+94,WQ-072,Exam seating planner,Explore,Educators,Allocate desks under supplied separation rules,exam seating planner windows,
+95,WQ-073,Keyboard navigation recorder,Explore,Accessibility teams,Document focus order across a desktop task,keyboard navigation recorder windows,
+96,WQ-074,Presentation file check,Explore,Presenters,Flag absent linked videos before moving a deck,presentation file check windows,
+97,WQ-075,Scan batch index,Explore,Family archivists,Order scanned photos and attach editable dates,scan batch index windows,
+98,WQ-076,PC migration checklist,Check overlap,Home users,Reconcile selected user folders with a new PC,pc migration checklist windows,apps/duplicate-finder
+99,WQ-077,Membership renewal desk,Explore,Clubs,Match incoming fees with member records,membership renewal desk windows,
+100,WQ-078,Event check-in desk,Explore,Volunteers,Reconcile an offline attendee list with walk-ins,event check-in desk windows,

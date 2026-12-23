@@ -544,7 +544,7 @@ Local, this PC (2026-12-22): `foundry validate` passes (19 apps). `foundry check
 Store: not submitted. Partner Center enrollment is pending per docs/STORE_ACCOUNT_SETUP.md (last checked 2026-12-18; not verified live by this run).
 
 ## Batch states and the results list at 683 px (2026-12-22)
-Release checklist item 4 asks for every state (empty, running, partial, failed, finished) captured from the real build. This section covers four of the five. "Empty" is the first-launch capture that `ui-capture` writes on every run. "Running" stays open: a synthetic batch finishes in milliseconds, so a capture would depend on timing. It needs a hook that pauses a batch, which the test-only kill harness has and the app does not.
+Release checklist item 4 asks for every state (empty, running, partial, failed, finished) captured from the real build. This section covers four of the five. "Empty" is the first-launch capture that `ui-capture` writes on every run. "Running" was captured on 2026-12-23 by the same drive ([below](#running-batch-state-2026-12-23)).
 
 Drive: [tests/ui/batch-states.ps1](tests/ui/batch-states.ps1). Each state is a fresh launch in en-US on its own inbox of four text files. The drive scans, then moves through the real window (UI Automation invoke, no key presses):
 
@@ -565,7 +565,7 @@ What the captures show. These are findings for owner review; none is fixed in th
 3. The error text is the .NET runtime's message, with the internal journal path and a hash. The app shows it unchanged (it is not a `ReviewText` template), so it stays English in other languages. A template would fix that and hide the path.
 4. Long skip reasons are cut off with an ellipsis at the window's 886 px visible width. The file name and "Skipped:" stay visible.
 
-Not covered: the running state; Narrator; 150% and 200% scale; the installed package; ARM64; and how often the error state happens in use (the drive forces it).
+Not covered: Narrator; 150% and 200% scale; the installed package; ARM64; and how often the error state happens in use (the drive forces it).
 
 ### Results list width
 `long-labels.ps1` now asserts that the results list is at least 150 px wide beside the confirm form, so the form's 440 px minimum cannot squeeze the list below that. This turns the trade-off in the section above from a derived number into a test. `ResultsMinWidth` is 160 DIPs in `MainWindow.xaml.cs`.
@@ -730,3 +730,71 @@ Checks run on this PC (2026-12-23): `foundry validate` passes (19 apps); `tools/
 Not covered, so checklist item 3.2 stays open: the release candidate with its telemetry endpoint allowed (run the drive with `-AllowRemote` set to that endpoint's addresses); a standard user (the runner is an administrator); ARM64 installed (the ARM64 job only builds); PDF and scanned invoices (this drive reads text fixtures); sockets that open and close between polls, or before the watcher learns the app's process id when its window appears; DNS lookups, which the Windows DNS Client service makes.
 
 Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run). This test-flavor evidence is not Store evidence.
+
+## Outbound traffic with PDF and scanned invoices (2026-12-23)
+Release checklist item 3.2, the PDF and scanned-invoice part. `tests/ui/outbound-traffic.ps1` now adds two synthetic PDFs (`ocr-pdf-01.pdf`, `ocr-pdf-02.pdf`) and two synthetic scans (`ocr-scan-01.png`, `ocr-scan-02.png`) to the inbox; `-Pdfs 2 -Scans 2` by default. The new `tests/ui/InvoiceFixtures.psm1` writes them. The PDF uses the layout of the test project's `MiniPdf` (standard Helvetica, 11 pt, text at x = 50, lines 18 pt apart). Each scan is a 150 dpi US Letter page (1275 × 1650 px) of black text on white. Every document carries the five labeled fields with its own invoice number, and the text is invented.
+
+Flow change, step 1: the app reads the six text invoices and the four PDFs and scans through Windows OCR. The drive confirms the six text invoices as before. The first PDF is then the form's next unconfirmed row, so the drive waits until OCR has pre-filled its total (expected 219.00) and logs the value. It fails after 15 s if OCR pre-fills no total. The PDFs and scans are not confirmed or filed. Step 3's Scan and Move include them, undo restores them, and the SHA-256 check covers every file as before.
+
+Results (both runs on commit ce75eee):
+
+| Run | Build | Result |
+| --- | --- | --- |
+| [51255056257](https://github.com/streamentry/windows-foundry/actions/runs/51255056257) (`ui-capture.yml`, published x64 exe built without telemetry values) | ce75eee | Drive exit 0 in 22.9 s. OCR pre-filled the first PDF's total as 219.00 (expected 219.00). Status: "6 confirmed, 4 left to confirm". **App sockets 0, unexpected 0.** Positive control `seen=2`; mean poll 13.2 ms. |
+| [51255061333](https://github.com/streamentry/windows-foundry/actions/runs/51255061333) (`msix-package.yml`, x64 test MSIX installed by `msix-smoke.ps1`) | ce75eee | Drive exit 0 with the same OCR total and status. **App sockets 0, unexpected 0.** Mean poll 13.5 ms. Smoke test: both signatures valid; install; launch 0.1.0.0 responsive after 2 s; this drive; in-place update 0.1.0.0 to 0.1.1.0; launch 0.1.1.0 responsive; uninstall. WACK overall PASS; its optional tests "General metadata correctness" and "Blocked executables" failed, as on 2026-12-22, not analysed. ARM64 built only. |
+
+Checks run on this PC (2026-12-23): `foundry validate` passes (19 apps); `foundry check file-organizer` passes, 155 core and 59 Windows tests, 0 failed; `foundry affected --base origin/main` lists all 19 apps once the work log is in the diff (its `ideas/` path rule, as on earlier PRs; with only the drive commit it listed `file-organizer` alone); both PowerShell files parse with 0 errors. The generated fixtures were checked: the PDF's cross-reference offsets point at objects 1 to 5 and the file ends with `%%EOF`; the PNG is 1275 × 1650 px at 150 dpi. A single-pass Windows OCR read on this PC, not the app's two-pass pipeline, gave `Total: 219.00` for the PDF and `Total: 236.00` for the scan. It read the label "Invoice ID" as "Invoice D" and "Invoice II)". The app's label rules decide what it pre-fills; the drive checks neither the ID nor the supplier.
+
+What this shows: on one Windows Server 2025 x64 runner, the published exe and the installed test package opened no socket while they read PDF and scanned invoices through Windows OCR, confirmed six text invoices, filed them, saved both CSV files, undid the filing, moved and restored every file, restarted and idled. OCR is local (Windows.Data.Pdf and Windows.Media.Ocr; see the OCR sections above).
+
+Not covered, so item 3.2 stays open: the release candidate with its telemetry endpoint allowed (run the drive with `-AllowRemote`); a standard user; ARM64 installed; real supplier invoices and phone photographs (skew and rotation have their own tests, see "Invoice Inbox: rotated scans"); OCR languages other than en-US; sockets that open and close between polls, or before the watcher learns the app's process id; DNS lookups, which the Windows DNS Client service makes.
+
+Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run). This test-flavor evidence is not Store evidence.
+
+## Running batch state (2026-12-23)
+
+Release checklist item 4 asks for every state the Move flow shows, captured from the real build. This run adds the last one, the running state, with the same drive, [tests/ui/batch-states.ps1](../../apps/file-organizer/tests/ui/batch-states.ps1). The four earlier states are unchanged.
+
+How it is captured. The app reads every file twice before it renames it: `MoveJournal.Prepare` hashes the source (SHA-256), and `Matches` hashes it again before `File.Move`. A synthetic 8 GiB sparse text file (no disk space; it reads as zeros) therefore keeps the batch busy for several seconds, with no test hook in the app. The drive clicks Move through UI Automation and waits for the status line to read "Recording recovery information and moving files...". It captures the window, checks that Move is disabled, and reads the status again after the capture. If the line is still there, the batch was running when the image was taken. The batch then finishes, and the file's placement and SHA-256 are checked as in the other states.
+
+Results, GitHub's Windows runner, published x64 exe, `ui-capture.yml` with the drive `batch-states.ps1`:
+
+| Run | Commit | Result |
+| --- | --- | --- |
+| [51296509688](https://github.com/streamentry/windows-foundry/actions/runs/51296509688) | 518ae3e | Failed in the running case only; the other four states passed. The fault was in the drive: the local variable `$running` overwrote the `[switch]$Running` parameter (PowerShell names are case-insensitive), so the capture could not be read back. Renamed to `$runCapture`; no app code changed. |
+| [51297422620](https://github.com/streamentry/windows-foundry/actions/runs/51297422620) | 89cb4c0 | Exit 0 in 35.9 s; all five states PASS. Running: the status during the capture read "Recording recovery information and moving files...", Move was disabled, and the status after the capture read the same line. The batch then ended "1 moved; 0 skipped", with `invoice-large.txt` in `Documents` at its original SHA-256. |
+
+What `running.png` shows (run 51297422620): the status line at the bottom reads "Recording recovery information and moving files...". Folder, Invoice review, File confirmed, Export handoff CSV, Export CSV, Preview, Move and Undo batches are disabled. The results list still holds the preview row, `invoice-large.txt → Documents\invoice-large.txt`.
+
+Findings for owner review (not fixed; each needs a decision, and new text needs localized strings in all 31 locales):
+1. No progress indicator. `MainWindow.xaml` has no progress ring or bar, so during a long batch the status line is the only sign of work, and it does not say how far the batch has got.
+2. The results list keeps the preview rows, with arrows, while the batch runs. They read like moves still to come. The error state has the same problem (2026-12-22, finding 2).
+3. No Cancel during a batch. Busy disables every command, so a long batch runs to its end. Whether a batch should be cancellable is an owner design decision. The journal recovers an interrupted batch after a kill (the kill sections above).
+
+Verification: `foundry validate` passes (19 apps). `foundry check file-organizer` on this PC: 155 core and 59 Windows tests pass, exit 0 (the app code is unchanged). The drive parses with 0 errors in Windows PowerShell 5.1; CI runs it under pwsh 7.
+
+Not covered: the running state on the installed MSIX package and on ARM64 (the drive takes no `-AppUserModelId`); a batch of many files (one file sets this batch's length); Narrator's announcement of the status change; 150% and 200% scale.
+
+Evidence: `evidence.json` gains `batch-running-state` (not public).
+
+Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).
+
+## Store listing draft, en-US (2026-12-23)
+
+Release checklist item 6 asks for a listing that follows [store-listing.md](../../docs/agents/store-listing.md). [store/listing/en-US.md](store/listing/en-US.md) now holds the draft title, short and long description, search terms, screenshot plan, Partner Center privacy labels, a claim-by-claim table with evidence and gates, and the owner checklist. Nothing is reserved, submitted or published. No app code changed.
+
+Checks this run (text searches of the source, not runtime tests; recorded as `store-claims-source-review` in `evidence.json`):
+- Web, socket, web-authentication, URI-launch and process-start APIs in `src/` and `shared/`: the only match is `StoreContext.GetDefault()` in `StoreReview.cs` (the Store review request, Store-signed installs). `libs/Foundry.Telemetry` is the only other network code found.
+- Advertising, analytics and sign-in code in `src/` and `Directory.Packages.props`: none found.
+- `File.Delete` in `src/`: one call, which removes the app's own temporary CSV after a failed export (`InvoiceReconciliation.cs`).
+- Supplier memory: no in-app view or clear (no match for clear, forget or delete in `SupplierMemory.cs`).
+
+Findings for owner review (each is in the listing's owner checklist):
+1. The public site entry says "Offline invoice organizer for Windows" (`site/src/data/apps.ts`), ahead of the release-build offline check (checklist 3).
+2. The name differs: `displayName` is "File Organizer" in `app.foundry.json`, while the site and the tracker say "Invoice Inbox". `store_identity` in `tools/foundry_msix.py` takes the Store package's display name from that field, so it must match the reserved name before a name is reserved.
+3. The privacy list in store-listing.md omits the processor type, install channel and install identifier that telemetry.md and the site privacy page describe.
+4. The site's memory bullet names only email and website. The app also uses VAT IDs and IBANs. This is incomplete, not wrong.
+
+Not verified: the packaged dependencies; the release candidate's traffic with its endpoint allowed; a radios-off cold start; a standard user; Narrator; 150% and 200% scale; other high-contrast schemes; the CSV in a spreadsheet; the name and icon trademark or similarity search; the Partner Center labels.
+
+Store: not submitted; name not reserved. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).

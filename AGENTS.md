@@ -1,5 +1,9 @@
 # Windows Foundry agent contract
 
+Read the [Binary Fortress strategy](strategy.md) and [250-app research queue](ideas/top-250.md) before portfolio decisions. Follow [product selection](docs/agents/product-selection.md) for active work.
+
+**First priority: make all 250 apps in [ideas/top-250.md](ideas/top-250.md) ready for Microsoft Store review**, in rank order, starting with Invoice Inbox. See [Store-review ready](docs/agents/product-selection.md#first-priority-250-apps-ready-for-store-review) for what counts as done.
+
 Mission: build genuinely useful, accessible, trustworthy Windows utilities with sustainable maintenance. Shipping 1,000 apps is a capacity goal, not a reason to publish clones.
 
 This file is the always-loaded core. Detailed rules live in `docs/agents/` and are **loaded on demand**: before starting a task, open every guide whose trigger below matches it, and follow it as part of this contract. If you are unsure whether a guide applies, load it. A guide never relaxes a rule in this file.
@@ -22,7 +26,7 @@ Also read, when relevant: app `PRODUCT.md` and `DESIGN.md`, [ARCHITECTURE](docs/
 
 ## Non-negotiables (always apply, summarized from the guides)
 
-- **One release at a time.** Until the focus app ships, other apps get only fixes and evidence work; see [product-selection](docs/agents/product-selection.md#one-release-at-a-time).
+- **250 apps Store-review ready first.** Work the [top-250 list](ideas/top-250.md) in rank order until each app is ready for Store review; see [product-selection](docs/agents/product-selection.md#first-priority-250-apps-ready-for-store-review). Ready for review is not submitted: submission still needs owner authorization.
 - **Much better or not released.** An app must beat the best free and paid alternatives at its core job (at least 30% lower median task time on the same task and machine, or a verified outcome they cannot reach). Until measured, an advantage is a hypothesis.
 - **Honest claims only.** Never state or publish a capability, result, offline/privacy promise, release, signature or test that lacks recorded evidence. Mark missing evidence as unverified.
 - **User data is safe by default.** Preview before change; never overwrite or delete user files silently; no automatic network upload of user data; no ads or required account; no silent remote fallback.

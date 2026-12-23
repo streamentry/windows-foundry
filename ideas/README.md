@@ -1,5 +1,7 @@
 # Foundry idea registry
 
+See the [250 ranked opportunities](top-250.md), [CSV](top-250.csv) and [research notes](research-250.md). The ranked list includes internal proposals outside the user-submitted registry.
+
 This folder records incoming product hypotheses in a shared format used across App, Mac and Windows Foundry. The registry is an intake and routing tool. A listing does not authorize a build, establish demand, or forecast revenue.
 
 - [registry.json](registry.json) contains this Foundry's routed ideas.

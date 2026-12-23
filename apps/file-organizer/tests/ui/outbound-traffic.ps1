@@ -7,8 +7,11 @@ and UDP endpoint owned by the app's process while it runs. The watcher reads the
 and records the measured mean interval; it needs no admin rights.
 
 Flow, every step through the app's window:
-  1. Launch; read the invoices (Invoices), confirm every one, file them (Filed\YYYY-MM), save the handoff CSV,
-     save the reconciliation CSV; close the window.
+  1. Launch; read the invoices (Invoices). The inbox holds text invoices plus synthetic PDF and scanned invoices
+     (-Pdfs and -Scans, 2 of each by default), which the app reads through Windows OCR. Confirm the text invoices,
+     check that OCR pre-filled the first PDF, file the confirmed text invoices (Filed\YYYY-MM), save the handoff CSV,
+     save the reconciliation CSV; close the window. The PDFs and scans are never confirmed here, so they stay unfiled
+     until step 3.
   2. Relaunch; Undo batches undoes the invoice filing; close.
   3. Relaunch; Preview, Move, then Undo batches; close.
   4. Relaunch; Undo batches has nothing left to restore; wait 10 s idle; close.
@@ -35,13 +38,15 @@ The script removes only the journal folder of its own temporary inbox, and only 
 With -AppUserModelId the exe is the app of an installed MSIX package (tools/msix-smoke.ps1 -Drive passes it). The test
 flavor has no telemetry endpoint, so no socket is expected. Without it, the published exe is driven.
 
-Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Invoices 6] [-AllowRemote 203.0.113.7] [-Out <folder>]
+Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Invoices 6] [-Pdfs 2] [-Scans 2] [-AllowRemote 203.0.113.7] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\outbound-traffic.json.
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
   [string]$AppUserModelId = '',
   [int]$Invoices = 6,
+  [int]$Pdfs = 2,
+  [int]$Scans = 2,
   [string[]]$AllowRemote = @(),
   [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-traffic-ui')
 )
@@ -49,6 +54,7 @@ $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'InvoiceFixtures.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
 
@@ -169,6 +175,14 @@ for ($i = 1; $i -le $Invoices; $i++) {
   [IO.File]::WriteAllText((Join-Path $inbox $name), "Supplier: Offline Check Supplier $i`nInvoice ID: OC-$i`nDate: 2026-11-$('{0:D2}' -f $i)`nCurrency: EUR`nTotal: $($i * 10).25`n")
 }
 for ($i = 1; $i -le 20; $i++) { [IO.File]::WriteAllText((Join-Path $inbox ('note-{0:D3}.md' -f $i)), "Synthetic note $i`n$([Guid]::NewGuid())") }
+# Synthetic PDF and scanned invoices with new numbers, so no two invoices match. Their names sort after the text
+# invoices, so the confirm loop reaches the text invoices first.
+for ($i = 1; $i -le $Pdfs; $i++) {
+  New-SyntheticPdf -Path (Join-Path $inbox ('ocr-pdf-{0:D2}.pdf' -f $i)) -Lines (Get-SyntheticInvoiceLines -Number ($Invoices + $i))
+}
+for ($i = 1; $i -le $Scans; $i++) {
+  New-SyntheticScan -Path (Join-Path $inbox ('ocr-scan-{0:D2}.png' -f $i)) -Lines (Get-SyntheticInvoiceLines -Number ($Invoices + $Pdfs + $i))
+}
 foreach ($f in Get-ChildItem -LiteralPath $inbox -File) { $expected[$f.Name] = Get-Hash $f.FullName }
 
 # The move journal is under the published exe's %LOCALAPPDATA% or, for an installed package, its LocalCache.
@@ -264,6 +278,13 @@ try {
     Wait-Enabled $app 'ConfirmButton' 10000
     Invoke-FoundryButton $app 'ConfirmButton'
   }
+  if ($Pdfs + $Scans -gt 0) {
+    # The form now shows the first PDF or scan, the next unconfirmed row. Windows OCR must have pre-filled its total;
+    # the drive does not confirm it, so the PDFs and scans stay unfiled until the Move in step 3.
+    Wait-Enabled $app 'ConfirmButton'
+    Wait-Until { (Get-FoundryValue $app 'TotalBox').Trim().Length -gt 0 } 'the OCR total of the first PDF or scan' 15000
+    Write-Step 'ocr-prefilled' @{ total = (Get-FoundryValue $app 'TotalBox'); expectedTotal = (Get-SyntheticInvoiceTotal ($Invoices + 1)) }
+  }
   Wait-Enabled $app 'FileInvoices'
   Write-Step 'invoices-confirmed' @{ status = (Get-FoundryValue $app 'Status') }
   Invoke-FoundryButton $app 'FileInvoices'
@@ -334,7 +355,7 @@ try {
   if ($app -and -not $app.Process.HasExited) { Stop-Process -Id $app.Process.Id -Force }
   [InvoiceTraffic.Watcher]::Stop()
   $summary = [ordered]@{
-    result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices; allowRemote = $AllowRemote
+    result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices; pdfs = $Pdfs; scans = $Scans; allowRemote = $AllowRemote
     sleepBetweenPollsMs = 5; polls = [InvoiceTraffic.Watcher]::Polls; meanPollMs = [Math]::Round([InvoiceTraffic.Watcher]::MeanPollMs, 1)
     positiveControl = $control
     sockets = @([InvoiceTraffic.Watcher]::Seen() | Where-Object { $_.Pid -ne $PID } | ForEach-Object { $_.ToString() })
