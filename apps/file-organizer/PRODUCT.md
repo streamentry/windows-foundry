@@ -544,7 +544,7 @@ Local, this PC (2026-12-22): `foundry validate` passes (19 apps). `foundry check
 Store: not submitted. Partner Center enrollment is pending per docs/STORE_ACCOUNT_SETUP.md (last checked 2026-12-18; not verified live by this run).
 
 ## Batch states and the results list at 683 px (2026-12-22)
-Release checklist item 4 asks for every state (empty, running, partial, failed, finished) captured from the real build. This section covers four of the five. "Empty" is the first-launch capture that `ui-capture` writes on every run. "Running" stays open: a synthetic batch finishes in milliseconds, so a capture would depend on timing. It needs a hook that pauses a batch, which the test-only kill harness has and the app does not.
+Release checklist item 4 asks for every state (empty, running, partial, failed, finished) captured from the real build. This section covers four of the five. "Empty" is the first-launch capture that `ui-capture` writes on every run. "Running" was captured on 2026-12-23 by the same drive ([below](#running-batch-state-2026-12-23)).
 
 Drive: [tests/ui/batch-states.ps1](tests/ui/batch-states.ps1). Each state is a fresh launch in en-US on its own inbox of four text files. The drive scans, then moves through the real window (UI Automation invoke, no key presses):
 
@@ -565,7 +565,7 @@ What the captures show. These are findings for owner review; none is fixed in th
 3. The error text is the .NET runtime's message, with the internal journal path and a hash. The app shows it unchanged (it is not a `ReviewText` template), so it stays English in other languages. A template would fix that and hide the path.
 4. Long skip reasons are cut off with an ellipsis at the window's 886 px visible width. The file name and "Skipped:" stay visible.
 
-Not covered: the running state; Narrator; 150% and 200% scale; the installed package; ARM64; and how often the error state happens in use (the drive forces it).
+Not covered: Narrator; 150% and 200% scale; the installed package; ARM64; and how often the error state happens in use (the drive forces it).
 
 ### Results list width
 `long-labels.ps1` now asserts that the results list is at least 150 px wide beside the confirm form, so the form's 440 px minimum cannot squeeze the list below that. This turns the trade-off in the section above from a derived number into a test. `ResultsMinWidth` is 160 DIPs in `MainWindow.xaml.cs`.
@@ -750,3 +750,31 @@ What this shows: on one Windows Server 2025 x64 runner, the published exe and th
 Not covered, so item 3.2 stays open: the release candidate with its telemetry endpoint allowed (run the drive with `-AllowRemote`); a standard user; ARM64 installed; real supplier invoices and phone photographs (skew and rotation have their own tests, see "Invoice Inbox: rotated scans"); OCR languages other than en-US; sockets that open and close between polls, or before the watcher learns the app's process id; DNS lookups, which the Windows DNS Client service makes.
 
 Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run). This test-flavor evidence is not Store evidence.
+
+## Running batch state (2026-12-23)
+
+Release checklist item 4 asks for every state the Move flow shows, captured from the real build. This run adds the last one, the running state, with the same drive, [tests/ui/batch-states.ps1](../../apps/file-organizer/tests/ui/batch-states.ps1). The four earlier states are unchanged.
+
+How it is captured. The app reads every file twice before it renames it: `MoveJournal.Prepare` hashes the source (SHA-256), and `Matches` hashes it again before `File.Move`. A synthetic 8 GiB sparse text file (no disk space; it reads as zeros) therefore keeps the batch busy for several seconds, with no test hook in the app. The drive clicks Move through UI Automation and waits for the status line to read "Recording recovery information and moving files...". It captures the window, checks that Move is disabled, and reads the status again after the capture. If the line is still there, the batch was running when the image was taken. The batch then finishes, and the file's placement and SHA-256 are checked as in the other states.
+
+Results, GitHub's Windows runner, published x64 exe, `ui-capture.yml` with the drive `batch-states.ps1`:
+
+| Run | Commit | Result |
+| --- | --- | --- |
+| [51296509688](https://github.com/streamentry/windows-foundry/actions/runs/51296509688) | 518ae3e | Failed in the running case only; the other four states passed. The fault was in the drive: the local variable `$running` overwrote the `[switch]$Running` parameter (PowerShell names are case-insensitive), so the capture could not be read back. Renamed to `$runCapture`; no app code changed. |
+| [51297422620](https://github.com/streamentry/windows-foundry/actions/runs/51297422620) | 89cb4c0 | Exit 0 in 35.9 s; all five states PASS. Running: the status during the capture read "Recording recovery information and moving files...", Move was disabled, and the status after the capture read the same line. The batch then ended "1 moved; 0 skipped", with `invoice-large.txt` in `Documents` at its original SHA-256. |
+
+What `running.png` shows (run 51297422620): the status line at the bottom reads "Recording recovery information and moving files...". Folder, Invoice review, File confirmed, Export handoff CSV, Export CSV, Preview, Move and Undo batches are disabled. The results list still holds the preview row, `invoice-large.txt → Documents\invoice-large.txt`.
+
+Findings for owner review (not fixed; each needs a decision, and new text needs localized strings in all 31 locales):
+1. No progress indicator. `MainWindow.xaml` has no progress ring or bar, so during a long batch the status line is the only sign of work, and it does not say how far the batch has got.
+2. The results list keeps the preview rows, with arrows, while the batch runs. They read like moves still to come. The error state has the same problem (2026-12-22, finding 2).
+3. No Cancel during a batch. Busy disables every command, so a long batch runs to its end. Whether a batch should be cancellable is an owner design decision. The journal recovers an interrupted batch after a kill (the kill sections above).
+
+Verification: `foundry validate` passes (19 apps). `foundry check file-organizer` on this PC: 155 core and 59 Windows tests pass, exit 0 (the app code is unchanged). The drive parses with 0 errors in Windows PowerShell 5.1; CI runs it under pwsh 7.
+
+Not covered: the running state on the installed MSIX package and on ARM64 (the drive takes no `-AppUserModelId`); a batch of many files (one file sets this batch's length); Narrator's announcement of the status change; 150% and 200% scale.
+
+Evidence: `evidence.json` gains `batch-running-state` (not public).
+
+Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).
