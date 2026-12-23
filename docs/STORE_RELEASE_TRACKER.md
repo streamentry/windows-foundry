@@ -1,13 +1,13 @@
 # Microsoft Store release tracker
 
-Inventory checked 2026-12-18 from all 19 `apps/*/app.foundry.json` manifests. Count a project as published only after its public Microsoft Store listing is live and its URL is recorded here. Product qualification evidence and next gates are tracked in [the portfolio completion tracker](products/COMPLETION_TRACKER.md).
+Inventory checked 2026-12-23 from all 19 `apps/*/app.foundry.json` manifests. Count a project as published only after its public Microsoft Store listing is live and its URL is recorded here. Product qualification evidence and next gates are tracked in [the portfolio completion tracker](products/COMPLETION_TRACKER.md).
 
 ## Portfolio status
 
-- Published: **0 / 19 projects**.
-- Partner Center identities, reserved names, submissions and Store product IDs: **0**.
-- Every app manifest currently selects `velopack` only. None has a Store identity file or app-specific Store manifest.
-- The owner selected a Company Partner Center account; enrollment, verification and agreement acceptance are pending. See [account setup](STORE_ACCOUNT_SETUP.md).
+- Published: **0 / 19 projects**. A project counts only after its public listing is live.
+- Partner Center: 17 reserved names, identities and first submissions (2026-12-23). The owner chose to submit all 17 although no app met every release gate below; the open gates stay open. `reference-counter` and `theme-schedule` stay out.
+- Each app's identity is in `apps/<slug>/store/identity.json`; its listing text, declarations and capability reasons are in `apps/<slug>/store/listing.json`. Not done: a name or trademark search, and any run on a real ARM64 PC.
+- The owner selected a Company Partner Center account. It can submit apps; its vetting status still read Pending on 2026-12-23. See [account setup](STORE_ACCOUNT_SETUP.md).
 - Platform canary evidence (`reference-counter`, test flavor, not a Store package): CI run [50202959829](https://github.com/streamentry/windows-foundry/actions/runs/50202959829) at `4249131` built x64 and ARM64 MSIX packages, temporarily test-signed the x64 package, then installed, launched, updated to the next patch version, relaunched and uninstalled it on the GitHub Windows runner (smoke script fails the job on any failed step). ARM64 was built only, not installed. Store-flavor packaging, Partner Center identity and certification remain unverified.
 - `reference-counter` is internal and `theme-schedule` is on commercial HOLD. They remain visible in this tracker; neither is currently eligible for a public Store submission.
 - Follow the product-first release sequence in [the roadmap](ROADMAP.md): qualify the platform canary, then Invoice Inbox, then consider further products against their individual gates. Do not reserve names more than three months before a near-term submission.
@@ -16,25 +16,25 @@ Inventory checked 2026-12-18 from all 19 `apps/*/app.foundry.json` manifests. Co
 
 | App slug | Display name | Manifest status | Store state |
 | --- | --- | --- | --- |
-| `batch-converter` | Marketplace Delivery Converter | prototype | Not qualified; no identity or submission |
-| `clipbox` | Private ClipBox | prototype | Not qualified; no identity or submission |
-| `context-menu-manager` | Explorer Doctor | prototype | Not qualified; no identity or submission |
-| `deskbar` | QuietBar Travel | prototype | Not qualified; no identity or submission |
-| `desktop-organizer` | Desktop Reset | prototype | Not qualified; no identity or submission |
-| `dev-proxy` | API Regression Capsule | prototype | Not qualified; no identity or submission |
-| `duplicate-finder` | Photo Rescue | prototype | Not qualified; no identity or submission |
-| `file-organizer` | File Organizer / Invoice Inbox | prototype | First product candidate; product, safety and recovery gates remain open |
-| `focus-blocker` | Intentional Focus | prototype | Not qualified; no identity or submission |
-| `local-ai-workbench` | Document Change Evidence | prototype | Not qualified; no identity or submission |
-| `local-dictation` | Bilingual Dictation | prototype | Not qualified; no identity or submission |
-| `local-search` | Document Finder | prototype | Not qualified; no identity or submission |
-| `macro-recorder` | Reliable Checklist Macro | prototype | Not qualified; no identity or submission |
-| `path-lens` | Path Lens / Command Doctor | prototype | Not qualified; no identity or submission |
-| `port-lens` | Port Lens / Port Doctor | prototype | Not qualified; no identity or submission |
+| `batch-converter` | Marketplace Delivery Converter | beta | Draft: forms complete, package pending. Store ID `9MV7RNPLFP0G`, submission `1152921505702806438`, version 1.0.0 |
+| `clipbox` | Private ClipBox | beta | Draft: forms complete, package pending. Store ID `9MW4XF2PDTSC`, submission `1152921505702806250`, version 1.0.0 |
+| `context-menu-manager` | Explorer Doctor | beta | Draft: forms complete, package pending. Store ID `9NDQKN99RP2B`, submission `1152921505702806662`, version 1.0.0 |
+| `deskbar` | QuietBar Travel | beta | Draft: forms complete, package pending. Store ID `9NDVWX1845SP`, submission `1152921505702806377`, version 1.0.0 |
+| `desktop-organizer` | Desktop Reset | beta | Draft: forms complete, package pending. Store ID `9PJGF4RSCV3D`, submission `1152921505702806574`, version 1.0.0 |
+| `dev-proxy` | API Regression Capsule | beta | Draft: forms complete, package pending. Store ID `9NXW5H08MWH9`, submission `1152921505702806453`, version 1.0.0 |
+| `duplicate-finder` | Photo Rescue | beta | Draft: forms complete, package pending. Store ID `9MTSBJ16FLPQ`, submission `1152921505702806401`, version 1.0.0 |
+| `file-organizer` | Invoice Inbox | beta | **In certification** since 2026-12-23. Store ID `9P4B0ZPH9GCH`, submission `1152921505702806357`, version 1.0.0 |
+| `focus-blocker` | Intentional Focus | beta | Draft: forms complete, package pending. Store ID `9P3SW2RBL9RV`, submission `1152921505702806691`, version 1.0.0 |
+| `local-ai-workbench` | Document Change Evidence | beta | Draft: forms complete, package pending. Store ID `9P64947KZWXN`, submission `1152921505702806831`, version 1.0.0 |
+| `local-dictation` | Bilingual Dictation | beta | Draft: forms complete, package pending. Store ID `9P6MTKWLV60D`, submission `1152921505702806832`, version 1.0.0 |
+| `local-search` | Scanned Document Finder | beta | Draft: forms complete, package pending. Store ID `9NV9DCX97KT6`, submission `1152921505702806692`, version 1.0.0 |
+| `macro-recorder` | Reliable Checklist Macro | beta | Draft: forms complete, package pending. Store ID `9NSDFP45TLHV`, submission `1152921505702806575`, version 1.0.0 |
+| `path-lens` | Command Doctor | beta | Draft: forms complete, package pending. Store ID `9N1WL71R54R6`, submission `1152921505702806770`, version 1.0.0 |
+| `port-lens` | Port Doctor | beta | Draft: forms complete, package pending. Store ID `9P8Z1JP7G4X2`, submission `1152921505702806660`, version 1.0.0 |
 | `reference-counter` | Reference Counter | internal | Platform canary only; no public listing |
-| `screen-clip` | Bug Report Capsule | prototype | Not qualified; no identity or submission |
+| `screen-clip` | Bug Report Capsule | beta | Draft: forms complete, package pending. Store ID `9N688BBV2TH2`, submission `1152921505702806251`, version 1.0.0 |
 | `theme-schedule` | Quiet Theme | prototype | Commercial HOLD; no public listing |
-| `workspace-restore` | Project Recovery | prototype | Not qualified; no identity or submission |
+| `workspace-restore` | Project Recovery | beta | Draft: forms complete, package pending. Store ID `9NHWZGPL7SGB`, submission `1152921505702806711`, version 1.0.0 |
 
 When an app is approved for submission, update its row with its exact reserved name and package identity, package and installation evidence, submission ID, certification result and public listing URL. Copy identity values from Partner Center; never infer them from the app slug or `appId`. Keep credentials and recovery codes out of this tracker.
 

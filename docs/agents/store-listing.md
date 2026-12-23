@@ -57,3 +57,10 @@ Every app sends anonymous usage statistics ([telemetry](telemetry.md)). In each 
 - In the data collection questions, declare usage data (product interaction: app opens, session length, app version, Windows version, language, country) that is not linked to the user's identity and not used for tracking or advertising. Declare no other data.
 - Keep the `internetClient` capability; it exists only for these statistics.
 - Description text may say: "Sends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings." Keep the true promises: no ads, no account, your files and text are never uploaded, works offline.
+
+## Partner Center steps that are easy to miss
+
+- An uploaded package adds a listing for every language it contains, each marked Incomplete. Until a listing is translated, choose Remove for it under Manage Store listing languages; the app keeps the language.
+- After the upload, reload the Packages page before Save if the button stays grey. Keep only Windows 10/11 Desktop ticked.
+- Submission options then asks why the app needs each restricted capability (500 characters). Use `restrictedCapabilities` in the app's `listing.json` and update it when the app changes.
+- A packaged app's writes under `HKCU\Software` stay private to the package. An app that must change a setting other programs read needs `REAL_REGISTRY_APPS` in `tools/foundry_msix.py` and a test that checks from outside the app.
