@@ -132,7 +132,8 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 
 - [x] Inventory 19 executable projects: 18 prototype products and one internal canary. Eighteen apps have package logo files under `store/assets`; `theme-schedule` remains HOLD without Store art. No app has a Partner Center identity or app-specific Store manifest, and no product manifest selects MSIX yet.
 - [x] Record the owner's Company Partner Center account choice and prepare the current enrollment and verification checklist in `docs/STORE_ACCOUNT_SETUP.md`.
-- [ ] Owner completes Company Partner Center enrollment and verification, then confirms Apps & Games access.
+- [x] Owner has the Company Partner Center account; it can submit apps (owner, 2026-12-23). The tracker records vetting as Pending on 2026-12-23.
+- [ ] Owner confirms Partner Center vetting is complete and Apps & Games access works.
 - [x] Implement the fail-closed MSIX adapter (`foundry.py msix`, test/store flavors). Store flavor requires app status `beta`/`ready`, explicit `msix` packaging, Partner Center identity values and app artwork; test identity and assets cannot be uploaded.
 - [x] PR #16 head `84f2218`: CI run 50116897452 built test-flavor Native AOT MSIX packages for win-x64 and win-arm64 after merging current main. Build evidence only; the AOT packages were not installed or launched.
 - [x] PR #16 head `84f2218`: Foundry CI run 50116897458 passed all 21 jobs, including validation/tool checks and all 19 app build/test shards.

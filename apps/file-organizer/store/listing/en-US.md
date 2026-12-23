@@ -2,7 +2,7 @@
 
 > **Superseded 2026-12-23.** Invoice Inbox was submitted with the text in [listing.json](../listing.json), not this draft; status is in the [tracker](../../../../docs/STORE_RELEASE_TRACKER.md). This draft stays as input for a later listing update.
 
-> **Draft, not submitted.** Nothing here is reserved in Partner Center, published, sent or changed in the Store. Written 2026-12-23 from origin/main `525968b`. Every sentence of the store text has a row in [Claims and evidence](#claims-and-evidence); a sentence without a row must not be added. Owner decisions are in the [Owner checklist](#owner-checklist).
+> **Status, updated 2026-12-23:** Invoice Inbox was submitted with [store/listing.json](../listing.json), the text that was submitted (Partner Center's Apps and games overview shows "Waiting to be released", checked 2026-12-23). This draft was not sent to the Store. Written 2026-12-23 from origin/main `525968b`. Every sentence of the store text has a row in [Claims and evidence](#claims-and-evidence); a sentence without a row must not be added. Owner decisions are in the [Owner checklist](#owner-checklist).
 
 Rules followed: [store-listing.md](../../../../docs/agents/store-listing.md), [telemetry.md](../../../../docs/agents/telemetry.md) and [release checklist item 6](../../../../docs/releases/file-organizer.md).
 
@@ -139,10 +139,10 @@ Evidence IDs are in [evidence.json](../../evidence.json). Every result there is 
 
 ## Owner checklist
 
-In order. Items 1 to 4 block any Store submission.
+In order. The submission is in certification; these items are still open.
 
-1. Complete Partner Center enrollment, verification and agreements ([STORE_ACCOUNT_SETUP](../../../../docs/STORE_ACCOUNT_SETUP.md)).
-2. Decide the name. Recommended: **Invoice Inbox**, which matches the site and the tracker. Then set `displayName` in `app.foundry.json` to match, and run a trademark and similarity search for the name and the icon (not done). Reserve the name only when checklist items 1 to 4 are nearly done (release checklist, item 6).
+1. Partner Center: the account exists (owner, 2026-12-23). Confirm vetting and agreement acceptance in Partner Center ([STORE_ACCOUNT_SETUP](../../../../docs/STORE_ACCOUNT_SETUP.md)).
+2. Name: reserved with the first submissions (Store ID in the [tracker](../../../../docs/STORE_RELEASE_TRACKER.md)). Check that `displayName` in `app.foundry.json` ('File Organizer') matches the name Partner Center shows; the tracker says 'Invoice Inbox'. The trademark and similarity search for the name and the icon is not done.
 3. Review the public site entry in `site/src/data/apps.ts` (`file-organizer`, path `invoice-inbox`). Its phrase "Offline invoice organizer for Windows" states offline before the release-build check (checklist 3). Either drop "offline" from the phrase until that check passes, or keep it and label it a design goal, as the site's own note already does.
 4. Decide the privacy declaration: the install identifier, the processor type and the install channel. Update store-listing.md's "declare no other data" list to match telemetry.md and the site privacy page.
 5. Decide which evidence entries become public. Every current result is `public: false`.
