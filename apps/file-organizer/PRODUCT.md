@@ -778,3 +778,23 @@ Not covered: the running state on the installed MSIX package and on ARM64 (the d
 Evidence: `evidence.json` gains `batch-running-state` (not public).
 
 Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).
+
+## Store listing draft, en-US (2026-12-23)
+
+Release checklist item 6 asks for a listing that follows [store-listing.md](../../docs/agents/store-listing.md). [store/listing/en-US.md](store/listing/en-US.md) now holds the draft title, short and long description, search terms, screenshot plan, Partner Center privacy labels, a claim-by-claim table with evidence and gates, and the owner checklist. Nothing is reserved, submitted or published. No app code changed.
+
+Checks this run (text searches of the source, not runtime tests; recorded as `store-claims-source-review` in `evidence.json`):
+- Web, socket, web-authentication, URI-launch and process-start APIs in `src/` and `shared/`: the only match is `StoreContext.GetDefault()` in `StoreReview.cs` (the Store review request, Store-signed installs). `libs/Foundry.Telemetry` is the only other network code found.
+- Advertising, analytics and sign-in code in `src/` and `Directory.Packages.props`: none found.
+- `File.Delete` in `src/`: one call, which removes the app's own temporary CSV after a failed export (`InvoiceReconciliation.cs`).
+- Supplier memory: no in-app view or clear (no match for clear, forget or delete in `SupplierMemory.cs`).
+
+Findings for owner review (each is in the listing's owner checklist):
+1. The public site entry says "Offline invoice organizer for Windows" (`site/src/data/apps.ts`), ahead of the release-build offline check (checklist 3).
+2. The name differs: `displayName` is "File Organizer" in `app.foundry.json`, while the site and the tracker say "Invoice Inbox". `store_identity` in `tools/foundry_msix.py` takes the Store package's display name from that field, so it must match the reserved name before a name is reserved.
+3. The privacy list in store-listing.md omits the processor type, install channel and install identifier that telemetry.md and the site privacy page describe.
+4. The site's memory bullet names only email and website. The app also uses VAT IDs and IBANs. This is incomplete, not wrong.
+
+Not verified: the packaged dependencies; the release candidate's traffic with its endpoint allowed; a radios-off cold start; a standard user; Narrator; 150% and 200% scale; other high-contrast schemes; the CSV in a spreadsheet; the name and icon trademark or similarity search; the Partner Center labels.
+
+Store: not submitted; name not reserved. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).
