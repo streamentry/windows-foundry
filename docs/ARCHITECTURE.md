@@ -4,7 +4,7 @@
 - App folders are bounded contexts. Own manifest, solution, tests, assets, product brief and independent versions.
 - Project references may point inward or into libs/ only. Libraries must not refer to applications. A solution contains the exact transitive closure. No global solution, nested package pins or dynamic project references. The Python CLI validates the graph without loading MSBuild on Linux. Future custom imports must extend the graph engine before adoption.
 - Central package updates are coordinated but not automatically deployed: every affected app must pass validation and canary tests. Stable APIs, additive evolution, explicit migration PRs, no mass release tags.
-- AOT executables are self-contained; WinAppSDK also self-contained. Disk size may rise, so measure startup and installed footprint rather than promise gains.
+- AOT executables are self-contained. Unpackaged (Velopack) builds also bundle the Windows App SDK. MSIX packages, for both the Store and test flavors, use the shared Windows App Runtime framework package instead, which the Store installs and services (owner decision, 2026-12-23). `tools/foundry.py msix` fails if a package bundles the SDK or does not declare the framework. Measure startup and installed footprint rather than promise gains.
 - Build and test locally in JIT. Native publish is per architecture on Windows. Build shards contain at most ceil(affected/200) apps; max-parallel 12 initially. This bounds job cardinality, not total CPU work. Root changes still require real broad checks.
 - Keep release artifacts outside Git. For developer machines, sparse checkout selected app + libs + shared + tools + root policy, but run graph validation in a full checkout. Git LFS only with a documented asset budget.
 

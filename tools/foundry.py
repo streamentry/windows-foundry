@@ -403,8 +403,10 @@ def msix(root,slug,rid,version,flavor,aot=True):
     identity=foundry_msix.stage(root,m,flavor,version,stage_dir)
     mode=["-p:FoundryNativePublish=true","-p:PublishAot=true"] if aot else ["-p:PublishAot=false"]
     run("dotnet","publish",root/"apps"/slug/m["entryProject"],"-c","Release","-r",rid,"-p:Platform="+rid.removeprefix("win-"),*mode,"--self-contained","true",*foundry_msix.msbuild_properties(flavor,rid,version,stage_dir.resolve(),out.resolve()),cwd=root)
-    packages=sorted(p for p in out.rglob("*") if p.suffix in {".msix",".msixupload"})
+    packages=foundry_msix.built_packages(out)
     require(packages,"Packaging produced no .msix or .msixupload")
+    for package in packages:
+        foundry_msix.verify_runtime_dependency(package)
     print(json.dumps({"identity":identity["identityName"],"packages":[str(p.relative_to(root)) for p in packages]},separators=(",",":")))
     return packages
 

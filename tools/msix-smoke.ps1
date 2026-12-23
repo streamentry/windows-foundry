@@ -12,6 +12,8 @@ param(
   [Parameter(Mandatory)][string]$Update,
   [Parameter(Mandatory)][string]$IdentityName,
   [Parameter(Mandatory)][string]$Report,
+  # Framework packages (Windows App Runtime) to install with the app when the machine does not have them.
+  [string[]]$Dependency = @(),
   [string[]]$Drive = @(),
   [string]$DriveOut = '',
   [switch]$ReplaceExisting
@@ -64,7 +66,8 @@ try {
   }
   # Set this before install so the finally block can remove a partially registered package too.
   $testPackageCouldBeInstalled = $true
-  Add-AppxPackage -Path $Package
+  $dependencyArgs = if ($Dependency) { @{ DependencyPath = $Dependency } } else { @{} }
+  Add-AppxPackage -Path $Package @dependencyArgs
   $v1 = Get-Installed
   Add-Step 'install' $v1 "$($v1.PackageFullName) status=$($v1.Status)"
   Test-Launch $v1.Version
@@ -77,7 +80,7 @@ try {
     $driveExit = $LASTEXITCODE
     Add-Step "installed drive $(Split-Path $driveScript -Leaf)" ($driveExit -eq 0) "exit=$driveExit exe=$exe"
   }
-  Add-AppxPackage -Path $Update
+  Add-AppxPackage -Path $Update @dependencyArgs
   $v2 = Get-Installed
   Add-Step 'update in place' ($v2 -and [version]$v2.Version -gt [version]$v1.Version -and $v2.PackageFamilyName -eq $v1.PackageFamilyName) "$($v1.Version) -> $($v2.Version) family=$($v2.PackageFamilyName)"
   Test-Launch $v2.Version

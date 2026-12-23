@@ -7,12 +7,18 @@ Two flavors:
 - ``store``: requires the identity assigned by Partner Center (apps/<slug>/store/identity.json) and original
   artwork (apps/<slug>/store/assets). It fails closed when either is missing; identity values are never
   derived from ``appId``. Microsoft signs Store packages after certification, so nothing is signed here.
+
+Both flavors use the shared Windows App Runtime framework package instead of bundling the Windows App SDK: the Store
+installs and services it, and each package stays small. Unpackaged (Velopack) builds still bundle it.
 """
 import html
+import io
 import json
 from pathlib import Path
 import re
 import struct
+import xml.etree.ElementTree as ET
+import zipfile
 import zlib
 
 UNSIGNED_OID = "OID.2.25.311729368913984317654407730594956997722=1"
@@ -153,4 +159,31 @@ def msbuild_properties(flavor, rid, version, stage_dir, out_dir):
         "-p:UapAppxPackageBuildMode=" + ("StoreUpload" if flavor == "store" else "SideloadOnly"),
         "-p:AppxPackageDir=" + str(out_dir) + "\\",
         "-p:Version=" + version,
+        "-p:WindowsAppSDKSelfContained=false",
+        # The startup deployment call installs the Main and Singleton packages (push notifications and similar), which
+        # no app here uses. The framework package dependency in the manifest is enough. Remove this if an app needs them.
+        "-p:WindowsAppSdkDeploymentManagerInitialize=false",
     ]
+
+
+def built_packages(out_dir):
+    """The app's own packages; the packaging tools may also copy framework packages into Dependencies/."""
+    return sorted(p for p in out_dir.rglob("*") if p.suffix in {".msix", ".msixupload"}
+                  and "Dependencies" not in p.relative_to(out_dir).parts)
+
+
+def verify_runtime_dependency(package):
+    """Fail unless the package declares the Windows App Runtime framework and does not also bundle it."""
+    data = package.read_bytes()
+    if package.suffix == ".msixupload":
+        with zipfile.ZipFile(io.BytesIO(data)) as upload:
+            inner = [n for n in upload.namelist() if n.endswith(".msix")]
+            _require(len(inner) == 1, f"Expected one .msix in {package.name}, found {len(inner)}")
+            data = upload.read(inner[0])
+    with zipfile.ZipFile(io.BytesIO(data)) as msix:
+        names = {n.lower() for n in msix.namelist()}
+        manifest = ET.fromstring(msix.read("AppxManifest.xml"))
+    dependencies = [e.get("Name", "") for e in manifest.iter() if e.tag.endswith("}PackageDependency")]
+    _require(any(n.startswith("Microsoft.WindowsAppRuntime.") for n in dependencies),
+             f"{package.name} does not declare the Windows App Runtime framework: {dependencies}")
+    _require("microsoft.ui.xaml.dll" not in names, f"{package.name} also bundles the Windows App SDK")
