@@ -797,4 +797,12 @@ Findings for owner review (each is in the listing's owner checklist):
 
 Not verified: the packaged dependencies; the release candidate's traffic with its endpoint allowed; a radios-off cold start; a standard user; Narrator; 150% and 200% scale; other high-contrast schemes; the CSV in a spreadsheet; the name and icon trademark or similarity search; the Partner Center labels.
 
-Store: not submitted; name not reserved. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).
+Store: submitted with the first 17 apps on 2026-12-23 (PR #88). Submitted 2026-12-23; Store ID `9P4B0ZPH9GCH` (tracker). The Apps and games overview, read only on 2026-12-23, shows "Waiting to be released". The account exists (owner, 2026-12-23); the tracker records vetting as Pending on 2026-12-23 ([docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md)). Not verified live by this run.
+
+Submitted listing check (2026-12-23, `store/listing.json`), for owner review:
+- 'Never deletes or overwrites a file': the app deletes only its own temporary CSV after a failed export. The claims table in the listing draft says 'invoices', not 'files'.
+- 'Your documents are read on your PC and are never uploaded', 'no ads' and 'no account': the release-candidate outbound check and the packaged-dependency check are still open.
+- 'Free': price is 'free' in `listing.json`. AGENTS.md lets agents choose free unless the app's docs say otherwise, and this app's docs describe a paid hypothesis that is untested. The owner should confirm the price.
+- The public site phrase 'Offline invoice organizer for Windows' (`site/src/data/apps.ts`) is still live on main.
+- The Store package display name comes from `displayName` ('File Organizer') in `app.foundry.json`, while the tracker lists 'Invoice Inbox'. Check that they match.
+- 'Remembers suppliers by their email address or website' omits the VAT ID and IBAN keys. Incomplete, not wrong.

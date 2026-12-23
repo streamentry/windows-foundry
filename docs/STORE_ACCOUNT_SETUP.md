@@ -1,6 +1,8 @@
 # Microsoft Store developer account setup
 
-Account status checked 2026-12-18: the owner selected a **Company** developer account and has not enrolled yet. A person must complete account creation, business verification and agreement acceptance; an agent cannot do those steps for the owner.
+Account status: the owner has a Company developer account and reported on 2026-12-23 that it already exists. The [tracker](STORE_RELEASE_TRACKER.md) records that it can submit apps, that its vetting status read Pending on 2026-12-23, and that the first 17 submissions are in certification. Business verification and agreement acceptance are not confirmed in this repo; the owner should confirm them in Partner Center. Earlier status, checked 2026-12-18: the owner had selected a **Company** developer account and had not enrolled yet. A person must complete account creation, business verification and agreement acceptance; an agent cannot do those steps for the owner.
+
+Apps and games overview: https://partner.microsoft.com/en-US/dashboard/apps-and-games/overview. Checked 2026-12-23 in the built-in browser, read only, on the owner's account. It lists all 17 first submissions, Invoice Inbox included, each as "Waiting to be released". The page does not show vetting status.
 
 ## Before starting
 
