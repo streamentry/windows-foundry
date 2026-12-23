@@ -1,7 +1,7 @@
 <#
 Release checklist item 3.2 (docs/releases/file-organizer.md): watch the real app's network use during launch, use and recovery.
 
-Drives the published Invoice Inbox exe through UI Automation on a synthetic inbox and records every TCP connection
+Drives the published Invoice Inbox exe, or with -AppUserModelId the app of an installed MSIX package, through UI Automation on a synthetic inbox and records every TCP connection
 and UDP endpoint owned by the app's process while it runs. The watcher reads the Windows IP Helper tables
 (GetExtendedTcpTable / GetExtendedUdpTable, IPv4 and IPv6) in a loop on its own thread, sleeping 5 ms between reads,
 and records the measured mean interval; it needs no admin rights.
@@ -21,20 +21,26 @@ Expected result for a build without telemetry values (FoundryTelemetryEndpoint/K
 pull-request build): no socket at all. A build with telemetry values is expected to connect only to its telemetry
 endpoint; pass -AllowRemote with that host's addresses to accept exactly those.
 
-Limits (state them with any result): a connection that opens and closes within one poll interval can be missed; DNS
+Limits (state them with any result): a connection that opens and closes within one poll interval can be missed; the
+watcher learns the app's process id when its window appears, so a connection that closes before then is not attributed; DNS
 lookups run in the Windows DNS Client service, not in the app, so they are not attributed; this does not block the
 network, so it is not the offline (networking blocked) check of item 3.1.
 
-The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal (one folder per inbox). Confirming an
+The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal (one folder per inbox), or for an
+installed package in its LocalCache; InvoiceJournal.psm1 searches both. Confirming an
 invoice can add its supplier to supplier-memory.tsv in the same folder when the document carries sender keys; these
 plain-text fixtures carry none.
 The script removes only the journal folder of its own temporary inbox, and only after a pass.
 
-Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-Invoices 6] [-AllowRemote 203.0.113.7] [-Out <folder>]
+With -AppUserModelId the exe is the app of an installed MSIX package (tools/msix-smoke.ps1 -Drive passes it). The test
+flavor has no telemetry endpoint, so no socket is expected. Without it, the published exe is driven.
+
+Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Invoices 6] [-AllowRemote 203.0.113.7] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\outbound-traffic.json.
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
+  [string]$AppUserModelId = '',
   [int]$Invoices = 6,
   [string[]]$AllowRemote = @(),
   [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-traffic-ui')
@@ -42,6 +48,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
 
@@ -147,7 +154,8 @@ namespace InvoiceTraffic {
 }
 '@
 
-$sandbox = Join-Path ([IO.Path]::GetTempPath()) ('invoice-traffic-ui-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+# Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
+$sandbox = Join-Path $env:USERPROFILE ('invoice-traffic-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
 $inbox = Join-Path $sandbox 'inbox'
 New-Item -ItemType Directory -Force -Path $inbox | Out-Null
 $inbox = (Get-Item $inbox).FullName
@@ -163,8 +171,10 @@ for ($i = 1; $i -le $Invoices; $i++) {
 for ($i = 1; $i -le 20; $i++) { [IO.File]::WriteAllText((Join-Path $inbox ('note-{0:D3}.md' -f $i)), "Synthetic note $i`n$([Guid]::NewGuid())") }
 foreach ($f in Get-ChildItem -LiteralPath $inbox -File) { $expected[$f.Name] = Get-Hash $f.FullName }
 
-$journalRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'WindowsFoundry\file-organizer\move-journal'
-$journal = Join-Path $journalRoot ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($inbox.ToUpperInvariant()))).Replace('-', ''))
+# The move journal is under the published exe's %LOCALAPPDATA% or, for an installed package, its LocalCache.
+$journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId)
+$journalName = Get-InvoiceJournalName -Inbox $inbox
+function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
 
 $log = [Collections.Generic.List[object]]::new()
 function Write-Step([string]$step, [hashtable]$data = @{}) {
@@ -175,7 +185,9 @@ function Write-Step([string]$step, [hashtable]$data = @{}) {
 }
 
 function Open-App {
-  $app = Start-FoundryApp -Exe $Exe
+  $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  # GitHub's runner opens a 754 px window, where the overflow menu hides Recovery, Scan and Move. Maximize it, as the other drives do.
+  Maximize-FoundryWindow $app
   [InvoiceTraffic.Watcher]::Pids[$app.Process.Id] = 0
   Set-FoundryValue $app 'Folder' $inbox
   $app
@@ -225,7 +237,8 @@ $app = $null
 $control = $null
 [InvoiceTraffic.Watcher]::Start(5)
 try {
-  if ([IO.Directory]::Exists($journal)) { throw "A journal already exists for the temporary inbox: $journal" }
+  $existingJournal = Get-Journal
+  if ($existingJournal) { throw "A journal already exists for the temporary inbox: $existingJournal" }
 
   # 0. Positive control: the watcher must see a short loopback connection in this process.
   [InvoiceTraffic.Watcher]::Pids[$PID] = 0
@@ -321,18 +334,19 @@ try {
   if ($app -and -not $app.Process.HasExited) { Stop-Process -Id $app.Process.Id -Force }
   [InvoiceTraffic.Watcher]::Stop()
   $summary = [ordered]@{
-    result = $result; failure = $failure; exe = $Exe; invoices = $Invoices; allowRemote = $AllowRemote
+    result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices; allowRemote = $AllowRemote
     sleepBetweenPollsMs = 5; polls = [InvoiceTraffic.Watcher]::Polls; meanPollMs = [Math]::Round([InvoiceTraffic.Watcher]::MeanPollMs, 1)
     positiveControl = $control
     sockets = @([InvoiceTraffic.Watcher]::Seen() | Where-Object { $_.Pid -ne $PID } | ForEach-Object { $_.ToString() })
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'outbound-traffic.json')
+  $journal = Get-Journal
   if ($result -eq 'passed') {
-    Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue
+    if ($journal) { Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue }
     Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue
   } else {
-    Write-Host "Kept for inspection: $sandbox and $journal"
+    Write-Host "Kept for inspection: $sandbox and $(if ($journal) { $journal } else { '(no journal)' })"
   }
 }
 if ($result -ne 'passed') { exit 1 }
