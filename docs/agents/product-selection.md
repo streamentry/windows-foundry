@@ -2,13 +2,19 @@
 
 > Load on demand: before choosing what to work on next, and before proposing, selecting, scaffolding, continuing, parking or releasing a product, and before any competitive claim. Part of the agent contract; the core rules in [AGENTS.md](../../AGENTS.md) always apply.
 
-## One release at a time
-The portfolio has many prototypes and no release. Until the **focus app** ships publicly, effort goes to it.
-- **Focus app:** Invoice Inbox (`file-organizer`), the owner's first release candidate. Its ordered checklist is [docs/releases/file-organizer.md](../releases/file-organizer.md).
-- **Fallback:** if a focus-app gate is blocked on something outside the repo for more than four weeks, propose switching to Document Change Evidence (`local-ai-workbench`). It is read-only, so its safety gate is shortest, and it has the strongest measured lead (50/50 clause edits cited, 0/50 false alarms, against 50/50 false alarms for a line diff tool). Switching needs owner approval.
-- **Other apps** get only bug, safety, accessibility and security fixes, plus evidence work: user sessions, incumbent comparisons, measured results and evidence files. No new features, new apps or new locales without owner approval.
-- **Platform work** is allowed when the focus app needs it (packaging, certification, signing, update), and should be built so every later app reuses it.
-- When the focus app is live, pick the next one by measured lead and shortest remaining gate, and record the decision here.
+## First priority: 250 apps ready for Store review
+Owner decision (2026-12-23): the first priority is to make every app in [ideas/top-250.md](../../ideas/top-250.md) ready for Microsoft Store review. This replaces the earlier one-release-at-a-time rule.
+- **Order:** work in rank order. Invoice Inbox (`file-organizer`, rank 1, checklist [docs/releases/file-organizer.md](../releases/file-organizer.md)) and Document Change Evidence (`local-ai-workbench`, rank 2) come first. Finish an app to ready before starting many new ones; several agents may work on different apps in parallel, one app boundary each.
+- **One product per job:** before scaffolding, check the [intake registry](../../ideas/README.md) and existing apps. Ideas with the same user, input and outcome become a mode of one app, not separate listings; record the merge in the list. A merged idea counts as done when its host app is ready.
+- **Ready for review** means all of these, with evidence in the repo:
+  1. Scaffolded with `python3 tools/foundry.py new` (or an existing app), with PRODUCT.md, DESIGN.md and `evidence.json` naming the core job, incumbents and intended advantage.
+  2. The core job works end to end, with regression tests on synthetic fixtures; `foundry validate` and `foundry check <slug>` pass, and x64 and ARM64 AOT builds succeed.
+  3. Safety, accessibility (keyboard, accessible names, contrast, DPI), localization-ready strings and telemetry wiring meet this contract.
+  4. An MSIX `store` package builds in CI, and the Store listing, privacy declaration and real screenshots from `ui-capture.yml` follow [store-listing.md](store-listing.md).
+  5. Original Codex art for icon and store assets.
+  6. A row in the [release tracker](../STORE_RELEASE_TRACKER.md) marked ready for review, listing every check that could not be verified.
+- **Not relaxed:** honest claims, user-data safety, free safety, telemetry rules and original art still apply. A competitive advantage stays a hypothesis in the listing until measured (see below). Store submission, tags and installers still need owner authorization.
+- **Platform work** (packaging, certification, signing, listing generation, screenshot capture) comes before per-app work when it removes repeated effort across the 250.
 
 ## Key criterion: much better than the market
 Every app must be much better at its core job than the best free and paid alternatives. This decides what to build, continue and release; parity, a nicer look or a longer feature list is not enough.

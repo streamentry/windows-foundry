@@ -4,7 +4,7 @@ One file per app that is actively working toward its first public release. Each 
 
 - Tick an item only with linked evidence (run URL, PR, PRODUCT.md section, recorded session). A source change alone is not evidence.
 - Keep the list in order: an item further down never substitutes for an unticked one above it.
-- The current focus app is set in the focus rule in [product-selection](../agents/product-selection.md#one-release-at-a-time).
+- Priority order is set in [product-selection](../agents/product-selection.md#first-priority-250-apps-ready-for-store-review): all 250 apps ready for Store review, in rank order.
 
 | App | Checklist | Status |
 | --- | --- | --- |
