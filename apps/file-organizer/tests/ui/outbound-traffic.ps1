@@ -186,6 +186,8 @@ function Write-Step([string]$step, [hashtable]$data = @{}) {
 
 function Open-App {
   $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  # GitHub's runner opens a 754 px window, where the overflow menu hides Recovery, Scan and Move. Maximize it, as the other drives do.
+  Maximize-FoundryWindow $app
   [InvoiceTraffic.Watcher]::Pids[$app.Process.Id] = 0
   Set-FoundryValue $app 'Folder' $inbox
   $app
