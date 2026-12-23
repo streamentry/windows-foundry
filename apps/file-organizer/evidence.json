@@ -187,6 +187,14 @@
       "date": "2026-12-23",
       "source": "PRODUCT.md#outbound-traffic-on-the-installed-x64-test-package-2026-12-23",
       "public": false
+    },
+    {
+      "id": "outbound-traffic-pdf-and-scanned-invoices",
+      "result": "The published x64 exe and the installed x64 test MSIX, driven through their windows on GitHub's runner, read two synthetic PDF and two scanned invoices through Windows OCR, filed six text invoices, and opened no network socket during the whole flow. OCR pre-filled the first PDF's total as expected in both runs.",
+      "caveat": "Test-flavor MSIX with no telemetry endpoint and an exe built without telemetry values; one Windows Server 2025 x64 runner, administrator, en-US OCR, 96 dpi, invented invoices. Not the release candidate, not a standard user, not ARM64, not real or phone-photographed invoices; sockets between polls and DNS lookups are not attributed.",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#outbound-traffic-with-pdf-and-scanned-invoices-2026-12-23",
+      "public": false
     }
   ]
 }
