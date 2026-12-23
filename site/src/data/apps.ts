@@ -297,6 +297,26 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
     schemaCategory: 'UtilitiesApplication',
   },
   {
+    id: 'macro-recorder',
+    path: 'reliable-checklist-macro',
+    name: 'Reliable Checklist Macro',
+    phrase: 'Checklist that checks the right window',
+    category: 'desktop',
+    hue: ['#8A4733', '#F0B49E'],
+    tagline: 'Check you are in the right window before you mark a step done.',
+    summary:
+      'Reliable Checklist Macro links each step you write to a real window and will not complete the step if that window does not match. It can also record one button in another app and press it later, only while the window and button still match.',
+    audience: 'People doing routine work where one wrong window causes a mistake.',
+    today: [
+      'Links each checklist step to a window you pick, and checks that window before the step can be completed.',
+      'Records one button press at a time; it does not replay a series of clicks or typing.',
+      'Checks the window title, button name and type again just before pressing, and stops with a reason if anything has changed.',
+      'Keeps steps only while the app is open.',
+    ],
+    never: ['Records your keystrokes', 'Presses by screen position or nearest match', 'Watches your windows in the background'],
+    schemaCategory: 'UtilitiesApplication',
+  },
+  {
     id: 'deskbar',
     path: 'quietbar',
     name: 'QuietBar Travel',

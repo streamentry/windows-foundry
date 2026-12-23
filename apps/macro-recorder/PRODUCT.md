@@ -1,6 +1,6 @@
 # Reliable Checklist Macro
 
-Status: prototype, parked by the owner (2026-12-16). Recorded-click replay is measured below on 20 synthetic variants; the Power Automate comparison was skipped.
+Status: beta; submitted to the Microsoft Store 2026-12-23, not released (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)). The owner parked it on 2026-12-16, then chose to submit it and list it on the site (2026-12-23); its evidence gates stay open. Recorded-click replay is measured below on 20 synthetic variants; the Power Automate comparison was skipped.
 
 ## Implemented slice
 Explicit three-second foreground-window capture and verification for a session-only manual workflow checklist. Target identity includes HWND, process ID, process start time, window class and title. User writes a bounded instruction, associates it with the observed window, switches to the target and explicitly verifies the current step. A mismatch never permits completion. No recorded keyboard or mouse events, no input injection, no hidden capture, no background monitoring or consequential action execution.
