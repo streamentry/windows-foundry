@@ -22,5 +22,8 @@
   ],
   "privacyPolicy": "https://runlumi.app/windows/privacy/",
   "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
-  "ageRating": "IARC 3+; every content question answered No"
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Desktop Reset is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It uses the Windows shell to read shortcuts in a folder the user chooses, and copies them to another folder after the user reviews each step. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+  }
 }

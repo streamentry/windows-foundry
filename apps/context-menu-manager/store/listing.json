@@ -22,5 +22,9 @@
   ],
   "privacyPolicy": "https://runlumi.app/windows/privacy/",
   "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
-  "ageRating": "IARC 3+; every content question answered No"
+  "ageRating": "IARC 3+; every content question answered No",
+  "restrictedCapabilities": {
+    "runFullTrust": "Explorer Doctor is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It lists the registered right-click menu add-ons and times the menu in a small helper process included in the package. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task.",
+    "unvirtualizedResources": "Windows Explorer reads its list of turned-off right-click add-ons from the user's registry (HKCU, Shell Extensions, Blocked). Explorer Doctor writes there when the user turns an add-on off or on, and briefly while timing the menu, then restores it. Without this capability the change stays private to the app and Explorer never sees it, so the main feature would not work. The app changes only entries it created and never changes system-wide settings."
+  }
 }
