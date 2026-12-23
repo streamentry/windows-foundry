@@ -184,15 +184,34 @@ def built_packages(out_dir):
                   and "Dependencies" not in p.relative_to(out_dir).parts)
 
 
-def verify_runtime_dependency(package):
-    """Fail unless the package declares the Windows App Runtime framework and does not also bundle it."""
+def open_package(package):
+    """The .msix as a ZipFile, taken out of its .msixupload when needed."""
     data = package.read_bytes()
     if package.suffix == ".msixupload":
         with zipfile.ZipFile(io.BytesIO(data)) as upload:
+            _require(upload.testzip() is None, f"{package.name} is damaged")
             inner = [n for n in upload.namelist() if n.endswith(".msix")]
             _require(len(inner) == 1, f"Expected one .msix in {package.name}, found {len(inner)}")
             data = upload.read(inner[0])
-    with zipfile.ZipFile(io.BytesIO(data)) as msix:
+    return zipfile.ZipFile(io.BytesIO(data))
+
+
+def verify_programs(package):
+    """Fail when a program's json files are packaged without its exe.
+
+    Native AOT packaging drops the exe of a referenced helper project and keeps its json files. Explorer Doctor's
+    menu timer was lost this way (2026-12-23), and install and launch tests still passed.
+    """
+    with open_package(package) as msix:
+        names = {n.lower() for n in msix.namelist()}
+    suffix = ".runtimeconfig.json"
+    missing = sorted(n for n in names if n.endswith(suffix) and n.removesuffix(suffix) + ".exe" not in names)
+    _require(not missing, f"{package.name} lacks the exe for: {missing}")
+
+
+def verify_runtime_dependency(package):
+    """Fail unless the package declares the Windows App Runtime framework and does not also bundle it."""
+    with open_package(package) as msix:
         names = {n.lower() for n in msix.namelist()}
         manifest = ET.fromstring(msix.read("AppxManifest.xml"))
     dependencies = [e.get("Name", "") for e in manifest.iter() if e.tag.endswith("}PackageDependency")]

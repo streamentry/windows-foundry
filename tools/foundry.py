@@ -407,6 +407,7 @@ def msix(root,slug,rid,version,flavor,aot=True):
     require(packages,"Packaging produced no .msix or .msixupload")
     for package in packages:
         foundry_msix.verify_runtime_dependency(package)
+        foundry_msix.verify_programs(package)
     print(json.dumps({"identity":identity["identityName"],"packages":[str(p.relative_to(root)) for p in packages]},separators=(",",":")))
     return packages
 

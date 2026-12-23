@@ -137,6 +137,9 @@ class MsixTests(unittest.TestCase):
             x.verify_runtime_dependency(build("none.msix", ""))
         with self.assertRaisesRegex(ValueError, "also bundles"):
             x.verify_runtime_dependency(build("both.msix", runtime, ["Microsoft.UI.Xaml.dll"]))
+        x.verify_programs(build("app.msix", runtime, ["App.exe", "App.runtimeconfig.json"]))
+        with self.assertRaisesRegex(ValueError, "helper.runtimeconfig.json"):
+            x.verify_programs(build("helper.msix", runtime, ["App.exe", "App.runtimeconfig.json", "Helper.runtimeconfig.json"]))
 
 
 if __name__ == "__main__":
