@@ -20,16 +20,15 @@ Store submission is a separate distribution adapter. Do not submit Velopack arti
 
 ### Partner Center account setup
 
-The owner selected a Company developer account on 2026-12-18; enrollment and verification are still pending. Follow [docs/STORE_ACCOUNT_SETUP.md](STORE_ACCOUNT_SETUP.md) for the current Microsoft onboarding steps and the exact identity values needed by the Store packager. Account creation, business verification and agreement acceptance require the owner.
+Step by step, from a finished app to a submission: [store-submission](agents/store-submission.md).
 
-### Inventory checked 2026-12-18
+The owner selected a Company developer account on 2026-12-18. It can submit apps since 2026-12-23. For the setup itself, follow [docs/STORE_ACCOUNT_SETUP.md](STORE_ACCOUNT_SETUP.md) for the current Microsoft onboarding steps and the exact identity values needed by the Store packager. Account creation, business verification and agreement acceptance require the owner.
 
-- Track all 19 executable projects individually in [the Store release tracker](STORE_RELEASE_TRACKER.md); it currently records 0 published listings and includes the internal canary and commercial HOLD explicitly.
-- The repository has 19 executable app projects: 18 are marked `prototype`; `reference-counter` is marked `internal`.
-- All 19 manifests currently select only `velopack`. The MSIX adapter has a shared manifest template, but no app-specific `Package.appxmanifest`, Partner Center identity or Store product ID is present.
-- Eighteen apps now have package logo files in `apps/<slug>/store/assets`; all 72 PNGs match the MSIX adapter's required dimensions. `theme-schedule` remains on commercial HOLD without package art. These logos do not constitute a completed Store listing or screenshot set.
-- The WinUI entry projects set `WindowsPackageType=None`.
-- `file-organizer` is the first product candidate to qualify, not a release-ready app. Its product and recovery evidence remains incomplete. `theme-schedule` is on commercial HOLD; `reference-counter` is an internal canary. Neither is eligible for a public listing while those statuses remain in force.
+### Inventory checked 2026-12-23
+
+- Track all 19 executable projects in [the Store release tracker](STORE_RELEASE_TRACKER.md). It records each identity, submission and status, and includes the internal canary and the commercial HOLD.
+- 17 apps have a Partner Center identity, listing text, package art and a first submission. The owner chose to submit them on 2026-12-23 although no app met every gate below; those gates stay open.
+- `theme-schedule` is on commercial HOLD and `reference-counter` is an internal canary. Neither is eligible for a public listing.
 
 ### MSIX adapter (account-independent)
 

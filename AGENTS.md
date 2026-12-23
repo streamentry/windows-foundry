@@ -10,6 +10,7 @@ This file is the always-loaded core. Detailed rules live in `docs/agents/` and a
 | --- | --- |
 | [product-selection.md](docs/agents/product-selection.md) | Proposing, choosing, scaffolding, continuing, parking or releasing a product; any "better than" or competitive claim; new ideas; offline-first scope |
 | [store-listing.md](docs/agents/store-listing.md) | Store titles, descriptions, keywords, screenshots plans; any public claim such as offline, private, no ads, two player |
+| [store-submission.md](docs/agents/store-submission.md) | Reserving a Store name, building Store packages, filling in or submitting anything in Partner Center, certification results |
 | [design-and-art.md](docs/agents/design-and-art.md) | Any UI, icon, logo, illustration, store art, screenshot or visible copy |
 | [localization.md](docs/agents/localization.md) | User-visible strings, locales, translations, localized Store text |
 | [review-prompts.md](docs/agents/review-prompts.md) | Store review prompts, ratings or feedback requests |
