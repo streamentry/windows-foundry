@@ -1,19 +1,16 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
 
-[assembly: SupportedOSPlatform("windows")]
-
-namespace ContextMenuManager.MenuTimer;
+namespace ContextMenuManager.App;
 
 /// <summary>
-/// Helper process: builds the right-click menu for one file the way Explorer does
+/// Helper mode of the app, run as a second process of the same exe (see Program): builds the right-click menu for one file the way Explorer does
 /// (SHParseDisplayName, IShellFolder.GetUIObjectOf for IContextMenu, QueryContextMenu) and prints how long
 /// each build took, in milliseconds. Third-party handlers load into this process, never into the app.
-/// It never invokes a menu command. Usage: MenuTimer &lt;full file path&gt; &lt;repeats 3-20&gt;
+/// It never invokes a menu command. Usage: ContextMenuManager.App.exe --time-menu &lt;full file path&gt; &lt;repeats 3-20&gt;
 /// </summary>
-internal static unsafe partial class Program
+internal static unsafe partial class MenuTimer
 {
     [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
     private static partial int SHParseDisplayName(string name, nint bindContext, out nint pidl, uint attributesIn, out uint attributesOut);
@@ -30,12 +27,12 @@ internal static unsafe partial class Program
     private static readonly Guid ShellFolderId = new("000214E6-0000-0000-C000-000000000046");
     private static readonly Guid ContextMenuId = new("000214E4-0000-0000-C000-000000000046");
 
-    private static int Main(string[] args)
+    public static int Start(string[] args)
     {
         if (args.Length != 2 || !Path.IsPathFullyQualified(args[0]) || !File.Exists(args[0]) ||
             !int.TryParse(args[1], NumberStyles.None, CultureInfo.InvariantCulture, out int repeats) || repeats is < 3 or > 20)
         {
-            Console.Error.WriteLine("Usage: MenuTimer <full path of an existing file> <repeats 3-20>");
+            Console.Error.WriteLine("Usage: --time-menu <full path of an existing file> <repeats 3-20>");
             return 64;
         }
         int exit = 0;

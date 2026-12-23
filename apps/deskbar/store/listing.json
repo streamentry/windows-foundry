@@ -24,6 +24,6 @@
   "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
   "ageRating": "IARC 3+; every content question answered No",
   "restrictedCapabilities": {
-    "runFullTrust": "QuietBar Travel is a native Win32 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It uses Win32 functions to draw one window and read the battery, connection, memory and processor status. It changes no Windows settings. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
+    "runFullTrust": "QuietBar Travel is a WinUI 3 desktop app (.NET, Native AOT) that starts as a normal desktop process, which requires runFullTrust. It uses Windows system functions to read the battery, connection, memory and processor status and shows them in one window. It changes no Windows settings. It runs with the user's normal rights: it never asks for administrator access and installs no service, driver or startup task."
   }
 }

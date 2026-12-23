@@ -39,11 +39,10 @@ try {
     for ($i = 0; $i -lt 900; $i++) { if ((ById 'TimeMenu').Current.IsEnabled -and (Get-Status) -notmatch '^(Finding|Timing)') { break }; Start-Sleep -Milliseconds 200 }
     Invoke-Button 'TurnOff'; Start-Sleep -Milliseconds 500
     "turn off: $(Get-Status) | blocked now: $((Fixture-Blocks) -join ', ')"
-    $timer = Join-Path (Split-Path $Exe) 'ContextMenuManager.MenuTimer.exe'
-    "menu with it off (ms): $((& $timer $File 4) -join ' ')"
+    "menu with it off (ms): $((& $Exe --time-menu $File 4) -join ' ')"
     Invoke-Button 'TurnOn'; Start-Sleep -Milliseconds 500
     "turn back on: $(Get-Status) | blocked now: $((Fixture-Blocks).Count)"
-    "menu after turning back on (ms): $((& $timer $File 4) -join ' ')"
+    "menu after turning back on (ms): $((& $Exe --time-menu $File 4) -join ' ')"
   }
   $all = $win.FindAll($T::Descendants, [Windows.Automation.Condition]::TrueCondition)
   "unnamed buttons/edits: " + ((@($all | Where-Object { $_.Current.ControlType.ProgrammaticName -match 'Button|Edit' -and -not $_.Current.Name.Trim() }) | ForEach-Object { $_.Current.AutomationId }) -join ',')

@@ -7,6 +7,8 @@
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <FoundryApplication>true</FoundryApplication>
+    <!-- Program.cs is the entry point: the same exe is also the menu timing helper. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
     <Platforms>x64;arm64</Platforms>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
     <Platform Condition="'$(Platform)' == 'AnyCPU'">x64</Platform>
@@ -15,7 +17,5 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <ProjectReference Include="../../../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
     <ProjectReference Include="../ContextMenuManager.Core/ContextMenuManager.Core.csproj" />
-    <!-- Timing helper: third-party menu handlers load in its process, never in the app. -->
-    <ProjectReference Include="../ContextMenuManager.MenuTimer/ContextMenuManager.MenuTimer.csproj" />
   </ItemGroup>
 </Project>

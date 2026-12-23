@@ -69,9 +69,9 @@ public sealed partial class MainWindow
 
     private static async Task<double> TimeMenuOnce(string file, CancellationToken token)
     {
-        string helper = Path.Combine(AppContext.BaseDirectory, "ContextMenuManager.MenuTimer.exe");
-        if (!File.Exists(helper)) throw new FileNotFoundException("The timing helper is missing from the app folder.");
+        string helper = Environment.ProcessPath ?? throw new IOException("The timing helper did not start.");
         var start = new ProcessStartInfo(helper) { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
+        start.ArgumentList.Add(Program.TimeMenuArgument);
         start.ArgumentList.Add(file);
         start.ArgumentList.Add(MenuDiagnosis.Repeats.ToString(System.Globalization.CultureInfo.InvariantCulture));
         using var process = Process.Start(start) ?? throw new IOException("The timing helper did not start.");
