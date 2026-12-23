@@ -57,7 +57,7 @@ Guard and checks: `python3 tools/foundry.py validate` fails when an app lacks th
 Identity and disclosure:
 - The app id is `appId` from `apps/<slug>/app.foundry.json`, lowercased (`windowsfoundry.<pascal>`), sent with environment `production` or `development`.
 - The privacy policy is `https://runlumi.app/windows/privacy/`, built from `site/src/components/PrivacyPage.astro` (page `site/src/pages/privacy.astro`). Change it together with [telemetry.md](docs/agents/telemetry.md) when the data changes.
-- The Partner Center usage-data declaration and listing text are in [store-listing](docs/agents/store-listing.md#privacy-declaration-and-usage-statistics). The owner enters the store forms; write the labels in the app's release doc.
+- The Partner Center usage-data declaration and listing text are in [store-listing](docs/agents/store-listing.md#privacy-declaration-and-usage-statistics). Agents may enter them ([Store declarations](#store-declarations-agents-may-decide)); write the labels in the app's release doc.
 
 Do not:
 - Print, log, echo, commit or paste an endpoint, key or key id value, or put one in a workflow file, test or doc. Tests use `vector.json`.
@@ -67,6 +67,30 @@ Do not:
 - Give preview, test, emulator or smoke runs the real key.
 
 Canonical cross-product guide: https://github.com/RunLumi/telemetry/blob/main/docs/ADOPTING.md. Windows details and the text that must match: [telemetry.md](docs/agents/telemetry.md). State in the PR what you could not verify (signed build, real send, store forms, translations).
+
+## Store declarations: agents may decide
+
+Owner decision, 2026-12-23: once the owner has authorized publishing an app, agents fill in and save its Store declarations themselves, without asking about each one. This does not replace the owner authorization to submit, release or delist.
+
+Agents may decide:
+
+- Age rating: answer the questionnaire from what the app does, and accept the IARC Terms of Use box that saving a rating requires.
+- Category, support contact already on the account, system requirements and product declarations.
+- Privacy: say that usage statistics are sent and link `https://runlumi.app/windows/privacy/`.
+- Price: free, all markets, no trial, unless the app's docs say otherwise.
+- Restricted capability reasons, such as why a desktop app needs `runFullTrust`.
+
+Safe and sane choices:
+
+- Truth first. Check the code, `PRODUCT.md` or a test before answering; never pick an answer to get a lower rating or a faster review.
+- When unsure, choose the answer that discloses more or claims less. Leave "tested to meet accessibility guidelines" off without recorded evidence.
+- Record the answers in the app's release doc.
+
+Still ask the owner:
+
+- Any other agreement or legal statement, and any question the app and its docs cannot answer.
+- Paid prices, trials, tax, payout, identity or business verification, and account settings.
+- Passwords, codes and keys: the owner enters these.
 
 ## Working rules
 Read app metadata, PRODUCT.md, DESIGN.md, docs/ARCHITECTURE.md and docs/QUALITY.md before modifying an app.
