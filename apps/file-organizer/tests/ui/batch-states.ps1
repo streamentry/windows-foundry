@@ -175,11 +175,11 @@ function Invoke-BatchState {
     foreach ($file in $Hold) { $held.Add((Hold-File (Join-Path $root $file))) }
     Invoke-FoundryButton $app 'Move'
     Invoke-FoundryButton $app 'PrimaryButton'
-    $running = if ($Running) { Get-RunningCapture $app (Join-Path $Out "$State.png") } else { $null }
+    $runCapture = if ($Running) { Get-RunningCapture $app (Join-Path $Out "$State.png") } else { $null }
     Wait-FoundryText $app 'Status' $(if ($BlockJournal) { 'Review the last batch' } else { 'skipped' }) -TimeoutMs $(if ($Running) { 120000 } else { 30000 }) | Out-Null
     foreach ($stream in $held) { $stream.Dispose() }
     $held.Clear()
-    $image = if ($Running) { $running.Image } else { Save-FoundryWindowImage $app (Join-Path $Out "$State.png") }
+    $image = if ($Running) { $runCapture.Image } else { Save-FoundryWindowImage $app (Join-Path $Out "$State.png") }
     $status = Get-FoundryValue $app 'Status'
     $counts = if ($BlockJournal) { $null } else { Get-Counts $app }
     $rows = @(Get-ResultRows $app)
@@ -191,8 +191,8 @@ function Invoke-BatchState {
       $problems.Add("$($placement.filed) files are filed and $($placement.original) are in place; expected $Moved filed and $Skipped in place")
     }
     if ($Running) {
-      if ($running.MoveEnabled) { $problems.Add('Move was enabled while the batch ran') }
-      if (-not $running.StillRunning) { $problems.Add("the batch had ended before the window was captured; the status now reads: $($running.StatusAfter)") }
+      if ($runCapture.MoveEnabled) { $problems.Add('Move was enabled while the batch ran') }
+      if (-not $runCapture.StillRunning) { $problems.Add("the batch had ended before the window was captured; the status now reads: $($runCapture.StatusAfter)") }
     }
     if ($BlockJournal) {
       if ($status -notmatch 'Review the last batch') { $problems.Add("the status does not report that the batch could not start: $status") }
@@ -212,7 +212,7 @@ function Invoke-BatchState {
       state = $State; passed = ($problems.Count -eq 0); problems = @($problems); status = $status; counts = $counts
       resultRows = $rows; placement = $placement; image = (Split-Path $image.Path -Leaf)
       windowWidth = $image.Width; windowHeight = $image.Height; dpi = $image.Dpi
-      running = $(if ($Running) { [ordered]@{ statusDuringCapture = $running.StatusDuring; moveEnabledDuringCapture = $running.MoveEnabled; statusAfterCapture = $running.StatusAfter } } else { $null })
+      running = $(if ($Running) { [ordered]@{ statusDuringCapture = $runCapture.StatusDuring; moveEnabledDuringCapture = $runCapture.MoveEnabled; statusAfterCapture = $runCapture.StatusAfter } } else { $null })
     }
   } catch {
     $problems.Add($_.Exception.Message)
