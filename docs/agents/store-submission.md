@@ -38,7 +38,7 @@ python tools/store_packages.py <slug> --test-run <id> --store-run <id> --out <fo
 
 Base address: `https://partner.microsoft.com/en-us/dashboard/products/<StoreID>/submissions/<SubmissionID>/`. Overview: `/products/<StoreID>/overview`.
 
-[`tools/partner-center.js`](../../tools/partner-center.js) does the typing and checking. Paste it on the page, then call the step. **Steps throw when a check fails; stop there.** Never batch a later step behind one that only returns false: that is how one app was submitted without Windows desktop ticked and had to be withdrawn and resubmitted.
+[`tools/partner-center.js`](../../tools/partner-center.js) does the typing and checking. Paste it on the page, then call the step. An agent can load it without pasting: add a file input with page script, upload the file to it, then run `(0,eval)(await input.files[0].text())`. A page load clears it. **Steps throw when a check fails, which also stops a batch of browser actions.** Never batch a later step behind one that only returns false: that is how one app was submitted without Windows desktop ticked and had to be withdrawn and resubmitted.
 
 | Page | What to do |
 | --- | --- |
