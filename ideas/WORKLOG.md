@@ -358,3 +358,17 @@ Entry format:
 - Findings for owner review (PRODUCT.md, category section): undo leaves the three empty category folders the Move created; on a full volume the Move moved all 12 or none in these runs, and the row reason is the English .NET message; the journal is again under the package's `LocalCache`.
 - Owner action needed: (1) Partner Center Company enrollment, verification and agreements (docs/STORE_ACCOUNT_SETUP.md), which still blocks all publishing; (2) decide whether undo should remove the empty category folders it created (finding 4); (3) decide whether the MSIX undo journal may live in the package's `LocalCache` (carried forward from the 2026-12-22 16:12 entry); (4) optional: a real OneDrive placeholder check (closes the placeholder half of 2.3).
 - Next run: item 3, outbound-traffic capture on the installed x64 test package. `tests/ui/outbound-traffic.ps1` takes no `-AppUserModelId` yet; add it as the other installed-package drives do, run it through `tools/msix-smoke.ps1 -Drive`, and record the socket result in PRODUCT.md.
+
+## 2026-12-23 01:16 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list --state open` returned no open PR; the newest entry was DONE (2026-12-23 04:13, PR #82 merged). Fetched origin over HTTPS (origin/main 131636a). Worked in a worktree inside this repo folder (`.claude/wt1223c`), branch `idea-loop/2026-12-23-invoice-inbox-outbound-traffic`. The main checkout (branch `site/i18n-batch1`) still has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) checklist item 3.2 on the installed x64 test package (the 04:13 entry's next step). `tests/ui/outbound-traffic.ps1` gains `-AppUserModelId`, so it finds the journal in the package's LocalCache and keeps its sandbox outside TEMP and LocalAppData. It then runs through `tools/msix-smoke.ps1 -Drive` on GitHub's runner. Focus app; extension of existing work, no registry record.
+- Ideas considered:
+  - Invoice Inbox item 3.2, outbound traffic on the installed package: taken (last run's next action; focus app).
+  - Item 2.3, real OneDrive placeholder: not taken (needs a person with a OneDrive folder; owner step).
+  - Item 4, running state: not taken (needs a test-only pause hook in the shipped app; owner decision).
+  - OFL-11 offline budget and new ideas: not taken; one release at a time, no new evidence.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md). Network evidence gates any offline or privacy claim in a Store listing; this run adds socket evidence, not demand evidence. Hypothesis.
+- PR: pending, opened later in this run.
+- Store: `file-organizer` not submitted, still prototype. Publishing is blocked by Partner Center Company enrollment (docs/STORE_ACCOUNT_SETUP.md, last checked 2026-12-18; not verified live by this run).
+- Owner action needed: pending; the final entry replaces this line.
+- Next run: pending.
