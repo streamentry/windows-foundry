@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "UtilitiesAndTools",
+  "price": "free",
+  "shortDescription": "Back up desktop shortcuts, and repair old ones after moving to a new PC or account.",
+  "description": "Desktop Reset copies shortcuts between two folders you choose and shows you every step first. When a shortcut points to a place that has changed, such as an old user folder, it looks for the new location by clear rules and shows the result before anything is written.\n\nUseful after a Windows reset, a new PC or a cleanup that went too far.\n\nGOOD TO KNOW\nIt does not restore icon positions. Only use shortcuts from a backup you trust.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your shortcuts and folder names are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Copies .lnk and .url shortcuts between folders you choose",
+    "Repairs targets that moved to a new user folder, OneDrive, drive or Program Files folder",
+    "Previews every change and conflict",
+    "Checks each copied file",
+    "Never overwrites a shortcut",
+    "Never runs a shortcut"
+  ],
+  "keywords": [
+    "desktop shortcuts",
+    "fix shortcuts",
+    "backup shortcuts",
+    "broken shortcuts",
+    "new PC"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "UtilitiesAndTools",
+  "price": "free",
+  "shortDescription": "Time, battery, connection, memory and processor use in one quiet window.",
+  "description": "QuietBar Travel shows the clock, battery and power state, connection, memory and processor use in one plain Windows window. The battery and connection update when Windows reports a change, and memory and processor readings stop while the window is minimised.\n\nMade for laptop users who want a quick look at their PC without a large widget suite.\n\nGOOD TO KNOW\nIt runs as a normal window. It does not add itself to the taskbar or stay on top. Processor use is a sampled estimate.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your status readings are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Clock, battery, connection, memory and processor use together",
+    "Battery and connection update on Windows events",
+    "Reads memory and processor use less often on battery",
+    "Stops sampling while minimised",
+    "Pause updates at any time",
+    "Never changes a system setting"
+  ],
+  "keywords": [
+    "battery status",
+    "CPU monitor",
+    "memory usage",
+    "system monitor",
+    "laptop status"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No"
+}

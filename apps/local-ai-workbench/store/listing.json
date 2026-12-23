@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "Business",
+  "price": "free",
+  "shortDescription": "See what really changed between two versions of a contract, clause by clause.",
+  "description": "Document Change Evidence compares the text of two versions of a contract, policy or set of terms. It pairs clauses by their wording, sets aside renumbering, moved clauses and re-wrapped lines, and lists every changed word, number, obligation and exception with its clause and line in both versions.\n\nPaste the old and new text and choose Compare clauses.\n\nGOOD TO KNOW\nDocument Change Evidence is a comparison tool. It does not give legal advice.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. The text you compare is never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Pairs clauses by wording, so moved or renumbered clauses are not reported as rewrites",
+    "Flags changed obligations such as shall, may and must",
+    "Flags changed exceptions such as not, except and unless",
+    "Cites the clause and line in both versions",
+    "Uses fixed rules, not an AI model, so the same text always gives the same result"
+  ],
+  "keywords": [
+    "compare contracts",
+    "contract changes",
+    "document compare",
+    "text compare",
+    "redline"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "DeveloperTools",
+  "price": "free",
+  "shortDescription": "See which file a command really runs in Command Prompt or PowerShell, and why.",
+  "description": "When the wrong version of a tool runs, Command Doctor shows why. Enter a command name to see which file a new Command Prompt or Windows PowerShell 5.1 session would run, the search order behind it and the files it hides.\n\nYou can paste the output of where.exe or Get-Command to compare it with the prediction.\n\nGOOD TO KNOW\nThe result is a prediction for a new session. PowerShell profiles and aliases can change what runs. PowerShell 7 is not covered.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your commands and PATH are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Follows the search rules of Command Prompt and Windows PowerShell 5.1",
+    "Shows every matching file in search order",
+    "Explains differences between the two shells",
+    "Lists duplicate and empty PATH entries",
+    "Suggests a cleaned-up user PATH that you can copy",
+    "Never runs the command or changes your PATH"
+  ],
+  "keywords": [
+    "PATH variable",
+    "wrong version runs",
+    "where command",
+    "environment path",
+    "command line"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-us",
+  "category": "Productivity",
+  "price": "free",
+  "shortDescription": "A checklist that confirms you are in the right window before you mark each step done.",
+  "description": "Reliable Checklist Macro helps with routine work where one wrong window causes a mistake. Write a step, link it to the window it belongs to, and check that window before you mark the step done.\n\nYou can also record one button in another app and press it later. The app presses it only if the window and the button still match what you recorded. Otherwise it stops and tells you why.\n\nGOOD TO KNOW\nThis is not a full macro recorder: it does not replay a series of clicks or typing. Steps are kept only while the app is open.\n\nPRIVACY\nSends anonymous usage statistics (app opens, session length) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Your steps and window titles are never uploaded.\n\nFree, with no ads and no account.",
+  "features": [
+    "Links each checklist step to a real window",
+    "Will not complete a step if the window does not match",
+    "Records one button press at a time",
+    "Checks window title, button name and type again before pressing",
+    "Stops with a reason when anything has changed",
+    "Never records your keystrokes"
+  ],
+  "keywords": [
+    "checklist",
+    "work checklist",
+    "button press",
+    "repeat task",
+    "step by step"
+  ],
+  "privacyPolicy": "https://runlumi.app/windows/privacy/",
+  "usesPersonalInformation": "yes (anonymous usage statistics are sent)",
+  "ageRating": "IARC 3+; every content question answered No"
+}
