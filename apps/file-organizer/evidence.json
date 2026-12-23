@@ -179,6 +179,14 @@
       "date": "2026-12-23",
       "source": "PRODUCT.md#category-move-on-a-full-64-mb-ntfs-volume-2026-12-23",
       "public": false
+    },
+    {
+      "id": "installed-msix-app-outbound-traffic",
+      "result": "The installed x64 test package, driven through its window on GitHub's runner, opened no network socket during launch, invoice filing, CSV export, undo, move, restart or 10 s idle. The published exe on the same runner opened none either.",
+      "caveat": "Test-flavor package with no telemetry endpoint, signed by a temporary test certificate, on one Windows Server 2025 x64 runner as an administrator, with synthetic text invoices; not the release build with its telemetry endpoint allowed, not a standard user, not ARM64, not PDF or scanned invoices; sockets that open and close between polls, or before the window appears, are not attributed.",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#outbound-traffic-on-the-installed-x64-test-package-2026-12-23",
+      "public": false
     }
   ]
 }

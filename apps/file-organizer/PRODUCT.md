@@ -705,3 +705,28 @@ Not covered: a standard user; a real OneDrive placeholder (the other half of ite
 Local checks (2026-12-23): `foundry validate` passes (19 apps); `tools/tests` 42 OK; `foundry check file-organizer` on this PC: build succeeded with 0 warnings and 0 errors, 155 core and 59 Windows tests pass; the drives' PowerShell parses with 0 errors; both drives run without elevation, refuse before they create a disk, write their summary with `result: failed` and exit 1. `foundry affected --base origin/main` lists all 19 apps because the work log sits outside the app-scoped paths, as before.
 
 Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run).
+
+## Outbound traffic on the installed x64 test package (2026-12-23)
+Release checklist item 3.2 on the installed package. `tests/ui/outbound-traffic.ps1` now takes `-AppUserModelId`, like the installed-package drives before it: it finds the move journal under the package's LocalCache as well as `%LOCALAPPDATA%`, keeps its sandbox under `%USERPROFILE%` (writes under `%TEMP%` by an MSIX-installed app are redirected into its package), starts the app by its package activation, and maximizes the window before it drives it. It runs through `tools/msix-smoke.ps1 -Drive`, between the first launch and the in-place update, on GitHub's Windows Server 2025 runner. Run it from a branch with:
+
+```powershell
+gh workflow run msix-package.yml --ref <branch> -f slug=file-organizer -f version=0.1.0 -f flavor=test -f drive=apps/file-organizer/tests/ui/outbound-traffic.ps1
+```
+
+The flow is the one from 2026-12-20 on the published exe: launch; read, confirm and file 6 synthetic text invoices; save both CSV files; close; relaunch and undo the filing; relaunch, Scan, Move and undo; relaunch with nothing left to restore, then 10 s idle. Every file must end at its original path with its original SHA-256.
+
+Results. The test flavor has no telemetry endpoint, so no socket is expected:
+
+| Run | Build | Result |
+| --- | --- | --- |
+| [51217613175](https://github.com/streamentry/windows-foundry/actions/runs/51217613175) (`msix-package.yml`, x64 test MSIX installed by `msix-smoke.ps1`) | 154ae6e | Drive exit 0. Startup 1480 ms. The positive control saw both ends of its loopback connection (`seen=2`). **App sockets 0, unexpected 0**, mean poll 13.3 ms. Smoke test: both signatures valid; install; launch, responding after 2 s; this drive; in-place update 0.1.0.0 to 0.1.1.0; relaunch, responding; uninstall. WACK on the test package: PASS (informational for the test flavor). |
+| [51217607730](https://github.com/streamentry/windows-foundry/actions/runs/51217607730) (`ui-capture.yml`, published x64 exe, built without telemetry values) | 154ae6e | Drive exit 0 in 17.9 s. **App sockets 0, unexpected 0**, mean poll 13.6 ms. |
+| [51216895052](https://github.com/streamentry/windows-foundry/actions/runs/51216895052) (`ui-capture.yml`) | 3fd2745 | Failed after filing with "Element not found: Recovery". The runner's 754 px window moves Recovery, Scan and Move into the overflow menu. Fixed by maximizing the window before driving it, as the other drives already do (154ae6e). The MSIX run dispatched with the same drive on 3fd2745 (51216900100) was cancelled. |
+
+What this shows: on one Windows Server 2025 x64 runner, the installed test package and the published exe opened no socket during launch, invoice filing, CSV export, undo, move, restart or idle. The release build is configured with telemetry and is expected to connect only to its telemetry endpoint; this run does not test that build.
+
+Checks run on this PC (2026-12-23): `foundry validate` passes (19 apps); `tools/tests` 42 OK; `foundry check file-organizer`: build succeeded with 0 warnings and 0 errors, 155 core and 59 Windows tests pass; `foundry affected --base origin/main` lists all 19 apps (the work log's `ideas/` path rule). The drive's PowerShell parses with 0 errors. Its failure path ran on this PC against `where.exe`, which has no window: the positive control saw both ends of its loopback connection, the drive stopped with "App exited during startup", wrote its summary with `result: failed`, kept no journal and exited 1. The happy path needs an app window and ran on GitHub's runner only.
+
+Not covered, so checklist item 3.2 stays open: the release candidate with its telemetry endpoint allowed (run the drive with `-AllowRemote` set to that endpoint's addresses); a standard user (the runner is an administrator); ARM64 installed (the ARM64 job only builds); PDF and scanned invoices (this drive reads text fixtures); sockets that open and close between polls, or before the watcher learns the app's process id when its window appears; DNS lookups, which the Windows DNS Client service makes.
+
+Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run). This test-flavor evidence is not Store evidence.
