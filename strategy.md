@@ -4,7 +4,9 @@
 
 [Stardock](https://www.stardock.com/news/2752/fences-20-arrives-from-stardock--worlds-most-popular-desktop-organization-tool-gets-better) is the secondary reference for making a desktop benefit visible immediately. Fences had over five million users by the company’s historical account. A desktop layout is easy to demonstrate. A bookkeeping tool has to earn trust by showing exactly which files changed and how to recover them.
 
-## One product at a time
+## First product: Invoice Inbox
+
+Owner priority (2026-12-23): make all [250 apps](ideas/top-250.md) ready for Microsoft Store review in rank order. Invoice Inbox is rank 1.
 
 Keep [Invoice Inbox](docs/releases/file-organizer.md) first. A bookkeeper should be able to turn a mixed folder into a monthly handoff, inspect exceptions, and undo the filing without losing originals. Explorer and a spreadsheet may already be good enough. A single overwritten invoice can erase the value of many faster sessions.
 

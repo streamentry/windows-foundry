@@ -1,6 +1,6 @@
 # Invoice Inbox (`file-organizer`): first release checklist
 
-The focus app (see [one release at a time](../agents/product-selection.md#one-release-at-a-time)). Status on 2026-12-19: prototype, 0 releases. Tick an item only with linked evidence; see [the release checklist rules](README.md).
+Rank 1 of the [250 Store-ready priority](../agents/product-selection.md#first-priority-250-apps-ready-for-store-review). Status on 2026-12-19: prototype, 0 releases. Tick an item only with linked evidence; see [the release checklist rules](README.md).
 
 ## 1. Product gate: much better, measured
 - [ ] Observe five real bookkeepers or small-office users on their own monthly handoff ([USER_STUDY_KIT](../products/USER_STUDY_KIT.md)); record task time, errors and blockers.

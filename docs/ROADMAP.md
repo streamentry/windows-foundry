@@ -39,7 +39,7 @@ At each checkpoint report mean and median daily organic first downloads per titl
 
 ## Release focus
 
-One release at a time: Invoice Inbox (`file-organizer`) is the focus app. Work through [its release checklist](releases/file-organizer.md) in order. Other apps get fixes and evidence work only; see the [focus rule](agents/product-selection.md#one-release-at-a-time).
+First priority: make all 250 apps in [ideas/top-250.md](../ideas/top-250.md) ready for Microsoft Store review, in rank order, starting with Invoice Inbox ([checklist](releases/file-organizer.md)). See [what ready means](agents/product-selection.md#first-priority-250-apps-ready-for-store-review).
 
 ## Offline-first priorities
 
