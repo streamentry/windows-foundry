@@ -203,6 +203,14 @@
       "date": "2026-12-23",
       "source": "PRODUCT.md#running-batch-state-2026-12-23",
       "public": false
+    },
+    {
+      "id": "store-claims-source-review",
+      "result": "Source search on 2026-12-23: no sign-in, account, advertising or analytics code in the app source or Directory.Packages.props. The only web, socket or URI-launch match is StoreContext in StoreReview.cs (Store-signed installs); the only other network code is the telemetry library. The only File.Delete removes the app's own temporary CSV after a failed export.",
+      "caveat": "Text searches of the source and package props, not a runtime test; the packaged binary's dependencies and the release build's traffic are not inspected (the outbound runs cover test builds without telemetry values).",
+      "date": "2026-12-23",
+      "source": "PRODUCT.md#store-listing-draft-en-us-2026-12-23",
+      "public": false
     }
   ]
 }

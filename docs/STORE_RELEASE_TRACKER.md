@@ -23,7 +23,7 @@ Inventory checked 2026-12-18 from all 19 `apps/*/app.foundry.json` manifests. Co
 | `desktop-organizer` | Desktop Reset | prototype | Not qualified; no identity or submission |
 | `dev-proxy` | API Regression Capsule | prototype | Not qualified; no identity or submission |
 | `duplicate-finder` | Photo Rescue | prototype | Not qualified; no identity or submission |
-| `file-organizer` | File Organizer / Invoice Inbox | prototype | First product candidate; product, safety and recovery gates remain open |
+| `file-organizer` | File Organizer / Invoice Inbox | prototype | First product candidate. en-US listing draft in `apps/file-organizer/store/listing/en-US.md` (2026-12-23; not submitted; name not reserved). Product, safety, accessibility and store-build gates remain open |
 | `focus-blocker` | Intentional Focus | prototype | Not qualified; no identity or submission |
 | `local-ai-workbench` | Document Change Evidence | prototype | Not qualified; no identity or submission |
 | `local-dictation` | Bilingual Dictation | prototype | Not qualified; no identity or submission |
