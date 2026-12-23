@@ -115,7 +115,18 @@ def stage_assets(flavor, app_folder, dest):
         (dest / name).write_bytes(path.read_bytes())
 
 
-def render_manifest(template, identity, version, description):
+# Windows keeps a packaged app's HKCU\\Software writes in a private copy that other programs cannot see. These apps exist
+# to change a setting File Explorer reads, so their packages opt out. The capability is restricted: add an app only when
+# its feature is broken without it, with a drive that checks the registry from outside the app.
+REAL_REGISTRY_APPS = {"context-menu-manager"}
+
+
+def render_manifest(template, identity, version, description, real_registry=False):
+    template = template.replace(
+        "__REGISTRY_PROPERTY__",
+        "    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>\n" if real_registry else "",
+    ).replace("__REGISTRY_CAPABILITY__",
+              '    <rescap:Capability Name="unvirtualizedResources" />\n' if real_registry else "")
     values = {
         "__IDENTITY_NAME__": identity["identityName"],
         "__PUBLISHER__": identity["publisher"],
@@ -140,7 +151,8 @@ def stage(root, manifest, flavor, version, stage_dir):
     identity = test_identity(manifest) if flavor == "test" else store_identity(app_folder, manifest)
     template = (root / "templates" / "msix" / "Package.appxmanifest.tpl").read_text(encoding="utf-8")
     stage_dir.mkdir(parents=True, exist_ok=True)
-    text = render_manifest(template, identity, version, manifest["displayName"])
+    text = render_manifest(template, identity, version, manifest["displayName"],
+                           manifest["slug"] in REAL_REGISTRY_APPS)
     (stage_dir / "Package.appxmanifest").write_text(text, encoding="utf-8")
     stage_assets(flavor, app_folder, stage_dir / "Assets")
     return identity
