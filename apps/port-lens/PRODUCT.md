@@ -43,7 +43,7 @@ Added TCP/UDP loopback/wildcard bind and TCP connect snapshot diagnosis with exp
 ## Port Doctor diagnosis slice (2026-12-15)
 Implemented:
 - Typed verdicts: InUse, Reserved, AddressMismatch, ListenerPresent, NoListener, NoConflictObserved and Unknown. Every Unknown states its reason; NoConflictObserved never claims availability.
-- Excluded port ranges from read-only `netsh interface ipv4|ipv6 show excludedportrange protocol=tcp|udp`. Parsing ignores the localized header text. A bind inside a range is reported as Reserved with the 10013 (WSAEACCES) explanation. TCPView and `netstat` do not show these ranges.
+- Excluded port ranges from read-only `netsh interface ipv4|ipv6 show excludedportrange protocol=tcp|udp`. Parsing ignores the localized header text. A bind inside a range is reported as Reserved with the 10013 (WSAEACCES) explanation (since 2026-12-24 only for ranges without an asterisk, see "Port error 10013"). TCPView and `netstat` do not show these ranges.
 - Bind rules measured on real Windows sockets: an exact address match fails with 10048, while a specific address beside a wildcard depends on SO_EXCLUSIVEADDRUSE (10013 or success), so it is reported as Unknown with both outcomes explained. An IPv6-only `[::]` listener does not block or accept IPv4; netstat lists dual-mode sockets under both families.
 - Connect diagnosis spots the `localhost`/IPv6 trap (for example a server on `[::1]` reached through `127.0.0.1`). Localized listener states are recognized through the language-independent foreign port `:0`. PID 4 points to HTTP.sys with `netsh http show servicestate`.
 - Safe next checks only (no kill, firewall or reservation changes, nothing remote). The plain-text case report is copied only when you choose Copy report; Refresh has F5.
@@ -107,10 +107,10 @@ Run with `tests/PortLens.Tests/Fixtures/measure-port-10013.ps1.txt`, as administ
 - Adding an administered exclusion inside a range that is already reserved fails with "The process cannot access the file because it is being used by another process."
 - `netsh interface ipv4 set dynamicport tcp start=49152 num=16384` is accepted.
 
-**Two defects this shows in 1.0.0, not fixed yet:**
-1. A port in an administered exclusion is reported as Reserved with 10013, but the bind succeeds. Scenario 8 of the seeded fixture expects the wrong verdict.
-2. For PID 4 (HTTP.sys) the summary predicts 10048; the measured error is 10013. The verdict InUse is right.
+**Two defects this shows in 1.0.0, fixed in source on 2026-12-24 but not in a released version:**
+1. A port in an administered exclusion is reported as Reserved with 10013, but the bind succeeds. Scenario 8 of the seeded fixture expected the wrong verdict. Now only ranges without an asterisk give Reserved; an administered one is a note under Limits and the other checks decide.
+2. For PID 4 (HTTP.sys) the summary predicts 10048; the measured error is 10013. The verdict InUse was right and stays; the text now names 10013 for TCP. UDP rows of PID 4 are not measured and keep the old text.
 
 Not tested: Docker Desktop, WSL, UDP, IPv6, a home PC, and whether an exclusion or the dynamic range survives a restart.
 
-The public guide `/windows/guides/socket-access-forbidden-10013/` uses these results (`site/src/data/guides.ts`). Update both together.
+The public guide `/windows/guides/socket-access-forbidden-10013/` uses these results (`site/src/data/guides.ts`). Update both together. Its note about the two mistakes in 1.0.0 stays until a fixed version is live in the Microsoft Store.

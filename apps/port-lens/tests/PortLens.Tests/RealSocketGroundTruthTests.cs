@@ -147,12 +147,42 @@ public class RealSocketGroundTruthTests(ITestOutputHelper output)
     public void ExcludedRangeIsReservedAndBindReally10013WhenThisMachineHasOne()
     {
         var rows = Netstat();
-        var ranges = Reservations().Where(r => r.Family == AddressFamily.InterNetwork).ToArray();
+        var ranges = Reservations().Where(r => r.Family == AddressFamily.InterNetwork && !r.Administered).ToArray();
         output.WriteLine($"IPv4 TCP excluded ranges: {(ranges.Length == 0 ? "none" : string.Join(", ", ranges.Select(r => r.ToString())))}");
         // A range's ports can be in use by the service that reserved them; pick a port no socket currently uses.
         int port = ranges.SelectMany(r => Enumerable.Range(r.Start, r.End - r.Start + 1)).FirstOrDefault(p => !rows.Any(r => r.Port == p));
         if (port == 0) { output.WriteLine("No free port inside an IPv4 TCP excluded range on this machine; scenario skipped."); return; }
         Assert.Equal(Verdict.Reserved, Diagnose("127.0.0.1", port, false).Verdict);
         Assert.Equal(SocketError.AccessDenied, TryBind(IPAddress.Loopback, port));
+    }
+
+    [Fact]
+    public void AdministeredExclusionIsNotReservedAndBindReallySucceedsWhenThisMachineHasOne()
+    {
+        var rows = Netstat();
+        var all = Reservations().Where(r => r.Family == AddressFamily.InterNetwork).ToArray();
+        int port = all.Where(r => r.Administered).SelectMany(r => Enumerable.Range(r.Start, r.End - r.Start + 1))
+            .FirstOrDefault(p => !rows.Any(r => r.Port == p) && !all.Any(r => !r.Administered && r.Contains(p)));
+        if (port == 0) { output.WriteLine("No free port inside an administered IPv4 TCP exclusion on this machine; scenario skipped."); return; }
+        Assert.Equal(Verdict.NoConflictObserved, Diagnose("127.0.0.1", port, false).Verdict);
+        Assert.Equal(SocketError.Success, TryBind(IPAddress.Loopback, port));
+    }
+
+    [Fact]
+    public void HttpSysListenerIsInUseAndBindReally10013WhenAllowedToListen()
+    {
+        int port;
+        using (var probe = Listen(IPAddress.Loopback)) port = ((IPEndPoint)probe.LocalEndPoint!).Port;
+        using var http = new HttpListener();
+        http.Prefixes.Add($"http://+:{port}/");
+        try { http.Start(); }
+        catch (HttpListenerException ex) when (ex.ErrorCode == 5)
+        { output.WriteLine("Listening through HTTP.sys on all addresses needs an administrator here; scenario skipped."); return; }
+        var d = Diagnose("0.0.0.0", port, false);
+        Assert.Equal(Verdict.InUse, d.Verdict);
+        Assert.Contains(d.Evidence, r => r.ProcessId == PortDiagnosis.SystemPid);
+        Assert.Equal(SocketError.AccessDenied, TryBindShared(IPAddress.Any, port));
+        Assert.Contains("10013", d.Summary);
+        Assert.DoesNotContain("10048", d.Summary);
     }
 }
