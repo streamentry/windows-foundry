@@ -779,6 +779,38 @@ Not covered, so item 3.2 stays open: the release candidate with its telemetry en
 
 Store: not submitted. Partner Center enrollment is pending per [docs/STORE_ACCOUNT_SETUP.md](../../docs/STORE_ACCOUNT_SETUP.md) (last checked 2026-12-18; not verified live by this run). This test-flavor evidence is not Store evidence.
 
+## Outbound traffic as a standard user, published x64 exe (2026-12-24)
+
+Release checklist item 3.2 with the standard-user condition of the offline release checks ([ROADMAP](../../docs/ROADMAP.md#offline-release-checks): "a standard user account"). `tests/ui/outbound-traffic-standard-user.ps1` is the drive that `ui-capture.yml` calls. It calls `tests/ui/outbound-traffic.ps1 -StandardUser`, which runs the flow and the socket watcher of the 2026-12-20 published-exe drive, with every launch made by a temporary local account that is not an administrator. Run it from a branch with:
+
+```powershell
+gh workflow run ui-capture.yml --ref <branch> -f slug=file-organizer -f drive=apps/file-organizer/tests/ui/outbound-traffic-standard-user.ps1
+```
+
+What the standard-user variant adds:
+- The account, the copy of the exe and the sandbox come from `tools/uitest/FoundryAccount.psm1`, the module that `networking-blocked.ps1` now uses too (before this change, the helpers were inline in `networking-blocked.ps1` only).
+- Each launch starts with `Start-Process -Credential`, the account's own TEMP, TMP, LOCALAPPDATA, APPDATA and USERPROFILE, and a check through WMI that the app process belongs to the account. The account's profile does not exist before its first launch, which is a cold start.
+- The watcher registers the process id of each launch's app process, as the other runs do. The elevated drive reads the IP Helper tables, so the account needs no socket rights.
+- Undo in steps 2 and 3 can succeed only if the move journal is in the account's own `%LOCALAPPDATA%`. The account, its profile and the copy are removed afterwards; the copy and the sandbox are kept when the run fails.
+
+Result: passed in [run 51516803819](https://github.com/streamentry/windows-foundry/actions/runs/51516803819) (commit 0196139, `ui-capture.yml`, published x64 exe, Windows Server 2025 runner, 96 dpi). The drive exited 0 in 48 s. From its `outbound-traffic.json` and log:
+- The app process ran as the account (`processUser`). The first launch took 21.1 s, as a cold start creates the profile.
+- OCR pre-filled the first PDF's total as 219.00, the expected value, under the standard account. Six text invoices were confirmed and filed, both CSV files were saved, and the filing, the move and the Undo batches all worked.
+- **App sockets 0, unexpected 0**, over 3,281 polls (mean poll 13.2 ms). The positive control saw both ends of its loopback connection.
+- The account and its profile were removed (`accountRemoved: true`, `profileRemoved: true`).
+
+The same change re-runs the default path that the restructuring touched:
+- Published x64 exe, without the standard account ([run 51517999534](https://github.com/streamentry/windows-foundry/actions/runs/51517999534), commit 0196139): drive exit 0 in 21.2 s; **app sockets 0, unexpected 0**; mean poll 10.3 ms; OCR total 219.00.
+- Installed x64 test package, through `msix-smoke.ps1 -Drive` ([run 51518028625](https://github.com/streamentry/windows-foundry/actions/runs/51518028625), `msix-package.yml`, commit 0196139): the drive passed with **app sockets 0, unexpected 0** and mean poll 13.4 ms. The smoke test passed its signatures, install, launch and responsiveness, in-place update from 0.1.0.0 to 0.1.1.0, and uninstall. The Windows App Certification Kit overall passed; its optional test "Blocked executables" failed again, as on 2026-12-23, and was not analysed.
+
+Shared-account regression check: `networking-blocked-standard-user.ps1` ran on the new module ([run 51517416656](https://github.com/streamentry/windows-foundry/actions/runs/51517416656), commit 0196139) and passed. The control exited 0, 7 and 0; the app ran as the account; the profile did not exist before the first launch; the journal was in the account's `%LOCALAPPDATA%` after filing; all six suppliers were in the handoff CSV; the account, its profile and the firewall rules were removed.
+
+Limits, to state with this result: the published exe is copied to `C:\ProgramData` and is unsigned, and the account is created for each run on one GitHub runner (x64, 96 dpi, an administrator session). The first launch of the account is a cold start, not a fresh install. The watcher attributes sockets only to the app's own process id, so connections of child processes (for example a WebView2 host) and DNS lookups are not counted, and the drive does not record the process tree. A connection that opens and closes between two polls can be missed.
+
+Not covered, so item 3.2 stays open: the signed or Store-signed package, an installed package run as a standard user, ARM64, a release candidate with its telemetry endpoint allowed, and real OneDrive folders.
+
+Local checks on this PC, 2026-12-24: `foundry validate` passes (20 apps); `tools/tests` 46 OK; `foundry affected --base origin/main` lists all 20 apps, because the change touches the shared UI module in `tools/uitest`; the three drive scripts and the module parse with 0 errors under Windows PowerShell 5.1. Run unelevated, both standard-user drives refuse before any change, write `result: failed` to their summary and exit 1, and leave no account behind. The app's build has 0 errors and its 155 core tests pass. The 59 Windows tests pass under the same `dotnet test` command (`Total tests: 59`, `Test Run Successful`). That run takes about 20 minutes on this PC: the OCR ground-truth tests in `OcrGroundTruthTests.cs` take about 35 s per case, and they were already in the suite on 2026-12-15.
+
 ## Running batch state (2026-12-23)
 
 Release checklist item 4 asks for every state the Move flow shows, captured from the real build. This run adds the last one, the running state, with the same drive, [tests/ui/batch-states.ps1](../../apps/file-organizer/tests/ui/batch-states.ps1). The four earlier states are unchanged.

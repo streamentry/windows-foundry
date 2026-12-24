@@ -23,6 +23,21 @@ Shared PowerShell for driving Windows Foundry apps through UI Automation. Use it
 
 Give every control an `AutomationProperties.AutomationId` and an accessible name; drive scripts and the capture both depend on them.
 
+## Module: `FoundryAccount.psm1`
+
+For drives that must run an app as an ordinary user: `apps/file-organizer/tests/ui/networking-blocked.ps1 -StandardUser` and `outbound-traffic.ps1 -StandardUser`. Every function except `Get-FoundryProcessUser` needs an elevated session. Run it on PowerShell 7 (`pwsh`): creating the password uses `RandomNumberGenerator.GetInt32`, which Windows PowerShell 5.1 does not have.
+
+| Function | Purpose |
+| --- | --- |
+| `Assert-FoundryElevated [-Reason <text>]` | Throws unless the session is an administrator |
+| `New-FoundryStandardAccount -Tag <8 lowercase hex>` | Creates `FoStd<Tag>`, which is not an administrator, with a random password that is kept in memory and never printed. Returns `Name`, `Credential`, `Profile` and `LocalAppData`; the profile folder appears at the account's first logon |
+| `New-FoundryAccountWorkspace -Exe <path> -Tag <tag> -Account <name> [-Prefix <text>]` | Makes `%ProgramData%\<Prefix>-<Tag>` with `app`, a copy of the exe's folder that the account can read, and `work`, which it can modify. Returns `Root`, `AppDir`, `Exe` (the copy) and `Work` |
+| `Grant-FoundryAccountFolder -Path <folder> -Account <name> -Access Read\|Modify` | Grants the rights on a folder and everything under it (`icacls`) |
+| `Get-FoundryProcessUser -ProcessId <id>` | The account name that owns a process |
+| `Remove-FoundryStandardAccount -Account <object>` | Removes the account and its profile folder; returns `accountRemoved` and `profileRemoved` |
+
+To start the app as that account, pass `-Credential` and `-WorkingDirectory` to `Start-FoundryApp`.
+
 ## Capture: `capture.ps1`
 
 `pwsh tools/uitest/capture.ps1 -Exe <app.exe> -Out <folder> [-Drive <script.ps1>] [-FailOnAccessibility]`

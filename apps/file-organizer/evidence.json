@@ -243,6 +243,14 @@
       "date": "2026-12-24",
       "source": "PRODUCT.md#store-claims-and-resubmission-text-2026-12-24",
       "public": false
+    },
+    {
+      "id": "outbound-traffic-standard-user",
+      "result": "The published x64 exe, run as a temporary standard account through the same flow with synthetic PDF and scan OCR, opened no network socket (run 51516803819). The default path after the same restructure opened none on the published exe (run 51517999534) or the installed x64 test package (run 51518028625).",
+      "caveat": "Unsigned exe copied to ProgramData and run as an account created per run, on one x64 runner at 96 dpi. Sockets are attributed to the app process only, not to child processes or DNS; a connection between polls can be missed. Not signed, not an installed package run as a standard user, not ARM64, not the telemetry-enabled release candidate.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#outbound-traffic-as-a-standard-user-published-x64-exe-2026-12-24",
+      "public": false
     }
   ]
 }
