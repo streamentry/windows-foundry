@@ -219,6 +219,30 @@
       "date": "2026-12-24",
       "source": "PRODUCT.md#networking-blocked-standard-user-published-x64-exe-2026-12-24",
       "public": false
+    },
+    {
+      "id": "store-packaged-dependencies",
+      "result": "The restored NuGet closure of FileOrganizer.App (17 packages, origin/main 1ea55db, 2026-12-24) holds only Microsoft platform, build and .NET packages: Windows App SDK and WebView2, build tools, the Windows ML runtime and System.Numerics.Tensors. No advertising, analytics or sign-in package; Foundry.Telemetry adds none.",
+      "caveat": "Restore closure of the project's NuGet references, not the published binaries or the MSIX contents, which were not inspected. The no-account part rests on the source search (store-claims-source-review).",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#store-claims-and-resubmission-text-2026-12-24",
+      "public": false
+    },
+    {
+      "id": "store-claims-file-safety-and-supplier-keys",
+      "result": "Source reading of origin/main, 2026-12-24: every invoice move (filing, journal, undo) uses File.Move with overwrite: false; the only File.Delete removes the app's temporary CSV after a failed export; supplier memory keys are email addresses, web domains, tax or VAT IDs and IBANs (SenderKeys.From).",
+      "caveat": "Reading of the source, not a runtime test. SupplierMemory replaces its own memory file with overwrite: true; that file is not an invoice.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#store-claims-and-resubmission-text-2026-12-24",
+      "public": false
+    },
+    {
+      "id": "pdf-page-limit-and-two-pass-ocr",
+      "result": "DocumentText.MaxPages is 5. Each PDF page and scanned image is read by two Windows OCR passes (PDF pages at 300 and 200 dpi, images at full and 70% size). A value is pre-filled only when both passes agree, and every OCR value is shown for confirmation.",
+      "caveat": "Source reading of DocumentText.cs, MainWindow.xaml.cs and InvoiceTextExtractor.cs. The OCR accuracy comes from earlier measured runs (PRODUCT.md); nothing was re-measured or run on the release build.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#store-claims-and-resubmission-text-2026-12-24",
+      "public": false
     }
   ]
 }
