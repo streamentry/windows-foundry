@@ -114,3 +114,30 @@ Run with `tests/PortLens.Tests/Fixtures/measure-port-10013.ps1.txt`, as administ
 Not tested: Docker Desktop, WSL, UDP, IPv6, a home PC, and whether an exclusion or the dynamic range survives a restart.
 
 The public guide `/windows/guides/socket-access-forbidden-10013/` uses these results (`site/src/data/guides.ts`). Update both together. Its note about the two mistakes in 1.0.0 stays until a fixed version is live in the Microsoft Store.
+
+## Finding and stopping the program on a port: measured (2026-12-25)
+Run with `tests/PortLens.Tests/Fixtures/measure-kill-port.ps1.txt`, as administrator, on two GitHub-hosted machines: Windows 11 (ARM64) and Windows Server 2025 (x64). Find commands ran in Command Prompt and both PowerShells (5.1 and 7), `taskkill` with every option in Command Prompt, and the Git Bash rows in Git Bash. Both gave the same results ([run](https://github.com/streamentry/windows-foundry/actions/runs/51634475809); its logs expire, so the results are copied here). The servers were small Node.js programs.
+
+| Case | Result |
+|---|---|
+| `netstat -ano \| findstr :3830` with a server on 3830, a client of it and a server on 38301 | Lists all three; `findstr ":3830 "` too, because a space separates search words |
+| The same with `findstr LISTENING \| findstr /c:":3830 "` | Lists only the server, in cmd and both PowerShells |
+| `for /f "tokens=5" %a in ('netstat -aon ^\| findstr :3830') do taskkill /f /pid %a` | **Stops the server, its client and the server on 38301** |
+| `taskkill /pid N` on a server that shares a terminal | Refused: "This process can only be terminated forcefully (with /F option)"; `/f` works |
+| `taskkill /pid N` on a server with its own (hidden) console window | Works without `/f` |
+| New bind right after the server was stopped, also with a TIME_WAIT row | Opens |
+| `Get-NetTCPConnection -LocalPort N` after the server closed a connection | Also returns PID 0; `Stop-Process` then reports "Cannot stop process "Idle (0)"" but stops the server. With `-State Listen` there is no error |
+| One Node.js server on `::` | Two rows in netstat, one in `Get-NetTCPConnection` |
+| Two programs on one port, `127.0.0.1` and `::1` | The PowerShell one-liner stops both |
+| Server restarted by a watcher script | Stopping the server: back within 2 seconds with a new PID. `taskkill /pid <watcher> /t /f`: both gone |
+| Git Bash: `taskkill /pid N /f` | "Invalid argument/option - 'C:/Program Files/Git/pid'"; `//pid N //f` and `tasklist //fi "PID eq N"` work. `kill -9 N`: "No such process" |
+| PID 4 (HTTP.sys) | `taskkill /f` as administrator: "Access is denied" |
+| Standard user, own program | Found and stopped |
+| Standard user, program of another user | PID and name are shown; `taskkill /f` and `Stop-Process -Force`: "Access is denied"; `netstat -b` needs elevation |
+| UDP | No LISTENING row; `netstat -ano -p udp` shows the PID |
+
+Demand, read on 2026-12-24 and 2026-12-25: two Stack Overflow questions with 6.4M (48198) and 4.1M (39632667) views; Google completes "kill process on port windows" in ten ways, among them powershell, cmd, windows 11 and git bash (no volumes).
+
+Not tested: Docker Desktop, WSL, a home PC, Windows in another language, nodemon, pm2 and similar tools.
+
+The public guide `/windows/guides/find-kill-process-using-port/` uses these results (`site/src/data/guides.ts`). Update both together.

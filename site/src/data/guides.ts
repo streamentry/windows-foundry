@@ -158,6 +158,124 @@ export const guides: readonly Guide[] = [
     ],
   },
   {
+    id: 'kill-port',
+    path: 'find-kill-process-using-port',
+    appId: 'port-lens',
+    published: '2026-12-25',
+    title: 'Find and Kill a Process Using a Port on Windows',
+    h1: 'Find and stop the program that uses a port on Windows',
+    description:
+      'Port 3000 or 8080 already in use? Find the program with one command, check its name, and stop only that one. Tested in cmd, PowerShell and Git Bash.',
+    lede: 'Find the process ID, check which program it is, then stop it. The commands are below for Command Prompt, PowerShell and Git Bash. Be careful with one-line loops that do it all at once: in our test, one of them also closed an unrelated server and a program that was only connected to the port.',
+    sections: [
+      {
+        id: 'cmd',
+        heading: 'In Command Prompt',
+        blocks: [
+          { kind: 'p', text: 'These also work in PowerShell. None of them needs administrator rights for a program that you started yourself. Replace 3000 with your port, and keep the space after it.' },
+          { kind: 'code', caption: '1. Find the process ID', code: 'netstat -ano | findstr LISTENING | findstr /c:":3000 "' },
+          { kind: 'code', caption: 'Example output. The last number is the process ID.', code: '  TCP    0.0.0.0:3000           0.0.0.0:0              LISTENING       12345' },
+          { kind: 'p', text: 'You may see two lines with the same process ID, one for IPv4 and one for IPv6. That is one program. Two different process IDs are two programs: check each one. Without `/c:` and the space, port 3000 also finds 30001. If Windows is not in English, the word LISTENING may be translated. Then use `netstat -ano | findstr /c:":3000 "` and look only at lines whose second column ends in `:3000` and whose third column is `0.0.0.0:0` or `[::]:0`.' },
+          { kind: 'code', caption: '2. See which program it is', code: 'tasklist /fi "PID eq 12345"' },
+          { kind: 'p', text: '<strong>Go on only if you recognise the name,</strong> such as your own server. If it is `System` or `svchost.exe`, it is part of Windows: do not use `taskkill`, and see the sections below. If it belongs to Docker or WSL, stop the container or the Linux server instead.' },
+          { kind: 'code', caption: '3. Stop it', code: 'taskkill /pid 12345 /f' },
+          { kind: 'p', text: '`/f` ends the program at once, without asking it to save anything. For a program with its own window, close the window instead. A server that runs in a terminal can be stopped there with Ctrl+C. Without `/f`, Windows refused to stop a Node.js server that shared a terminal: “This process can only be terminated forcefully”.' },
+          { kind: 'p', text: 'The port was free again as soon as the program had stopped. You do not need to restart the PC.' },
+        ],
+      },
+      {
+        id: 'powershell',
+        heading: 'In PowerShell',
+        blocks: [
+          { kind: 'code', caption: '1. See which program listens on the port', code: 'Get-Process -Id (Get-NetTCPConnection -LocalPort 3000 -State Listen).OwningProcess' },
+          { kind: 'code', caption: '2. If you recognise the name, stop it. Use the Id from step 1.', code: 'Stop-Process -Id 12345' },
+          { kind: 'p', text: 'Like `taskkill /f`, this ends the program at once, without saving anything. Keep `-State Listen` in step 1: without it, the list can include finished connections that belong to process 0. If step 1 shows two programs, they share the port on different addresses.' },
+          { kind: 'p', text: '“No matching MSFT_NetTCPConnection objects found” means that nothing is listening on that TCP port.' },
+        ],
+      },
+      {
+        id: 'bash',
+        heading: 'In Git Bash',
+        blocks: [
+          { kind: 'p', text: '`taskkill /pid` fails there with “Invalid argument/option”, because Git Bash turns `/pid` into a folder path. Type two slashes. `kill -9` with the number from `netstat` does not work either: it answers “No such process”.' },
+          { kind: 'code', caption: 'Find the process ID', code: 'netstat -ano | grep LISTENING | grep ":3000 "' },
+          { kind: 'code', caption: 'See which program it is', code: 'tasklist //fi "PID eq 12345"' },
+          { kind: 'code', caption: 'If you recognise the name, stop it', code: 'taskkill //pid 12345 //f' },
+        ],
+      },
+      {
+        id: 'loop',
+        heading: 'Why not to use the one-line loop',
+        blocks: [
+          { kind: 'p', text: 'Loops like this one are passed around in several forms. This form stops every process on every line that contains `:3000`, and never shows you a name.' },
+          { kind: 'code', caption: 'Do not use this', code: 'for /f "tokens=5" %a in (\'netstat -aon ^| findstr :3000\') do taskkill /f /pid %a' },
+          { kind: 'p', text: 'We ran it for port 3830 while three programs were open:' },
+          {
+            kind: 'table',
+            head: ['Program', 'Should it stop?', 'What the loop did'],
+            rows: [
+              ['The server on port 3830', 'Yes', 'Stopped it'],
+              ['A program connected to that server', 'No', 'Stopped it too'],
+              ['Another server, on port 38301', 'No', 'Stopped it too'],
+            ],
+          },
+          { kind: 'p', text: 'On your PC, the program connected to a development server is often the browser. Loops that first keep only the LISTENING lines spare connected programs, but a search for `:3000` still finds port 30001 as well.' },
+        ],
+      },
+      {
+        id: 'returns',
+        heading: 'If the port is taken again right away',
+        blocks: [
+          { kind: 'p', text: 'Another program is starting the server again: a file watcher, a process manager or a Windows service. Find the program that started it, and stop that one. `/t` also stops everything it started.' },
+          { kind: 'code', caption: 'The process ID of the program that started 12345 (PowerShell)', code: "(Get-CimInstance Win32_Process -Filter 'ProcessId = 12345').ParentProcessId" },
+          { kind: 'p', text: 'Check its name with `tasklist`. Stop it only if you recognise it as your watcher or process manager, often `node.exe`. Do not stop a terminal, an editor, `explorer.exe`, `services.exe` or anything you do not know. If no program has that ID, the one that started your server has already closed.' },
+          { kind: 'code', caption: 'Stop the parent and everything it started', code: 'taskkill /pid 6789 /t /f' },
+          { kind: 'p', text: 'If the program is `svchost.exe`, it is a Windows service. This command names it. Do not end it with `taskkill`: several services can share one process, and some of them keep Windows running. Stop the one service in the Services app, or give your server another port.' },
+          { kind: 'code', caption: 'Name the services in a process', code: 'tasklist /svc /fi "PID eq 12345"' },
+        ],
+      },
+      {
+        id: 'refused',
+        heading: 'If Windows says “Access is denied”',
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              '<strong>The program belongs to another user or runs as administrator.</strong> You can still see its process ID and name, but not stop it. If the name is your own server, open Command Prompt as administrator and try again. Do not do this for `svchost.exe` or a name you do not know.',
+              '<strong>The process ID is 4.</strong> This is Windows itself, and `taskkill` cannot stop it, even as administrator. Often a program is using the web service built into Windows, as IIS does. If the command below lists your port, stop the program shown with it. If not, Windows uses the port for something else: give your server another one.',
+            ],
+          },
+          { kind: 'code', caption: 'Run as administrator', code: 'netsh http show servicestate view=requestq' },
+        ],
+      },
+      {
+        id: 'nothing',
+        heading: 'If no program is listed',
+        blocks: [
+          { kind: 'p', text: 'A UDP port has no LISTENING line. Look for it with this command:' },
+          { kind: 'code', caption: 'UDP', code: 'netstat -ano -p udp | findstr /c:":3000 "' },
+          { kind: 'p', text: 'If the port is in neither list and your server still cannot open it, look at the error. With 10013, `EACCES` or “forbidden by its access permissions”, Windows may have reserved the port, and there is no program to stop. The related guide below shows how to check.' },
+        ],
+      },
+      {
+        id: 'tested',
+        heading: 'What we tested',
+        blocks: [
+          { kind: 'p', text: 'We ran these commands on 25 December 2026 on two cloud machines, Windows 11 on ARM64 and Windows Server 2025 on x64, with the same results. Each ran in the window it is listed under; the PowerShell ones ran in Windows PowerShell 5.1 and PowerShell 7. The servers were small Node.js programs. The watcher was a small script of our own. Not tested: Docker Desktop, WSL, a home PC, Windows in another language, and well-known watchers and process managers.' },
+        ],
+      },
+    ],
+    appNote:
+      '{app} is a free Windows 11 app that does the finding for you: type a port and it names the program that has it, says whether the port is reserved instead, and says so when it cannot tell. It never closes a program, so you stop it yourself with the steps above. Version 1.0.0 has two known mistakes: it counts ports that an administrator set aside as reserved, though programs can open them, and for process ID 4 it names error 10048 instead of 10013.',
+    sources: [
+      { name: 'Stack Overflow: which process is listening on a port', url: 'https://stackoverflow.com/questions/48198' },
+      { name: 'Stack Overflow: remove the process using a port', url: 'https://stackoverflow.com/questions/39632667' },
+      { name: 'Microsoft: netstat', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat' },
+      { name: 'Microsoft: taskkill', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill' },
+      { name: 'Microsoft: Get-NetTCPConnection', url: 'https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection' },
+    ],
+  },
+  {
     id: 'which-command',
     path: 'which-command-windows',
     appId: 'path-lens',
