@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "listed": false,
+    "reason": "hold: unvalidated prototype with no demand evidence or benchmark yet (ideas/registry.json OFL-08)"
+  },
+  "results": [
+    {
+      "id": "scaffold-check-2026-12-24",
+      "result": "foundry check table-cleaner on this PC (2026-12-24): x64 Release build with 0 warnings and 0 errors; starter tests passed 8 of 8.",
+      "caveat": "Template starter code only, not the product. No ARM64 build, AOT publish, UI launch, installer or Store package was run.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#scaffold-checks",
+      "public": false
+    }
+  ]
+}

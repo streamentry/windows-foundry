@@ -236,7 +236,9 @@
       "price_hypothesis": "$99/year",
       "disposition": "new-candidate",
       "evidence_status": "unvalidated-hypothesis",
-      "related_work": [],
+      "related_work": [
+        "Windows Foundry: apps/table-cleaner (prototype scaffold, 2026-12-24; starter code only, no product job)"
+      ],
       "next_test": "Benchmark representative files on target hardware and compare task time, query correctness and memory with spreadsheets and desktop data tools.",
       "stop_condition": "Stop if target users prefer scripts or existing tools and cannot name a repeated workflow worth licensing.",
       "risks": [
