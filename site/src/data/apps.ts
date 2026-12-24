@@ -235,7 +235,7 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
     today: [
       'Times the menu with repeated measurements, loading add-ons in a separate process, and reports each add-on that adds at least 100 ms.',
       'While timing, briefly turns add-ons off one at a time in your user registry settings, then restores them.',
-      'Turns off the slowest add-on for your account when you ask, with Turn back on to undo it; no administrator rights needed.',
+      'Turns off the slowest add-on for your account when you ask, with Turn back on to undo it; no administrator rights needed. Turn it back on before you uninstall the app: Windows keeps the setting.',
       'Lists registered menu entries with search. Folders, drives and new-style Windows 11 menu items are not measured.',
     ],
     never: ['Runs a menu command', 'Changes add-on settings made by someone else', 'Claims an entry caused a problem from its presence alone'],

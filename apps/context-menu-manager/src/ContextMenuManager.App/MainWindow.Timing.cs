@@ -175,7 +175,7 @@ public sealed partial class MainWindow
             using var key = Registry.CurrentUser.CreateSubKey(MenuDiagnosis.BlockedKey, writable: true);
             if (key.GetValue(slowest.Handler.Clsid) is not null) { Status.Text = "That add-on is already turned off."; return; }
             key.SetValue(slowest.Handler.Clsid, MenuDiagnosis.OffMarker);
-            Status.Text = $"Turned off {slowest.Handler.Name} for your account only. Windows that are already open may keep it until Explorer restarts. Use \"Turn back on\" to undo.";
+            Status.Text = $"Turned off {slowest.Handler.Name} for your account only. Windows that are already open may keep it until Explorer restarts. Use \"Turn back on\" to undo, also before you uninstall Explorer Doctor.";
             TurnOff.IsEnabled = false;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { Status.Text = ex.Message; }
