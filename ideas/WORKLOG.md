@@ -497,3 +497,8 @@ Entry format:
 - Verification (this PC, 2026-12-24): `foundry validate` → Validated 20 apps; `tools/tests` 46 OK; `foundry check table-cleaner` → x64 Release build with 0 warnings and 0 errors, starter tests 8 of 8 passed. Not run: ARM64, AOT publish, UI launch, installer, the site build. The site deploy runs on merge because the PR adds an app manifest.
 - Finding for the owner: `foundry affected` selects every app for any change outside `apps/`, `libs/`, `native/`, `docs/` and `site/`. This PR changes `ideas/`, so CI builds all 20 apps. Not changed here.
 - PR: opened from branch `idea-loop/2026-12-24-table-cleaner-scaffold` (its number and merge state are in the PR).
+
+## 2026-12-24 12:11 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list --state open` returned no open PR; the newest entry on origin/main was DONE (2026-12-24 11:15, PR #99 merged). No entry was IN PROGRESS. Fetched origin over HTTPS (origin/main 94d06b5). Worked in worktree `.claude/wt1224c`, branch `idea-loop/2026-12-24-invoice-inbox-outbound-standard-user`. The main checkout (branch `site/i18n-batch1`) still has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) checklist item 3.2 as a standard user (the 08:25 entry's next step). Shared account helpers move into `tools/uitest/FoundryAccount.psm1`; `networking-blocked.ps1` uses them; `outbound-traffic.ps1` gains `-StandardUser`; `outbound-traffic-standard-user.ps1` is the drive ui-capture calls. Focus app; extension of existing work, no registry record.
+- Store: `file-organizer` is in certification (resubmitted 2026-12-24, tracker). This run takes no Store step.

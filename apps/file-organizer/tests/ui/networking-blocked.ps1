@@ -43,6 +43,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
+Import-Module (Join-Path $repo 'tools\uitest\FoundryAccount.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
@@ -60,6 +61,7 @@ $journalName = ''
 $sandbox = ''
 $inbox = ''
 $credential = $null
+$account = $null
 $standardName = ''
 $userProfile = ''
 $userLocalAppData = ''
@@ -101,9 +103,9 @@ function Open-App {
     $userRoaming = Join-Path $userProfile 'AppData\Roaming'
     $environment = @{ USERPROFILE = $userProfile; LOCALAPPDATA = $userLocalAppData; APPDATA = $userRoaming; TEMP = $userTemp; TMP = $userTemp }
     $app = Start-FoundryApp -Exe $Exe -Credential $credential -WorkingDirectory $appDir -Environment $environment -TimeoutSeconds 120
-    $owner = Invoke-CimMethod -InputObject (Get-CimInstance -ClassName Win32_Process -Filter "ProcessId = $($app.Process.Id)") -MethodName GetOwner
-    $runAs['processUser'] = $owner.User
-    if ($owner.User -ne $standardName) { Stop-FoundryApp $app; throw "The app runs as '$($owner.User)', not as $standardName" }
+    $processUser = Get-FoundryProcessUser -ProcessId $app.Process.Id
+    $runAs['processUser'] = $processUser
+    if ($processUser -ne $standardName) { Stop-FoundryApp $app; throw "The app runs as '$processUser', not as $standardName" }
   } else {
     $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
   }
@@ -135,40 +137,24 @@ function Invoke-Curl([int]$maxSeconds) {
 }
 
 try {
-  $principal = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
-  if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    throw 'This drive adds Windows Firewall rules, so it must run in an elevated (administrator) PowerShell.'
-  }
+  Assert-FoundryElevated -Reason 'This drive adds Windows Firewall rules, so it'
 
   if ($StandardUser) {
     # A temporary local account that is not an administrator. The password is random, kept in memory only, and never printed.
-    $standardName = "FoStd$tag"
-    $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'.ToCharArray()
-    $password = -join (1..24 | ForEach-Object { $chars[[Security.Cryptography.RandomNumberGenerator]::GetInt32($chars.Length)] })
-    if (-not (Get-Command New-LocalUser -ErrorAction SilentlyContinue)) { Import-Module Microsoft.PowerShell.LocalAccounts -UseWindowsPowerShell }
-    $secure = ConvertTo-SecureString $password -AsPlainText -Force
-    $password = $null
-    New-LocalUser -Name $standardName -Password $secure -PasswordNeverExpires -AccountNeverExpires -Description 'Foundry networking drive, temporary' | Out-Null
-    $credential = [pscredential]::new(".\$standardName", $secure)
-    $admins = @(Get-LocalGroupMember -SID 'S-1-5-32-544' | Where-Object { $_.Name -like "*\$standardName" })
-    if ($admins.Count) { throw "$standardName is an administrator" }
-    $userProfile = Join-Path $env:SystemDrive "Users\$standardName"
-    $userLocalAppData = Join-Path $userProfile 'AppData\Local'
+    $account = New-FoundryStandardAccount -Tag $tag
+    $standardName = $account.Name
+    $credential = $account.Credential
+    $userProfile = $account.Profile
+    $userLocalAppData = $account.LocalAppData
     $runAs['account'] = $standardName
     $runAs['profileBeforeFirstLaunch'] = [bool](Test-Path -LiteralPath $userProfile)
     # The app copy and the sandbox live in ProgramData: the account reads the copy and modifies the sandbox.
-    $programDataRoot = Join-Path $env:ProgramData "FoundryNetworking-$tag"
-    $appDir = Join-Path $programDataRoot 'app'
-    New-Item -ItemType Directory -Force -Path $appDir | Out-Null
-    Copy-Item -Path (Join-Path (Split-Path $Exe -Parent) '*') -Destination $appDir -Recurse -Force
-    $Exe = Join-Path $appDir (Split-Path $Exe -Leaf)
-    icacls $appDir /grant "${standardName}:(OI)(CI)RX" /T | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "icacls could not give $standardName read and execute on $appDir" }
+    $workspace = New-FoundryAccountWorkspace -Exe $Exe -Tag $tag -Account $standardName -Prefix 'FoundryNetworking'
+    $programDataRoot = $workspace.Root
+    $appDir = $workspace.AppDir
+    $Exe = $workspace.Exe
     $runAs['exeCopy'] = $Exe
-    $sandbox = Join-Path $programDataRoot 'work'
-    New-Item -ItemType Directory -Force -Path $sandbox | Out-Null
-    icacls $sandbox /grant "${standardName}:(OI)(CI)M" /T | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "icacls could not give $standardName modify on $sandbox" }
+    $sandbox = $workspace.Work
   } else {
     # Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
     $sandbox = Join-Path $env:USERPROFILE "invoice-networking-$tag"
@@ -311,11 +297,10 @@ try {
     $result = 'failed'
     $failure = @($failure, "Firewall rule still present after the run: $($left.DisplayName -join ', ')" | Where-Object { $_ }) -join '; '
   }
-  if ($StandardUser -and $standardName) {
-    Remove-LocalUser -Name $standardName -ErrorAction SilentlyContinue
-    $runAs['accountRemoved'] = -not (Get-LocalUser -Name $standardName -ErrorAction SilentlyContinue)
-    Get-CimInstance -ClassName Win32_UserProfile -ErrorAction SilentlyContinue | Where-Object { $_.LocalPath -eq $userProfile } | Remove-CimInstance -ErrorAction SilentlyContinue
-    $runAs['profileRemoved'] = -not (Test-Path -LiteralPath $userProfile)
+  if ($account) {
+    $removed = Remove-FoundryStandardAccount -Account $account
+    $runAs['accountRemoved'] = $removed.accountRemoved
+    $runAs['profileRemoved'] = $removed.profileRemoved
   }
   $summary = [ordered]@{
     result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices

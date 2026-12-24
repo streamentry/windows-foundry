@@ -26,8 +26,9 @@ endpoint; pass -AllowRemote with that host's addresses to accept exactly those.
 
 Limits (state them with any result): a connection that opens and closes within one poll interval can be missed; the
 watcher learns the app's process id when its window appears, so a connection that closes before then is not attributed; DNS
-lookups run in the Windows DNS Client service, not in the app, so they are not attributed; this does not block the
-network, so it is not the offline (networking blocked) check of item 3.1.
+lookups run in the Windows DNS Client service, not in the app, so they are not attributed; connections of child processes
+of the app (for example a WebView2 host) are not attributed, because only the app's own process id is watched; this does not
+block the network, so it is not the offline (networking blocked) check of item 3.1.
 
 The app keeps its journal in %LOCALAPPDATA%\WindowsFoundry\file-organizer\move-journal (one folder per inbox), or for an
 installed package in its LocalCache; InvoiceJournal.psm1 searches both. Confirming an
@@ -38,7 +39,15 @@ The script removes only the journal folder of its own temporary inbox, and only 
 With -AppUserModelId the exe is the app of an installed MSIX package (tools/msix-smoke.ps1 -Drive passes it). The test
 flavor has no telemetry endpoint, so no socket is expected. Without it, the published exe is driven.
 
-Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Invoices 6] [-Pdfs 2] [-Scans 2] [-AllowRemote 203.0.113.7] [-Out <folder>]
+-StandardUser (item 3.2 as a standard user, published exe): every launch runs as a temporary local account that is not an
+administrator. The account is created for this run with a random password that is kept in memory and never printed. The
+published exe is copied to a folder that account can run from, and the inbox and sandbox are in a folder it can modify. Each
+launch is checked to belong to that account, the account's profile does not exist before the first launch, and the move
+journal must be in the account's own %LOCALAPPDATA%. The account, its profile and the copy are removed afterwards; the copy
+and the sandbox are kept when the run fails. It needs an elevated session and cannot be combined with -AppUserModelId.
+outbound-traffic-standard-user.ps1 calls it, so ui-capture.yml can run it.
+
+Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-StandardUser] [-Invoices 6] [-Pdfs 2] [-Scans 2] [-AllowRemote 203.0.113.7] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\outbound-traffic.json.
 #>
 param(
@@ -48,15 +57,18 @@ param(
   [int]$Pdfs = 2,
   [int]$Scans = 2,
   [string[]]$AllowRemote = @(),
-  [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-traffic-ui')
+  [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-traffic-ui'),
+  [switch]$StandardUser
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
+Import-Module (Join-Path $repo 'tools\uitest\FoundryAccount.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceFixtures.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
+if ($StandardUser -and $AppUserModelId) { throw '-StandardUser runs the published exe, so it cannot be combined with -AppUserModelId.' }
 
 Add-Type -TypeDefinition @'
 using System;
@@ -160,35 +172,16 @@ namespace InvoiceTraffic {
 }
 '@
 
-# Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
-$sandbox = Join-Path $env:USERPROFILE ('invoice-traffic-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
-$inbox = Join-Path $sandbox 'inbox'
-New-Item -ItemType Directory -Force -Path $inbox | Out-Null
-$inbox = (Get-Item $inbox).FullName
 $sha = [Security.Cryptography.SHA256]::Create()
 function Get-Hash([string]$path) { [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($path))) }
-
-# Synthetic invoices with every field labeled (so each one can be confirmed as pre-filled) plus plain documents for the move.
 $expected = @{}
-for ($i = 1; $i -le $Invoices; $i++) {
-  $name = 'invoice-{0:D3}.txt' -f $i
-  [IO.File]::WriteAllText((Join-Path $inbox $name), "Supplier: Offline Check Supplier $i`nInvoice ID: OC-$i`nDate: 2026-11-$('{0:D2}' -f $i)`nCurrency: EUR`nTotal: $($i * 10).25`n")
-}
-for ($i = 1; $i -le 20; $i++) { [IO.File]::WriteAllText((Join-Path $inbox ('note-{0:D3}.md' -f $i)), "Synthetic note $i`n$([Guid]::NewGuid())") }
-# Synthetic PDF and scanned invoices with new numbers, so no two invoices match. Their names sort after the text
-# invoices, so the confirm loop reaches the text invoices first.
-for ($i = 1; $i -le $Pdfs; $i++) {
-  New-SyntheticPdf -Path (Join-Path $inbox ('ocr-pdf-{0:D2}.pdf' -f $i)) -Lines (Get-SyntheticInvoiceLines -Number ($Invoices + $i))
-}
-for ($i = 1; $i -le $Scans; $i++) {
-  New-SyntheticScan -Path (Join-Path $inbox ('ocr-scan-{0:D2}.png' -f $i)) -Lines (Get-SyntheticInvoiceLines -Number ($Invoices + $Pdfs + $i))
-}
-foreach ($f in Get-ChildItem -LiteralPath $inbox -File) { $expected[$f.Name] = Get-Hash $f.FullName }
-
-# The move journal is under the published exe's %LOCALAPPDATA% or, for an installed package, its LocalCache.
-$journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId)
-$journalName = Get-InvoiceJournalName -Inbox $inbox
-function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
+$journalRoots = @()
+$journalName = ''
+$account = $null
+$workspace = $null
+$sandbox = ''
+$inbox = ''
+$runAs = [ordered]@{ standardUser = [bool]$StandardUser }
 
 $log = [Collections.Generic.List[object]]::new()
 function Write-Step([string]$step, [hashtable]$data = @{}) {
@@ -198,8 +191,21 @@ function Write-Step([string]$step, [hashtable]$data = @{}) {
   Write-Host ("{0}: {1}" -f $step, (($entry.GetEnumerator() | Where-Object Key -ne 'at' | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ', '))
 }
 
+function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
+
 function Open-App {
-  $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  if ($account) {
+    # The temporary account's own profile folders, so the app writes there and not into the runner's.
+    $userTemp = Join-Path $account.LocalAppData 'Temp'
+    $userRoaming = Join-Path $account.Profile 'AppData\Roaming'
+    $environment = @{ USERPROFILE = $account.Profile; LOCALAPPDATA = $account.LocalAppData; APPDATA = $userRoaming; TEMP = $userTemp; TMP = $userTemp }
+    $app = Start-FoundryApp -Exe $Exe -Credential $account.Credential -WorkingDirectory $workspace.AppDir -Environment $environment -TimeoutSeconds 120
+    $processUser = Get-FoundryProcessUser -ProcessId $app.Process.Id
+    $runAs['processUser'] = $processUser
+    if ($processUser -ne $account.Name) { Stop-FoundryApp $app; throw "The app runs as '$processUser', not as $($account.Name)" }
+  } else {
+    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  }
   # GitHub's runner opens a 754 px window, where the overflow menu hides Recovery, Scan and Move. Maximize it, as the other drives do.
   Maximize-FoundryWindow $app
   [InvoiceTraffic.Watcher]::Pids[$app.Process.Id] = 0
@@ -251,6 +257,46 @@ $app = $null
 $control = $null
 [InvoiceTraffic.Watcher]::Start(5)
 try {
+  if ($StandardUser) {
+    Assert-FoundryElevated -Reason 'This drive creates a standard user account, so it'
+    $tag = [Guid]::NewGuid().ToString('N').Substring(0, 8)
+    $account = New-FoundryStandardAccount -Tag $tag
+    $runAs['account'] = $account.Name
+    $runAs['profileBeforeFirstLaunch'] = [bool](Test-Path -LiteralPath $account.Profile)
+    # The app copy and the sandbox live in ProgramData: the account reads the copy and modifies the sandbox.
+    $workspace = New-FoundryAccountWorkspace -Exe $Exe -Tag $tag -Account $account.Name -Prefix 'FoundryOutbound'
+    $Exe = $workspace.Exe
+    $runAs['exeCopy'] = $Exe
+    $sandbox = $workspace.Root
+    $inbox = Join-Path $workspace.Work 'inbox'
+  } else {
+    # Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
+    $sandbox = Join-Path $env:USERPROFILE ('invoice-traffic-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+    $inbox = Join-Path $sandbox 'inbox'
+  }
+  New-Item -ItemType Directory -Force -Path $inbox | Out-Null
+  $inbox = (Get-Item $inbox).FullName
+
+  # Synthetic invoices with every field labeled (so each one can be confirmed as pre-filled) plus plain documents for the move.
+  for ($i = 1; $i -le $Invoices; $i++) {
+    $name = 'invoice-{0:D3}.txt' -f $i
+    [IO.File]::WriteAllText((Join-Path $inbox $name), "Supplier: Offline Check Supplier $i`nInvoice ID: OC-$i`nDate: 2026-11-$('{0:D2}' -f $i)`nCurrency: EUR`nTotal: $($i * 10).25`n")
+  }
+  for ($i = 1; $i -le 20; $i++) { [IO.File]::WriteAllText((Join-Path $inbox ('note-{0:D3}.md' -f $i)), "Synthetic note $i`n$([Guid]::NewGuid())") }
+  # Synthetic PDF and scanned invoices with new numbers, so no two invoices match. Their names sort after the text
+  # invoices, so the confirm loop reaches the text invoices first.
+  for ($i = 1; $i -le $Pdfs; $i++) {
+    New-SyntheticPdf -Path (Join-Path $inbox ('ocr-pdf-{0:D2}.pdf' -f $i)) -Lines (Get-SyntheticInvoiceLines -Number ($Invoices + $i))
+  }
+  for ($i = 1; $i -le $Scans; $i++) {
+    New-SyntheticScan -Path (Join-Path $inbox ('ocr-scan-{0:D2}.png' -f $i)) -Lines (Get-SyntheticInvoiceLines -Number ($Invoices + $Pdfs + $i))
+  }
+  foreach ($f in Get-ChildItem -LiteralPath $inbox -File) { $expected[$f.Name] = Get-Hash $f.FullName }
+
+  # The move journal is under the exe's %LOCALAPPDATA% (the account's own in standard-user mode) or, for an installed package,
+  # its LocalCache.
+  $journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId -UserLocalAppData $(if ($account) { $account.LocalAppData } else { '' }))
+  $journalName = Get-InvoiceJournalName -Inbox $inbox
   $existingJournal = Get-Journal
   if ($existingJournal) { throw "A journal already exists for the temporary inbox: $existingJournal" }
 
@@ -271,7 +317,7 @@ try {
 
   # 1. Read, confirm and file the invoices; save both CSV files.
   $app = Open-App
-  Write-Step 'launched' @{ startupMs = $app.StartupMs }
+  Write-Step 'launched' @{ startupMs = $app.StartupMs; processUser = $runAs['processUser'] }
   Invoke-FoundryButton $app 'Invoices'
   Wait-Enabled $app 'Invoices'
   for ($i = 0; $i -lt $Invoices; $i++) {
@@ -354,20 +400,27 @@ try {
 } finally {
   if ($app -and -not $app.Process.HasExited) { Stop-Process -Id $app.Process.Id -Force }
   [InvoiceTraffic.Watcher]::Stop()
+  # The journal is read before the standard account's profile is removed with the account.
+  $journal = if ($journalRoots.Count -and $journalName) { Get-Journal } else { $null }
+  if ($result -eq 'passed' -and $journal) { Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue }
+  if ($account) {
+    $removed = Remove-FoundryStandardAccount -Account $account
+    $runAs['accountRemoved'] = $removed.accountRemoved
+    $runAs['profileRemoved'] = $removed.profileRemoved
+  }
   $summary = [ordered]@{
     result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices; pdfs = $Pdfs; scans = $Scans; allowRemote = $AllowRemote
+    runAs = $runAs
     sleepBetweenPollsMs = 5; polls = [InvoiceTraffic.Watcher]::Polls; meanPollMs = [Math]::Round([InvoiceTraffic.Watcher]::MeanPollMs, 1)
     positiveControl = $control
     sockets = @([InvoiceTraffic.Watcher]::Seen() | Where-Object { $_.Pid -ne $PID } | ForEach-Object { $_.ToString() })
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'outbound-traffic.json')
-  $journal = Get-Journal
   if ($result -eq 'passed') {
-    if ($journal) { Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue }
-    Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue
+    if ($sandbox) { Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue }
   } else {
-    Write-Host "Kept for inspection: $sandbox and $(if ($journal) { $journal } else { '(no journal)' })"
+    Write-Host "Kept for inspection: $(if ($sandbox) { $sandbox } else { '(no sandbox)' }) and $(if ($journal) { $journal } else { '(no journal)' })"
   }
 }
 if ($result -ne 'passed') { exit 1 }
