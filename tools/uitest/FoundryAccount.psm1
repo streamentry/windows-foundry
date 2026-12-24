@@ -295,13 +295,18 @@ try {
 }
 
 function Invoke-FoundryPackageActivation {
-  <# Starts the package's app (<PackageFamilyName>!App) in the account's worker session, through IApplicationActivationManager,
-     the interface the shell uses for app user model ids. (Start-Process on a shell:AppsFolder URI failed with "Access is denied"
-     in the worker, run 51641904447.) The caller finds the app's process by its executable path and owner, as Start-FoundryApp
+  <# Starts the package's app in the account's worker session and returns @{ Method; Attempts }. Two routes are tried in order:
+     IApplicationActivationManager::ActivateApplication, the interface the shell uses for app user model ids, and then
+     Invoke-CommandInDesktopPackage. On GitHub's runner both fail for the worker, which has no interactive logon session:
+     shell:AppsFolder gave "Access is denied" (run 51641904447), ActivateApplication gave 0x80070520 "A specified logon session
+     does not exist" (run 51645591849). The caller finds the app's process by its executable path and owner, as Start-FoundryApp
      does. #>
-  param([Parameter(Mandatory)][string]$AppUserModelId, [Parameter(Mandatory)]$Session)
+  param([Parameter(Mandatory)][string]$AppUserModelId, [Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)]$Session)
+  $family, $appId = $AppUserModelId.Split('!')
   $text = @'
 $ErrorActionPreference = 'Stop'
+$attempts = @()
+$method = $null
 if (-not ('FoundryActivation' -as [type])) {
   Add-Type -TypeDefinition @"
 using System;
@@ -323,11 +328,25 @@ public static class FoundryActivation {
 }
 "@
 }
-[void][FoundryActivation]::Activate('__AUMID__')
+try {
+  [void][FoundryActivation]::Activate('__AUMID__')
+  $method = 'IApplicationActivationManager'
+} catch { $attempts += "IApplicationActivationManager: $($_.Exception.Message)" }
+if (-not $method) {
+  try {
+    Invoke-CommandInDesktopPackage -PackageFamilyName '__FAMILY__' -AppId '__APPID__' -Command '__EXE__'
+    $method = 'Invoke-CommandInDesktopPackage'
+  } catch { $attempts += "Invoke-CommandInDesktopPackage: $($_.Exception.Message)" }
+}
+[pscustomobject]@{ method = $method; attempts = @($attempts) } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
+if (-not $method) { throw ($attempts -join '; ') }
 '@
-  $text = $text.Replace('__AUMID__', $AppUserModelId)
-  $job = Invoke-FoundryAccountJob -Session $Session -Name 'activate' -Text $text -TimeoutSeconds 120
+  $result = Join-Path $Session.Sandbox.Results 'activation.json'
+  $text = $text.Replace('__AUMID__', $AppUserModelId).Replace('__FAMILY__', $family).Replace('__APPID__', $appId).Replace('__EXE__', $Exe).Replace('__RESULT__', $result)
+  $job = Invoke-FoundryAccountJob -Session $Session -Name 'activate' -Text $text -TimeoutSeconds 180
+  $answer = if (Test-Path -LiteralPath $result) { Get-Content -Raw -LiteralPath $result | ConvertFrom-Json } else { $null }
   if (-not $job.ok) { throw "Activating $AppUserModelId as $($Session.Account.Name) failed: $($job.error)" }
+  [pscustomobject]@{ Method = $answer.method; Attempts = @($answer.attempts | Where-Object { $_ }) }
 }
 
 Export-ModuleMember -Function Assert-FoundryElevated, New-FoundryStandardAccount, Grant-FoundryAccountFolder, New-FoundryAccountWorkspace, Get-FoundryProcessUser, Remove-FoundryStandardAccount, New-FoundryAccountSandbox, Start-FoundryAccountSession, Invoke-FoundryAccountJob, Stop-FoundryAccountSession, Get-FoundryPackageRegistrationOrder, Register-FoundryPackageForAccount, Unregister-FoundryPackageForAccount, Invoke-FoundryPackageActivation

@@ -202,7 +202,9 @@ function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalNa
 function Open-App {
   if ($account -and $AppUserModelId) {
     # The installed app is activated in the account's own logon session (its worker), so it has that account's package identity.
-    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId -TimeoutSeconds 120 -Activate { Invoke-FoundryPackageActivation -AppUserModelId $AppUserModelId -Session $session }
+    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId -TimeoutSeconds 120 -Activate {
+      $runAs['activation'] = Invoke-FoundryPackageActivation -AppUserModelId $AppUserModelId -Exe $Exe -Session $session
+    }
     $processUser = Get-FoundryProcessUser -ProcessId $app.Process.Id
     $runAs['processUser'] = $processUser
     if ($processUser -ne $account.Name) { Stop-FoundryApp $app; throw "The app runs as '$processUser', not as $($account.Name)" }
