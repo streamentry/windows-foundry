@@ -811,6 +811,51 @@ Not covered, so item 3.2 stays open: the signed or Store-signed package, an inst
 
 Local checks on this PC, 2026-12-24: `foundry validate` passes (20 apps); `tools/tests` 46 OK; `foundry affected --base origin/main` lists all 20 apps, because the change touches the shared UI module in `tools/uitest`; the three drive scripts and the module parse with 0 errors under Windows PowerShell 5.1. Run unelevated, both standard-user drives refuse before any change, write `result: failed` to their summary and exit 1, and leave no account behind. `foundry check file-organizer` exits 0 on this PC: the build has 0 warnings and 0 errors, and 155 core and 59 Windows tests pass. The Windows run took 10 min 53 s. It is long because the OCR ground-truth tests in `OcrGroundTruthTests.cs` take about 35 s per case; they have been in the suite since 2026-12-15.
 
+## Outbound traffic as a standard user, installed x64 test package (2026-12-24)
+
+Release checklist item 3.2 on the installed package, with the standard-user condition. `tests/ui/outbound-traffic-installed-standard-user.ps1` is the drive that `tools/msix-smoke.ps1 -Drive` runs after the first install, through the `drive` input of `msix-package.yml`. It calls `tests/ui/outbound-traffic.ps1 -StandardUser -AppUserModelId`, so the flow and the socket watcher are those of the published-exe drive. Run it from a branch with:
+
+```powershell
+gh workflow run msix-package.yml --ref <branch> -f slug=file-organizer -f drive=apps/file-organizer/tests/ui/outbound-traffic-installed-standard-user.ps1
+```
+
+How a standard account gets the installed app (this is where the iterations below went):
+- The package the administrator installed is registered for the account from its installed folder, dependencies first (`Add-AppxPackage -DisableDevelopmentMode -Register`, `Register-FoundryPackageForAccount`). Nothing is copied.
+- One worker process runs as the account for the whole drive (`Start-FoundryAccountSession`). Registration, activation and removal run as jobs in it. A short `-Credential` process ends its logon session, and removing the package then failed with "a user was logged off" (0x80073D19).
+- The worker starts with the account's own TEMP, TMP, LOCALAPPDATA, APPDATA and USERPROFILE, as the published launch does. Without them the worker's `Add-Type` could not write to the runner's temp folder.
+- The app is started with `Invoke-CommandInDesktopPackage`, which runs it with its package identity. The shell's `IApplicationActivationManager::ActivateApplication` was refused for the worker with 0x80070520 ("A specified logon session does not exist"), and `shell:AppsFolder` with "Access is denied". The drive records every attempt in `runAs.activation`.
+
+Result: passed in [run 51646838766](https://github.com/streamentry/windows-foundry/actions/runs/51646838766) (commit 4e45950, `msix-package.yml`, test flavor, x64 package on Windows Server 2025, 96 dpi). The smoke test passed its signatures, install, launch and responsiveness, the drive (exit 0), the in-place update from 0.1.0.0 to 0.1.1.0, and uninstall. The ARM64 package was built, not run. From `outbound-traffic.json` and the drive's log:
+- The app process ran as the account (`processUser`), started by `Invoke-CommandInDesktopPackage` after `IApplicationActivationManager` was refused.
+- The positive control saw both ends of its loopback connection (3 sockets). OCR pre-filled the first PDF's total as 219.00, the expected value. Six text invoices were confirmed and filed, both CSV files were saved, and filing, the move and both Undo batches all worked.
+- **App sockets 0, unexpected 0**, over 3,580 polls (mean poll 12.8 ms).
+- Cleanup: the app's registration for the account was removed. The Windows App Runtime framework that the account also registered could not be removed ("in use"), so the drive records it under `keptForAccount`. The account and its profile were removed (`accountRemoved`, `profileRemoved`), and `cleanupFailure` is null. Whether the kept framework registration is gone with the profile is not verified.
+
+The account's profile is created by its first logon, which is the worker's start, before the app's first launch (`profileAfterRegistration: true`). So this run is not a cold start of the profile. The app's first launch took 2.0 s.
+
+The same change re-ran the standard-user drives on the published exe and on the shared helpers:
+- Published x64 exe as a standard account ([run 51649307190](https://github.com/streamentry/windows-foundry/actions/runs/51649307190), head 4e45950): drive exit 0 in 39.3 s; `processUser` is the account; **app sockets 0, unexpected 0**; the positive control saw 3 sockets.
+- Networking blocked, standard user, published x64 exe ([run 51648717937](https://github.com/streamentry/windows-foundry/actions/runs/51648717937), head 4e45950): drive exit 0 in 49.8 s; the control exited 0, 7 and 0 (`asStandardUser=True`); 6 invoices and 6 suppliers in the handoff CSV.
+
+Failed attempts on the way, kept as evidence of the cause (none of them is a result for the app):
+- [51633337454](https://github.com/streamentry/windows-foundry/actions/runs/51633337454) and [51635359928](https://github.com/streamentry/windows-foundry/actions/runs/51635359928): the account's registration launcher failed with "The parameter is incorrect". The first run had `-WindowStyle Hidden`; the second did not, and failed the same way, because its command was long (about 3,000 characters encoded).
+- [51637359382](https://github.com/streamentry/windows-foundry/actions/runs/51637359382) (a temporary probe through `ui-capture.yml`, deleted before merge): a short command started in every form; an 8,319-character command failed with the same error; a script file started. The window style was not the cause.
+- [51638037185](https://github.com/streamentry/windows-foundry/actions/runs/51638037185): the launcher that ran activation exited with code 1, and removing the package failed with "a user was logged off". Both led to the worker design.
+- [51640340696](https://github.com/streamentry/windows-foundry/actions/runs/51640340696): `New-LocalUser` refused the generated password (InvalidPasswordException). A plain random draw has no digit about 2% of the time, and Windows needs three of four kinds of character. The generator now includes each kind.
+- [51641904447](https://github.com/streamentry/windows-foundry/actions/runs/51641904447): `shell:AppsFolder` from the worker: "Access is denied".
+- [51643789821](https://github.com/streamentry/windows-foundry/actions/runs/51643789821): `Add-Type` in the worker could not write to the runner's temp folder.
+- [51645591849](https://github.com/streamentry/windows-foundry/actions/runs/51645591849): `IApplicationActivationManager::ActivateApplication`: 0x80070520, no logon session the activation service knows. The run that passed started the app with `Invoke-CommandInDesktopPackage` instead.
+
+Limits, to state with this result:
+- The package is the test flavor, signed with a temporary local certificate that is trusted only during the run. It is not the signed or Store package.
+- The account exists for one run on one runner, and its worker has no interactive logon session, which the activation service requires for the shell's route. A real standard user has an interactive session, so the activation path on a PC may differ. The package identity and the socket result are what this run shows.
+- The move journal's location is not recorded by this run, so the result does not show that the journal was in the package's `LocalCache`.
+- The watcher attributes sockets only to the app's own process id, as in the published-exe section. Connections of child processes and DNS lookups are not counted, and a connection between two polls can be missed.
+
+Not covered, so item 3.2 stays open: the signed or Store-signed package, ARM64 (built, not run), and real OneDrive folders.
+
+Local checks on this PC, 2026-12-25: `foundry validate` passes (20 apps); `tools/tests` 48 OK; `foundry check file-organizer` exits 0 (build 0 warnings, 0 errors; 155 core and 59 Windows tests pass; the Windows run took about 10 min); `foundry affected --base origin/main` lists all 20 apps, because the change touches the shared UI module in `tools/uitest`. The drive, the module and the job scripts they write parse with 0 errors under Windows PowerShell 5.1, and the activation's C# compiles. The password generator was checked for 300 draws with `Get-Random` as a stand-in, because the generator's `RandomNumberGenerator.GetInt32` exists only in PowerShell 7, where the drive runs; the CI runs above used the real generator. No account was created on this PC.
+
 ## Release candidate, outbound traffic with a test endpoint (2026-12-24)
 
 Release checklist item 3, the release candidate with its telemetry endpoint allowed. The owner decided on 2026-12-24 that a test-endpoint control counts as the "never uploaded" gate, and that the real telemetry endpoint and key stay out of test runs (AGENTS.md). `tests/ui/outbound-release-candidate.ps1` is the drive, and `tests/ui/TelemetryCapture.psm1` holds its helpers. Run it from a branch with:
