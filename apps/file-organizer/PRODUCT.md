@@ -912,7 +912,7 @@ Result on the final head, [run 51558815669](https://github.com/streamentry/windo
 - `narrow-window.ps1` (683 and 500 px) and `keyboard-only.ps1`: pass.
 
 Not covered, still open in release checklist item 4:
-- 720 × 640 (a 1280 × 720 screen maximized): not gated. It was measured only before the compact layout (above). It has not been re-measured with compact spacing; `long-labels-small-windows.ps1 -Sizes 720x640` runs it. Arithmetic, not a measurement: compact spacing adds about 34 px to the panel and takes about 10 px from the fields, which leaves the Total box short by roughly 10 to 30 px. A fit needs a layout decision (for example, two short fields per row when the window is short), an owner decision.
+- 720 × 640 (a 1280 × 720 screen maximized): not gated. It was measured only before the compact layout (above). It has not been re-measured with compact spacing; `long-labels-small-windows.ps1 -Sizes 720x640` runs it. Arithmetic, not a measurement: compact spacing adds about 34 px to the panel and takes about 10 px from the fields, which leaves the Total box short by roughly 10 to 30 px. Owner decision, 2026-12-24: scrolling is accepted at this height, so no layout change is planned for it. The fields scroll, and the layout keeps Confirm and Skip pinned below them (`MainWindow.xaml`). It stays not gated.
 - Windows narrower than 640 px: not measured.
 - Narrator speech order, 150% and 200% scale (the runner's display is fixed at 96 dpi), and the other high contrast schemes.
 
