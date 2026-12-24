@@ -23,8 +23,15 @@ function New-FoundryStandardAccount {
   param([Parameter(Mandatory)][string]$Tag)
   if ($Tag -notmatch '^[0-9a-f]{8}$') { throw "The tag must be eight lowercase hex digits: $Tag" }
   $name = "FoStd$Tag"
-  $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'.ToCharArray()
-  $password = -join (1..24 | ForEach-Object { $chars[[Security.Cryptography.RandomNumberGenerator]::GetInt32($chars.Length)] })
+  # Windows' password policy needs three of four kinds of character. A plain random draw from these sets lacks a digit about 2%
+  # of the time, and New-LocalUser then fails with InvalidPasswordException (the first MSIX run to create the account failed
+  # that way, run 51640340696). So the password holds one character of each kind, and the characters are shuffled.
+  $upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+  $lower = 'abcdefghijkmnopqrstuvwxyz'
+  $digits = '23456789'
+  $pick = { param([string]$set) $set[[Security.Cryptography.RandomNumberGenerator]::GetInt32($set.Length)] }
+  $chars = @((& $pick $upper), (& $pick $lower), (& $pick $digits)) + @(1..21 | ForEach-Object { & $pick ($upper + $lower + $digits) })
+  $password = -join ($chars | Sort-Object { Get-Random })
   $secure = ConvertTo-SecureString $password -AsPlainText -Force
   $password = $null
   New-LocalUser -Name $name -Password $secure -PasswordNeverExpires -AccountNeverExpires -Description 'Foundry UI drive, temporary' | Out-Null
