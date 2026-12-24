@@ -87,3 +87,25 @@ Ported from the unmerged `products/command-doctor-resolver` branch, onto this ap
 - The 88-case set from the older `products/command-doctor-resolution` branch: not ported.
 
 Checks (2026-12-19, Windows 11 Pro x64, .NET 10): `foundry check path-lens` passed with 0 warnings and 35/35 tests (was 27). Real-shell ground truth: 26 runs (was 19), all matching. Seeded benchmark: 32/32. The `foundry validate`: 19 apps valid. win-x64 Native AOT publish: 0 warnings, launch check passed. **Not verified:** the new notes in the real window, ARM64, PowerShell 7, and non-English where.exe output. Status remains prototype, with no superiority claim.
+
+## Finding which file a command runs: measured answers (2026-12-24)
+Run with `tests/PathLens.Tests/Fixtures/measure-which-command.ps1.txt`, as administrator, on two GitHub-hosted machines: Windows 11 Enterprise 10.0.26200 (ARM64) and Windows Server 2025 10.0.26100 (x64), with cmd.exe, Windows PowerShell 5.1 and PowerShell 7.6.11. Both gave the same results ([run](https://github.com/streamentry/windows-foundry/actions/runs/51562795298); its logs expire, so the results are copied here).
+
+| Case | cmd.exe runs | `where` lists first | PowerShell 5.1 and 7 run |
+|---|---|---|---|
+| Two PATH folders hold `tool.cmd` | First folder | First folder | First folder |
+| The current folder also holds it | Current folder | Current folder | PATH copy |
+| `mixed.cmd`, `mixed.exe`, `mixed.ps1` in one folder | `mixed.exe` | **`mixed.cmd`** | `mixed.ps1` |
+| Quoted PATH entry | The file | **Nothing**, exit 1 | Not recognized |
+| `dir.cmd` on PATH | Built-in `dir` | **`dir.cmd`** | Alias for `Get-ChildItem` (`Get-Command` only, not run) |
+
+`Get-Command` agreed with what PowerShell ran in rows 1, 3 and 4; it was not asked in row 2.
+
+- `where tool` in PowerShell prints nothing (`where` is an alias); `where.exe tool` works. `where /q` exits 0 when found and 1 when not.
+- `curl` is an alias for `Invoke-WebRequest` in PowerShell 5.1 and `curl.exe` in 7. `where.exe curl` gives `curl.exe` in both.
+- An environment block made for a new process has the system PATH first, then the user PATH. An already open process kept its old PATH; setting `$env:Path` from the saved machine and user values fixed it.
+- The Python Store alias existed only on Server 2025 (0 bytes, reparse point). `where python` and `Get-Command python` both name it; `python --version` prints "Python was not found..." and exits 9009.
+
+Not tested: a home PC, Windows Terminal, the Settings pages, a real Python beside the alias. PowerShell 7 was measured with the shell itself, not with this app, which does not support it.
+
+The public guide `/windows/guides/which-command-windows/` uses these results (`site/src/data/guides.ts`). Update both together.

@@ -1,6 +1,7 @@
 // Post-build gate for dist/: every page has the SEO basics, valid JSON-LD, internal
 // links that resolve, and a Store link on every released app's page and on no other app's.
-// Every guide is listed in the sitemap and llms.txt, linked both ways with its app, and shows its commands intact.
+// Every guide is listed in the sitemap and llms.txt, linked both ways with its app, backed by a record in
+// the app's PRODUCT.md, and shows its commands intact.
 // For each language: the right lang and dir, reciprocal hreflang with x-default,
 // title and description lengths, no English left in a translated page, and llms files.
 //
@@ -159,6 +160,8 @@ for (const l of built) {
     const app = apps.find((a) => a.id === g.appId);
     const html = page(path);
     if (!app) errors.push(`guide ${g.id}: app ${g.appId} is not listed`);
+    const product = fileURLToPath(new URL(`../../apps/${g.appId}/PRODUCT.md`, import.meta.url));
+    if (l === sourceLocale && !(existsSync(product) && readFileSync(product, 'utf8').includes(`/windows${path}`))) errors.push(`guide ${g.id}: its measurements are not recorded in apps/${g.appId}/PRODUCT.md`);
     if (!html) {
       errors.push(`guide ${g.id}: no page at ${url}`);
       continue;
