@@ -1,8 +1,9 @@
 // llms.txt and llms-full.txt for one locale, built from the same catalog and FAQ
 // as the pages. The en-US root llms.txt also lists every other built language.
 
+import { releases } from '../data/releases';
 import { factsCheckedOn, parentName, repoUrl, siteName } from '../data/site';
-import { builtLocales, content, localeAbsolute, sourceLocale, strings, type Locale } from './index';
+import { builtLocales, content, localeAbsolute, releasedCount, sourceLocale, strings, type Locale } from './index';
 
 export function llmsTxt(locale: Locale): string {
   const s = strings(locale);
@@ -10,12 +11,12 @@ export function llmsTxt(locale: Locale): string {
   const url = (p: string) => localeAbsolute(locale, p);
   const sections = categories
     .map((c) => {
-      const lines = apps.filter((a) => a.category === c.id).map((a) => `- [${a.name}](${url(`/${a.path}/`)}): ${a.tagline}`);
+      const lines = apps.filter((a) => a.category === c.id).map((a) => `- [${a.name}](${url(`/${a.path}/`)}): ${a.tagline}${releases.has(a.id) ? ` ${s.t('llms.store')}: ${releases.get(a.id)!.url}` : ''}`);
       return `## ${c.name}\n\n${lines.join('\n')}`;
     })
     .join('\n\n');
   const facts = (['factStatus', 'factPlatform', 'factOffline', 'factMeasured', 'factSafety', 'factBar', 'factSource'] as const)
-    .map((k) => `- ${s.t(`llms.${k}`, { count: s.number(apps.length), repoUrl })}`)
+    .map((k) => `- ${s.t(`llms.${k}`, { count: s.number(apps.length), released: s.number(releasedCount), repoUrl })}`)
     .join('\n');
   const others = builtLocales.filter((l) => l !== locale);
   const languages =
@@ -52,7 +53,7 @@ export function llmsFullTxt(locale: Locale): string {
 
 ${s.t('llms.url')}: ${localeAbsolute(locale, `/${a.path}/`)}
 ${s.t('llms.category')}: ${cat}
-${s.t('llms.status')}
+${releases.has(a.id) ? `${s.t('llms.statusReleased')}\n${s.t('llms.store')}: ${releases.get(a.id)!.url}` : s.t('llms.status')}
 ${s.t('llms.for')}: ${a.audience}
 ${s.t('llms.notes')}: ${repoUrl}/blob/main/apps/${a.id}/PRODUCT.md
 

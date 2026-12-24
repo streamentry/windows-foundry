@@ -1,6 +1,6 @@
 # Bug Report Capsule
 
-Status: prototype. No signed installer, release approval, incumbent benchmark or user study.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. No incumbent benchmark or user study.
 
 ## Implemented slice (2026-12-15)
 A step-by-step bug report with pictures of one window the user chooses, solid masks, and a ZIP that is checked after it is written.

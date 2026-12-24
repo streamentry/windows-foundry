@@ -1,6 +1,6 @@
 # Intentional Focus
 
-Status: prototype; no production release or measured competitive advantage.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. No measured competitive advantage.
 
 ## Implemented slice
 Voluntary focus session with explicit next action, monotonic countdown, pause/resume and end. Local session only; no app blocking, surveillance or punishment. Only anonymous usage statistics are sent (on by default, off in Settings); they never include session content. Expiry prompts the user to choose the next action. No automatic recurring schedules or claim of productivity/mental-health benefit.

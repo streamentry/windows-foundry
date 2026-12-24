@@ -1,6 +1,6 @@
 # Desktop Reset
 
-Status: prototype; no production release. Shortcut repair after a PC or account move is implemented and measured below against Windows' own broken-shortcut resolver; Fences has not been run.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. Shortcut repair after a PC or account move is implemented and measured below against Windows' own broken-shortcut resolver; Fences has not been run.
 
 ## Implemented slice
 Preview and explicitly copy top-level .lnk and .url shortcut files between two separate user-selected local folders. No overwrites, no file relocation, no execution of shortcuts, no shell injection. Compare source hashes at preview and copy time; verify bytes written; report conflicts and failures. Useful for backing up desktop shortcuts and restoring missing links from one's own backup.

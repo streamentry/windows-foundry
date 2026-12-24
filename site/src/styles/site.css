@@ -340,6 +340,12 @@ main,
   font-variant-numeric: tabular-nums;
 }
 
+/* The one worded value: at number size it overflowed the page. */
+.ledger dd a {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
 .ledger-note {
   font-size: var(--text-small);
   color: var(--ink-muted);
@@ -506,6 +512,24 @@ main,
   border-radius: 999px;
   padding: 0.2rem 0.6rem;
   white-space: nowrap;
+}
+
+.store-link {
+  margin: 1.25rem 0 0;
+}
+
+.store-link a {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  background: var(--hue);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.store-link a:hover {
+  text-decoration: underline;
 }
 
 /* ── Bar and FAQ ──────────────────────────────────────────── */

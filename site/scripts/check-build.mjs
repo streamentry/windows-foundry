@@ -1,5 +1,5 @@
 // Post-build gate for dist/: every page has the SEO basics, valid JSON-LD, internal
-// links that resolve, and no download or store claim while nothing is released.
+// links that resolve, and a Store link on every released app's page and on no other app's.
 // For each language: the right lang and dir, reciprocal hreflang with x-default,
 // title and description lengths, no English left in a translated page, and llms files.
 //
@@ -9,6 +9,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apps } from '../src/data/apps.ts';
+import { releases } from '../src/data/releases.ts';
 import { locales, pseudoLocales, sourceLocale } from '../src/data/locales.ts';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -78,7 +80,13 @@ for (const file of pages) {
       errors.push(`${rel}: invalid JSON-LD (${e.message})`);
     }
   }
-  if (/download now|get it from microsoft|apps\.microsoft\.com|winget install/i.test(html)) errors.push(`${rel}: claims a download that does not exist`);
+  if (/download now|get it from microsoft|winget install/i.test(html)) errors.push(`${rel}: claims a download that does not exist`);
+  // A Store link needs a Live row in docs/STORE_RELEASE_TRACKER.md, and belongs on that app's page only.
+  const pageApp = apps.find((a) => rel.split(sep).at(-2) === a.path);
+  const storeUrl = pageApp && releases.get(pageApp.id)?.url;
+  const storeLinks = html.match(/https?:\/\/apps\.microsoft\.com[^"'<\s]*/g) ?? [];
+  if (storeLinks.some((u) => u !== storeUrl)) errors.push(`${rel}: links a Store listing the tracker does not record as live for this page`);
+  if (storeUrl && !html.includes(`href="${storeUrl}"`)) errors.push(`${rel}: released app has no Store link`);
   for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const local = url.startsWith(origin + base) ? url.slice(origin.length) : url;
     if (local.startsWith(base) && !resolves(local)) errors.push(`${rel}: broken link ${url}`);

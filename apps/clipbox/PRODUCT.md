@@ -1,6 +1,6 @@
 # Private ClipBox
 
-Status: prototype; no production release. Opt-in allowlist capture is implemented and measured below against CopyQ 17.0.0: equal capture from the allowed app, far less unwanted retention. Retrieval speed with users is not measured.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. Opt-in allowlist capture is implemented and measured below against CopyQ 17.0.0: equal capture from the allowed app, far less unwanted retention. Retrieval speed with users is not measured.
 
 ## Implemented slice
 Explicit manual snippet entry or paste into the app, plus opt-in capture (off by default) of text copied from apps the user names. Search session-only named snippets; expire after 5, 30 or 60 minutes; clear all; explicitly copy a selected unexpired item. No clipboard monitoring, background capture or persistence. Copy requests opt out of Windows clipboard history and roaming; failure is reported without fallback. This does not guarantee that other applications cannot read clipboard content.

@@ -64,11 +64,11 @@ The site follows the Lumi brand ([RunLumi/brand.runlumi DESIGN.md](https://githu
   `src/data/site.ts` when you re-check.
 - `src/data/manifests.ts` reads every `apps/*/app.foundry.json` at build time. The build
   fails if an app is missing from the site (or from `unlisted`), or if a listed app's
-  status is no longer `beta`. When an app is released, add its download and
-  update the copy before changing its status.
+  status is no longer `beta`. Release status and Store links come from the **Live** rows
+  of `docs/STORE_RELEASE_TRACKER.md`, read by `src/data/releases.ts`.
 - Icons are copied from `apps/<slug>/assets/` at build time; the site keeps no copy.
 - `npm run check` fails on a missing title, description or canonical, invalid JSON-LD,
-  a broken internal link, an unresolvable sitemap URL, any download or Store claim, or
+  a broken internal link, an unresolvable sitemap URL, a Store link the tracker does not record, or
   any of the language checks above. It runs with Node's TypeScript stripping (Node 22.13+) so it can
   read `src/data/locales.ts`.
 

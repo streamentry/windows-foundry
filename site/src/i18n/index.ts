@@ -10,6 +10,7 @@
 import { apps, categories, type AppEntry, type Category } from '../data/apps';
 import { faq, type Faq } from '../data/faq';
 import { catalogProblems, isPseudo, locales, pseudoLocales, sourceLocale, type Locale } from '../data/locales';
+import { releases } from '../data/releases';
 import { absolute, href } from '../data/site';
 import { audit, auditProblems, pseudo, sourceStrings, type TranslationFile } from './core';
 import type { UiKey } from './ui';
@@ -89,6 +90,9 @@ export function strings(l: Locale): Strings {
   };
 }
 
+/** Listed apps with a live Microsoft Store listing. */
+export const releasedCount = apps.filter((a) => releases.has(a.id)).length;
+
 export interface Content {
   readonly categories: readonly Category[];
   readonly apps: readonly AppEntry[];
@@ -99,6 +103,7 @@ export interface Content {
 export function content(l: Locale): Content {
   const s = (key: string) => lookup(l, key);
   const count = strings(l).number(apps.length);
+  const released = strings(l).number(releasedCount);
   return {
     categories: categories.map((c) => ({ ...c, name: s(`category.${c.id}.name`), blurb: s(`category.${c.id}.blurb`) })),
     apps: apps.map((a) => {
@@ -114,7 +119,7 @@ export function content(l: Locale): Content {
         evidence: a.evidence && { result: s(`${p}.evidence.result`), caveat: s(`${p}.evidence.caveat`) },
       };
     }),
-    faq: faq.map((f) => ({ ...f, q: fill(s(`faq.${f.id}.q`), { count }), a: fill(s(`faq.${f.id}.a`), { count }) })),
+    faq: faq.map((f) => ({ ...f, q: fill(s(`faq.${f.id}.q`), { count, released }), a: fill(s(`faq.${f.id}.a`), { count, released }) })),
   };
 }
 

@@ -1,6 +1,6 @@
 # Path Lens
 
-Status: prototype; no signed installer or release approval.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met.
 
 Inspect the raw Windows PATH, highlight duplicates/empty entries and copy a reviewed cleanup proposal without writing registry state.
 

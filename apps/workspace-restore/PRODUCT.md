@@ -1,6 +1,6 @@
 # Project Recovery
 
-Status: prototype; no production release. On a synthetic 12-resource project it beat a tuned PowerToys Workspaces 0.102.3290.0 on recovery time, duplicates and reporting (below). One machine; layout, links and a missing monitor are not covered.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. On a synthetic 12-resource project it beat a tuned PowerToys Workspaces 0.102.3290.0 on recovery time, duplicates and reporting (below). One machine; layout, links and a missing monitor are not covered.
 
 ## Implemented slice
 Explicit, portable project checkpoint: title, next action (idea #9), user-entered local file/folder paths and HTTP(S) links. Save a new JSON checkpoint to a user-selected local path without overwriting; load and validate a checkpoint; inspect which local resources exist; explicitly open one verified folder or HTTP(S) URL. Files are verified but not automatically launched. Nothing closes or restores unrelated windows. URLs are never probed in the background.

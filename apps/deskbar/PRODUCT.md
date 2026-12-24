@@ -1,6 +1,6 @@
 # QuietBar Travel
 
-Status: prototype; no production release. Event-driven updates are implemented and its own CPU cost is measured below against the previous build; YASB has not been run.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. Event-driven updates are implemented and its own CPU cost is measured below against the previous build; YASB has not been run.
 
 ## Implemented slice
 A native window showing local clock, battery charge/power status, connection state, physical memory load and CPU utilization calculated from successive Windows GetSystemTimes snapshots. User may pause updates; the widgets make no network requests, and the only traffic is anonymous usage statistics (off in Settings). Updates are event-driven (see below); no taskbar injection, scripts, system setting changes or external dependency.
