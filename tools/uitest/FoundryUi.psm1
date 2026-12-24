@@ -23,14 +23,13 @@ function Start-FoundryApp {
   <# Starts an app and waits for its top-level UI Automation window. Returns @{ Process; Window; StartupMs }.
      With -AppUserModelId (<PackageFamilyName>!App of an installed MSIX package) the app is activated through the shell,
      so it runs with its package identity, and its process is the one whose executable path is -Exe.
-     With -AppUserModelId and -Credential the activation is run as that local user (its own logon session), so the app
-     gets that user's package identity and profile; the package must be registered for that user and -WorkingDirectory
-     must be a folder that user can read.
      With -Credential the app runs as that local user (Start-Process -Credential). The app inherits the caller's
      environment, so put the user's TEMP, LOCALAPPDATA and similar values in -Environment, and make -WorkingDirectory a
-     folder that user can read. #>
+     folder that user can read.
+     With -AppUserModelId and -Activate, the scriptblock performs the activation instead of the default shell call (for
+     example, in another user's logon session, see FoundryAccount.psm1); the process and window are still found here. #>
   param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @(), [hashtable]$Environment = @{}, [int]$TimeoutSeconds = 30, [string]$AppUserModelId = '',
-    [pscredential]$Credential, [string]$WorkingDirectory = '')
+    [pscredential]$Credential, [string]$WorkingDirectory = '', [scriptblock]$Activate = $null)
   if (-not (Test-Path $Exe)) { throw "App executable not found: $Exe" }
   $saved = @{}
   foreach ($k in $Environment.Keys) { $saved[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $Environment[$k]) }
@@ -38,20 +37,10 @@ function Start-FoundryApp {
     $clock = [Diagnostics.Stopwatch]::StartNew()
     if ($AppUserModelId) {
       if ($Arguments.Count) { throw 'Arguments cannot be passed with -AppUserModelId.' }
+      if ($Credential) { throw '-Credential cannot be combined with -AppUserModelId.' }
       $name = [IO.Path]::GetFileNameWithoutExtension($Exe)
       $before = @(Get-Process -Name $name -ErrorAction SilentlyContinue | ForEach-Object Id)
-      if ($Credential) {
-        if (-not $WorkingDirectory) { throw '-WorkingDirectory must be a folder the user can read when -Credential and -AppUserModelId are given.' }
-        # A small launcher runs as the user and asks the shell to activate the app. It exits at once; the app is not its child.
-        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("Start-Process 'shell:AppsFolder\$AppUserModelId'"))
-        # No -WindowStyle: see Invoke-FoundryAccountScript in FoundryAccount.psm1.
-        $launcher = Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -NonInteractive -EncodedCommand $encoded" `
-          -Credential $Credential -WorkingDirectory $WorkingDirectory -PassThru
-        if (-not $launcher.WaitForExit(60000)) { throw "The activation launcher for $($Credential.UserName) did not exit within 60 s." }
-        if ($launcher.ExitCode -ne 0) { throw "The activation launcher for $($Credential.UserName) exited with code $($launcher.ExitCode)." }
-      } else {
-        Start-Process "shell:AppsFolder\$AppUserModelId"
-      }
+      if ($Activate) { & $Activate } else { Start-Process "shell:AppsFolder\$AppUserModelId" }
       $process = $null
       while (-not $process -and $clock.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
         Start-Sleep -Milliseconds 100

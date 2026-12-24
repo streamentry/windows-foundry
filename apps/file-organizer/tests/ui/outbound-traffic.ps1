@@ -182,6 +182,7 @@ $journalRoots = @()
 $journalName = ''
 $account = $null
 $workspace = $null
+$session = $null
 $registration = $null
 $cleanupFailure = $null
 $sandbox = ''
@@ -200,8 +201,8 @@ function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalNa
 
 function Open-App {
   if ($account -and $AppUserModelId) {
-    # The installed app is activated in the account's own logon session, so it has that account's package identity and profile.
-    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId -Credential $account.Credential -WorkingDirectory $workspace.Work -TimeoutSeconds 120
+    # The installed app is activated in the account's own logon session (its worker), so it has that account's package identity.
+    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId -TimeoutSeconds 120 -Activate { Invoke-FoundryPackageActivation -AppUserModelId $AppUserModelId -Session $session }
     $processUser = Get-FoundryProcessUser -ProcessId $app.Process.Id
     $runAs['processUser'] = $processUser
     if ($processUser -ne $account.Name) { Stop-FoundryApp $app; throw "The app runs as '$processUser', not as $($account.Name)" }
@@ -280,7 +281,8 @@ try {
       $workspace = New-FoundryAccountSandbox -Tag $tag -Account $account.Name -Prefix 'FoundryOutbound'
       $sandbox = $workspace.Root
       $inbox = Join-Path $workspace.Work 'inbox'
-      $registration = Register-FoundryPackageForAccount -AppUserModelId $AppUserModelId -Account $account -Sandbox $workspace
+      $session = Start-FoundryAccountSession -Account $account -Sandbox $workspace
+      $registration = Register-FoundryPackageForAccount -AppUserModelId $AppUserModelId -Session $session
       $runAs['registeredForAccount'] = $registration.Registered
       if (-not $registration.Ok) { throw "Registering the package for $($account.Name) failed: $($registration.Error)" }
       $runAs['profileAfterRegistration'] = [bool](Test-Path -LiteralPath $account.Profile)
@@ -427,15 +429,22 @@ try {
   $journal = if ($journalRoots.Count -and $journalName) { Get-Journal } else { $null }
   if ($result -eq 'passed' -and $journal) { Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue }
   if ($registration) {
-    # The package leaves the account before the account is removed, while the account can still log on to do it. A failure
+    # The package leaves the account before the account is removed, while its worker still holds the logon session. A failure
     # here fails the run, because the runner would keep a registration for a removed account.
     try {
-      $unregistered = Unregister-FoundryPackageForAccount -Registration $registration -Account $account -Sandbox $workspace
+      $unregistered = Unregister-FoundryPackageForAccount -Registration $registration -Session $session
       $runAs['removedForAccount'] = $unregistered.Removed
       if (-not $unregistered.Ok) { throw $unregistered.Error }
     } catch {
       $result = 'failed'
       $cleanupFailure = "removing the package from the account failed: $_"
+      Write-Host "FAILED: $cleanupFailure"
+    }
+  }
+  if ($session) {
+    try { Stop-FoundryAccountSession -Session $session } catch {
+      $result = 'failed'
+      $cleanupFailure = "stopping the account's worker failed: $_"
       Write-Host "FAILED: $cleanupFailure"
     }
   }

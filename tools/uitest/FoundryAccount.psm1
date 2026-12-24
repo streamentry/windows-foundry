@@ -84,11 +84,36 @@ function Remove-FoundryStandardAccount {
   [ordered]@{ accountRemoved = $accountRemoved; profileRemoved = -not (Test-Path -LiteralPath $Account.Profile) }
 }
 
+# A package installed for the administrator can be registered for a standard account, activated and removed for it, but only
+# while the account's logon session is open: a -Credential process that ends takes its logon session with it, and removing the
+# package then failed with "a user was logged off" (MSIX run 51638037185). So one worker process stays logged on as the account
+# for the whole drive, and every step is sent to it as a job. Jobs are short scripts in <control>\jobs, run in order by the
+# worker, and each leaves <results>\<job>.status.json. Do not use exit in a job: it would end the worker.
+$script:FoundryWorkerScript = @'
+param([Parameter(Mandatory)][string]$Control, [Parameter(Mandatory)][string]$Results)
+$jobs = Join-Path $Control 'jobs'
+$stop = Join-Path $Control 'stop.flag'
+while (-not (Test-Path -LiteralPath $stop)) {
+  foreach ($file in @(Get-ChildItem -LiteralPath $jobs -Filter '*.ps1' -File | Sort-Object Name)) {
+    $status = [ordered]@{ job = $file.BaseName; user = $env:USERNAME; ok = $false; error = $null }
+    try {
+      & $file.FullName
+      $status['ok'] = $true
+    } catch {
+      $status['error'] = "$($_.Exception.GetType().FullName): $($_.Exception.Message)"
+    }
+    [pscustomobject]$status | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Results "$($file.BaseName).status.json") -Encoding utf8
+    Remove-Item -LiteralPath $file.FullName -Force
+  }
+  Start-Sleep -Milliseconds 300
+}
+'@
+
 function New-FoundryAccountSandbox {
-  <# Makes <ProgramData>\<Prefix>-<Tag> with three folders and gives the account rights to them: work (modify; a drive's inbox
-     lives here), results (modify; the account writes the result of each command here) and control (read; the administrator
-     writes the plans here). Nothing is copied: a package installed for the administrator runs from its own folder, which the
-     account can read. Returns @{ Root; Work; Results; Control }. -Tag is eight lowercase hex digits. #>
+  <# Makes <ProgramData>\<Prefix>-<Tag> with three folders, all of which the account can modify: work (a drive's inbox lives
+     here), results (the account's job results) and control (plans, jobs, the worker script and its stop flag). Nothing is
+     copied: a package installed for the administrator runs from its own folder, which the account can read.
+     Returns @{ Root; Work; Results; Control }. -Tag is eight lowercase hex digits. #>
   param([Parameter(Mandatory)][string]$Tag, [Parameter(Mandatory)][string]$Account, [string]$Prefix = 'FoundryUi')
   if ($Tag -notmatch '^[0-9a-f]{8}$') { throw "The tag must be eight lowercase hex digits: $Tag" }
   $root = Join-Path $env:ProgramData "$Prefix-$Tag"
@@ -98,35 +123,53 @@ function New-FoundryAccountSandbox {
     Results = (Join-Path $root 'results')
     Control = (Join-Path $root 'control')
   }
-  New-Item -ItemType Directory -Force -Path $sandbox.Work, $sandbox.Results, $sandbox.Control | Out-Null
-  Grant-FoundryAccountFolder -Path $sandbox.Work -Account $Account -Access Modify
-  Grant-FoundryAccountFolder -Path $sandbox.Results -Account $Account -Access Modify
-  Grant-FoundryAccountFolder -Path $sandbox.Control -Account $Account -Access Read
+  New-Item -ItemType Directory -Force -Path $sandbox.Work, $sandbox.Results, (Join-Path $sandbox.Control 'jobs') | Out-Null
+  foreach ($folder in $sandbox.Work, $sandbox.Results, $sandbox.Control) { Grant-FoundryAccountFolder -Path $folder -Account $Account -Access Modify }
   $sandbox
 }
 
-function Invoke-FoundryAccountScript {
-  <# Runs a PowerShell script as the standard account, in a logon session of that account, and waits up to -TimeoutSeconds.
-     The text is saved as <Sandbox.Control>\<Name>.ps1, a folder the account can read, and run with -File, so the command line
-     stays short. Returns the exit code. The script's working directory is the sandbox's work folder.
-     Why not an encoded command or a window style: on GitHub's runner, a long -EncodedCommand and -WindowStyle Hidden each
-     failed to start as the account (MSIX run 51633337454, 51635359928); a short command in both forms started (probe run
-     51637359382). #>
-  param([Parameter(Mandatory)]$Account, [Parameter(Mandatory)][string]$Name, [Parameter(Mandatory)][string]$Text,
-    [Parameter(Mandatory)]$Sandbox, [int]$TimeoutSeconds = 600)
-  $path = Join-Path $Sandbox.Control "$Name.ps1"
-  Set-Content -LiteralPath $path -Value $Text -Encoding utf8
+function Start-FoundryAccountSession {
+  <# Starts the worker as the account (-Credential) and returns @{ Account; Sandbox; Process; Sequence }. Stop it with
+     Stop-FoundryAccountSession, before the account is removed. Send work with Invoke-FoundryAccountJob. #>
+  param([Parameter(Mandatory)]$Account, [Parameter(Mandatory)]$Sandbox)
+  $worker = Join-Path $Sandbox.Control 'worker.ps1'
+  Set-Content -LiteralPath $worker -Value $script:FoundryWorkerScript -Encoding utf8
+  $arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$worker`" -Control `"$($Sandbox.Control)`" -Results `"$($Sandbox.Results)`""
   try {
-    $process = Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$path`"" `
-      -Credential $Account.Credential -WorkingDirectory $Sandbox.Work -PassThru
+    $process = Start-Process -FilePath 'powershell.exe' -ArgumentList $arguments -Credential $Account.Credential -WorkingDirectory $Sandbox.Work -PassThru
   } catch {
-    throw "Could not start powershell.exe as $($Account.Name) ($($_.Exception.GetType().FullName), HResult $($_.Exception.HResult)): $($_.Exception.Message)"
+    throw "Could not start the worker as $($Account.Name) ($($_.Exception.GetType().FullName), HResult $($_.Exception.HResult)): $($_.Exception.Message)"
   }
-  if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
-    Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
-    throw "The script $Name did not finish as $($Account.Name) within $TimeoutSeconds s."
+  [pscustomobject]@{ Account = $Account; Sandbox = $Sandbox; Process = $process; Sequence = 0 }
+}
+
+function Invoke-FoundryAccountJob {
+  <# Runs a PowerShell script in the account's worker and waits for it. Returns its status: @{ ok; error }. An error inside the
+     script fails the job; the worker continues with the next one. #>
+  param([Parameter(Mandatory)]$Session, [Parameter(Mandatory)][string]$Name, [Parameter(Mandatory)][string]$Text, [int]$TimeoutSeconds = 600)
+  if ($Session.Process.HasExited) { throw "The account's worker for $($Session.Account.Name) has ended (exit code $($Session.Process.ExitCode))." }
+  $Session.Sequence++
+  $id = '{0:D3}-{1}' -f $Session.Sequence, $Name
+  $job = Join-Path $Session.Sandbox.Control "jobs\$id.ps1"
+  Set-Content -LiteralPath "$job.tmp" -Value $Text -Encoding utf8
+  Rename-Item -LiteralPath "$job.tmp" -NewName "$id.ps1"
+  $statusPath = Join-Path $Session.Sandbox.Results "$id.status.json"
+  $clock = [Diagnostics.Stopwatch]::StartNew()
+  while ($true) {
+    if (Test-Path -LiteralPath $statusPath) {
+      try { return (Get-Content -Raw -LiteralPath $statusPath | ConvertFrom-Json) } catch { }   # still being written
+    }
+    if ($Session.Process.HasExited) { throw "The account's worker ended while job $id ran (exit code $($Session.Process.ExitCode))." }
+    if ($clock.Elapsed.TotalSeconds -gt $TimeoutSeconds) { throw "Job $id did not finish as $($Session.Account.Name) within $TimeoutSeconds s." }
+    Start-Sleep -Milliseconds 200
   }
-  $process.ExitCode
+}
+
+function Stop-FoundryAccountSession {
+  <# Asks the worker to finish, waits up to 20 s and then stops it. Safe to call when the worker has already ended. #>
+  param([Parameter(Mandatory)]$Session)
+  New-Item -ItemType File -Force -Path (Join-Path $Session.Sandbox.Control 'stop.flag') | Out-Null
+  if (-not $Session.Process.WaitForExit(20000)) { Stop-Process -Id $Session.Process.Id -Force -ErrorAction SilentlyContinue }
 }
 
 function Get-FoundryPackageRegistrationOrder {
@@ -151,11 +194,11 @@ function Get-FoundryPackageRegistrationOrder {
 }
 
 function Register-FoundryPackageForAccount {
-  <# Registers the installed package named by -AppUserModelId (<PackageFamilyName>!App) and its dependencies for the standard
-     account, from their installed folders, so the account can start the app by its app user model id. Nothing is copied.
-     Returns @{ Ok; Registered = @(full names this call registered, in order); Error }. It does not throw when the account's
-     registration fails, so the caller can remove what was registered. Throws before any change when a dependency is missing. #>
-  param([Parameter(Mandatory)][string]$AppUserModelId, [Parameter(Mandatory)]$Account, [Parameter(Mandatory)]$Sandbox)
+  <# Registers the installed package named by -AppUserModelId (<PackageFamilyName>!App) and its dependencies for the account of
+     -Session, from their installed folders, dependencies first. Nothing is copied. Returns @{ Ok; Registered = @(full names this
+     call registered, in order); Error }. It does not throw when the account's registration fails, so the caller can remove what
+     was registered. Throws before any change when a dependency is missing for the administrator. #>
+  param([Parameter(Mandatory)][string]$AppUserModelId, [Parameter(Mandatory)]$Session)
   $family = $AppUserModelId.Split('!')[0]
   $app = Get-AppxPackage | Where-Object { $_.PackageFamilyName -eq $family } | Select-Object -First 1
   if (-not $app) { throw "No package in family $family is installed for the administrator." }
@@ -165,9 +208,9 @@ function Register-FoundryPackageForAccount {
   $items = @($packages | ForEach-Object {
       [ordered]@{ name = $_.Name; fullName = $_.PackageFullName; manifest = (Join-Path $_.InstallLocation 'AppxManifest.xml') }
     })
-  $plan = Join-Path $Sandbox.Control 'register-plan.json'
+  $plan = Join-Path $Session.Sandbox.Control 'register-plan.json'
   [IO.File]::WriteAllText($plan, (ConvertTo-Json -InputObject ([ordered]@{ items = $items }) -Depth 4), [Text.UTF8Encoding]::new($false))
-  $result = Join-Path $Sandbox.Results 'register.json'
+  $result = Join-Path $Session.Sandbox.Results 'register.json'
   $script = @'
 $ErrorActionPreference = 'Stop'
 $registered = @()
@@ -184,27 +227,25 @@ try {
 } catch { $failure = $_.Exception.Message }
 [pscustomobject]@{ ok = ($null -eq $failure); user = $env:USERNAME; registered = @($registered); error = $failure } |
   ConvertTo-Json -Depth 3 | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
-exit ([int]($null -ne $failure))
 '@
-  $command = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
-  $exit = Invoke-FoundryAccountScript -Account $Account -Name 'register' -Text $command -Sandbox $Sandbox
-  if (-not (Test-Path -LiteralPath $result)) {
-    return [pscustomobject]@{ Ok = $false; Registered = @(); Error = "the account's script wrote no result (exit $exit)" }
-  }
-  $answer = Get-Content -Raw -LiteralPath $result | ConvertFrom-Json
-  [pscustomobject]@{ Ok = [bool]$answer.ok; Registered = @($answer.registered | Where-Object { $_ }); Error = $answer.error }
+  $text = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
+  $job = Invoke-FoundryAccountJob -Session $Session -Name 'register' -Text $text -TimeoutSeconds 900
+  $answer = if (Test-Path -LiteralPath $result) { Get-Content -Raw -LiteralPath $result | ConvertFrom-Json } else { $null }
+  $failureText = if (-not $job.ok) { $job.error } elseif ($answer) { $answer.error } else { 'the account wrote no result' }
+  $registeredNames = if ($answer) { @($answer.registered | Where-Object { $_ }) } else { @() }
+  [pscustomobject]@{ Ok = [bool]($job.ok -and $answer -and $answer.ok); Registered = $registeredNames; Error = $failureText }
 }
 
 function Unregister-FoundryPackageForAccount {
-  <# Removes, for the standard account, the packages that Register-FoundryPackageForAccount registered, the app first. Returns
-     @{ Ok; Removed = @(full names removed); Error }. Packages that were registered for the account before are left alone. #>
-  param($Registration, [Parameter(Mandatory)]$Account, [Parameter(Mandatory)]$Sandbox)
+  <# Removes, for the account of -Session, the packages that Register-FoundryPackageForAccount registered, the app first. Returns
+     @{ Ok; Removed = @(full names removed); Error }. Packages the account had before are left alone. #>
+  param($Registration, [Parameter(Mandatory)]$Session)
   $names = @($Registration.Registered | Where-Object { $_ })
   if (-not $names.Count) { return [pscustomobject]@{ Ok = $true; Removed = @(); Error = $null } }
   [array]::Reverse($names)
-  $plan = Join-Path $Sandbox.Control 'unregister-plan.json'
+  $plan = Join-Path $Session.Sandbox.Control 'unregister-plan.json'
   [IO.File]::WriteAllText($plan, (ConvertTo-Json -InputObject ([ordered]@{ fullNames = $names }) -Depth 3), [Text.UTF8Encoding]::new($false))
-  $result = Join-Path $Sandbox.Results 'unregister.json'
+  $result = Join-Path $Session.Sandbox.Results 'unregister.json'
   $script = @'
 $ErrorActionPreference = 'Stop'
 $removed = @()
@@ -218,15 +259,22 @@ try {
 } catch { $failure = $_.Exception.Message }
 [pscustomobject]@{ ok = ($null -eq $failure); user = $env:USERNAME; removed = @($removed); error = $failure } |
   ConvertTo-Json -Depth 3 | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
-exit ([int]($null -ne $failure))
 '@
-  $command = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
-  $exit = Invoke-FoundryAccountScript -Account $Account -Name 'unregister' -Text $command -Sandbox $Sandbox
-  if (-not (Test-Path -LiteralPath $result)) {
-    return [pscustomobject]@{ Ok = $false; Removed = @(); Error = "the account's script wrote no result (exit $exit)" }
-  }
-  $answer = Get-Content -Raw -LiteralPath $result | ConvertFrom-Json
-  [pscustomobject]@{ Ok = [bool]$answer.ok; Removed = @($answer.removed | Where-Object { $_ }); Error = $answer.error }
+  $text = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
+  $job = Invoke-FoundryAccountJob -Session $Session -Name 'unregister' -Text $text -TimeoutSeconds 900
+  $answer = if (Test-Path -LiteralPath $result) { Get-Content -Raw -LiteralPath $result | ConvertFrom-Json } else { $null }
+  $failureText = if (-not $job.ok) { $job.error } elseif ($answer) { $answer.error } else { 'the account wrote no result' }
+  $removedNames = if ($answer) { @($answer.removed | Where-Object { $_ }) } else { @() }
+  [pscustomobject]@{ Ok = [bool]($job.ok -and $answer -and $answer.ok); Removed = $removedNames; Error = $failureText }
 }
 
-Export-ModuleMember -Function Assert-FoundryElevated, New-FoundryStandardAccount, Grant-FoundryAccountFolder, New-FoundryAccountWorkspace, Get-FoundryProcessUser, Remove-FoundryStandardAccount, New-FoundryAccountSandbox, Invoke-FoundryAccountScript, Get-FoundryPackageRegistrationOrder, Register-FoundryPackageForAccount, Unregister-FoundryPackageForAccount
+function Invoke-FoundryPackageActivation {
+  <# Starts the package's app (<PackageFamilyName>!App) through the shell, in the account's worker session. The caller finds the
+     app's process by its executable path and owner, as Start-FoundryApp does. #>
+  param([Parameter(Mandatory)][string]$AppUserModelId, [Parameter(Mandatory)]$Session)
+  $text = "`$ErrorActionPreference = 'Stop'`nStart-Process -FilePath 'shell:AppsFolder\$AppUserModelId'"
+  $job = Invoke-FoundryAccountJob -Session $Session -Name 'activate' -Text $text -TimeoutSeconds 120
+  if (-not $job.ok) { throw "Activating $AppUserModelId as $($Session.Account.Name) failed: $($job.error)" }
+}
+
+Export-ModuleMember -Function Assert-FoundryElevated, New-FoundryStandardAccount, Grant-FoundryAccountFolder, New-FoundryAccountWorkspace, Get-FoundryProcessUser, Remove-FoundryStandardAccount, New-FoundryAccountSandbox, Start-FoundryAccountSession, Invoke-FoundryAccountJob, Stop-FoundryAccountSession, Get-FoundryPackageRegistrationOrder, Register-FoundryPackageForAccount, Unregister-FoundryPackageForAccount, Invoke-FoundryPackageActivation
