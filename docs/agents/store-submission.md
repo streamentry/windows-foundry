@@ -58,6 +58,9 @@ What the pages do that looks like a fault:
 - Save stays grey right after an upload, and "Analyzing package" can stay on screen after the file was accepted. Reload.
 - "This package didn't finish processing. Remove it and upload it again." usually clears by itself. Reload once a minute for a few minutes before removing anything.
 - While packages are processing, Windows 10/11 Desktop is not ticked yet. Overview can still say Complete.
+- Keywords are not kept (seen 2026-12-24): the page shows them but saves an empty list, with typed input too. They are optional. Reload the listing to see what was saved.
+- After a refusal the button says "Resubmit for certification" and Pricing shows "Read only", so `pc.submit()` throws. Check the overview by eye: every other section Complete, both packages Validated, then press the button.
+- To replace packages in a refused submission, upload the higher version. The old files say they "will be removed after you save this page".
 - The warning that `runFullTrust` requires approval is expected.
 - A page can hang just after Submit. Reload the overview and read the status before pressing anything again.
 - Pages need about 10 seconds to load. Work in several tabs so the waits overlap (9 tabs at most in the built-in browser).
