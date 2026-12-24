@@ -22,8 +22,12 @@ public struct RECT { public int Left, Top, Right, Bottom; }
 function Start-FoundryApp {
   <# Starts an app and waits for its top-level UI Automation window. Returns @{ Process; Window; StartupMs }.
      With -AppUserModelId (<PackageFamilyName>!App of an installed MSIX package) the app is activated through the shell,
-     so it runs with its package identity, and its process is the one whose executable path is -Exe. #>
-  param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @(), [hashtable]$Environment = @{}, [int]$TimeoutSeconds = 30, [string]$AppUserModelId = '')
+     so it runs with its package identity, and its process is the one whose executable path is -Exe.
+     With -Credential the app runs as that local user (Start-Process -Credential). The app inherits the caller's
+     environment, so put the user's TEMP, LOCALAPPDATA and similar values in -Environment, and make -WorkingDirectory a
+     folder that user can read. #>
+  param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @(), [hashtable]$Environment = @{}, [int]$TimeoutSeconds = 30, [string]$AppUserModelId = '',
+    [pscredential]$Credential, [string]$WorkingDirectory = '')
   if (-not (Test-Path $Exe)) { throw "App executable not found: $Exe" }
   $saved = @{}
   foreach ($k in $Environment.Keys) { $saved[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $Environment[$k]) }
@@ -31,6 +35,7 @@ function Start-FoundryApp {
     $clock = [Diagnostics.Stopwatch]::StartNew()
     if ($AppUserModelId) {
       if ($Arguments.Count) { throw 'Arguments cannot be passed with -AppUserModelId.' }
+      if ($Credential) { throw '-Credential cannot be combined with -AppUserModelId.' }
       $name = [IO.Path]::GetFileNameWithoutExtension($Exe)
       $before = @(Get-Process -Name $name -ErrorAction SilentlyContinue | ForEach-Object Id)
       Start-Process "shell:AppsFolder\$AppUserModelId"
@@ -43,6 +48,8 @@ function Start-FoundryApp {
     } else {
       $start = @{ FilePath = $Exe; PassThru = $true }
       if ($Arguments.Count) { $start.ArgumentList = $Arguments }
+      if ($WorkingDirectory) { $start.WorkingDirectory = $WorkingDirectory }
+      if ($Credential) { $start.Credential = $Credential }
       $process = Start-Process @start
     }
   } finally {
