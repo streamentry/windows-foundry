@@ -105,24 +105,26 @@ function New-FoundryAccountSandbox {
   $sandbox
 }
 
-function Invoke-FoundryAccountCommand {
-  <# Runs one PowerShell command as the standard account, in a logon session of that account, and waits up to -TimeoutSeconds.
-     Returns the exit code. The command travels encoded, so the account needs no script file. -WorkingDirectory must be a folder
-     the account can use. #>
-  param([Parameter(Mandatory)]$Account, [Parameter(Mandatory)][string]$Command, [Parameter(Mandatory)][string]$WorkingDirectory,
-    [int]$TimeoutSeconds = 600)
-  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($Command))
-  # No -WindowStyle here: with -Credential it failed with "The parameter is incorrect" on GitHub's runner (run 51633337454),
-  # while the published-exe launch in Start-FoundryApp, which passes no window style, works.
+function Invoke-FoundryAccountScript {
+  <# Runs a PowerShell script as the standard account, in a logon session of that account, and waits up to -TimeoutSeconds.
+     The text is saved as <Sandbox.Control>\<Name>.ps1, a folder the account can read, and run with -File, so the command line
+     stays short. Returns the exit code. The script's working directory is the sandbox's work folder.
+     Why not an encoded command or a window style: on GitHub's runner, a long -EncodedCommand and -WindowStyle Hidden each
+     failed to start as the account (MSIX run 51633337454, 51635359928); a short command in both forms started (probe run
+     51637359382). #>
+  param([Parameter(Mandatory)]$Account, [Parameter(Mandatory)][string]$Name, [Parameter(Mandatory)][string]$Text,
+    [Parameter(Mandatory)]$Sandbox, [int]$TimeoutSeconds = 600)
+  $path = Join-Path $Sandbox.Control "$Name.ps1"
+  Set-Content -LiteralPath $path -Value $Text -Encoding utf8
   try {
-    $process = Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -NonInteractive -EncodedCommand $encoded" `
-      -Credential $Account.Credential -WorkingDirectory $WorkingDirectory -PassThru
+    $process = Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$path`"" `
+      -Credential $Account.Credential -WorkingDirectory $Sandbox.Work -PassThru
   } catch {
     throw "Could not start powershell.exe as $($Account.Name) ($($_.Exception.GetType().FullName), HResult $($_.Exception.HResult)): $($_.Exception.Message)"
   }
   if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
     Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
-    throw "The command did not finish as $($Account.Name) within $TimeoutSeconds s."
+    throw "The script $Name did not finish as $($Account.Name) within $TimeoutSeconds s."
   }
   $process.ExitCode
 }
@@ -185,9 +187,9 @@ try {
 exit ([int]($null -ne $failure))
 '@
   $command = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
-  $exit = Invoke-FoundryAccountCommand -Account $Account -Command $command -WorkingDirectory $Sandbox.Work
+  $exit = Invoke-FoundryAccountScript -Account $Account -Name 'register' -Text $command -Sandbox $Sandbox
   if (-not (Test-Path -LiteralPath $result)) {
-    return [pscustomobject]@{ Ok = $false; Registered = @(); Error = "the account's command wrote no result (exit $exit)" }
+    return [pscustomobject]@{ Ok = $false; Registered = @(); Error = "the account's script wrote no result (exit $exit)" }
   }
   $answer = Get-Content -Raw -LiteralPath $result | ConvertFrom-Json
   [pscustomobject]@{ Ok = [bool]$answer.ok; Registered = @($answer.registered | Where-Object { $_ }); Error = $answer.error }
@@ -219,12 +221,12 @@ try {
 exit ([int]($null -ne $failure))
 '@
   $command = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
-  $exit = Invoke-FoundryAccountCommand -Account $Account -Command $command -WorkingDirectory $Sandbox.Work
+  $exit = Invoke-FoundryAccountScript -Account $Account -Name 'unregister' -Text $command -Sandbox $Sandbox
   if (-not (Test-Path -LiteralPath $result)) {
-    return [pscustomobject]@{ Ok = $false; Removed = @(); Error = "the account's command wrote no result (exit $exit)" }
+    return [pscustomobject]@{ Ok = $false; Removed = @(); Error = "the account's script wrote no result (exit $exit)" }
   }
   $answer = Get-Content -Raw -LiteralPath $result | ConvertFrom-Json
   [pscustomobject]@{ Ok = [bool]$answer.ok; Removed = @($answer.removed | Where-Object { $_ }); Error = $answer.error }
 }
 
-Export-ModuleMember -Function Assert-FoundryElevated, New-FoundryStandardAccount, Grant-FoundryAccountFolder, New-FoundryAccountWorkspace, Get-FoundryProcessUser, Remove-FoundryStandardAccount, New-FoundryAccountSandbox, Invoke-FoundryAccountCommand, Get-FoundryPackageRegistrationOrder, Register-FoundryPackageForAccount, Unregister-FoundryPackageForAccount
+Export-ModuleMember -Function Assert-FoundryElevated, New-FoundryStandardAccount, Grant-FoundryAccountFolder, New-FoundryAccountWorkspace, Get-FoundryProcessUser, Remove-FoundryStandardAccount, New-FoundryAccountSandbox, Invoke-FoundryAccountScript, Get-FoundryPackageRegistrationOrder, Register-FoundryPackageForAccount, Unregister-FoundryPackageForAccount

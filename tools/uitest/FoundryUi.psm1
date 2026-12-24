@@ -44,7 +44,7 @@ function Start-FoundryApp {
         if (-not $WorkingDirectory) { throw '-WorkingDirectory must be a folder the user can read when -Credential and -AppUserModelId are given.' }
         # A small launcher runs as the user and asks the shell to activate the app. It exits at once; the app is not its child.
         $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("Start-Process 'shell:AppsFolder\$AppUserModelId'"))
-        # No -WindowStyle: see Invoke-FoundryAccountCommand in FoundryAccount.psm1.
+        # No -WindowStyle: see Invoke-FoundryAccountScript in FoundryAccount.psm1.
         $launcher = Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -NonInteractive -EncodedCommand $encoded" `
           -Credential $Credential -WorkingDirectory $WorkingDirectory -PassThru
         if (-not $launcher.WaitForExit(60000)) { throw "The activation launcher for $($Credential.UserName) did not exit within 60 s." }
