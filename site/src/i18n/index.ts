@@ -9,6 +9,7 @@
 
 import { apps, categories, type AppEntry, type Category } from '../data/apps';
 import { faq, type Faq } from '../data/faq';
+import { guides, localizeGuide, type Guide } from '../data/guides';
 import { catalogProblems, isPseudo, locales, pseudoLocales, sourceLocale, type Locale } from '../data/locales';
 import { releases } from '../data/releases';
 import { absolute, href } from '../data/site';
@@ -77,6 +78,13 @@ export interface Strings {
 
 export const escapeHtml = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** HTML for a guide string: escaped, with <em>/<strong> kept, `commands` as code and {placeholders} replaced by trusted `html`. */
+export const richText = (text: string, html: Record<string, string> = {}): string =>
+  escapeHtml(text)
+    .replace(/&lt;(\/?)(em|strong)&gt;/g, '<$1$2>')
+    .replace(/`([^`]+)`/g, '<code translate="no" dir="ltr">$1</code>')
+    .replace(/\{([a-zA-Z]+)\}/g, (m, k) => (k in html ? html[k] : m));
+
 export function strings(l: Locale): Strings {
   const intlTag = isPseudo(l) ? 'en-US' : l.tag;
   return {
@@ -97,6 +105,7 @@ export interface Content {
   readonly categories: readonly Category[];
   readonly apps: readonly AppEntry[];
   readonly faq: readonly Faq[];
+  readonly guides: readonly Guide[];
 }
 
 /** The catalog and FAQ in a locale. Names, ids, paths and hues never change. */
@@ -120,6 +129,7 @@ export function content(l: Locale): Content {
       };
     }),
     faq: faq.map((f) => ({ ...f, q: fill(s(`faq.${f.id}.q`), { count, released }), a: fill(s(`faq.${f.id}.a`), { count, released }) })),
+    guides: guides.map((g) => localizeGuide(g, (key) => s(key))),
   };
 }
 

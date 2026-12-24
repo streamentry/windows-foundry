@@ -7,6 +7,7 @@
 
 import { apps, categories } from '../data/apps.ts';
 import { faq } from '../data/faq.ts';
+import { guides, localizeGuide } from '../data/guides.ts';
 import { ui } from './ui.ts';
 
 /** One translated string. `en` is the English it was translated from, so edits to the source show up as stale. */
@@ -47,11 +48,12 @@ export function sourceStrings(): Record<string, string> {
       s[`${p}.evidence.caveat`] = a.evidence.caveat;
     }
   }
+  for (const g of guides) localizeGuide(g, (key, en) => (s[key] = en));
   return s;
 }
 
-/** Placeholders and allowed markup in a string, sorted, for comparison. */
-export const tokens = (s: string): string[] => [...s.matchAll(/\{[a-zA-Z]+\}|<\/?(?:em|strong)>/g)].map((m) => m[0]).sort();
+/** Placeholders, `commands` and allowed markup in a string, sorted, for comparison. */
+export const tokens = (s: string): string[] => [...s.matchAll(/\{[a-zA-Z]+\}|`[^`]+`|<\/?(?:em|strong)>/g)].map((m) => m[0]).sort();
 
 export interface Audit {
   readonly total: number;
@@ -108,7 +110,7 @@ const accents: Record<string, string> = {
  */
 export function pseudo(s: string): string {
   const out = s
-    .split(/(\{[a-zA-Z]+\}|<\/?(?:em|strong)>)/)
+    .split(/(\{[a-zA-Z]+\}|`[^`]+`|<\/?(?:em|strong)>)/)
     .map((part, i) => (i % 2 ? part : part.replace(/[A-Za-z]/g, (ch) => accents[ch] ?? ch)))
     .join('');
   const pad = Math.max(1, Math.ceil(s.length * 0.4 / 4));

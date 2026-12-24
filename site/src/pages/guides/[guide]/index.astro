@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro';
+import GuidePage from '../../../components/GuidePage.astro';
+import { guides } from '../../../data/guides';
+import { sourceLocale } from '../../../i18n';
+
+export const getStaticPaths = (() => guides.map((g) => ({ params: { guide: g.path }, props: { id: g.id } }))) satisfies GetStaticPaths;
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<GuidePage locale={sourceLocale} id={id} />

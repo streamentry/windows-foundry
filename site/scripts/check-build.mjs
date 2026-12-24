@@ -1,5 +1,6 @@
 // Post-build gate for dist/: every page has the SEO basics, valid JSON-LD, internal
 // links that resolve, and a Store link on every released app's page and on no other app's.
+// Every guide is listed in the sitemap and llms.txt, linked both ways with its app, and shows its commands intact.
 // For each language: the right lang and dir, reciprocal hreflang with x-default,
 // title and description lengths, no English left in a translated page, and llms files.
 //
@@ -10,6 +11,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { apps } from '../src/data/apps.ts';
+import { guides } from '../src/data/guides.ts';
 import { releases } from '../src/data/releases.ts';
 import { locales, pseudoLocales, sourceLocale } from '../src/data/locales.ts';
 
@@ -144,6 +146,32 @@ for (const [, loc] of sitemap.matchAll(/(?:<loc>|hreflang="[^"]+" href=")([^<"]+
   if (!resolves(loc.slice(origin.length))) errors.push(`sitemap: ${loc} does not resolve`);
 }
 const built = new Set([...htmlByUrl.values()].map((p) => p.locale));
+
+// A guide nobody links to is not found, and a damaged command is worse than none.
+for (const l of built) {
+  const prefix = l === sourceLocale ? base : `${base}/${l.path}`;
+  const page = (path) => htmlByUrl.get(`${origin}${prefix}${path}`)?.html ?? '';
+  const llmsFile = join(dist, prefix, 'llms.txt');
+  const llms = existsSync(llmsFile) ? readFileSync(llmsFile, 'utf8') : '';
+  for (const g of guides) {
+    const path = `/guides/${g.path}/`;
+    const url = `${origin}${prefix}${path}`;
+    const app = apps.find((a) => a.id === g.appId);
+    const html = page(path);
+    if (!app) errors.push(`guide ${g.id}: app ${g.appId} is not listed`);
+    if (!html) {
+      errors.push(`guide ${g.id}: no page at ${url}`);
+      continue;
+    }
+    if (!sitemap.includes(`<loc>${url}</loc>`)) errors.push(`guide ${g.id}: ${url} is not in the sitemap`);
+    if (!llms.includes(url)) errors.push(`guide ${g.id}: ${url} is not in llms.txt`);
+    if (!page('/').includes(`href="${prefix}${path}"`)) errors.push(`guide ${g.id}: not linked from ${prefix}/`);
+    if (app && !page(`/${app.path}/`).includes(`href="${prefix}${path}"`)) errors.push(`guide ${g.id}: not linked from the ${app.name} page`);
+    if (app && !html.includes(`href="${prefix}/${app.path}/"`)) errors.push(`guide ${g.id}: does not link its app`);
+    const text = decode(html);
+    for (const b of g.sections.flatMap((s) => s.blocks)) if (b.kind === 'code' && !text.includes(`>${b.code}</code>`)) errors.push(`guide ${g.id}: command changed on the page: ${b.code.split('\n')[0]}`);
+  }
+}
 for (const l of built) {
   const dir = l === sourceLocale ? 'windows' : `windows/${l.path}`;
   for (const f of ['llms.txt', 'llms-full.txt']) if (!existsSync(join(dist, dir, f))) errors.push(`missing ${dir}/${f}`);

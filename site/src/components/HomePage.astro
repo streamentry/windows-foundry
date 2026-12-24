@@ -11,7 +11,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = strings(locale);
-const { apps, categories, faq } = content(locale);
+const { apps, categories, faq, guides } = content(locale);
 const appsIn = (id: string) => apps.filter((a) => a.category === id);
 
 const title = `${s.t('home.title')} | ${siteName}`;
@@ -88,6 +88,20 @@ const factsNote = s.rich('home.factsNote', {
         </section>
       ))
     }
+    <section class="shelf" aria-labelledby="guides-heading">
+      <header class="shelf-head">
+        <h2 id="guides-heading">{s.t('guide.listHeading')}</h2>
+        <p>{s.t('guide.listBlurb')}</p>
+      </header>
+      <ul class="guide-list" role="list">
+        {guides.map((g) => (
+          <li>
+            <h3><a href={localeHref(locale, `/guides/${g.path}/`)}>{g.title}</a></h3>
+            <p>{g.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 
   <section class="bar" aria-labelledby="bar-heading">
