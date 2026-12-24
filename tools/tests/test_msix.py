@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
@@ -69,7 +70,11 @@ class MsixTests(unittest.TestCase):
         self.assertNotIn("RegistryWriteVirtualization", plain)
         self.assertIn('<rescap:Capability Name="unvirtualizedResources" />', real)
         self.assertIn("<desktop6:RegistryWriteVirtualization>disabled<", real)
-        self.assertEqual({"context-menu-manager"}, x.REAL_REGISTRY_APPS)
+        # Windows 11 opts out for this one key only; every other write stays private to the package.
+        self.assertEqual([r"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked"],
+                         re.findall("<virtualization:ExcludedKey>(.*?)</virtualization:ExcludedKey>", real))
+        ET.fromstring(real)
+        self.assertEqual({"context-menu-manager"}, set(x.REAL_REGISTRY_APPS))
 
     def test_store_flavor_fails_closed_without_status_identity_or_artwork(self):
         with self.assertRaisesRegex(ValueError, "beta or ready"):
