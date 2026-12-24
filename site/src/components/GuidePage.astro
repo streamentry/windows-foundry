@@ -14,6 +14,7 @@ const s = strings(locale);
 const { apps, guides } = content(locale);
 const guide = guides.find((g) => g.id === id)!;
 const app = apps.find((a) => a.id === guide.appId)!;
+const related = guides.filter((g) => g.appId === guide.appId && g.id !== guide.id);
 const path = `/guides/${guide.path}/`;
 const appHref = localeHref(locale, `/${app.path}/`);
 const appLink = `<a href="${appHref}" translate="no">${app.name}</a>`;
@@ -90,6 +91,15 @@ const article = {
         <p class="store-link"><a href={appHref}>{s.t(releases.has(app.id) ? 'guide.appLinkReleased' : 'guide.appLink', { name: app.name })}</a></p>
       </div>
     </aside>
+
+    {
+      related.length > 0 && (
+        <section aria-labelledby="related">
+          <h2 id="related">{s.t('guide.relatedHeading')}</h2>
+          <ul>{related.map((g) => <li><a href={localeHref(locale, `/guides/${g.path}/`)}>{g.title}</a></li>)}</ul>
+        </section>
+      )
+    }
 
     <section aria-labelledby="sources">
       <h2 id="sources">{s.t('guide.sourcesHeading')}</h2>

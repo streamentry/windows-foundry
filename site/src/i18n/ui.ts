@@ -78,6 +78,7 @@ export const ui = {
   'guide.appHeading': 'Or let an app check it',
   'guide.appLink': 'See {name}',
   'guide.appLinkReleased': 'See {name}, free',
+  'guide.relatedHeading': 'Related guides',
   'guide.sourcesHeading': 'Sources',
   'guide.listHeading': 'Guides',
   'guide.listBlurb': 'Fix one Windows problem step by step, with commands we ran ourselves.',

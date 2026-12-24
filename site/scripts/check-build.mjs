@@ -1,6 +1,6 @@
 // Post-build gate for dist/: every page has the SEO basics, valid JSON-LD, internal
 // links that resolve, and a Store link on every released app's page and on no other app's.
-// Every guide is listed in the sitemap and llms.txt, linked both ways with its app, backed by a record in
+// Every guide is listed in the sitemap and llms.txt, linked both ways with its app and with that app's other guides, backed by a record in
 // the app's PRODUCT.md, and shows its commands intact.
 // For each language: the right lang and dir, reciprocal hreflang with x-default,
 // title and description lengths, no English left in a translated page, and llms files.
@@ -171,6 +171,7 @@ for (const l of built) {
     if (!page('/').includes(`href="${prefix}${path}"`)) errors.push(`guide ${g.id}: not linked from ${prefix}/`);
     if (app && !page(`/${app.path}/`).includes(`href="${prefix}${path}"`)) errors.push(`guide ${g.id}: not linked from the ${app.name} page`);
     if (app && !html.includes(`href="${prefix}/${app.path}/"`)) errors.push(`guide ${g.id}: does not link its app`);
+    for (const o of guides) if (o.appId === g.appId && o.id !== g.id && !html.includes(`href="${prefix}/guides/${o.path}/"`)) errors.push(`guide ${g.id}: does not link the related guide ${o.id}`);
     const text = decode(html);
     for (const b of g.sections.flatMap((s) => s.blocks)) if (b.kind === 'code' && !text.includes(`>${b.code}</code>`)) errors.push(`guide ${g.id}: command changed on the page: ${b.code.split('\n')[0]}`);
   }
