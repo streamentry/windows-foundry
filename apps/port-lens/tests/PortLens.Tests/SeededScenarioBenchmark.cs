@@ -13,6 +13,8 @@ namespace PortLens.Tests;
 /// Unknown for [::]-only rows (#6, #19, #27). Measured Windows 11 26200 behavior (RealSocketGroundTruthTests) showed
 /// those binds succeed unless a socket is exclusive, and that netstat lists dual-mode sockets under both families, so
 /// those expectations were corrected to the measured semantics.
+/// Negative result, 2026-12-24: #8 expected Reserved for an administered exclusion. Measured on Windows 11 26200 and
+/// Windows Server 2025 (PRODUCT.md, "Port error 10013"), an ordinary bind to such a port succeeds.
 /// </summary>
 public class SeededScenarioBenchmark(ITestOutputHelper output)
 {
@@ -33,7 +35,7 @@ public class SeededScenarioBenchmark(ITestOutputHelper output)
         new(5, "ipv6 wildcard bind", Tcp("[::]:8080", "LISTENING", 77, "[::]:0"), "TCP", "::", 8080, false, null, Verdict.InUse, ""),
         new(6, "ipv4 bind beside ipv6-only wildcard", Tcp("[::]:8080", "LISTENING", 77, "[::]:0"), "TCP", "127.0.0.1", 8080, false, "", Verdict.NoConflictObserved),
         new(7, "dynamic exclusion (Hyper-V/WSL)", "", "TCP", "127.0.0.1", 50005, false, "Start Port    End Port\n----------    --------\n     50000       50059\n", Verdict.Reserved),
-        new(8, "administered exclusion", "", "TCP", "0.0.0.0", 49690, false, "     49690       49690     *\n", Verdict.Reserved),
+        new(8, "administered exclusion", "", "TCP", "0.0.0.0", 49690, false, "     49690       49690     *\n", Verdict.NoConflictObserved),
         new(9, "exclusion only in other family", "", "TCP", "127.0.0.1", 50005, false, "", Verdict.NoConflictObserved, "     50000       50059\n"),
         new(10, "exclusion only for udp", "", "TCP", "127.0.0.1", 50005, false, "", Verdict.NoConflictObserved, null, "     50000       50059\n"),
         new(11, "http.sys system pid", Tcp("0.0.0.0:80", "LISTENING", 4), "TCP", "0.0.0.0", 80, false, "", Verdict.InUse),
