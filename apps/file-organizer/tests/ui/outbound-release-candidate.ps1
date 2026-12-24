@@ -171,5 +171,7 @@ $report['cleanup'] = $cleanup
 $report['canaryCount'] = $canaries.Count
 $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $Out 'outbound-release-candidate.json') -Encoding utf8
 Write-Host "Release-candidate outbound check: $result. Requests: $($received.Count). Batches: $batches. Events: $($eventNames.Count)."
+Write-Host ('Event names (count): ' + (@($eventNames | Group-Object | ForEach-Object { "$($_.Name) $($_.Count)" }) -join ', ') + '. Install ids: ' + $installIds.Count + '.')
+Write-Host "App sockets: $($report['appSockets']); to the test endpoint: $($report['appSocketsToTestEndpoint'])."
 foreach ($problem in $problems) { Write-Host "  problem: $problem" }
 if ($result -ne 'passed') { exit 1 }
