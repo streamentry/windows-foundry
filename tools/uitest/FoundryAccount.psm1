@@ -142,10 +142,18 @@ function Start-FoundryAccountSession {
   $worker = Join-Path $Sandbox.Control 'worker.ps1'
   Set-Content -LiteralPath $worker -Value $script:FoundryWorkerScript -Encoding utf8
   $arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$worker`" -Control `"$($Sandbox.Control)`" -Results `"$($Sandbox.Results)`""
+  # The worker gets this process's environment, so it gets the account's own profile folders instead, as Start-FoundryApp
+  # -Environment gives the published exe. Add-Type writes its temporary files to TEMP, which would be the runner's otherwise.
+  $temp = Join-Path $Account.LocalAppData 'Temp'
+  $environment = @{ USERPROFILE = $Account.Profile; LOCALAPPDATA = $Account.LocalAppData; APPDATA = (Join-Path $Account.Profile 'AppData\Roaming'); TEMP = $temp; TMP = $temp }
+  $saved = @{}
+  foreach ($key in $environment.Keys) { $saved[$key] = [Environment]::GetEnvironmentVariable($key); [Environment]::SetEnvironmentVariable($key, $environment[$key]) }
   try {
     $process = Start-Process -FilePath 'powershell.exe' -ArgumentList $arguments -Credential $Account.Credential -WorkingDirectory $Sandbox.Work -PassThru
   } catch {
     throw "Could not start the worker as $($Account.Name) ($($_.Exception.GetType().FullName), HResult $($_.Exception.HResult)): $($_.Exception.Message)"
+  } finally {
+    foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key, $saved[$key]) }
   }
   [pscustomobject]@{ Account = $Account; Sandbox = $Sandbox; Process = $process; Sequence = 0 }
 }
