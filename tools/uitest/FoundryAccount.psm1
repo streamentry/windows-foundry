@@ -84,4 +84,141 @@ function Remove-FoundryStandardAccount {
   [ordered]@{ accountRemoved = $accountRemoved; profileRemoved = -not (Test-Path -LiteralPath $Account.Profile) }
 }
 
-Export-ModuleMember -Function Assert-FoundryElevated, New-FoundryStandardAccount, Grant-FoundryAccountFolder, New-FoundryAccountWorkspace, Get-FoundryProcessUser, Remove-FoundryStandardAccount
+function New-FoundryAccountSandbox {
+  <# Makes <ProgramData>\<Prefix>-<Tag> with three folders and gives the account rights to them: work (modify; a drive's inbox
+     lives here), results (modify; the account writes the result of each command here) and control (read; the administrator
+     writes the plans here). Nothing is copied: a package installed for the administrator runs from its own folder, which the
+     account can read. Returns @{ Root; Work; Results; Control }. -Tag is eight lowercase hex digits. #>
+  param([Parameter(Mandatory)][string]$Tag, [Parameter(Mandatory)][string]$Account, [string]$Prefix = 'FoundryUi')
+  if ($Tag -notmatch '^[0-9a-f]{8}$') { throw "The tag must be eight lowercase hex digits: $Tag" }
+  $root = Join-Path $env:ProgramData "$Prefix-$Tag"
+  $sandbox = [pscustomobject]@{
+    Root = $root
+    Work = (Join-Path $root 'work')
+    Results = (Join-Path $root 'results')
+    Control = (Join-Path $root 'control')
+  }
+  New-Item -ItemType Directory -Force -Path $sandbox.Work, $sandbox.Results, $sandbox.Control | Out-Null
+  Grant-FoundryAccountFolder -Path $sandbox.Work -Account $Account -Access Modify
+  Grant-FoundryAccountFolder -Path $sandbox.Results -Account $Account -Access Modify
+  Grant-FoundryAccountFolder -Path $sandbox.Control -Account $Account -Access Read
+  $sandbox
+}
+
+function Invoke-FoundryAccountCommand {
+  <# Runs one PowerShell command as the standard account, in a logon session of that account, and waits up to -TimeoutSeconds.
+     Returns the exit code. The command travels encoded, so the account needs no script file. -WorkingDirectory must be a folder
+     the account can use. #>
+  param([Parameter(Mandatory)]$Account, [Parameter(Mandatory)][string]$Command, [Parameter(Mandatory)][string]$WorkingDirectory,
+    [int]$TimeoutSeconds = 600)
+  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($Command))
+  $process = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile', '-NonInteractive', '-EncodedCommand', $encoded) `
+    -Credential $Account.Credential -WorkingDirectory $WorkingDirectory -WindowStyle Hidden -PassThru
+  if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
+    Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+    throw "The command did not finish as $($Account.Name) within $TimeoutSeconds s."
+  }
+  $process.ExitCode
+}
+
+function Get-FoundryPackageRegistrationOrder {
+  <# The installed packages that must be registered for an account before -Package: its dependencies first, recursively. Each
+     dependency is the administrator's installed package of that name with the highest version that meets the minimum. A
+     framework has no PackageDependency elements, so the XPath query returns nothing for it (no strict-mode property errors). #>
+  param([Parameter(Mandatory)]$Package, [hashtable]$Seen = @{})
+  $manifest = Get-AppxPackageManifest $Package
+  $xpath = "/*[local-name()='Package']/*[local-name()='Dependencies']/*[local-name()='PackageDependency']"
+  foreach ($node in @($manifest.SelectNodes($xpath))) {
+    $dependencyName = $node.GetAttribute('Name')
+    $minimum = $node.GetAttribute('MinVersion')
+    $candidate = Get-AppxPackage -Name $dependencyName |
+      Where-Object { [version]$_.Version -ge [version]$minimum } |
+      Sort-Object { [version]$_.Version } -Descending | Select-Object -First 1
+    if (-not $candidate) { throw "Dependency $dependencyName $minimum or newer is not installed for the administrator." }
+    if ($Seen.ContainsKey($candidate.PackageFullName)) { continue }
+    $Seen[$candidate.PackageFullName] = $true
+    Get-FoundryPackageRegistrationOrder -Package $candidate -Seen $Seen
+    $candidate
+  }
+}
+
+function Register-FoundryPackageForAccount {
+  <# Registers the installed package named by -AppUserModelId (<PackageFamilyName>!App) and its dependencies for the standard
+     account, from their installed folders, so the account can start the app by its app user model id. Nothing is copied.
+     Returns @{ Ok; Registered = @(full names this call registered, in order); Error }. It does not throw when the account's
+     registration fails, so the caller can remove what was registered. Throws before any change when a dependency is missing. #>
+  param([Parameter(Mandatory)][string]$AppUserModelId, [Parameter(Mandatory)]$Account, [Parameter(Mandatory)]$Sandbox)
+  $family = $AppUserModelId.Split('!')[0]
+  $app = Get-AppxPackage | Where-Object { $_.PackageFamilyName -eq $family } | Select-Object -First 1
+  if (-not $app) { throw "No package in family $family is installed for the administrator." }
+  $packages = [Collections.Generic.List[object]]::new()
+  foreach ($package in @(Get-FoundryPackageRegistrationOrder -Package $app)) { $packages.Add($package) }
+  $packages.Add($app)
+  $items = @($packages | ForEach-Object {
+      [ordered]@{ name = $_.Name; fullName = $_.PackageFullName; manifest = (Join-Path $_.InstallLocation 'AppxManifest.xml') }
+    })
+  $plan = Join-Path $Sandbox.Control 'register-plan.json'
+  [IO.File]::WriteAllText($plan, (ConvertTo-Json -InputObject ([ordered]@{ items = $items }) -Depth 4), [Text.UTF8Encoding]::new($false))
+  $result = Join-Path $Sandbox.Results 'register.json'
+  $script = @'
+$ErrorActionPreference = 'Stop'
+$registered = @()
+$failure = $null
+try {
+  foreach ($item in @((Get-Content -Raw -LiteralPath '__PLAN__' | ConvertFrom-Json).items)) {
+    if (@(Get-AppxPackage -Name $item.name | Where-Object { $_.PackageFullName -eq $item.fullName }).Count) { continue }
+    Add-AppxPackage -DisableDevelopmentMode -Register $item.manifest
+    if (-not @(Get-AppxPackage -Name $item.name | Where-Object { $_.PackageFullName -eq $item.fullName }).Count) {
+      throw "$($item.fullName) is not registered after Add-AppxPackage"
+    }
+    $registered += $item.fullName
+  }
+} catch { $failure = $_.Exception.Message }
+[pscustomobject]@{ ok = ($null -eq $failure); user = $env:USERNAME; registered = @($registered); error = $failure } |
+  ConvertTo-Json -Depth 3 | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
+exit ([int]($null -ne $failure))
+'@
+  $command = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
+  $exit = Invoke-FoundryAccountCommand -Account $Account -Command $command -WorkingDirectory $Sandbox.Work
+  if (-not (Test-Path -LiteralPath $result)) {
+    return [pscustomobject]@{ Ok = $false; Registered = @(); Error = "the account's command wrote no result (exit $exit)" }
+  }
+  $answer = Get-Content -Raw -LiteralPath $result | ConvertFrom-Json
+  [pscustomobject]@{ Ok = [bool]$answer.ok; Registered = @($answer.registered | Where-Object { $_ }); Error = $answer.error }
+}
+
+function Unregister-FoundryPackageForAccount {
+  <# Removes, for the standard account, the packages that Register-FoundryPackageForAccount registered, the app first. Returns
+     @{ Ok; Removed = @(full names removed); Error }. Packages that were registered for the account before are left alone. #>
+  param($Registration, [Parameter(Mandatory)]$Account, [Parameter(Mandatory)]$Sandbox)
+  $names = @($Registration.Registered | Where-Object { $_ })
+  if (-not $names.Count) { return [pscustomobject]@{ Ok = $true; Removed = @(); Error = $null } }
+  [array]::Reverse($names)
+  $plan = Join-Path $Sandbox.Control 'unregister-plan.json'
+  [IO.File]::WriteAllText($plan, (ConvertTo-Json -InputObject ([ordered]@{ fullNames = $names }) -Depth 3), [Text.UTF8Encoding]::new($false))
+  $result = Join-Path $Sandbox.Results 'unregister.json'
+  $script = @'
+$ErrorActionPreference = 'Stop'
+$removed = @()
+$failure = $null
+try {
+  foreach ($fullName in @((Get-Content -Raw -LiteralPath '__PLAN__' | ConvertFrom-Json).fullNames)) {
+    Remove-AppxPackage -Package $fullName
+    if (@(Get-AppxPackage | Where-Object { $_.PackageFullName -eq $fullName }).Count) { throw "$fullName is still registered after Remove-AppxPackage" }
+    $removed += $fullName
+  }
+} catch { $failure = $_.Exception.Message }
+[pscustomobject]@{ ok = ($null -eq $failure); user = $env:USERNAME; removed = @($removed); error = $failure } |
+  ConvertTo-Json -Depth 3 | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
+exit ([int]($null -ne $failure))
+'@
+  $command = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
+  $exit = Invoke-FoundryAccountCommand -Account $Account -Command $command -WorkingDirectory $Sandbox.Work
+  if (-not (Test-Path -LiteralPath $result)) {
+    return [pscustomobject]@{ Ok = $false; Removed = @(); Error = "the account's command wrote no result (exit $exit)" }
+  }
+  $answer = Get-Content -Raw -LiteralPath $result | ConvertFrom-Json
+  [pscustomobject]@{ Ok = [bool]$answer.ok; Removed = @($answer.removed | Where-Object { $_ }); Error = $answer.error }
+}
+
+Export-ModuleMember -Function Assert-FoundryElevated, New-FoundryStandardAccount, Grant-FoundryAccountFolder, New-FoundryAccountWorkspace, Get-FoundryProcessUser, Remove-FoundryStandardAccount, New-FoundryAccountSandbox, Invoke-FoundryAccountCommand, Get-FoundryPackageRegistrationOrder, Register-FoundryPackageForAccount, Unregister-FoundryPackageForAccount

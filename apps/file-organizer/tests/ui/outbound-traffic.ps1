@@ -39,13 +39,17 @@ The script removes only the journal folder of its own temporary inbox, and only 
 With -AppUserModelId the exe is the app of an installed MSIX package (tools/msix-smoke.ps1 -Drive passes it). The test
 flavor has no telemetry endpoint, so no socket is expected. Without it, the published exe is driven.
 
--StandardUser (item 3.2 as a standard user, published exe): every launch runs as a temporary local account that is not an
-administrator. The account is created for this run with a random password that is kept in memory and never printed. The
-published exe is copied to a folder that account can run from, and the inbox and sandbox are in a folder it can modify. Each
-launch is checked to belong to that account, the account's profile does not exist before the first launch, and the move
-journal must be in the account's own %LOCALAPPDATA%. The account, its profile and the copy are removed afterwards; the copy
-and the sandbox are kept when the run fails. It needs an elevated session and cannot be combined with -AppUserModelId.
-outbound-traffic-standard-user.ps1 calls it, so ui-capture.yml can run it.
+-StandardUser (item 3.2 as a standard user): every launch runs as a temporary local account that is not an administrator. The
+account is created for this run with a random password that is kept in memory and never printed. Each launch is checked to
+belong to that account, and the move journal must be in the account's own %LOCALAPPDATA% (or, for a package, its LocalCache).
+The account, its profile and what it was given are removed afterwards; the sandbox is kept when the run fails. It needs an
+elevated session. Two forms:
+  - published exe (no -AppUserModelId): the exe is copied to a folder that account can run from, and the inbox and sandbox
+    are in a folder it can modify. outbound-traffic-standard-user.ps1 calls this form, so ui-capture.yml can run it.
+  - installed package (-AppUserModelId, as tools/msix-smoke.ps1 -Drive passes it): the package installed for the
+    administrator is registered for the account from its installed folder, dependencies first, before the first launch;
+    every launch is activated in the account's own logon session, so the app has its package identity. The registration
+    is removed afterwards. outbound-traffic-installed-standard-user.ps1 calls this form.
 
 Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-StandardUser] [-Invoices 6] [-Pdfs 2] [-Scans 2] [-AllowRemote 203.0.113.7] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\outbound-traffic.json.
@@ -68,7 +72,6 @@ Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceFixtures.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
-if ($StandardUser -and $AppUserModelId) { throw '-StandardUser runs the published exe, so it cannot be combined with -AppUserModelId.' }
 
 Add-Type -TypeDefinition @'
 using System;
@@ -179,6 +182,8 @@ $journalRoots = @()
 $journalName = ''
 $account = $null
 $workspace = $null
+$registration = $null
+$cleanupFailure = $null
 $sandbox = ''
 $inbox = ''
 $runAs = [ordered]@{ standardUser = [bool]$StandardUser }
@@ -194,7 +199,13 @@ function Write-Step([string]$step, [hashtable]$data = @{}) {
 function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
 
 function Open-App {
-  if ($account) {
+  if ($account -and $AppUserModelId) {
+    # The installed app is activated in the account's own logon session, so it has that account's package identity and profile.
+    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId -Credential $account.Credential -WorkingDirectory $workspace.Work -TimeoutSeconds 120
+    $processUser = Get-FoundryProcessUser -ProcessId $app.Process.Id
+    $runAs['processUser'] = $processUser
+    if ($processUser -ne $account.Name) { Stop-FoundryApp $app; throw "The app runs as '$processUser', not as $($account.Name)" }
+  } elseif ($account) {
     # The temporary account's own profile folders, so the app writes there and not into the runner's.
     $userTemp = Join-Path $account.LocalAppData 'Temp'
     $userRoaming = Join-Path $account.Profile 'AppData\Roaming'
@@ -263,12 +274,24 @@ try {
     $account = New-FoundryStandardAccount -Tag $tag
     $runAs['account'] = $account.Name
     $runAs['profileBeforeFirstLaunch'] = [bool](Test-Path -LiteralPath $account.Profile)
-    # The app copy and the sandbox live in ProgramData: the account reads the copy and modifies the sandbox.
-    $workspace = New-FoundryAccountWorkspace -Exe $Exe -Tag $tag -Account $account.Name -Prefix 'FoundryOutbound'
-    $Exe = $workspace.Exe
-    $runAs['exeCopy'] = $Exe
-    $sandbox = $workspace.Root
-    $inbox = Join-Path $workspace.Work 'inbox'
+    if ($AppUserModelId) {
+      # The installed app runs from its own folder, which the account can read, so only the sandbox is made. The package is
+      # registered for the account before its first launch; the finally block removes that registration.
+      $workspace = New-FoundryAccountSandbox -Tag $tag -Account $account.Name -Prefix 'FoundryOutbound'
+      $sandbox = $workspace.Root
+      $inbox = Join-Path $workspace.Work 'inbox'
+      $registration = Register-FoundryPackageForAccount -AppUserModelId $AppUserModelId -Account $account -Sandbox $workspace
+      $runAs['registeredForAccount'] = $registration.Registered
+      if (-not $registration.Ok) { throw "Registering the package for $($account.Name) failed: $($registration.Error)" }
+      $runAs['profileAfterRegistration'] = [bool](Test-Path -LiteralPath $account.Profile)
+    } else {
+      # The app copy and the sandbox live in ProgramData: the account reads the copy and modifies the sandbox.
+      $workspace = New-FoundryAccountWorkspace -Exe $Exe -Tag $tag -Account $account.Name -Prefix 'FoundryOutbound'
+      $Exe = $workspace.Exe
+      $runAs['exeCopy'] = $Exe
+      $sandbox = $workspace.Root
+      $inbox = Join-Path $workspace.Work 'inbox'
+    }
   } else {
     # Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
     $sandbox = Join-Path $env:USERPROFILE ('invoice-traffic-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -403,13 +426,26 @@ try {
   # The journal is read before the standard account's profile is removed with the account.
   $journal = if ($journalRoots.Count -and $journalName) { Get-Journal } else { $null }
   if ($result -eq 'passed' -and $journal) { Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue }
+  if ($registration) {
+    # The package leaves the account before the account is removed, while the account can still log on to do it. A failure
+    # here fails the run, because the runner would keep a registration for a removed account.
+    try {
+      $unregistered = Unregister-FoundryPackageForAccount -Registration $registration -Account $account -Sandbox $workspace
+      $runAs['removedForAccount'] = $unregistered.Removed
+      if (-not $unregistered.Ok) { throw $unregistered.Error }
+    } catch {
+      $result = 'failed'
+      $cleanupFailure = "removing the package from the account failed: $_"
+      Write-Host "FAILED: $cleanupFailure"
+    }
+  }
   if ($account) {
     $removed = Remove-FoundryStandardAccount -Account $account
     $runAs['accountRemoved'] = $removed.accountRemoved
     $runAs['profileRemoved'] = $removed.profileRemoved
   }
   $summary = [ordered]@{
-    result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices; pdfs = $Pdfs; scans = $Scans; allowRemote = $AllowRemote
+    result = $result; failure = $failure; cleanupFailure = $cleanupFailure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices; pdfs = $Pdfs; scans = $Scans; allowRemote = $AllowRemote
     runAs = $runAs
     sleepBetweenPollsMs = 5; polls = [InvoiceTraffic.Watcher]::Polls; meanPollMs = [Math]::Round([InvoiceTraffic.Watcher]::MeanPollMs, 1)
     positiveControl = $control
