@@ -119,7 +119,7 @@ public static class PortDiagnosis
 
         // Bind rules measured on Windows 11 (see RealSocketGroundTruthTests): an exact same-family address match always fails
         // with 10048; a specific address beside a wildcard (either order) succeeds unless an exclusive socket is involved.
-        // Exception measured 2026-12-24 (PRODUCT.md, "Port error 10013"): beside an HTTP.sys listener (PID 4) it fails with 10013.
+        // Exception measured 2026-12-24 (PRODUCT.md, "Port error 10013"): the same address as an HTTP.sys listener (PID 4) fails with 10013.
         bool Bound(Endpoint r) => protocol == "UDP" || IsTcpListener(r);
         bool Exact(IPAddress a) => a.AddressFamily == wanted.AddressFamily && (a.Equals(wanted) || IsWildcard(a) && IsWildcard(wanted));
         bool Partial(IPAddress a) => a.AddressFamily == wanted.AddressFamily && !Exact(a) && (IsWildcard(a) || IsWildcard(wanted));
