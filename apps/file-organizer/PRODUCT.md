@@ -834,3 +834,17 @@ Submitted listing check (2026-12-23, `store/listing.json`), for owner review. Pr
 - The public site phrase 'Offline invoice organizer for Windows' (`site/src/data/apps.ts`) is still live on main.
 - The Store package display name comes from `displayName` ('File Organizer') in `app.foundry.json`, while the tracker lists 'Invoice Inbox'. Check that they match.
 - 'Remembers suppliers by their email address or website' omits the VAT ID and IBAN keys. Incomplete, not wrong.
+
+## Store claims and resubmission text (2026-12-24)
+
+The owner asked to cancel certification and resubmit Invoice Inbox with the listing fixes in [store/listing-fixes-draft.md](store/listing-fixes-draft.md). Partner Center, read only on 2026-12-24: the product is "In certification" (submission 1, last modified 12/23/2026), and "Cancel certification" is available. Nothing was cancelled or submitted in this run.
+
+Checks on origin/main 1ea55db (text reads and searches, not runtime tests; recorded in `evidence.json`):
+- Invoice moves (filing, journal, undo) use `File.Move(..., overwrite: false)`. The only `File.Delete` removes the app's temporary CSV after a failed export. `SupplierMemory.cs` replaces only its own memory file. This supports "Never overwrites or deletes an invoice" (`store-claims-file-safety-and-supplier-keys`).
+- `SenderKeys.From` keys suppliers by email address, web domain, tax or VAT ID and IBAN. This supports "tax or VAT ID, or IBAN" (same entry).
+- `DocumentText.MaxPages` is 5. PDF pages and scanned images each get two Windows OCR passes. `MainWindow.xaml.cs` proposes a value only when both passes agree (`Agree`) and shows every OCR value for confirmation (`Prefill`). This supports "up to 5 pages" and the "For PDFs and scans" line (`pdf-page-limit-and-two-pass-ocr`).
+- The restored NuGet closure of `FileOrganizer.App` has 17 packages, all Microsoft platform, build or .NET packages (`store-packaged-dependencies`). A text search of `src/`, `shared/`, `libs/` and `Directory.Packages.props` finds no advertising, analytics or sign-in code. This supports "no ads and no account" for the source and the dependency list. The published binaries and the MSIX contents were not inspected.
+
+Still open: "never uploaded". The release-candidate outbound check, with the telemetry endpoint allowed, has not run. AGENTS.md forbids a test run with the real telemetry key, so the check needs a test endpoint; the owner should confirm that this counts as the gate. Until it passes, the Store description says the documents are read on the PC and does not say they are never uploaded.
+
+Owner decisions still open: the package display name ("File Organizer" in `app.foundry.json`; "Invoice Inbox" in the tracker and Partner Center); the public site phrase "Offline invoice organizer for Windows"; the privacy declaration categories.
