@@ -882,3 +882,42 @@ Still open: "never uploaded". The release-candidate outbound check, with the tel
 Owner decisions still open: the package display name ("File Organizer" in `app.foundry.json`; "Invoice Inbox" in the tracker and Partner Center); the public site phrase "Offline invoice organizer for Windows"; the privacy declaration categories.
 
 Resubmitted 2026-12-24 (PR [#95](https://github.com/streamentry/windows-foundry/pull/95), merged as `06b9a8a`). Partner Center, read after the owner signed in again: certification was canceled (In draft). The English (United States) listing was saved with the five changed text fields, and the saved description, short description and features were compared with `listing.json` on main. Properties: category Business, privacy answer Yes with the privacy policy URL, and the recording-and-broadcast declaration unticked (Partner Center says it applies only to games); the alternate-drive and OneDrive-backup declarations were left as they were. Packages: both packages Validated, Windows 10/11 Desktop ticked. Submission options: publish as soon as it passes; the runFullTrust reason matches `listing.json`. The product was submitted for certification and reads In certification (Submission 1, last modified 12/24/2026; submission `1152921505702806357`, the same submission ID as before). The certification result is pending.
+
+## Confirm form in short and narrow windows (2026-12-24)
+Release checklist item 4 gated the confirm form at 720 × 720 and 683 × 720 window sizes. Two sizes that small laptops and snapped windows produce were not gated: 640 px wide (a third of a 1920 px screen) and windows maximized on a 1366 × 768 or a 1280 × 720 screen, about 688 px and 640 px tall. This run measured them in the seven languages of `long-labels-locales.ps1` and fixed what failed.
+
+Measured before any change: [run 51553395266](https://github.com/streamentry/windows-foundry/actions/runs/51553395266) (head 90ba39d, `long-labels-small-windows.ps1` as first written, GitHub's Windows runner, 96 dpi, the published x64 exe, the release layout):
+- 640 × 720: six languages passed. el-GR failed: its Total box showed 47 of 59 px, and Skip reached the form column's right edge (pinned-row pixels differed from the background by 228 of 255).
+- 720 × 688: all seven failed. The Total box was cut off by the field panel: 52 of 59 px visible in en-US, 34 of 59 px in the other six.
+- 720 × 640: all seven failed. The Total box showed 4 px in en-US and none in the other six. Not gated; see below.
+
+The title and the five fields need about 352 px of panel height at 6 px spacing. At 688 px the panel was 345 px (en-US) and 327 px (de-DE), because the regular 24 px margins and 8 px rows take the rest of the window.
+
+Cause of the 640 px failure: the form column was 400 px wide. At a 640 px window the layout had a 624 px client area (the window's bounds include its frame; the column widths in every run match that). The column is what is left after the margins, the column spacing and the 160 px list minimum, and el-GR's Confirm and Skip need 418 px side by side.
+
+Change (`MainWindow.xaml.cs`, `RootSizeChanged`; `MainWindow.xaml`, `ContentGrid` and `ConfirmFields`):
+- Compact spacing when the client area is narrower than 660 px or shorter than 700 px: 12 px page margins and column spacing (from 24 and 16), 6 px rows (from 8), 4 px between fields (from 6).
+- Regular spacing otherwise. The thresholds are client sizes, so a 720 px window is compact (its client area is under 700 px tall), and a 1024 px window is regular.
+
+Runs on the way to the final state (all on `idea-loop/2026-12-24-invoice-inbox-small-windows`; each is a record, not a pass on the final head):
+- [51554718487](https://github.com/streamentry/windows-foundry/actions/runs/51554718487) (head d678f72, 16 px margins, threshold 720): 720 × 688 passed in all seven languages. 640 × 720 passed in six; el-GR's Skip reached the column's edge, because the column was 416 px, not the 432 px that 16 px margins give on a 624 px client area.
+- [51556236459](https://github.com/streamentry/windows-foundry/actions/runs/51556236459) (head 6460847, 12 px margins and column spacing, threshold 720): all gates passed. The 720 and 683 px gates ran compact too, because a 720 px window is under 720 px of client height.
+- [51557641715](https://github.com/streamentry/windows-foundry/actions/runs/51557641715) (head 40b8eff, threshold 700 client px): all gates passed. The 720 and 683 px gates still ran compact, so the regular layout had no gate; the next run added one.
+- [51558815669](https://github.com/streamentry/windows-foundry/actions/runs/51558815669) (head 50f30d7, final): all gates passed, below.
+
+Result on the final head, [run 51558815669](https://github.com/streamentry/windows-foundry/actions/runs/51558815669), `tests/ui/layout-gates.ps1` in one job, exit 0:
+- `long-labels-locales.ps1` at 720 × 720 and 683 × 720, compact: 14 of 14 (panels 393 to 411 px).
+- `long-labels-small-windows.ps1` at 640 × 720 and 720 × 688, compact: 14 of 14 (panels 361 to 393 px).
+- `long-labels-locales.ps1 -Widths 1024 -Height 800` (written as `long-labels-regular`), regular spacing: 7 of 7. The window reported 1024 × 788 after a request for 800 px, so the regular gate is measured at 788 px tall (panel 445 px).
+- `narrow-window.ps1` (683 and 500 px) and `keyboard-only.ps1`: pass.
+
+Not covered, still open in release checklist item 4:
+- 720 × 640 (a 1280 × 720 screen maximized): not gated. It was measured only before the compact layout (above). It has not been re-measured with compact spacing; `long-labels-small-windows.ps1 -Sizes 720x640` runs it. Arithmetic, not a measurement: compact spacing adds about 34 px to the panel and takes about 10 px from the fields, which leaves the Total box short by roughly 10 to 30 px. A fit needs a layout decision (for example, two short fields per row when the window is short), an owner decision.
+- Windows narrower than 640 px: not measured.
+- Narrator speech order, 150% and 200% scale (the runner's display is fixed at 96 dpi), and the other high contrast schemes.
+
+Trade-off for owner review: compact spacing gives 12 px page margins and column spacing at small sizes. The list keeps its 160 px minimum, so at 640 px it is 160 px wide and file names are trimmed sooner.
+
+Local, this PC (final head 50f30d7): `foundry validate` passes (20 apps); `tools/tests` 48 OK; `foundry check file-organizer`: build 0 warnings and 0 errors, 155 core and 59 Windows tests pass, exit 0.
+
+Store: the submitted build (In certification since 2026-12-24, see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)) predates this layout change. The listing text is unchanged, and the Store screenshots were not recaptured. Partner Center was not checked this run.

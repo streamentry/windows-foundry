@@ -251,6 +251,14 @@
       "date": "2026-12-24",
       "source": "PRODUCT.md#outbound-traffic-as-a-standard-user-published-x64-exe-2026-12-24",
       "public": false
+    },
+    {
+      "id": "confirm-form-compact-layout",
+      "result": "Fits, with the title, five values and pinned Confirm and Skip on screen, in seven languages at 640 x 720 and 720 x 688 (compact spacing), 720 x 720 and 683 x 720 (compact), and 1024 x 788 (regular). narrow-window and keyboard-only pass (run 51558815669, head 50f30d7). Before compact spacing, 640 x 720 failed in el-GR and 720 x 688 in all seven (run 51553395266).",
+      "caveat": "Window sizes are the outer bounds the drive sets; the client area is smaller. One x64 runner at 96 dpi, fixed display. Not measured: 150% and 200% scale, Narrator, other high contrast schemes. 720 x 640 is not gated and was last measured before compact spacing. Fit is checked by geometry and pixel edges, not by reading the image.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#confirm-form-in-short-and-narrow-windows-2026-12-24",
+      "public": false
     }
   ]
 }
