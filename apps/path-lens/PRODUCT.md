@@ -109,3 +109,33 @@ Run with `tests/PathLens.Tests/Fixtures/measure-which-command.ps1.txt`, as admin
 Not tested: a home PC, Windows Terminal, the Settings pages, a real Python beside the alias. PowerShell 7 was measured with the shell itself, not with this app, which does not support it.
 
 The public guide `/windows/guides/which-command-windows/` uses these results (`site/src/data/guides.ts`). Update both together.
+
+## When a command "is not recognized": measured answers (2026-12-24)
+Run with `tests/PathLens.Tests/Fixtures/measure-not-recognized.ps1.txt`, as administrator, on the same two kinds of GitHub-hosted machine: Windows 11 Enterprise 10.0.26200 (ARM64) and Windows Server 2025 10.0.26100 (x64), with cmd.exe, Windows PowerShell 5.1 and PowerShell 7.6.11. Both gave the same results. The script in its present form is the [second run](https://github.com/streamentry/windows-foundry/actions/runs/51582902891); the [first run](https://github.com/streamentry/windows-foundry/actions/runs/51582285262) had no npx, `npm prefix`, `sysconfig` or PATH listing cases, and is the source of the two long search times. The logs expire, so the results are copied here.
+
+Demand, read 2026-12-24: Stack Overflow questions with this error have 3.5M (pip), 2.5M (git), 1.5M (ng), 1.5M (javac) and 1.4M (adb) views; Google completes the sentence with "windows 11", "batch file", "cmd" and "python" (no volumes).
+
+| PATH entry | cmd.exe | PowerShell 5.1 and 7 |
+|---|---|---|
+| The folder; also with a final backslash, or with a space inside its name | Runs | Runs |
+| The program file instead of its folder | Not recognized | Not recognized |
+| Space after the entry | Not recognized | Not recognized |
+| Space before the entry | Not recognized | Runs |
+| In quotation marks | Runs | Not recognized |
+| No semicolon before the next entry | Not recognized | Not recognized |
+
+- PowerShell 5.1 says "is not recognized as the name of a cmdlet, function, script file, or operable program"; PowerShell 7 says "as a name of a cmdlet, function, script file, or executable program".
+- Exit codes for a missing name: `cmd /c` returns 1; `%errorlevel%` in a batch file is 9009.
+- An unquoted path with a space fails with the part before the space as the name. In quotation marks it runs in cmd.exe; PowerShell prints the text unless `&` stands in front.
+- cmd.exe does not find `script.ps1` as `script`; PowerShell does. Neither finds `shelltool.sh` as `shelltool`. cmd.exe runs a program in the current folder; PowerShell needs `.\`.
+- Without System32 in PATH, `ping` and `where` are not recognized and `echo` works. In a batch file, `ping` is not recognized after `set path=C:\data`.
+- A batch file saved as UTF-16 fails on its first line with unreadable characters. UTF-8 with a byte order mark works on these builds; older builds were not tested.
+- The npm package `cowsay` in a project folder is not recognized there; `npx cowsay` runs it. `npm prefix -g` prints a folder; no global package was added to confirm it.
+- With only Python's own folder in PATH, `pip` is not recognized; `python -m pip` works, and `sysconfig.get_path('scripts')` names the `Scripts` folder. `py -m pip` works too, but used Python 3.15 where `python` was 3.12 or 3.13.
+- `where /r "%ProgramFiles%" git.exe` took 113 s (x64) and 173 s (ARM64); limited to `%ProgramFiles%\Git` it took 3 s on x64. It lists several copies.
+- `setx PATH "%PATH%;<folder>"` with a PATH of 1,390 characters warned, saved 1,024 characters, dropped the existing user entry, did not add the folder and reported SUCCESS. With a short PATH it copied System32 into the user PATH.
+- `[Environment]::SetEnvironmentVariable` on the user PATH replaced `%TEMP%` with its value and changed the registry type to plain text. The guide does not suggest it.
+
+Not tested: a home PC, Windows Terminal, the Environment Variables window, react-scripts, ng, ts-node, and this app on these cases.
+
+The public guide `/windows/guides/not-recognized-internal-external-command/` uses these results (`site/src/data/guides.ts`). Update both together.

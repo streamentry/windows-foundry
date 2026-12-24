@@ -263,6 +263,149 @@ export const guides: readonly Guide[] = [
       { name: 'Microsoft: how PowerShell chooses a command', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence' },
     ],
   },
+  {
+    id: 'not-recognized',
+    path: 'not-recognized-internal-external-command',
+    appId: 'path-lens',
+    published: '2026-12-24',
+    title: 'Fix “Is Not Recognized as an Internal or External Command”',
+    h1: '“Is not recognized as an internal or external command, operable program or batch file”',
+    description:
+      'Windows says pip, git, npm, adb or another command is not recognized? Find out whether it is missing or just not in PATH, and fix it without damaging PATH.',
+    lede: 'Windows looked for a program with that name and did not find one. Either it is not installed, or it is in a folder that is not in your PATH, the list of folders that Windows searches. First check the spelling, and that the command is meant for this window: instructions for Linux, macOS or PowerShell often fail in Command Prompt. Then take the steps in order and stop when the command works.',
+    sections: [
+      {
+        id: 'names',
+        heading: 'The same error under other names',
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              'Command Prompt: `is not recognized as an internal or external command, operable program or batch file`',
+              'Windows PowerShell 5.1: `is not recognized as the name of a cmdlet, function, script file, or operable program`',
+              'PowerShell 7: `is not recognized as a name of a cmdlet, function, script file, or executable program`',
+              'Batch files and build tools: error code `9009`',
+            ],
+          },
+          { kind: 'p', text: 'Look at the name in the message. If it is only the first part of a path you typed, such as `C:\\Program`, go to “If the message stops in the middle of a path”. If commands such as `ping` fail too, go to “If ping, where or other Windows commands fail too”.' },
+        ],
+      },
+      {
+        id: 'window',
+        heading: '1. Open a new window',
+        blocks: [
+          { kind: 'p', text: 'An open window keeps the PATH it started with. If you have just installed the program or changed PATH, open a new window and try again. If the terminal is part of an editor, restart the editor.' },
+        ],
+      },
+      {
+        id: 'shortcut',
+        heading: '2. Try a command that needs no change to PATH',
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              '<strong>pip:</strong> type `py -m pip` instead of `pip`, or `python -m pip` if `py` is missing. If you have several versions of Python, the two can use different ones; add `--version` to see which.',
+              '<strong>A tool that belongs to a Node.js project,</strong> such as `react-scripts`, `ng` or `ts-node`: open the project folder, run `npm install` once, then put `npx` in front of the command. A project’s tools are stored inside the project, not in a PATH folder. If `npx` asks to install a package, answer n: the tool is not part of this project.',
+              '<strong>A program in the current folder, in PowerShell:</strong> type `.\\tool` instead of `tool`. PowerShell does not search the current folder; Command Prompt does.',
+            ],
+          },
+          { kind: 'p', text: 'If PowerShell says that running scripts is disabled, run the same command in Command Prompt.' },
+        ],
+      },
+      {
+        id: 'find',
+        heading: '3. Find the program',
+        blocks: [
+          { kind: 'p', text: 'You need the folder that holds the program. Search the places where programs are usually installed. Use Command Prompt for these two, and replace Git and git.exe with yours. If you do not know how the file name ends, leave the ending off: `tool` also finds `tool.cmd`.' },
+          { kind: 'code', caption: 'Installed for everyone', code: 'where /r "%ProgramFiles%\\Git" git.exe' },
+          { kind: 'code', caption: 'Installed only for you', code: 'where /r "%LocalAppData%" git.exe' },
+          { kind: 'p', text: 'If you do not know the folder name, search all of `"%ProgramFiles%"`. That took two to three minutes on our machines. “Could not find files for the given pattern(s)” means only that the program is not in that place. It can also be in `C:\\Program Files (x86)`, in your user folder or in a folder directly on `C:`. If you never installed it, install it from its maker’s site and go back to step 1.' },
+          { kind: 'p', text: 'You may get several matches. Git, for example, has a copy in `cmd` that is meant for PATH, and others for its own use. Python and npm can name their folders themselves. If the program is not in the folder that Python names, pip may have installed it for you only; pip then shows the folder in a warning when it installs the package.' },
+          { kind: 'code', caption: 'The folder for programs that came with a Python package, such as jupyter', code: 'python -c "import sysconfig; print(sysconfig.get_path(\'scripts\'))"' },
+          { kind: 'code', caption: 'The folder for programs installed with npm install -g', code: 'npm prefix -g' },
+        ],
+      },
+      {
+        id: 'add',
+        heading: '4. Add its folder to PATH',
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              'Open Start, search for “environment variables” and open “Edit environment variables for your account”.',
+              'Under the user variables select Path and choose Edit.',
+              'Choose New and paste the folder, not the program: `C:\\Program Files\\Git\\cmd`, without quotation marks.',
+              'Choose OK in every window. Then open a new Command Prompt or PowerShell window and try the command.',
+            ],
+          },
+          { kind: 'p', text: '<strong>Do not use `setx PATH "%PATH%;..."`.</strong> It is often suggested, but `setx` cuts the text off at 1,024 characters. With a longer PATH, our test lost a folder that had been in the user list and never added the new one. `setx` printed a warning, saved the damaged list anyway and ended with “SUCCESS”. With a short PATH it copied the system folders into the user list.' },
+        ],
+      },
+      {
+        id: 'entry',
+        heading: '5. If the folder is already in PATH',
+        blocks: [
+          { kind: 'p', text: 'Print the list that your window uses, one folder per line, and compare your entry with the real folder:' },
+          { kind: 'code', caption: 'In PowerShell', code: "$env:Path -split ';'" },
+          { kind: 'p', text: 'If it is not there, the window is older than your change: go back to step 1. If it is there, compare it with these cases:' },
+          {
+            kind: 'table',
+            head: ['The entry', 'Command Prompt', 'PowerShell'],
+            rows: [
+              ['Names the program instead of its folder', 'Not recognized', 'Not recognized'],
+              ['Has a space at the end', 'Not recognized', 'Not recognized'],
+              ['Has a space at the start', 'Not recognized', 'Works'],
+              ['Is in quotation marks', 'Works', 'Not recognized'],
+              ['Runs into the next one because a semicolon is missing', 'Not recognized', 'Not recognized'],
+              ['Ends in a backslash', 'Works', 'Works'],
+              ['Has a space inside a folder name, no quotation marks', 'Works', 'Works'],
+            ],
+          },
+          { kind: 'p', text: 'You cannot see a space at the end in this list. If everything else looks right, open the entry in the Environment Variables window, delete anything after the last letter and open a new window.' },
+          { kind: 'p', text: 'The type of file matters too. PowerShell finds a script that ends in `.ps1`, but Command Prompt does not. Neither found a `.sh` file by its name alone.' },
+        ],
+      },
+      {
+        id: 'space',
+        heading: 'If the message stops in the middle of a path',
+        blocks: [
+          { kind: 'p', text: 'The path contains a space, and Windows took the part before it for the command. Put the whole path in quotation marks. In PowerShell also type `&` in front, because otherwise it treats the path as text and not as a command.' },
+          { kind: 'code', caption: 'Command Prompt', code: '"C:\\Program Files\\Git\\cmd\\git.exe" --version' },
+          { kind: 'code', caption: 'PowerShell', code: '& "C:\\Program Files\\Git\\cmd\\git.exe" --version' },
+        ],
+      },
+      {
+        id: 'windows',
+        heading: 'If ping, where or other Windows commands fail too',
+        blocks: [
+          { kind: 'p', text: 'Then `C:\\Windows\\System32` is probably missing from PATH. Commands that are part of Command Prompt, such as `echo`, still work. In the Environment Variables window, open Path under the system variables. If `%SystemRoot%\\System32` is missing, or is there and the commands still fail in a new window, add `C:\\Windows\\System32` with New. Keep the other entries, choose OK and open a new window. This needs an administrator.' },
+          { kind: 'p', text: '<strong>If it happens only in one batch file,</strong> look for a line that sets `path` without `%PATH%` in the new value, such as `set path=C:\\data`. Windows treats `path` and `PATH` as the same name, so this line replaces the whole list. If the script only wanted to remember a folder, give that variable another name. Leave lines that add to `%PATH%` as they are.' },
+        ],
+      },
+      {
+        id: 'encoding',
+        heading: 'If a batch file fails with unreadable characters',
+        blocks: [
+          { kind: 'p', text: 'If the message shows unreadable characters for the first line of the file, the file may be saved as UTF-16. Save it as UTF-8 instead.' },
+        ],
+      },
+      {
+        id: 'tested',
+        heading: 'What we tested',
+        blocks: [
+          { kind: 'p', text: 'We ran these cases on 24 December 2026 on two cloud machines, Windows 11 on ARM64 and Windows Server 2025 on x64, in Command Prompt, Windows PowerShell 5.1 and PowerShell 7.6, with the same results. We used small test programs for the PATH entries and for paths with a space, and the npm package cowsay for `npx`. Not tested: a home PC, the steps in the Environment Variables window, `react-scripts`, `ng` and `ts-node` themselves, packages that pip installs for one user only, and a PC where PowerShell scripts are disabled.' },
+        ],
+      },
+    ],
+    appNote:
+      '{app} is a free Windows 11 app that checks PATH for you: type the command, and it says whether a new Command Prompt or Windows PowerShell 5.1 window would find it, and names PATH entries that the shell ignores because of quotation marks or spaces. For Command Prompt, you can paste what `where.exe` answers in your window (in English), and it tells you if only that window has an old PATH. It does not search your disk for the program, install it or change PATH, and it does not cover PowerShell 7.',
+    sources: [
+      { name: 'Stack Overflow: pip is not recognized', url: 'https://stackoverflow.com/questions/23708898' },
+      { name: 'Microsoft: setx and its limit of 1,024 characters', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx' },
+      { name: 'Microsoft: where', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/where' },
+      { name: 'npm: run a tool from a project with npx', url: 'https://docs.npmjs.com/cli/v11/commands/npx' },
+    ],
+  },
 ];
 
 /** The guide with every translatable string passed through `tr(key, en)`. Commands, ids and URLs stay as they are. */

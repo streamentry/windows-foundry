@@ -1,0 +1,105 @@
+# Measures when cmd.exe, Windows PowerShell 5.1 and PowerShell 7 say that a command is not recognized, and
+# what fixes it. Source of the public guide /windows/guides/not-recognized-internal-external-command/.
+# Run as administrator on a throwaway machine, in Windows PowerShell 5.1: it edits the saved user PATH and
+# restores it at the end. Rename to .ps1 first; it is stored as .txt so that no test run picks it up.
+$ErrorActionPreference = 'Continue'
+$root = Join-Path $env:TEMP 'notrec-test'
+Remove-Item $root -Recurse -Force -ErrorAction SilentlyContinue
+$t = "$root\tools"; $sp = "$root\My Tools"; $scr = "$root\scripts"; $cwd = "$root\cwd"; $loc = "$root\project"
+$t, $sp, $scr, $cwd, "$loc\node_modules\.bin" | ForEach-Object { New-Item -ItemType Directory $_ -Force | Out-Null }
+function Stub($file, $says) { Set-Content $file "@echo RAN $says" -Encoding Ascii }
+Stub "$t\tool.cmd" 'tool'; Stub "$sp\spaced.cmd" 'spaced'; Stub "$cwd\here.cmd" 'here'; Stub "$loc\node_modules\.bin\localtool.cmd" 'localtool'
+Set-Content "$scr\script.ps1" "'RAN script.ps1'" -Encoding Ascii
+Set-Content "$scr\shelltool.sh" 'echo hi' -Encoding Ascii
+Set-Content "$scr\noext" 'hi' -Encoding Ascii
+Set-Content "$loc\package.json" '{"name":"project","version":"1.0.0","scripts":{"go":"localtool"}}' -Encoding Ascii
+$pwshDir = Split-Path (Get-Command pwsh).Source
+$sys = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0;$pwshDir"
+$saved = $env:Path
+function Try-In($label, $path, $cmdText, $psText, $dir = $root) {
+  Write-Output "=== $label"
+  $env:Path = $path
+  Push-Location $dir
+  foreach ($c in $cmdText) { "cmd   > $c"; (& "$env:SystemRoot\System32\cmd.exe" /d /c "$c 2>&1") | Select-Object -First 8 | ForEach-Object { "        $_" }; "        exit $LASTEXITCODE" }
+  foreach ($c in $psText) { foreach ($s in "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe", "$pwshDir\pwsh.exe") { "$(Split-Path $s -Leaf) > $c"; (& $s -NoProfile -NonInteractive -Command $c 2>&1 | Out-String -Width 220) -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First 5 | ForEach-Object { "        $_" } } }
+  Pop-Location
+  $env:Path = $saved
+}
+"OS: $([Environment]::OSVersion.Version) $((Get-CimInstance Win32_OperatingSystem).Caption) $env:PROCESSOR_ARCHITECTURE; PS $($PSVersionTable.PSVersion); $(pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()')"
+
+Set-Content "$root\exit.cmd" "@echo off`r`nnosuch 2>nul`r`necho errorlevel in a batch file: %errorlevel%" -Encoding Ascii
+Try-In '1 missing name' $sys @('nosuch', 'exit.cmd') @('nosuch')
+Try-In '2 folder not in PATH, then in PATH' $sys @('tool') @('tool')
+Try-In '2b folder in PATH' "$t;$sys" @('tool') @('tool')
+Try-In '3 PATH names the file, not its folder' "$t\tool.cmd;$sys" @('tool') @('tool')
+Try-In '4a entry in quotation marks' "`"$t`";$sys" @('tool') @('tool')
+Try-In '4b space before the entry' "$sys; $t" @('tool') @('tool')
+Try-In '4c space after the entry' "$t ;$sys" @('tool') @('tool')
+Try-In '4d semicolon missing between two entries' "$t$scr;$sys" @('tool') @('tool')
+Try-In '4e entry ends in a backslash' "$t\;$sys" @('tool') @('tool')
+Try-In '4f folder name has a space, no quotation marks' "$sp;$sys" @('spaced') @('spaced')
+Try-In '5 full path with a space' $sys @("$sp\spaced.cmd", "`"$sp\spaced.cmd`"") @("$sp\spaced.cmd", "'$sp\spaced.cmd'", "& '$sp\spaced.cmd'")
+Try-In '6 file types' "$scr;$sys" @('script', 'shelltool', 'noext') @('script', 'shelltool')
+Try-In '7 program in the current folder' $sys @('here') @('here', '.\here') $cwd
+Try-In '8 PATH without System32' $t @('ping -n 1 127.0.0.1', 'where tool', 'echo built-in works', 'tool') @()
+
+'=== 9 batch files'
+[IO.File]::WriteAllBytes("$root\bom8.cmd", [byte[]](0xEF, 0xBB, 0xBF) + [Text.Encoding]::ASCII.GetBytes("@echo off`r`necho second line`r`n"))
+[IO.File]::WriteAllText("$root\bom16.cmd", "@echo off`r`necho second line`r`n", [Text.Encoding]::Unicode)
+Set-Content "$root\setpath.cmd" "@echo off`r`nset path=C:\data`r`nping -n 1 127.0.0.1" -Encoding Ascii
+Try-In '9a UTF-8 with a byte order mark; UTF-16; a variable named path' $sys @('bom8.cmd', 'bom16.cmd', 'setpath.cmd') @()
+
+$node = Get-Command node -ErrorAction SilentlyContinue
+if ($node) {
+  $nodeDir = Split-Path $node.Source
+  $env:Path = "$nodeDir;$sys"; Push-Location $loc; cmd /d /c 'npm install cowsay@1.6.0 --no-audit --no-fund --silent 2>&1'; Pop-Location; $env:Path = $saved
+  Try-In '10 tool installed in a Node project' "$nodeDir;$sys" @('localtool', 'npm run go --silent', 'cowsay hi', 'npx cowsay hi', 'npm prefix -g') @() $loc
+}
+$py = (Get-Command python -All -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*WindowsApps*' } | Select-Object -First 1).Source
+if ($py) { Try-In '11 pip through python' "$(Split-Path $py);$sys" @('pip --version', 'python -m pip --version', 'python -c "import sysconfig; print(sysconfig.get_path(''scripts''))"') @() }
+Try-In '11b py launcher' "$sys;$env:SystemRoot" @('py -m pip --version') @()
+
+Try-In '11c show the PATH of the open window' "$t;$sys" @('path', 'echo %PATH:;=&echo.%') @('$env:Path -split '';''')
+# "%ProgramFiles%" as a whole took 113 s on the x64 machine, so only the Git folder is searched here.
+'=== 12 find the file'
+foreach ($c in 'where /r "%ProgramFiles%\Git" git.exe', 'where /r "%LocalAppData%" nosuchfile.exe', "where /r `"$root`" tool.cmd", "where /r `"$root`" tool", "where /r `"$root`" tool.*") {
+  $w = [Diagnostics.Stopwatch]::StartNew(); $r = cmd /d /c "$c 2>&1"; "cmd   > $c"; $r | Select-Object -First 4 | ForEach-Object { "        $_" }; "        exit $LASTEXITCODE, $([math]::Round($w.Elapsed.TotalSeconds, 1)) s"
+}
+
+'=== 13 saving the user PATH'
+Add-Type -Namespace W -Name Env -MemberDefinition @'
+[DllImport("userenv.dll", SetLastError=true)] public static extern bool CreateEnvironmentBlock(out System.IntPtr env, System.IntPtr token, bool inherit);
+[DllImport("advapi32.dll", SetLastError=true)] public static extern bool OpenProcessToken(System.IntPtr p, uint access, out System.IntPtr token);
+[DllImport("kernel32.dll")] public static extern System.IntPtr GetCurrentProcess();
+'@
+function Read-FreshPath {
+  $h = [IntPtr]::Zero; $e = [IntPtr]::Zero
+  [void][W.Env]::OpenProcessToken([W.Env]::GetCurrentProcess(), 0xE, [ref]$h)
+  if (-not [W.Env]::CreateEnvironmentBlock([ref]$e, $h, $false)) { return 'CreateEnvironmentBlock failed' }
+  $p = $e
+  while ($true) { $s = [Runtime.InteropServices.Marshal]::PtrToStringUni($p); if (-not $s) { return 'no Path' }; if ($s -like 'Path=*') { return $s.Substring(5) }; $p = [IntPtr]($p.ToInt64() + 2 * ($s.Length + 1)) }
+}
+$hk = 'HKCU:\Environment'
+function Raw { (Get-Item $hk).GetValue('Path', $null, 'DoNotExpandEnvironmentNames') }
+function Kind { if ($null -eq (Raw)) { 'none' } else { (Get-Item $hk).GetValueKind('Path') } }
+$had = $null -ne (Raw); $u0 = Raw; $k0 = Kind
+"        user PATH at the start: kind $k0, $("$u0".Length) characters"
+try {
+  $var = '%TEMP%\notrec-test\tools'
+  Set-ItemProperty $hk Path $var -Type ExpandString
+  "        variable entry, expandable kind: a new window finds it: $((Read-FreshPath) -like '*\notrec-test\tools*')"
+  Set-ItemProperty $hk Path $var -Type String
+  "        variable entry, plain text kind: the new window's PATH contains the literal %TEMP%: $((Read-FreshPath) -like '*%TEMP%*')"
+  Set-ItemProperty $hk Path $var -Type ExpandString
+  [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + $sp, 'User')
+  "        after the .NET one-liner: kind $(Kind), still has %TEMP%: $((Raw) -like '*%TEMP%*'), new window finds both: $((Read-FreshPath) -like '*\notrec-test\tools;*My Tools*')"
+  Set-ItemProperty $hk Path 'C:\mine' -Type ExpandString
+  $env:Path = (1..40 | ForEach-Object { "C:\folder-number-$_-aaaaaaaaaaaaaa" }) -join ';'
+  "        open window's PATH: $($env:Path.Length) characters"
+  & "$env:SystemRoot\System32\cmd.exe" /d /c "$env:SystemRoot\System32\setx.exe PATH `"%PATH%;$t`" 2>&1" | ForEach-Object { "        setx: $_" }
+  "        after setx PATH `"%PATH%;folder`": $((Raw).Length) characters, kind $(Kind), keeps C:\mine: $((Raw) -like '*C:\mine*'), has the new folder: $((Raw) -like "*$t*")"
+  $env:Path = "$sys;C:\short"
+  & "$env:SystemRoot\System32\cmd.exe" /d /c "$env:SystemRoot\System32\setx.exe PATH `"%PATH%;$t`" 2>&1" | ForEach-Object { "        setx: $_" }
+  "        short PATH: user PATH now has a copy of System32: $((Raw) -like '*System32*')"
+} finally { if ($had) { Set-ItemProperty $hk Path $u0 -Type $k0 } else { Remove-ItemProperty $hk Path -ErrorAction SilentlyContinue }; $env:Path = $saved }
+exit 0
