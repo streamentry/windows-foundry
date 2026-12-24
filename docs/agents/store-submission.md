@@ -10,7 +10,7 @@ The whole path from a finished app to "In certification", as used for the first 
 2. Art: PNGs in `apps/<slug>/store/assets` at the sizes in `tools/foundry_msix.py`.
 3. `apps/<slug>/store/listing.json`: description, short description, features, keywords, category, and `restrictedCapabilities` with one reason (500 characters at most) per restricted capability. Read the code of the project named in `entryProject` before writing a reason. QuietBar's first reason described a Win32 version that does not ship.
 4. A real screenshot: add `tests/ui/store-shots.ps1` and run `ui-capture.yml`.
-5. Does the app change a setting that Windows or another program reads under `HKCU\Software`? A package keeps such writes private. List the app in `REAL_REGISTRY_APPS` in `tools/foundry_msix.py`, and add a drive that checks from outside the app.
+5. Does the app change a setting that Windows or another program reads under `HKCU\Software`? A package keeps such writes private. List the app and the exact keys it writes in `REAL_REGISTRY_APPS` in `tools/foundry_msix.py`, and add a drive that checks from outside the app. This needs the restricted capability `unvirtualizedResources`, which Microsoft means mainly for some games and may refuse. Plan what the app offers without it. Fill in `certificationNotes` in `listing.json`: why it is needed, how it is limited, how to test, support contact.
 6. Does the app start a second program? Use one exe with a command-line mode. A referenced helper project loses its exe in a Native AOT package (the packager now fails on this).
 7. Add a drive in `tests/ui` for the app's main job. Install and launch tests alone passed two broken Explorer Doctor packages.
 
@@ -50,6 +50,7 @@ Base address: `https://partner.microsoft.com/en-us/dashboard/products/<StoreID>/
 | `packages` | Upload both `.msixupload` files to the page's one file input, one after the other. Wait about a minute, **reload**, `pc.savePackages()`. |
 | `managelanguages?producttype=app` | Only for a package with more than English: every packaged language got its own Incomplete listing. `await pc.keepOnlyEnglish()`, then Save. The app keeps its languages. |
 | `options` | `pc.options({...restrictedCapabilities})`. Publish as soon as it passes certification. |
+| `/products/<StoreID>/suppinfo/additionaltestinginfo` | Notes for testers, from `certificationNotes` in `listing.json`. Optional, but fill it in for any restricted capability other than `runFullTrust`: the reason box holds only 500 characters. Save with the disk icon next to the title. |
 | `overview` | `pc.submit()`, wait about 15 seconds, `pc.status()` says In certification. Close the survey. |
 
 What the pages do that looks like a fault:
@@ -66,5 +67,5 @@ What the pages do that looks like a fault:
 1. Open the locked `packages` page again: Windows 10/11 Desktop must be ticked and both files listed. If something is wrong, choose Cancel certification on the overview, correct it and submit again.
 2. Record the submission in the [tracker](../STORE_RELEASE_TRACKER.md), commit and push.
 3. Certification takes a few hours, up to 3 business days, then the app publishes by itself. The dashboard says "Waiting to be released" until then.
-4. If it fails, read the certification report, fix the cause in the repo, and go back to step 3 with a higher version when the package changed.
+4. If it fails, the dashboard says "Attention needed". Read the certification report (View report opens `/products/<StoreID>/certification/reports/<id>` in a new tab, which the built-in browser blocks: open the address directly), fix the cause in the repo, and go back to step 3 with a higher version when the package changed.
 5. When the listing is live, open its public page and change its tracker row to the **Live** wording; the site reads that row ([website](website.md)). Update the status line in its PRODUCT.md. Open public pages one at a time: opening about 25 at once got this PC blocked with HTTP 403 for a while.
