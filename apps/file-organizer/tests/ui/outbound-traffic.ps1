@@ -434,6 +434,7 @@ try {
     try {
       $unregistered = Unregister-FoundryPackageForAccount -Registration $registration -Session $session
       $runAs['removedForAccount'] = $unregistered.Removed
+      $runAs['keptForAccount'] = $unregistered.Kept
       if (-not $unregistered.Ok) { throw $unregistered.Error }
     } catch {
       $result = 'failed'

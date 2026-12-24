@@ -245,10 +245,12 @@ try {
 
 function Unregister-FoundryPackageForAccount {
   <# Removes, for the account of -Session, the packages that Register-FoundryPackageForAccount registered, the app first. Returns
-     @{ Ok; Removed = @(full names removed); Error }. Packages the account had before are left alone. #>
+     @{ Ok; Removed = @(full names removed); Kept = @({ fullName; error } for frameworks still in use); Error }. The app's removal
+     must succeed (Ok is false otherwise); a kept framework is recorded and goes with the account's profile. Packages the account had
+     before are left alone. #>
   param($Registration, [Parameter(Mandatory)]$Session)
   $names = @($Registration.Registered | Where-Object { $_ })
-  if (-not $names.Count) { return [pscustomobject]@{ Ok = $true; Removed = @(); Error = $null } }
+  if (-not $names.Count) { return [pscustomobject]@{ Ok = $true; Removed = @(); Kept = @(); Error = $null } }
   [array]::Reverse($names)
   $plan = Join-Path $Session.Sandbox.Control 'unregister-plan.json'
   [IO.File]::WriteAllText($plan, (ConvertTo-Json -InputObject ([ordered]@{ fullNames = $names }) -Depth 3), [Text.UTF8Encoding]::new($false))
@@ -256,30 +258,66 @@ function Unregister-FoundryPackageForAccount {
   $script = @'
 $ErrorActionPreference = 'Stop'
 $removed = @()
+$kept = @()
 $failure = $null
 try {
-  foreach ($fullName in @((Get-Content -Raw -LiteralPath '__PLAN__' | ConvertFrom-Json).fullNames)) {
-    Remove-AppxPackage -Package $fullName
-    if (@(Get-AppxPackage | Where-Object { $_.PackageFullName -eq $fullName }).Count) { throw "$fullName is still registered after Remove-AppxPackage" }
-    $removed += $fullName
+  $names = @((Get-Content -Raw -LiteralPath '__PLAN__' | ConvertFrom-Json).fullNames)
+  for ($i = 0; $i -lt $names.Count; $i++) {
+    try {
+      Remove-AppxPackage -Package $names[$i]
+      $removed += $names[$i]
+    } catch {
+      # The first name is the app: its removal must succeed. A framework that is still in use is kept, and the account's
+      # profile removal takes its registration with it; the caller records it.
+      if ($i -eq 0) { throw }
+      $kept += [pscustomobject]@{ fullName = $names[$i]; error = $_.Exception.Message }
+    }
   }
 } catch { $failure = $_.Exception.Message }
-[pscustomobject]@{ ok = ($null -eq $failure); user = $env:USERNAME; removed = @($removed); error = $failure } |
-  ConvertTo-Json -Depth 3 | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
+[pscustomobject]@{ ok = ($null -eq $failure); user = $env:USERNAME; removed = @($removed); kept = @($kept); error = $failure } |
+  ConvertTo-Json -Depth 4 | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
 '@
   $text = $script.Replace('__PLAN__', $plan).Replace('__RESULT__', $result)
   $job = Invoke-FoundryAccountJob -Session $Session -Name 'unregister' -Text $text -TimeoutSeconds 900
   $answer = if (Test-Path -LiteralPath $result) { Get-Content -Raw -LiteralPath $result | ConvertFrom-Json } else { $null }
   $failureText = if (-not $job.ok) { $job.error } elseif ($answer) { $answer.error } else { 'the account wrote no result' }
   $removedNames = if ($answer) { @($answer.removed | Where-Object { $_ }) } else { @() }
-  [pscustomobject]@{ Ok = [bool]($job.ok -and $answer -and $answer.ok); Removed = $removedNames; Error = $failureText }
+  $keptItems = if ($answer) { @($answer.kept | Where-Object { $_ }) } else { @() }
+  [pscustomobject]@{ Ok = [bool]($job.ok -and $answer -and $answer.ok); Removed = $removedNames; Kept = $keptItems; Error = $failureText }
 }
 
 function Invoke-FoundryPackageActivation {
-  <# Starts the package's app (<PackageFamilyName>!App) through the shell, in the account's worker session. The caller finds the
-     app's process by its executable path and owner, as Start-FoundryApp does. #>
+  <# Starts the package's app (<PackageFamilyName>!App) in the account's worker session, through IApplicationActivationManager,
+     the interface the shell uses for app user model ids. (Start-Process on a shell:AppsFolder URI failed with "Access is denied"
+     in the worker, run 51641904447.) The caller finds the app's process by its executable path and owner, as Start-FoundryApp
+     does. #>
   param([Parameter(Mandatory)][string]$AppUserModelId, [Parameter(Mandatory)]$Session)
-  $text = "`$ErrorActionPreference = 'Stop'`nStart-Process -FilePath 'shell:AppsFolder\$AppUserModelId'"
+  $text = @'
+$ErrorActionPreference = 'Stop'
+if (-not ('FoundryActivation' -as [type])) {
+  Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+[ComImport, Guid("2e941141-7f97-4756-ba1d-9decde894a3d"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IFoundryApplicationActivationManager {
+  [PreserveSig]
+  int ActivateApplication([MarshalAs(UnmanagedType.LPWStr)] string appUserModelId, [MarshalAs(UnmanagedType.LPWStr)] string arguments, int options, out uint processId);
+}
+[ComImport, Guid("45ba127d-10a8-46ea-8ab7-56ea9078943c")]
+public class FoundryApplicationActivationManager { }
+public static class FoundryActivation {
+  public static uint Activate(string appUserModelId) {
+    var manager = (IFoundryApplicationActivationManager)new FoundryApplicationActivationManager();
+    uint processId;
+    Marshal.ThrowExceptionForHR(manager.ActivateApplication(appUserModelId, null, 0, out processId));
+    return processId;
+  }
+}
+"@
+}
+[void][FoundryActivation]::Activate('__AUMID__')
+'@
+  $text = $text.Replace('__AUMID__', $AppUserModelId)
   $job = Invoke-FoundryAccountJob -Session $Session -Name 'activate' -Text $text -TimeoutSeconds 120
   if (-not $job.ok) { throw "Activating $AppUserModelId as $($Session.Account.Name) failed: $($job.error)" }
 }
