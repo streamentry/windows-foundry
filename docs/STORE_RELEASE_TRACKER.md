@@ -1,10 +1,10 @@
 # Microsoft Store release tracker
 
-Inventory checked 2026-12-23 from all 19 `apps/*/app.foundry.json` manifests. Count a project as published only after its public Microsoft Store listing is live and its URL is recorded here. Product qualification evidence and next gates are tracked in [the portfolio completion tracker](products/COMPLETION_TRACKER.md).
+Inventory checked 2026-12-24 from all 20 `apps/*/app.foundry.json` manifests (`table-cleaner` was added as a prototype scaffold that day). Count a project as published only after its public Microsoft Store listing is live and its URL is recorded here. Product qualification evidence and next gates are tracked in [the portfolio completion tracker](products/COMPLETION_TRACKER.md).
 
 ## Portfolio status
 
-- Published: **15 / 19 projects** (a Live date is when the listing was first seen, not the exact publish time). A project counts only after its public listing is live.
+- Published: **15 / 20 projects** (a Live date is when the listing was first seen, not the exact publish time). A project counts only after its public listing is live.
 - Partner Center: 17 of 17 first submissions were submitted on 2026-12-23; the Apps and games overview (2026-12-24) shows 15 as "In the Microsoft Store", and Explorer Doctor and Invoice Inbox as "Waiting to be released"; each publishes by itself when it passes. Microsoft's public catalog returns all 15 as free, from CLOUDJET SOLUTIONS PTE. LTD. Invoice Inbox was canceled and resubmitted on 2026-12-24 to correct its listing text; see its row. How: [store-submission](agents/store-submission.md). The owner chose to submit all 17 although no app met every release gate below; the open gates stay open. `reference-counter` and `theme-schedule` stay out.
 - Each app's identity is in `apps/<slug>/store/identity.json`; its listing text, declarations and capability reasons are in `apps/<slug>/store/listing.json`. Not done: a name or trademark search, and any run on a real ARM64 PC.
 - The owner selected a Company Partner Center account. It can submit apps; its vetting status still read Pending on 2026-12-23. See [account setup](STORE_ACCOUNT_SETUP.md).
@@ -33,6 +33,7 @@ Inventory checked 2026-12-23 from all 19 `apps/*/app.foundry.json` manifests. Co
 | `port-lens` | Port Doctor | beta | **Live** since 2026-12-24: [Store listing](https://apps.microsoft.com/detail/9P8Z1JP7G4X2). Store ID `9P8Z1JP7G4X2`, submission `1152921505702806660`, version 1.0.0. Runs: [test](https://github.com/streamentry/windows-foundry/actions/runs/51259659832), [Store](https://github.com/streamentry/windows-foundry/actions/runs/51259664249) |
 | `reference-counter` | Reference Counter | internal | Platform canary only; no public listing |
 | `screen-clip` | Bug Report Capsule | beta | **Live** since 2026-12-24: [Store listing](https://apps.microsoft.com/detail/9N688BBV2TH2). Store ID `9N688BBV2TH2`, submission `1152921505702806251`, version 1.0.0. Runs: [test](https://github.com/streamentry/windows-foundry/actions/runs/51259789931), [Store](https://github.com/streamentry/windows-foundry/actions/runs/51259794771) |
+| `table-cleaner` | Table Cleaner | prototype | Scaffolded 2026-12-24 from the generator with starter code only; no product job yet. Not in the Store, not submitted, no public listing. |
 | `theme-schedule` | Quiet Theme | prototype | Commercial HOLD; no public listing |
 | `workspace-restore` | Project Recovery | beta | **Live** since 2026-12-24: [Store listing](https://apps.microsoft.com/detail/9NHWZGPL7SGB). Store ID `9NHWZGPL7SGB`, submission `1152921505702806711`, version 1.0.0. Runs: [test](https://github.com/streamentry/windows-foundry/actions/runs/51259799677), [Store](https://github.com/streamentry/windows-foundry/actions/runs/51259804556) |
 

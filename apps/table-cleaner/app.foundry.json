@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "slug": "table-cleaner",
+  "displayName": "Table Cleaner",
+  "appId": "WindowsFoundry.TableCleaner",
+  "wingetId": "WindowsFoundry.TableCleaner",
+  "solution": "TableCleaner.slnx",
+  "entryProject": "src/TableCleaner.App/TableCleaner.App.csproj",
+  "testProjects": ["tests/TableCleaner.Tests/TableCleaner.Tests.csproj"],
+  "architectures": ["win-x64", "win-arm64"],
+  "packaging": ["velopack"],
+  "nativeCrates": [],
+  "status": "prototype"
+}

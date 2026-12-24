@@ -128,6 +128,12 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 - [ ] Real phone export corpus (HEIC, Live Photos, video), 500 labelled pairs, KeepOne/Czkawka review-time comparison (needs owner approval to install).
 - [ ] Persistent archive index for large libraries; quarantine/restore of user-approved duplicates; AOT, installer, signing.
 
+## Product — Table Cleaner (OFL-08, prototype)
+- [x] Scaffolded from the generator on 2026-12-24 as an unvalidated prototype (owner decision). `foundry check` passes on x64 with the starter's tests only (8 of 8). Brief: [products/briefs/21-table-cleaner.md](products/briefs/21-table-cleaner.md).
+- [ ] Owner decisions: product name, permission to install DuckDB and a spreadsheet tool (both downloads), price.
+- [ ] Benchmark plan in the brief (fixture, incumbents, scoring, thresholds), then the run. Stop if the gate fails.
+- [ ] Only after a pass: the core job with regression tests on synthetic fixtures; Codex art (missing, because Codex was unavailable on 2026-12-24); accessibility, localization, telemetry review and Store work.
+
 ## Microsoft Store release path
 
 - [x] Inventory 19 executable projects: 18 prototype products and one internal canary. Eighteen apps have package logo files under `store/assets`; `theme-schedule` remains HOLD without Store art. No app has a Partner Center identity or app-specific Store manifest, and no product manifest selects MSIX yet.

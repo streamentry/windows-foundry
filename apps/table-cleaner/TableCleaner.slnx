@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/TableCleaner.App/TableCleaner.App.csproj" />
+  <Project Path="src/TableCleaner.Core/TableCleaner.Core.csproj" />
+  <Project Path="tests/TableCleaner.Tests/TableCleaner.Tests.csproj" />
+  <Project Path="../../libs/Foundry.Storage/Foundry.Storage.csproj" />
+  <Project Path="../../libs/Foundry.Telemetry/Foundry.Telemetry.csproj" />
+</Solution>
