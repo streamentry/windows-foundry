@@ -157,6 +157,112 @@ export const guides: readonly Guide[] = [
       { name: 'Microsoft: default dynamic port range', url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/default-dynamic-port-range-tcpip-chang' },
     ],
   },
+  {
+    id: 'which-command',
+    path: 'which-command-windows',
+    appId: 'path-lens',
+    published: '2026-12-24',
+    title: 'Windows Equivalent of which: Find What a Command Runs',
+    h1: 'What is the Windows equivalent of the which command?',
+    description:
+      'Use where in Command Prompt and Get-Command in PowerShell to see which file a command runs, why the wrong version wins, and how to change the order.',
+    lede: 'In Command Prompt it is `where`. In PowerShell it is `Get-Command`, because `where` means something else there. Both can list more than one match. The first line is usually the file that runs, but not always: we found three cases where `where` gives the wrong answer.',
+    sections: [
+      {
+        id: 'cmd',
+        heading: 'In Command Prompt: where',
+        blocks: [
+          { kind: 'code', caption: 'Replace git with your command.', code: 'where git' },
+          { kind: 'p', text: 'It prints the full path of each match, in the order of your PATH. If nothing matches, it says “Could not find files for the given pattern(s)”.' },
+          { kind: 'p', text: 'In a batch file, use `where /q git`. It prints nothing and sets the exit code: 0 if the command was found, 1 if not.' },
+        ],
+      },
+      {
+        id: 'powershell',
+        heading: 'In PowerShell: Get-Command',
+        blocks: [
+          { kind: 'code', caption: 'Works in Windows PowerShell 5.1 and PowerShell 7. The first row is what runs.', code: 'Get-Command git -All | Format-Table CommandType, Name, Definition' },
+          { kind: 'p', text: 'If a path is cut off, make the window wider and run it again. For the winning path alone, use the next command. An empty answer means that the name is a PowerShell alias or function, not a file.' },
+          { kind: 'code', caption: 'Only the path', code: '(Get-Command git).Source' },
+          {
+            kind: 'list',
+            items: [
+              '<strong>`where git` prints nothing in PowerShell.</strong> There, `where` is a short name for a command that filters lists. Type `where.exe git` instead.',
+              '<strong>`where.exe` does not see PowerShell’s own names.</strong> In Windows PowerShell 5.1, `curl` is a short name for `Invoke-WebRequest`, yet `where.exe curl` answers `C:\\Windows\\System32\\curl.exe`. `Get-Command` shows both. In PowerShell 7, `curl` runs the real program.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'order',
+        heading: 'Why the wrong version runs',
+        blocks: [
+          { kind: 'p', text: 'Windows takes the first match and ignores the rest. The two shells do not search in the same order.' },
+          {
+            kind: 'list',
+            items: [
+              '<strong>Command Prompt looks in the current folder first,</strong> then in each PATH folder from the first to the last. PowerShell never looks in the current folder: type `.\\tool` to run a file there.',
+              '<strong>System PATH entries come before your own.</strong> A new window gets the system list first and your user list after it. Moving a folder to the top of your user list cannot beat a copy in a system folder.',
+              '<strong>An open window keeps its old PATH.</strong> After you install a program or edit PATH, open a new window. If your editor has a built-in terminal, restart the editor.',
+            ],
+          },
+          { kind: 'code', caption: 'Or give the open PowerShell window the saved PATH. This drops anything added only to that window, such as an activated Python environment.', code: "$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')" },
+        ],
+      },
+      {
+        id: 'fix',
+        heading: 'Make the right version run',
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              '<strong>Once:</strong> type the full path of the file you want. This changes nothing in Windows.',
+              '<strong>Always:</strong> open Start, search for “environment variables” and open “Edit environment variables for your account”. Under the user variables select Path, choose Edit and move the folder of the right version above the other one.',
+              '<strong>If the wrong copy is in the system list,</strong> reordering your own list cannot help. Use the full path, or have an administrator put the right folder above the wrong one in the system list. That affects every user of the PC.',
+              '<strong>If you no longer need the old version,</strong> uninstall it rather than deleting its folder by hand.',
+            ],
+          },
+          { kind: 'p', text: 'Before you change anything, choose “Edit text” in the same window, copy the whole line into a text file and choose Cancel, so that you can go back. Afterwards open a new window and check again.' },
+        ],
+      },
+      {
+        id: 'python',
+        heading: 'If python opens the Microsoft Store',
+        blocks: [
+          { kind: 'p', text: 'Windows can have a placeholder named `python.exe` that only leads to the Store. `where.exe python` lists it like a real program. You can tell it by its folder:' },
+          { kind: 'code', caption: 'The placeholder, as where shows it', code: 'C:\\Users\\you\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe' },
+          { kind: 'p', text: 'Run with an option such as `--version`, it answers “Python was not found; run without arguments to install from the Microsoft Store”. If this path is the only match and you get that message, Python is not installed or its folder is not in PATH. If a real Python is listed below it, turn the placeholder off in Settings > Apps > Advanced app settings > App execution aliases, or move the folder of the real one higher. Python from the Store or from the Python install manager uses the same folder, so leave the alias on if that is your copy.' },
+        ],
+      },
+      {
+        id: 'tested',
+        heading: 'Where the answer and the shell disagree',
+        blocks: [
+          {
+            kind: 'table',
+            head: ['Case', 'Command Prompt runs', 'where lists first', 'PowerShell runs'],
+            rows: [
+              ['Two PATH folders have the command', 'The first', 'The first', 'The first'],
+              ['The current folder also has it', 'The one in the current folder', 'The one in the current folder', 'The one in PATH'],
+              ['One folder has mixed.cmd, mixed.exe and mixed.ps1', 'mixed.exe', 'mixed.cmd (wrong)', 'mixed.ps1'],
+              ['The PATH folder is written in quotation marks', 'The file', 'Nothing (wrong)', 'Nothing: not recognized'],
+              ['A file is named like a built-in command, such as dir.cmd', 'The built-in dir', 'dir.cmd (wrong)', 'Its own dir'],
+            ],
+          },
+          { kind: 'p', text: 'We compared `Get-Command` with what PowerShell ran in rows one, three and four, and they agreed. For dir we only asked `Get-Command`. If a PATH folder is written in quotation marks, remove them: PATH does not need them, even for folders with spaces.' },
+          { kind: 'p', text: 'Run on 24 December 2026 on two cloud machines, Windows 11 on ARM64 and Windows Server 2025 on x64, in Command Prompt, Windows PowerShell 5.1 and PowerShell 7.6, with the same results. The Python placeholder was present only on the second machine. Not tested: a home PC, other terminals, and the steps in the Settings and Environment Variables windows.' },
+        ],
+      },
+    ],
+    appNote:
+      '{app} is a free Windows 11 app that works this out for you: type a command name and it names the file that a new Command Prompt or Windows PowerShell 5.1 window would run, and why the other copies lose. Paste the output of `where.exe` or `Get-Command` and it tells you if the open window still has an old PATH. When it cannot be sure, it says so. It never runs the command or changes your PATH. It does not cover PowerShell 7.',
+    sources: [
+      { name: 'Stack Overflow: an equivalent of which on the Windows command line', url: 'https://stackoverflow.com/questions/304319' },
+      { name: 'Microsoft: where', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/where' },
+      { name: 'Microsoft: Get-Command', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command' },
+      { name: 'Microsoft: how PowerShell chooses a command', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence' },
+    ],
+  },
 ];
 
 /** The guide with every translatable string passed through `tr(key, en)`. Commands, ids and URLs stay as they are. */

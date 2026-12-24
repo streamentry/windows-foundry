@@ -1,0 +1,64 @@
+# Measures which file cmd.exe, Windows PowerShell 5.1 and PowerShell 7 run for a bare name, and what
+# `where` and `Get-Command` answer. Source of the public guide /windows/guides/which-command-windows/.
+# Run as administrator on a throwaway machine, in Windows PowerShell 5.1: it edits the saved PATH and
+# restores it at the end. Rename to .ps1 first; it is stored as .txt so that no test run picks it up.
+$ErrorActionPreference = 'Continue'
+$root = Join-Path $env:TEMP 'which-test'
+Remove-Item $root -Recurse -Force -ErrorAction SilentlyContinue
+$a = "$root\A"; $b = "$root\B"; $q = "$root\Q dir"; $cwd = "$root\cwd"; $mix = "$root\mix"; $only = "$root\only"
+$a, $b, $q, $cwd, $mix, $only | ForEach-Object { New-Item -ItemType Directory $_ -Force | Out-Null }
+function Stub($dir, $name, $says) { Set-Content "$dir\$name" "@echo RAN $says" -Encoding Ascii }
+Stub $a 'tool.cmd' 'A'; Stub $b 'tool.cmd' 'B'; Stub $q 'quoted.cmd' 'Q'
+Stub $cwd 'tool.cmd' 'CWD'; Stub $cwd 'local.cmd' 'CWD'
+Stub $mix 'mixed.cmd' 'mixed.cmd'; Set-Content "$mix\mixed.ps1" "'RAN mixed.ps1'" -Encoding Ascii
+Stub $mix 'dir.cmd' 'dir.cmd'
+Add-Type -TypeDefinition 'class P { static void Main() { System.Console.WriteLine("RAN mixed.exe"); } }' -OutputAssembly "$mix\mixed.exe" -OutputType ConsoleApplication
+$pwshDir = Split-Path (Get-Command pwsh).Source
+$sys = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0;$pwshDir"
+$saved = $env:Path
+function Try-In($label, $path, $cmdText, $psText, $dir = $only) {
+  Write-Output "=== $label"
+  $env:Path = "$path;$sys"
+  Push-Location $dir
+  if ($cmdText) { foreach ($t in $cmdText) { "cmd   > $t"; (& "$env:SystemRoot\System32\cmd.exe" /d /c "$t 2>&1") | ForEach-Object { "        $_" }; "        exit $LASTEXITCODE" } }
+  if ($psText) { foreach ($t in $psText) { foreach ($s in 'powershell', 'pwsh') { "$s > $t"; (& $s -NoProfile -NonInteractive -Command $t 2>&1 | Out-String -Width 200) -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First 8 | ForEach-Object { "        $_" } } } }
+  Pop-Location
+  $env:Path = $saved
+}
+"OS: $([Environment]::OSVersion.Version) $((Get-CimInstance Win32_OperatingSystem).Caption) $env:PROCESSOR_ARCHITECTURE; PS $($PSVersionTable.PSVersion); $(pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()')"
+Try-In '1 two copies, A before B' "$a;$b" @('tool', 'where tool') @('tool', 'where tool', 'where.exe tool', 'Get-Command tool -All | Format-Table CommandType, Source', '(Get-Command tool).Source')
+Try-In '2 copy in the current folder' "$a" @('tool', 'where tool', 'local') @('tool', 'local', 'Get-Command local', '.\local') $cwd
+Try-In '3 quoted PATH entry' "`"$q`"" @('quoted', 'where quoted') @('quoted', '(Get-Command quoted).Source')
+Try-In '4 exe, cmd and ps1 in one folder' "$mix" @('mixed', 'where mixed') @('mixed', 'Get-Command mixed -All | Format-Table CommandType, Source')
+Try-In '5 built-in and alias names' "$mix" @('where dir', 'dir /b', 'where curl') @('Get-Command curl -All | Format-Table CommandType, Name, Definition', 'where.exe curl', '"[" + (Get-Command curl).Source + "]"', 'Get-Command dir -All | Format-Table CommandType, Name, Definition')
+Try-In '6 missing name' "$a" @('nosuch', 'where nosuch', 'where /q nosuch', 'where /q tool') @('nosuch', 'Get-Command nosuch')
+$wa = "$env:LOCALAPPDATA\Microsoft\WindowsApps"
+"=== 7 Python Store alias in $wa"
+Get-ChildItem $wa -Filter 'python*' -Force -ErrorAction SilentlyContinue | ForEach-Object { "        $($_.Name) $($_.Length) bytes, $($_.Attributes)" }
+if (Test-Path "$wa\python.exe") { Try-In '7a only the alias on PATH' $wa @('where python', 'python --version', 'python') @('(Get-Command python).Source', 'python --version') }
+"=== 8 saved PATH: system before user, and what an open window sees"
+Add-Type -Namespace W -Name Env -MemberDefinition @'
+[DllImport("userenv.dll", SetLastError=true)] public static extern bool CreateEnvironmentBlock(out System.IntPtr env, System.IntPtr token, bool inherit);
+[DllImport("advapi32.dll", SetLastError=true)] public static extern bool OpenProcessToken(System.IntPtr p, uint access, out System.IntPtr token);
+[DllImport("kernel32.dll")] public static extern System.IntPtr GetCurrentProcess();
+'@
+function Read-FreshPath {
+  $t = [IntPtr]::Zero; $e = [IntPtr]::Zero
+  [void][W.Env]::OpenProcessToken([W.Env]::GetCurrentProcess(), 0xE, [ref]$t)
+  if (-not [W.Env]::CreateEnvironmentBlock([ref]$e, $t, $false)) { return 'CreateEnvironmentBlock failed' }
+  $p = $e
+  while ($true) { $s = [Runtime.InteropServices.Marshal]::PtrToStringUni($p); if (-not $s) { return 'no Path' }; if ($s -like 'Path=*') { return $s.Substring(5) }; $p = [IntPtr]($p.ToInt64() + 2 * ($s.Length + 1)) }
+}
+$k = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+$m0 = (Get-Item $k).GetValue('Path', '', 'DoNotExpandEnvironmentNames'); $u0 = (Get-Item 'HKCU:\Environment').GetValue('Path', $null, 'DoNotExpandEnvironmentNames')
+Set-ItemProperty $k Path "$m0;$b" -Type ExpandString
+Set-ItemProperty 'HKCU:\Environment' Path "$a;$u0" -Type ExpandString
+try {
+  $parts = (Read-FreshPath) -split ';'
+  "        new window: system entry B (added last) at $([array]::IndexOf($parts, $b)), user entry A (added first) at $([array]::IndexOf($parts, $a)) of $($parts.Count)"
+  "        open window has B: $(($env:Path -split ';') -contains $b)"
+  "        open window, where.exe tool: $(cmd /d /c 'where tool 2>&1')"
+  $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+  "        after the refresh line: $((Get-Command tool -All).Source -join ' | ')"
+} finally { Set-ItemProperty $k Path $m0 -Type ExpandString; if ($null -eq $u0) { Remove-ItemProperty 'HKCU:\Environment' Path } else { Set-ItemProperty 'HKCU:\Environment' Path $u0 -Type ExpandString }; $env:Path = $saved }
+exit 0
