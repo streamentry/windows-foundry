@@ -96,21 +96,23 @@ public sealed partial class MainWindow : Window
     // Confirm and Skip need 418 px at 96 dpi in el-GR, the longest pinned row measured, but at a 683 px window the 2 : 1
     // split leaves about 402 px, so Skip was cut off (long-labels-locales.ps1). The form takes 2 parts beside the list's
     // 1 but at least ConfirmFormMinWidth, while the list keeps at least ResultsMinWidth.
-    private const double ConfirmFormMinWidth = 440, ResultsMinWidth = 160, RootColumnSpacing = 16;
+    private const double ConfirmFormMinWidth = 440, ResultsMinWidth = 160;
 
-    // A window narrower than CompactWidth or shorter than CompactHeight uses compact margins and spacing: 16 px margins
-    // and 6 px rows, and 4 px between fields, instead of 24, 8 and 6. That gives the confirm form 16 px more width and
-    // about 36 px more height. At 640 x 720 (a third of a 1920 px screen) el-GR's Confirm and Skip then fit the form, and at
+    // A window narrower than CompactWidth or shorter than CompactHeight uses compact margins and spacing: 12 px page
+    // margins and column spacing (from 24 and 16), 6 px rows (from 8) and 4 px between fields (from 6). The window's bounds
+    // are wider than its client area (measured: a 640 px window gave a 624 px column for the layout, so about 16 px is
+    // outside it). With the regular 24 px margins el-GR's Confirm and Skip (418 px) did not fit the form at 640 px. At
     // 720 x 688 (a window maximized on a 1366 x 768 screen) the title, the five values and the Total box show in every
     // language tested (long-labels-small-windows.ps1). Windows at 683 px wide and 720 px tall keep the regular layout.
     private const double CompactWidth = 660, CompactHeight = 720;
-    private static readonly Thickness RegularMargin = new(24), CompactMargin = new(16);
+    private static readonly Thickness RegularMargin = new(24), CompactMargin = new(12);
 
     private void RootSizeChanged(object sender, SizeChangedEventArgs e)
     {
         bool compact = e.NewSize.Width < CompactWidth || e.NewSize.Height < CompactHeight;
         Root.Padding = compact ? CompactMargin : RegularMargin;
         Root.RowSpacing = compact ? 6 : 8;
+        ContentGrid.ColumnSpacing = compact ? 12 : 16;
         ConfirmPanel.RowSpacing = compact ? 6 : 8;
         ConfirmFields.Spacing = compact ? 4 : 6;
         UpdateConfirmMinWidth(e.NewSize.Width);
@@ -118,7 +120,7 @@ public sealed partial class MainWindow : Window
 
     private void UpdateConfirmMinWidth(double windowWidth)
     {
-        double room = windowWidth - Root.Padding.Left - Root.Padding.Right - RootColumnSpacing - ResultsMinWidth;
+        double room = windowWidth - Root.Padding.Left - Root.Padding.Right - ContentGrid.ColumnSpacing - ResultsMinWidth;
         ConfirmColumn.MinWidth = ConfirmPanel.Visibility == Visibility.Visible ? Math.Clamp(room, 0, ConfirmFormMinWidth) : 0;
     }
 
