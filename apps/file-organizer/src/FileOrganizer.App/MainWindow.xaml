@@ -61,7 +61,7 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <ScrollViewer x:Name="ConfirmScroll" VerticalScrollBarVisibility="Auto">
-                <StackPanel Spacing="6" Padding="0,0,12,0">
+                <StackPanel x:Name="ConfirmFields" Spacing="6" Padding="0,0,12,0">
                     <TextBlock x:Name="ConfirmTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="ConfirmTitle" />
                     <TextBox x:Name="SupplierBox" x:Uid="SupplierBox" />
                     <TextBox x:Name="IdBox" x:Uid="IdBox" />

@@ -98,7 +98,23 @@ public sealed partial class MainWindow : Window
     // 1 but at least ConfirmFormMinWidth, while the list keeps at least ResultsMinWidth.
     private const double ConfirmFormMinWidth = 440, ResultsMinWidth = 160, RootColumnSpacing = 16;
 
-    private void RootSizeChanged(object sender, SizeChangedEventArgs e) => UpdateConfirmMinWidth(e.NewSize.Width);
+    // A window narrower than CompactWidth or shorter than CompactHeight uses compact margins and spacing: 16 px margins
+    // and 6 px rows, and 4 px between fields, instead of 24, 8 and 6. That gives the confirm form 16 px more width and
+    // about 36 px more height. At 640 x 720 (a third of a 1920 px screen) el-GR's Confirm and Skip then fit the form, and at
+    // 720 x 688 (a window maximized on a 1366 x 768 screen) the title, the five values and the Total box show in every
+    // language tested (long-labels-small-windows.ps1). Windows at 683 px wide and 720 px tall keep the regular layout.
+    private const double CompactWidth = 660, CompactHeight = 720;
+    private static readonly Thickness RegularMargin = new(24), CompactMargin = new(16);
+
+    private void RootSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool compact = e.NewSize.Width < CompactWidth || e.NewSize.Height < CompactHeight;
+        Root.Padding = compact ? CompactMargin : RegularMargin;
+        Root.RowSpacing = compact ? 6 : 8;
+        ConfirmPanel.RowSpacing = compact ? 6 : 8;
+        ConfirmFields.Spacing = compact ? 4 : 6;
+        UpdateConfirmMinWidth(e.NewSize.Width);
+    }
 
     private void UpdateConfirmMinWidth(double windowWidth)
     {
