@@ -145,11 +145,13 @@ try {
     $standardName = "FoStd$tag"
     $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'.ToCharArray()
     $password = -join (1..24 | ForEach-Object { $chars[[Security.Cryptography.RandomNumberGenerator]::GetInt32($chars.Length)] })
-    net user $standardName $password /add /expires:never /passwordchg:no | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "Could not create the temporary account $standardName (net user exit $LASTEXITCODE)" }
-    $credential = [pscredential]::new(".\$standardName", (ConvertTo-SecureString $password -AsPlainText -Force))
+    if (-not (Get-Command New-LocalUser -ErrorAction SilentlyContinue)) { Import-Module Microsoft.PowerShell.LocalAccounts -UseWindowsPowerShell }
+    $secure = ConvertTo-SecureString $password -AsPlainText -Force
     $password = $null
-    if ((net localgroup Administrators | Out-String) -match [regex]::Escape($standardName)) { throw "$standardName is an administrator" }
+    New-LocalUser -Name $standardName -Password $secure -PasswordNeverExpires -AccountNeverExpires -Description 'Foundry networking drive, temporary' | Out-Null
+    $credential = [pscredential]::new(".\$standardName", $secure)
+    $admins = @(Get-LocalGroupMember -SID 'S-1-5-32-544' | Where-Object { $_.Name -like "*\$standardName" })
+    if ($admins.Count) { throw "$standardName is an administrator" }
     $userProfile = Join-Path $env:SystemDrive "Users\$standardName"
     $userLocalAppData = Join-Path $userProfile 'AppData\Local'
     $runAs['account'] = $standardName
@@ -305,8 +307,8 @@ try {
     $failure = @($failure, "Firewall rule still present after the run: $($left.DisplayName -join ', ')" | Where-Object { $_ }) -join '; '
   }
   if ($StandardUser -and $standardName) {
-    net user $standardName /delete | Out-Null
-    $runAs['accountRemoved'] = ($LASTEXITCODE -eq 0)
+    Remove-LocalUser -Name $standardName -ErrorAction SilentlyContinue
+    $runAs['accountRemoved'] = -not (Get-LocalUser -Name $standardName -ErrorAction SilentlyContinue)
     Get-CimInstance -ClassName Win32_UserProfile -ErrorAction SilentlyContinue | Where-Object { $_.LocalPath -eq $userProfile } | Remove-CimInstance -ErrorAction SilentlyContinue
     $runAs['profileRemoved'] = -not (Test-Path -LiteralPath $userProfile)
   }
