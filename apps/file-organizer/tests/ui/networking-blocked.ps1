@@ -244,6 +244,11 @@ try {
   Wait-FoundryEnabled $app 'Recovery'
   Write-Step 'csv-saved'
   Close-FoundryApp $app
+  # The move journal that lets the filing be undone must be in this run's own %LOCALAPPDATA% and must survive the close.
+  $journalAfterFiling = Get-Journal
+  if (-not $journalAfterFiling) { throw 'No move journal after filing, so Undo batches could not undo it' }
+  $runAs['journalAfterFiling'] = $journalAfterFiling
+  Write-Step 'journal-kept' @{ path = $journalAfterFiling }
 
   # 3. Launch 2: undo the invoice filing.
   $app = Open-App
