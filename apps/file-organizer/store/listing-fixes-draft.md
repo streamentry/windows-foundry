@@ -1,6 +1,6 @@
 # Invoice Inbox: proposed listing fixes (draft)
 
-**Status: applied to [listing.json](listing.json) on 2026-12-24 (see [PRODUCT.md](../PRODUCT.md#store-claims-and-resubmission-text-2026-12-24)). Not yet submitted to Partner Center.** The rest of this page is the 2026-12-23 proposal. The submitted text was [listing.json](listing.json) as it stood on 2026-12-23. Partner Center shows "Waiting to be released" (read only, 2026-12-23). The Store submission guide says that label means certification is not finished yet ([store-submission](../../../docs/agents/store-submission.md), section 5). Nothing in this draft was sent to Partner Center or to the site.
+**Status: applied to [listing.json](listing.json) on 2026-12-24 (see [PRODUCT.md](../PRODUCT.md#store-claims-and-resubmission-text-2026-12-24)). Submitted to Partner Center on 2026-12-24 (In certification).** The rest of this page is the 2026-12-23 proposal. The submitted text was [listing.json](listing.json) as it stood on 2026-12-23. Partner Center shows "Waiting to be released" (read only, 2026-12-23). The Store submission guide says that label means certification is not finished yet ([store-submission](../../../docs/agents/store-submission.md), section 5). Nothing in this draft was sent to Partner Center or to the site.
 
 The guide's documented way to correct a submission is to choose Cancel certification, correct it and submit again (same section). It does not describe a listing-only edit during certification.
 

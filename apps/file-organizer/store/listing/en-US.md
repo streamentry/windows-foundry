@@ -2,7 +2,7 @@
 
 > **Superseded 2026-12-23.** Invoice Inbox was submitted with the text in [listing.json](../listing.json), not this draft; status is in the [tracker](../../../../docs/STORE_RELEASE_TRACKER.md). This draft stays as input for a later listing update.
 
-> **Status, updated 2026-12-23:** Invoice Inbox was submitted with [store/listing.json](../listing.json), the text that was submitted (Partner Center's Apps and games overview shows "Waiting to be released", checked 2026-12-23). This draft was not sent to the Store. Written 2026-12-23 from origin/main `525968b`. Every sentence of the store text has a row in [Claims and evidence](#claims-and-evidence); a sentence without a row must not be added. Owner decisions are in the [Owner checklist](#owner-checklist).
+> **Status, updated 2026-12-24:** Invoice Inbox was submitted on 2026-12-23 with [store/listing.json](../listing.json). Certification was canceled and resubmitted on 2026-12-24 with the corrected text ([PRODUCT.md](../../PRODUCT.md#store-claims-and-resubmission-text-2026-12-24)); the current text is the one in `listing.json` on main. This draft was not sent to the Store. Written 2026-12-23 from origin/main `525968b`. Every sentence of the store text has a row in [Claims and evidence](#claims-and-evidence); a sentence without a row must not be added. Owner decisions are in the [Owner checklist](#owner-checklist).
 
 Rules followed: [store-listing.md](../../../../docs/agents/store-listing.md), [telemetry.md](../../../../docs/agents/telemetry.md) and [release checklist item 6](../../../../docs/releases/file-organizer.md).
 
