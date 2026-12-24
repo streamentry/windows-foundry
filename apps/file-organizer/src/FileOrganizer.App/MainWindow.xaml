@@ -38,7 +38,7 @@
             <AppBarButton x:Name="Move" x:Uid="Move" Icon="MoveToFolder" IsEnabled="False" Click="MoveClicked" />
             <AppBarButton x:Name="Recovery" x:Uid="Recovery" Icon="Undo" Click="RecoveryClicked" />
         </CommandBar>
-        <Grid Grid.Row="3" ColumnSpacing="16">
+        <Grid x:Name="ContentGrid" Grid.Row="3" ColumnSpacing="16">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="ConfirmColumn" Width="0" /></Grid.ColumnDefinitions>
             <ListView x:Name="Results" x:Uid="Results" SelectionMode="None" SelectionChanged="ResultsSelectionChanged">
                 <!-- One line per row, trimmed with an ellipsis at the end of the line (the left in right-to-left
@@ -61,7 +61,7 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <ScrollViewer x:Name="ConfirmScroll" VerticalScrollBarVisibility="Auto">
-                <StackPanel Spacing="6" Padding="0,0,12,0">
+                <StackPanel x:Name="ConfirmFields" Spacing="6" Padding="0,0,12,0">
                     <TextBlock x:Name="ConfirmTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="ConfirmTitle" />
                     <TextBox x:Name="SupplierBox" x:Uid="SupplierBox" />
                     <TextBox x:Name="IdBox" x:Uid="IdBox" />
