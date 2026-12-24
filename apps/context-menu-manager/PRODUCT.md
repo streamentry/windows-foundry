@@ -1,6 +1,6 @@
 # Explorer Doctor
 
-Status: beta; 1.0.0 refused by the Microsoft Store on 2026-12-24 because of the registry permission, 1.0.1 submitted that day, not released (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)). Finding the add-on that slows a right-click menu is measured below against seeded slow handlers and compared with ShellExView 2.01; no timed user tasks yet.
+Status: beta; 1.0.0 and 1.0.1 both refused by the Microsoft Store (reports of 2026-12-24) because of the registry permission, not released (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)). Finding the add-on that slows a right-click menu is measured below against seeded slow handlers and compared with ShellExView 2.01; no timed user tasks yet.
 
 ## Implemented slice
 Read-only inventory of supported legacy shell verbs and context-menu handlers in selected well-known HKCU/HKLM Classes roots, with scope, class, registry path, display label and valid handler CLSID when present. Search and inspect evidence. The inventory does not load handlers, read/execute command lines, modify registry, claim modern packaged entries are inventoried, or infer causation from presence alone.
