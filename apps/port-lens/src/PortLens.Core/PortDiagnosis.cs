@@ -8,7 +8,7 @@ public enum Verdict
 {
     /// <summary>Bind: an overlapping socket already owns the address and port.</summary>
     InUse,
-    /// <summary>Bind: Windows reserves the port (excluded port range), the usual cause of error 10013 (WSAEACCES).</summary>
+    /// <summary>Bind: a program reserved the port (excluded port range without an asterisk in netsh), a common cause of error 10013 (WSAEACCES).</summary>
     Reserved,
     /// <summary>Connect: a listener exists on the port, but only on another address or address family.</summary>
     AddressMismatch,
@@ -119,13 +119,25 @@ public static class PortDiagnosis
 
         // Bind rules measured on Windows 11 (see RealSocketGroundTruthTests): an exact same-family address match always fails
         // with 10048; a specific address beside a wildcard (either order) succeeds unless an exclusive socket is involved.
+        // Exception measured 2026-12-24 (PRODUCT.md, "Port error 10013"): beside an HTTP.sys listener (PID 4) it fails with 10013.
         bool Bound(Endpoint r) => protocol == "UDP" || IsTcpListener(r);
         bool Exact(IPAddress a) => a.AddressFamily == wanted.AddressFamily && (a.Equals(wanted) || IsWildcard(a) && IsWildcard(wanted));
         bool Partial(IPAddress a) => a.AddressFamily == wanted.AddressFamily && !Exact(a) && (IsWildcard(a) || IsWildcard(wanted));
         var blocking = onPort.Where(x => Exact(x.Address!) && Bound(x.Row)).ToArray();
         var partial = onPort.Where(x => Partial(x.Address!) && Bound(x.Row)).ToArray();
         var lingering = onPort.Where(x => Exact(x.Address!) && !Bound(x.Row)).ToArray();
-        reservation = reservations?.FirstOrDefault(r => r.Protocol == protocol && r.Family == wanted.AddressFamily && r.Contains(port));
+        // Measured 2026-12-24 (PRODUCT.md, "Port error 10013"): only a range reserved by a program refuses the bind. An ordinary
+        // bind inside an administered exclusion (asterisk in netsh) succeeds, so that is a note and never the verdict.
+        var exclusions = (reservations ?? []).Where(r => r.Protocol == protocol && r.Family == wanted.AddressFamily && r.Contains(port)).ToArray();
+        reservation = exclusions.FirstOrDefault(r => !r.Administered);
+        var administered = exclusions.FirstOrDefault(r => r.Administered);
+        if (administered is not null)
+        {
+            bool measured = protocol == "TCP" && wanted.AddressFamily == AddressFamily.InterNetwork;
+            limits.Add($"The port is inside an administered exclusion ({administered.Start}–{administered.End}, marked with an asterisk in netsh). " +
+                       "It keeps Windows from handing the port out automatically; a program that asks for the port by number can still open it" +
+                       (measured ? "." : " (measured for TCP over IPv4, not measured for this protocol and address family)."));
+        }
         // Measured (tests/PortLens.Tests/Fixtures/measured-*.tsv): one dual-mode [::] TCP listener is listed as both
         // 0.0.0.0:P and [::]:P by one PID, and a new wildcard bind of either family still succeeds beside it. Two separate
         // wildcard listeners in one process produce the same two rows and do block, so the snapshot cannot decide.
@@ -145,8 +157,12 @@ public static class PortDiagnosis
                     : $"Identify the owner with 'Get-Process -Id {pid}' and stop or reconfigure it yourself, or choose another port.");
             if (reservation is not null)
                 next.Add($"The port is also inside reserved range {reservation}; moving the other program will not free it for your app.");
+            // Only HTTP.sys over TCP was measured; UDP rows of PID 4 keep the general rule.
+            string expected = protocol == "TCP" && pids.Contains(SystemPid)
+                ? "If HTTP.sys holds the port, a bind to the same address is expected to fail with 10013 (WSAEACCES, 'access permissions')."
+                : "A bind to the same address is expected to fail with 10048 (WSAEADDRINUSE) unless both sockets opt into sharing with SO_REUSEADDR.";
             return Result(Verdict.InUse,
-                $"{protocol} {Format(wanted, port)} is already bound by {Owners(blocking.Select(x => x.Row))}. A bind to the same address is expected to fail with 10048 (WSAEADDRINUSE) unless both sockets opt into sharing with SO_REUSEADDR.",
+                $"{protocol} {Format(wanted, port)} is already bound by {Owners(blocking.Select(x => x.Row))}. {expected}",
                 blocking, reservation);
         }
         if (reservation is not null)
@@ -208,7 +224,7 @@ public static class PortDiagnosis
         }
         next.Add("If the bind still fails, capture the exact error code: 10013 points to permissions or reservations, 10048 to another socket.");
         return Result(Verdict.NoConflictObserved,
-            $"No overlapping {protocol} socket or excluded range for port {port} was observed. A bind is expected to succeed, but this does not prove availability.",
+            $"No overlapping {protocol} socket or {(administered is null ? "excluded range" : "range reserved by a program")} for port {port} was observed{(administered is null ? "" : ", only an administered exclusion")}. A bind is expected to succeed, but this does not prove availability.",
             otherFamily, null);
 
         Diagnosis Result(Verdict verdict, string summary, IEnumerable<(Endpoint Row, IPAddress? Address)> evidence, ExcludedRange? range) =>
