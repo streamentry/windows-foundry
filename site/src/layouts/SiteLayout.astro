@@ -10,6 +10,8 @@ import { alternates, builtLocales, escapeHtml, isPreview, localeAbsolute, locale
 interface Crumb {
   readonly name: string;
   readonly path: string;
+  /** Set for a translated title; product names stay marked translate="no". */
+  readonly translated?: boolean;
 }
 
 interface Props {
@@ -132,7 +134,7 @@ const switcher = alts.filter((a) => a.hreflang !== 'x-default');
         <nav class="crumbs" aria-label={s.t('crumbs.label')}>
           <ol>
             {trail.map((c, i) => (
-              <li translate="no">{i < trail.length - 1 ? <a href={home(c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+              <li translate={'translated' in c && c.translated ? undefined : 'no'}>{i < trail.length - 1 ? <a href={home(c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
             ))}
           </ol>
         </nav>

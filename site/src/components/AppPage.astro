@@ -12,11 +12,12 @@ interface Props {
 
 const { locale, id } = Astro.props;
 const s = strings(locale);
-const { apps, categories } = content(locale);
+const { apps, categories, guides } = content(locale);
 const app = apps.find((a) => a.id === id)!;
 const category = categories.find((c) => c.id === app.category);
 const release = releases.get(app.id);
 const siblings = apps.filter((a) => a.category === app.category && a.id !== app.id);
+const appGuides = guides.filter((g) => g.appId === app.id);
 const path = `/${app.path}/`;
 const title = `${app.phrase}: ${app.name}`;
 const description = s.t(release ? 'app.descriptionReleased' : 'app.description', { tagline: app.tagline, name: app.name });
@@ -103,6 +104,15 @@ const software = {
       <p set:html={s.rich('app.privacy', { privacyLink })} />
       {locale !== sourceLocale && <p set:html={s.rich('app.uiLanguages', { notesLink })} />}
     </section>
+
+    {
+      appGuides.length > 0 && (
+        <section class="availability" aria-labelledby="guides-heading">
+          <h2 id="guides-heading">{s.t('guide.listHeading')}</h2>
+          {appGuides.map((g) => <p><a href={localeHref(locale, `/guides/${g.path}/`)}>{g.title}</a></p>)}
+        </section>
+      )
+    }
 
     {
       siblings.length > 0 && (

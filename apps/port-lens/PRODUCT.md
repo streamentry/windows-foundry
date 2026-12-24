@@ -90,3 +90,27 @@ Of the 24 cases list reading gets wrong, Port Doctor answers 12 definitively and
 - No dual-mode probe socket or UDP dual-mode holder.
 - WSL/container forwarding is still an open item.
 - Single PC and single Windows build. The fixture author also wrote the scoring rules.
+
+## Port error 10013: measured causes (2026-12-24)
+Run with `tests/PortLens.Tests/Fixtures/measure-port-10013.ps1.txt`, as administrator, on two GitHub-hosted machines: Windows 11 Enterprise 10.0.26200 (ARM64) and Windows Server 2025 10.0.26100 (x64). Both gave the same results ([run](https://github.com/streamentry/windows-foundry/actions/runs/51542829362); its logs expire, so the results are copied here).
+
+| Case (TCP, IPv4) | Bind or connect result | In `netstat -ano` |
+|---|---|---|
+| Port in a range reserved by a program (`CreatePersistentTcpPortReservation`, no asterisk in netsh) | 10013; Node.js `EACCES: permission denied`; Python `WinError 10013` | No |
+| Port in an administered exclusion (asterisk in netsh) | **Opens normally** (.NET default and exclusive, Node.js, Python) | No |
+| Same address and port already bound, exclusive or not | 10048 | Yes |
+| `127.0.0.1` beside an exclusive `0.0.0.0` listener | 10013 | Yes |
+| `0.0.0.0` beside an HTTP.sys listener | 10013 | Yes, PID 4 |
+| Outgoing connection blocked by a Windows Firewall rule | 10013 on connect | Not checked |
+
+- `net stop winnat` and `net start winnat` released both 100-port dynamic ranges on each machine.
+- Adding an administered exclusion inside a range that is already reserved fails with "The process cannot access the file because it is being used by another process."
+- `netsh interface ipv4 set dynamicport tcp start=49152 num=16384` is accepted.
+
+**Two defects this shows in 1.0.0, not fixed yet:**
+1. A port in an administered exclusion is reported as Reserved with 10013, but the bind succeeds. Scenario 8 of the seeded fixture expects the wrong verdict.
+2. For PID 4 (HTTP.sys) the summary predicts 10048; the measured error is 10013. The verdict InUse is right.
+
+Not tested: Docker Desktop, WSL, UDP, IPv6, a home PC, and whether an exclusion or the dynamic range survives a restart.
+
+The public guide `/windows/guides/socket-access-forbidden-10013/` uses these results (`site/src/data/guides.ts`). Update both together.

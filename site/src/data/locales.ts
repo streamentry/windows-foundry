@@ -140,7 +140,7 @@ export function catalogProblems(appPaths: readonly string[] = []): string[] {
   dup((l) => l.path, 'path');
   if (locales.length !== 60) problems.push(`expected 60 site locales, found ${locales.length}`);
   if (locales.filter((l) => l.review === 'source').length !== 1) problems.push('exactly one source locale is required');
-  const pages = ['privacy'];
+  const pages = ['privacy', 'guides'];
   for (const p of appPaths) if (pages.includes(p)) problems.push(`app path "${p}" collides with the site page /${p}/`);
   const reserved = new Set(['icons', 'llms.txt', 'llms-full.txt', 'sitemap.xml', '404', 'favicon.svg', ...pages, ...appPaths]);
   for (const l of all) {

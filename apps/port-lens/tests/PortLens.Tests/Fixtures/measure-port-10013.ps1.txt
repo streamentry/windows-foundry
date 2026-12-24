@@ -1,0 +1,53 @@
+# Measures which Windows port conflicts give error 10013 and which give 10048, and which netsh and
+# netstat commands show them. Source of the "Port error 10013" section in PRODUCT.md and of the site guide.
+# Stored as .txt so no build or test runs it: it needs an administrator, adds and removes port exclusions
+# and a firewall rule, restarts WinNAT and resets the dynamic port range. Use a throwaway machine only.
+$ErrorActionPreference='Continue'
+function Try-Bind([string]$label,[string]$ip,[int]$port,[bool]$exclusive=$false){
+  $s=[Net.Sockets.Socket]::new([Net.Sockets.AddressFamily]::InterNetwork,[Net.Sockets.SocketType]::Stream,[Net.Sockets.ProtocolType]::Tcp)
+  try{ if($exclusive){$s.ExclusiveAddressUse=$true}; $s.Bind([Net.IPEndPoint]::new([Net.IPAddress]::Parse($ip),$port)); $s.Listen(1); "BIND $label ${ip}:$port => OK" }
+  catch{ $e=$_.Exception.GetBaseException(); "BIND $label ${ip}:$port => $($e.ErrorCode) $($e.Message)" } finally{$s.Dispose()}
+}
+function Runtimes($label,$port){
+  "NODE $label"; node -e "const s=require('net').createServer();s.on('error',e=>console.log(e.code,e.message));s.listen($port,'0.0.0.0',()=>{console.log('OK');s.close()})"
+  "PY $label"; python -c "import socket;s=socket.socket();s.bind(('0.0.0.0',$port));print('OK')" 2>&1 | Select-Object -Last 1 | Out-String
+}
+"== OS"; (Get-CimInstance Win32_OperatingSystem).Caption + ' ' + [Environment]::OSVersion.Version + ' ' + $env:PROCESSOR_ARCHITECTURE
+"== dynamic"; netsh interface ipv4 show dynamicport tcp
+"== excluded before"; netsh interface ipv4 show excludedportrange protocol=tcp
+"== winnat"; Get-Service winnat,hns -ErrorAction SilentlyContinue | Format-Table Name,Status,StartType | Out-String
+$p=38080
+"== A baseline"; Try-Bind base 0.0.0.0 $p
+"== B administered exclusion, active store"
+netsh interface ipv4 add excludedportrange protocol=tcp startport=$p numberofports=1 store=active
+netsh interface ipv4 show excludedportrange protocol=tcp
+Try-Bind administered 0.0.0.0 $p; Try-Bind administered-excl 127.0.0.1 $p $true; Runtimes administered $p
+netsh interface ipv4 delete excludedportrange protocol=tcp startport=$p numberofports=1 store=active
+"== C reservation made by a program (iphlpapi)"
+Add-Type -Namespace W -Name I -MemberDefinition '[DllImport("iphlpapi.dll")] public static extern uint CreatePersistentTcpPortReservation(ushort s, ushort n, out ulong t); [DllImport("iphlpapi.dll")] public static extern uint DeletePersistentTcpPortReservation(ushort s, ushort n);'
+$q=38200; $be=[uint16]((($q -band 0xff) -shl 8) -bor ($q -shr 8)); $t=[uint64]0
+"create => " + [W.I]::CreatePersistentTcpPortReservation($be,[uint16]100,[ref]$t)
+netsh interface ipv4 show excludedportrange protocol=tcp
+Try-Bind reserved 0.0.0.0 38250; Runtimes reserved 38250
+"netstat rows for 38250:"; netstat -ano | findstr :38250; "findstr exit $LASTEXITCODE"
+"-- admin exclusion inside that range:"; netsh interface ipv4 add excludedportrange protocol=tcp startport=38250 numberofports=1
+"delete => " + [W.I]::DeletePersistentTcpPortReservation($be,[uint16]100)
+"== D port held by another socket"
+foreach($ex in $false,$true){ foreach($hip in '0.0.0.0','127.0.0.1'){
+ $h=[Net.Sockets.Socket]::new('InterNetwork','Stream','Tcp'); if($ex){$h.ExclusiveAddressUse=$true}; $h.Bind([Net.IPEndPoint]::new([Net.IPAddress]::Parse($hip),38400)); $h.Listen(1)
+ "holder $hip exclusive=$ex"; Try-Bind same $hip 38400; Try-Bind wild 0.0.0.0 38400; Try-Bind loop 127.0.0.1 38400; $h.Dispose() } }
+"== E http.sys"
+$l=[Net.HttpListener]::new(); $l.Prefixes.Add('http://+:38500/'); $l.Start(); Try-Bind httpsys 0.0.0.0 38500; netstat -ano | findstr :38500; netsh http show servicestate view=requestq | Select-String -Pattern '38500|ID:|Process' | Select-Object -First 12 | Out-String; $l.Stop()
+"== F outbound firewall block"
+New-NetFirewallRule -DisplayName probe-block -Direction Outbound -Action Block -Protocol TCP -RemotePort 8081 | Out-Null
+Get-NetFirewallProfile | Format-Table Name,Enabled | Out-String
+try{ $c=[Net.Sockets.TcpClient]::new(); $c.Connect('192.0.2.1',8081); 'connected' }catch{ $e=$_.Exception.GetBaseException(); "CONNECT => $($e.ErrorCode) $($e.Message)" }
+Remove-NetFirewallRule -DisplayName probe-block
+"== G winnat restart"; net stop winnat; net start winnat
+"== H persistent add/delete"
+netsh interface ipv4 add excludedportrange protocol=tcp startport=38600 numberofports=1 store=persistent
+netsh interface ipv4 show excludedportrange protocol=tcp
+netsh interface ipv4 delete excludedportrange protocol=tcp startport=38600 numberofports=1
+"== I set dynamic"; netsh interface ipv4 set dynamicport tcp start=49152 num=16384; netsh interface ipv4 show dynamicport tcp
+"== J not admin"; "user: $(whoami) admin=" + ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')
+exit 0

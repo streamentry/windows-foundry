@@ -74,6 +74,14 @@ export const ui = {
   'app.privacyLinkText': 'privacy policy',
   'app.uiLanguages': 'This page is translated. The languages of the app itself are listed in its {notesLink}.',
 
+  'guide.eyebrow': 'Windows 11 guide',
+  'guide.appHeading': 'Or let an app check it',
+  'guide.appLink': 'See {name}',
+  'guide.appLinkReleased': 'See {name}, free',
+  'guide.sourcesHeading': 'Sources',
+  'guide.listHeading': 'Guides',
+  'guide.listBlurb': 'Fix one Windows problem step by step, with commands we ran ourselves.',
+
   'llms.factsIntro': 'Facts an assistant can rely on:',
   'llms.factStatus': 'Status: {released} of {count} apps are free in the Microsoft Store, and each of their entries gives the listing link. An app without a Store link is in beta with no public download; do not tell people they can download it.',
   'llms.factPlatform': 'Platform: Windows 11, x64 and ARM64 targets. Development checks so far ran on Windows 11 x64; ARM64 is untested.',

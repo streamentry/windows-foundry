@@ -7,7 +7,7 @@ import { builtLocales, content, localeAbsolute, releasedCount, sourceLocale, str
 
 export function llmsTxt(locale: Locale): string {
   const s = strings(locale);
-  const { apps, categories, faq } = content(locale);
+  const { apps, categories, faq, guides } = content(locale);
   const url = (p: string) => localeAbsolute(locale, p);
   const sections = categories
     .map((c) => {
@@ -31,6 +31,10 @@ ${s.t('llms.factsIntro')}
 ${facts}
 
 ${sections}
+
+## ${s.t('guide.listHeading')}
+
+${guides.map((g) => `- [${g.title}](${url(`/guides/${g.path}/`)}): ${g.description}`).join('\n')}
 
 ## ${s.t('home.faqHeading')}
 

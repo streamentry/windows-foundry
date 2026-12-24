@@ -1,0 +1,99 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { releases } from '../data/releases';
+import { absolute, href } from '../data/site';
+import { content, localeAbsolute, localeHref, richText, strings, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  id: string;
+}
+
+const { locale, id } = Astro.props;
+const s = strings(locale);
+const { apps, guides } = content(locale);
+const guide = guides.find((g) => g.id === id)!;
+const app = apps.find((a) => a.id === guide.appId)!;
+const path = `/guides/${guide.path}/`;
+const appHref = localeHref(locale, `/${app.path}/`);
+const appLink = `<a href="${appHref}" translate="no">${app.name}</a>`;
+const icon = absolute(`/icons/${app.id}.png`);
+
+const article = {
+  '@type': 'TechArticle',
+  '@id': `${localeAbsolute(locale, path)}#article`,
+  headline: guide.title,
+  description: guide.description,
+  url: localeAbsolute(locale, path),
+  datePublished: guide.published,
+  image: icon,
+  inLanguage: locale.tag,
+  about: { '@id': `${localeAbsolute(locale, `/${app.path}/`)}#app` },
+  author: { '@id': 'https://runlumi.app/#organization' },
+  publisher: { '@id': 'https://runlumi.app/#organization' },
+};
+---
+
+<SiteLayout
+  title={guide.title}
+  description={guide.description}
+  path={path}
+  locale={locale}
+  image={{ url: icon, alt: s.t('app.iconAlt', { name: app.name }) }}
+  crumbs={[{ name: guide.title, path, translated: true }]}
+  schema={[article]}
+  hue={app.hue}
+>
+  <article class="guide">
+    <header class="guide-head">
+      <p class="eyebrow">{s.t('guide.eyebrow')} · <time datetime={guide.published}>{s.date(guide.published)}</time></p>
+      <h1>{guide.h1}</h1>
+      <p class="lede" set:html={richText(guide.lede)} />
+    </header>
+
+    {
+      guide.sections.map((sec) => (
+        <section aria-labelledby={sec.id}>
+          <h2 id={sec.id}>{sec.heading}</h2>
+          {sec.blocks.map((b) => {
+            if (b.kind === 'p') return <p set:html={richText(b.text)} />;
+            if (b.kind === 'list') return <ul>{b.items.map((t) => <li set:html={richText(t)} />)}</ul>;
+            if (b.kind === 'code')
+              return (
+                <figure class="command">
+                  <figcaption>{b.caption}</figcaption>
+                  <pre translate="no" dir="ltr"><code>{b.code}</code></pre>
+                </figure>
+              );
+            return (
+              <table class="cases">
+                <thead>
+                  <tr>{b.head.map((t) => <th scope="col">{t}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {b.rows.map((r) => (
+                    <tr>{r.map((t, i) => (i === 0 ? <th scope="row">{t}</th> : <td data-label={b.head[i]}>{t}</td>))}</tr>
+                  ))}
+                </tbody>
+              </table>
+            );
+          })}
+        </section>
+      ))
+    }
+
+    <aside class="guide-app" aria-labelledby="guide-app-heading">
+      <img src={href(`/icons/${app.id}.svg`)} alt="" width="64" height="64" loading="lazy" />
+      <div>
+        <h2 id="guide-app-heading">{s.t('guide.appHeading')}</h2>
+        <p set:html={richText(guide.appNote, { app: appLink })} />
+        <p class="store-link"><a href={appHref}>{s.t(releases.has(app.id) ? 'guide.appLinkReleased' : 'guide.appLink', { name: app.name })}</a></p>
+      </div>
+    </aside>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">{s.t('guide.sourcesHeading')}</h2>
+      <ul>{guide.sources.map((x) => <li><a href={x.url}>{x.name}</a></li>)}</ul>
+    </section>
+  </article>
+</SiteLayout>

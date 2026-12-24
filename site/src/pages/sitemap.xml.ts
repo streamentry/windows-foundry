@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import { apps } from '../data/apps';
+import { guides } from '../data/guides';
 import { alternates, builtLocales, localeAbsolute } from '../i18n';
 
 // Every built locale's pages, each with its xhtml:link alternates so search engines
 // can pair the language versions even where a page's own tags are not crawled.
 export const GET: APIRoute = () => {
-  const paths = ['/', '/privacy/', ...apps.map((a) => `/${a.path}/`)];
+  const paths = ['/', '/privacy/', ...apps.map((a) => `/${a.path}/`), ...guides.map((g) => `/guides/${g.path}/`)];
   const urls = builtLocales
     .flatMap((l) =>
       paths.map((p) => {
