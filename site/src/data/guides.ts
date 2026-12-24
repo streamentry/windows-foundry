@@ -91,7 +91,7 @@ export const guides: readonly Guide[] = [
         heading: '2. Is another program using it?',
         blocks: [
           { kind: 'code', caption: 'Replace 3000 with your port.', code: 'netstat -ano | findstr :3000' },
-          { kind: 'p', text: 'The last column is the process ID. To see its name, put that number in place of 1234:' },
+          { kind: 'p', text: 'Look only at lines whose second column ends in exactly `:3000`. The command also finds longer numbers such as 30001, and programs that are merely connected to port 3000 elsewhere. The last column is the process ID. To see its name, put that number in place of 1234:' },
           { kind: 'code', caption: 'Name the program', code: 'tasklist /fi "PID eq 1234"' },
           { kind: 'p', text: 'If the process ID is 4, the port usually belongs to the web service built into Windows, which IIS and other programs share. This command lists the addresses it serves and the programs behind them:' },
           { kind: 'code', caption: 'Run as administrator', code: 'netsh http show servicestate view=requestq' },
@@ -110,12 +110,12 @@ export const guides: readonly Guide[] = [
         heading: 'Free a reserved port',
         blocks: [
           { kind: 'p', text: '<strong>The simplest fix is another port.</strong> Pick one outside every row from step 1. It changes nothing in Windows and needs no administrator rights. Running your server as administrator does not help: our test did, and Windows still refused the port.' },
-          { kind: 'p', text: '<strong>To get the original port back,</strong> restart the Windows NAT service, which gives up the ranges it took. This briefly cuts the network of containers, WSL and virtual machines, so stop them first. In a Command Prompt opened as administrator:' },
-          { kind: 'code', caption: 'Release the ranges', code: 'net stop winnat\nnet start winnat' },
+          { kind: 'p', text: '<strong>To get the original port back,</strong> restart the Windows NAT service, which gives up the ranges it took. This briefly cuts the network of containers, WSL and virtual machines, so stop them first.' },
+          { kind: 'code', caption: 'Release the ranges (Command Prompt, as administrator)', code: 'net stop winnat\nnet start winnat' },
           { kind: 'p', text: 'Run step 1 again to check. Windows may take other ranges later, so the port can be lost again.' },
           { kind: 'p', text: '<strong>To keep one port for yourself,</strong> set it aside while the service is stopped. If the port is still inside a reserved range, the middle command fails and says the file is being used by another process.' },
-          { kind: 'code', caption: 'Set port 3000 aside', code: 'net stop winnat\nnetsh interface ipv4 add excludedportrange protocol=tcp startport=3000 numberofports=1\nnet start winnat' },
-          { kind: 'code', caption: 'Undo it later', code: 'netsh interface ipv4 delete excludedportrange protocol=tcp startport=3000 numberofports=1' },
+          { kind: 'code', caption: 'Set port 3000 aside (Command Prompt, as administrator)', code: 'net stop winnat\nnetsh interface ipv4 add excludedportrange protocol=tcp startport=3000 numberofports=1\nnet start winnat' },
+          { kind: 'code', caption: 'Undo it later (Command Prompt, as administrator)', code: 'netsh interface ipv4 delete excludedportrange protocol=tcp startport=3000 numberofports=1' },
         ],
       },
       {
@@ -124,8 +124,8 @@ export const guides: readonly Guide[] = [
         blocks: [
           { kind: 'p', text: 'Windows normally hands out temporary ports from 49152 upward. If that start was changed to a low number, reserved ranges can land on the ports developers use.' },
           { kind: 'code', caption: 'Check where the range starts', code: 'netsh interface ipv4 show dynamicport tcp' },
-          { kind: 'p', text: 'If the start port is not 49152, this command, run as administrator, restores the default. Restart the PC afterwards. On a work PC, ask your IT team first: the range may have been changed on purpose.' },
-          { kind: 'code', caption: 'Restore the default range', code: 'netsh interface ipv4 set dynamicport tcp start=49152 num=16384' },
+          { kind: 'p', text: 'If the start port is not 49152, write down both numbers so that you can go back, then restore the default. Restart the PC afterwards. On a work PC, ask your IT team first: the range may have been changed on purpose.' },
+          { kind: 'code', caption: 'Restore the default range (Command Prompt, as administrator)', code: 'netsh interface ipv4 set dynamicport tcp start=49152 num=16384' },
         ],
       },
       {
@@ -144,13 +144,14 @@ export const guides: readonly Guide[] = [
               ['A firewall rule blocks the outgoing connection', 'Error 10013', 'Not checked'],
             ],
           },
-          { kind: 'p', text: 'Run on 24 December 2026 on two cloud machines, Windows 11 on ARM64 and Windows Server 2025 on x64, with the same results. Restarting the NAT service released two blocks of 100 ports on each. Not tested: Docker Desktop, WSL, a home PC, or whether settings survive a restart.' },
+          { kind: 'p', text: 'Run on 24 December 2026 on two cloud machines, Windows 11 on ARM64 and Windows Server 2025 on x64, with the same results. Restarting the NAT service released two blocks of 100 ports on each. Not tested: Docker Desktop, WSL, a home PC, whether a port set aside stays yours after the NAT service starts again, or whether settings survive a restart.' },
         ],
       },
     ],
     appNote:
-      '{app} is a free Windows 11 app that does steps 1 and 2 for you: type a port and it reports whether the port is reserved, in use or free of visible conflicts, and says so when it cannot tell. It never changes a setting or closes a program. It does not inspect firewall rules, and version 1.0.0 also counts rows with an asterisk as reserved, so check those yourself.',
+      '{app} is a free Windows 11 app that reads the lists from steps 1 and 2 for you: type a port and it reports whether the port is reserved, in use or free of visible conflicts, and says so when it cannot tell. It never changes a setting or closes a program. It does not inspect firewall rules. Version 1.0.0 has two known mistakes: it counts rows with an asterisk as reserved, and for process ID 4 it names error 10048 instead of 10013.',
     sources: [
+      { name: 'Stack Overflow: the Docker form of this error', url: 'https://stackoverflow.com/questions/65272764' },
       { name: 'Microsoft: Windows Sockets error codes', url: 'https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2' },
       { name: 'Microsoft: netsh interface commands', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface' },
       { name: 'Microsoft: default dynamic port range', url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/default-dynamic-port-range-tcpip-chang' },
