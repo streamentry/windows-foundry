@@ -56,9 +56,12 @@ $eventNames = New-Object System.Collections.Generic.List[string]
 $installIds = @{}
 
 try {
+  Write-Host 'Release candidate: creating the loopback test certificate.'
   $cert = New-TelemetryTestCertificate
-  Set-TelemetryTestTrust -Certificate $cert
+  Write-Host 'Release candidate: trusting the test certificate on this runner (machine roots; removed afterwards).'
+  Set-TelemetryTestTrust -Certificate $cert -WorkFolder $Out
   $trusted = $true
+  Write-Host 'Release candidate: starting the loopback capture.'
   $port = Start-TelemetryCapture -Certificate $cert
 
   # The build reads these as MSBuild properties from the environment (Directory.Build.targets), never from the command line.
@@ -67,6 +70,7 @@ try {
   $env:FoundryTelemetryKid = $kid
   $env:FoundryTelemetryEnvironment = 'production'
   $env:FoundryTelemetryDistribution = 'direct'
+  Write-Host 'Release candidate: publishing the telemetry-enabled x64 exe.'
   Push-Location $repo
   try {
     & python tools/foundry.py publish file-organizer --rid win-x64 --version $version
@@ -82,6 +86,7 @@ try {
 
   # The invoice flow, as in outbound-traffic.ps1. Its watcher records every socket the app owns; only 127.0.0.1 is allowed here,
   # and the port is checked below.
+  Write-Host 'Release candidate: running the invoice flow with the outbound watcher.'
   $driveOut = Join-Path $Out 'drive'
   & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'outbound-traffic.ps1') -Exe $exe -AllowRemote '127.0.0.1' -Out $driveOut
   $driveExit = $LASTEXITCODE
@@ -144,7 +149,7 @@ try {
   foreach ($name in $buildNames) { Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue }
   if ($trusted) {
     try {
-      Set-TelemetryTestTrust -Certificate $cert -Remove
+      Set-TelemetryTestTrust -Certificate $cert -Remove -WorkFolder $Out
       $cleanup['testCertificateRemovedFromTrustedRoots'] = $true
     } catch {
       $cleanup['testCertificateRemovedFromTrustedRoots'] = $false

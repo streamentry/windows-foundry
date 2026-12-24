@@ -408,27 +408,62 @@ function Test-IngestBatch {
   , $problems.ToArray()
 }
 
+# Creates the test endpoint's certificate for 127.0.0.1 in the current user's store. The PKI cmdlet runs in Windows PowerShell
+# 5.1, where it is native; PowerShell 7 would load it through a compatibility session. The child process has a time limit.
 function New-TelemetryTestCertificate {
-  $certificate = New-SelfSignedCertificate -Subject 'CN=127.0.0.1' -CertStoreLocation 'Cert:\CurrentUser\My' -KeyAlgorithm RSA -KeyLength 2048 `
-    -KeyUsage DigitalSignature -NotAfter (Get-Date).AddHours(6) -TextExtension @('2.5.29.17={text}IPAddress=127.0.0.1')
+  $childScript = @'
+$certificate = New-SelfSignedCertificate -Subject 'CN=127.0.0.1' -CertStoreLocation 'Cert:\CurrentUser\My' -KeyAlgorithm RSA -KeyLength 2048 -KeyUsage DigitalSignature -NotAfter (Get-Date).AddHours(6) -TextExtension @('2.5.29.17={text}IPAddress=127.0.0.1')
+$certificate.Thumbprint
+'@
+  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($childScript))
+  $output = Join-Path ([IO.Path]::GetTempPath()) ('telemetry-certificate-' + [Guid]::NewGuid().ToString('N') + '.txt')
+  $shell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  $savedModulePath = $env:PSModulePath
+  $env:PSModulePath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\Modules'
+  try {
+    $process = Start-Process -FilePath $shell -ArgumentList @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $encoded) -RedirectStandardOutput $output -NoNewWindow -PassThru
+  } finally {
+    $env:PSModulePath = $savedModulePath
+  }
+  try {
+    if (-not $process.WaitForExit(120000)) {
+      $process.Kill()
+      throw 'Creating the test certificate did not finish within 120 seconds.'
+    }
+    $thumbprint = @(Get-Content -LiteralPath $output | Where-Object { $_ -match '^[0-9A-Fa-f]{40}$' })[0]
+    if ($process.ExitCode -ne 0 -or -not $thumbprint) { throw "Creating the test certificate failed (exit code $($process.ExitCode))." }
+  } finally {
+    Remove-Item -LiteralPath $output -ErrorAction SilentlyContinue
+  }
+  $certificate = Get-Item -LiteralPath ('Cert:\CurrentUser\My\' + $thumbprint)
   if (-not $certificate.HasPrivateKey) { throw 'The test certificate has no private key.' }
   $certificate
 }
 
-# Trusts the public part of the test certificate for the current user only, or removes it again.
+# Adds the public part of the test certificate to the machine's trusted roots, or removes it again. certutil does this
+# without the security prompt that X509Store.Add can raise for a root; a prompt on the runner's desktop would block the run.
+# The run is elevated (the runner is an administrator). The public certificate passes through a file in the work folder.
 function Set-TelemetryTestTrust {
-  param([Parameter(Mandatory)]$Certificate, [switch]$Remove)
-  $store = New-Object -TypeName Security.Cryptography.X509Certificates.X509Store -ArgumentList 'Root', 'CurrentUser'
-  $store.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+  param([Parameter(Mandatory)]$Certificate, [switch]$Remove, [Parameter(Mandatory)][string]$WorkFolder)
+  $certutil = Join-Path $env:SystemRoot 'System32\certutil.exe'
+  $file = Join-Path $WorkFolder 'telemetry-test-endpoint.cer'
+  if ($Remove) {
+    $arguments = @('-delstore', 'Root', $Certificate.Thumbprint)
+  } else {
+    $principal = New-Object -TypeName Security.Principal.WindowsPrincipal -ArgumentList ([Security.Principal.WindowsIdentity]::GetCurrent())
+    if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Trusting the test certificate needs an elevated session.' }
+    [IO.File]::WriteAllBytes($file, $Certificate.Export('Cert'))
+    $arguments = @('-addstore', '-f', 'Root', $file)
+  }
   try {
-    if ($Remove) {
-      foreach ($entry in @($store.Certificates | Where-Object { $_.Thumbprint -eq $Certificate.Thumbprint })) { $store.Remove($entry) }
-    } else {
-      $public = New-Object -TypeName Security.Cryptography.X509Certificates.X509Certificate2 -ArgumentList (, $Certificate.Export('Cert'))
-      $store.Add($public)
+    $process = Start-Process -FilePath $certutil -ArgumentList $arguments -NoNewWindow -PassThru
+    if (-not $process.WaitForExit(60000)) {
+      $process.Kill()
+      throw 'certutil did not finish within 60 seconds.'
     }
+    if ($process.ExitCode -ne 0) { throw "certutil failed with exit code $($process.ExitCode)." }
   } finally {
-    $store.Close()
+    Remove-Item -LiteralPath $file -ErrorAction SilentlyContinue
   }
 }
 
