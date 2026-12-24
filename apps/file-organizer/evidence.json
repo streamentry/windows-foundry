@@ -211,6 +211,14 @@
       "date": "2026-12-23",
       "source": "PRODUCT.md#store-listing-draft-en-us-2026-12-23",
       "public": false
+    },
+    {
+      "id": "networking-blocked-standard-user",
+      "result": "Networking blocked before launch, every launch as a temporary standard account on a Windows Server 2025 runner: the published x64 exe ran as that account from a fresh profile; the control exited 0, 7, 0; six invoices were filed, handed off and undone with original SHA-256; the journal stayed in the account's LocalAppData; account and firewall rules removed (run 51483155630).",
+      "caveat": "Published, unsigned exe run as a standard account on one CI runner at 96 dpi; not an installed package, not signed or Store-signed, not ARM64, and not the release candidate with its telemetry endpoint allowed. The block covers this executable only, and the drive does not watch sockets.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#networking-blocked-standard-user-published-x64-exe-2026-12-24",
+      "public": false
     }
   ]
 }

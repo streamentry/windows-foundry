@@ -635,6 +635,34 @@ Limits: the block covers this executable's connections only, so the run shows th
 
 Not covered, so release checklist item 3 stays open: a standard user account under the block (the runner is an administrator); the signed or Store-signed package; ARM64; PDF and scanned invoices; real OneDrive placeholders; disk full.
 
+## Networking blocked, standard user, published x64 exe (2026-12-24)
+
+Release checklist item 3 (ROADMAP, offline release checks: "a standard user account under the block"). `tests/ui/networking-blocked-standard-user.ps1` is the drive that `ui-capture.yml` calls. It calls `tests/ui/networking-blocked.ps1 -StandardUser`, which runs the flow and checks of the 2026-12-22 installed-package drive, but with every launch made by a temporary local account that is not an administrator. Run it from a branch with:
+
+```powershell
+gh workflow run ui-capture.yml --ref <branch> -f slug=file-organizer -f drive=apps/file-organizer/tests/ui/networking-blocked-standard-user.ps1
+```
+
+What the standard-user variant adds to that drive:
+- A local account `FoStd<8 hex>` with a random 24-character password, kept in memory and never printed. The drive checks that the account is not in the Administrators group, and it removes the account and its profile afterwards.
+- The published exe folder is copied to `C:\ProgramData\FoundryNetworking-<tag>\app`, which the account can read. The firewall block names that copy. The sandbox (`...\work`), where the 6 invoices and 20 notes are, is one the account can modify.
+- The control runs curl.exe as the account: `https://github.com` is reached (exit 0), stopped by a block rule for curl's path (exit 7), and reached again once the rule is removed (exit 0).
+- Each launch starts with `Start-Process -Credential`, the account's TEMP, TMP, LOCALAPPDATA, APPDATA and USERPROFILE, and a check through WMI that the app process belongs to the account.
+- After filing, the move journal must be in the account's own `%LOCALAPPDATA%` and must still be there after the window closes, because Undo batches needs it.
+
+Result: passed in [run 51483155630](https://github.com/streamentry/windows-foundry/actions/runs/51483155630) (commit 5198d19, `ui-capture.yml`, published x64 exe, Windows Server 2025 runner, 96 dpi). The drive exited 0 in 46.3 s. From its `networking-blocked.json`:
+- Control as the account: exits 0, 7 and 0.
+- The app process ran as the account (`processUser`). The account's profile did not exist before the first launch (`profileBeforeFirstLaunch: false`), so the first launch was a cold start.
+- After filing, the journal was under `C:\Users\FoStde1bc8b4d\AppData\Local\WindowsFoundry\file-organizer\move-journal\` (`journalAfterFiling`).
+- Four launches under the block: the first filed 6 invoices and saved both CSV files; the second undid the filing; the third moved and then undid the 26 synthetic files; the fourth found nothing to restore. Every file was back at its original path with its original SHA-256, and the handoff CSV named all 6 suppliers.
+- The account and its profile were removed (`accountRemoved: true`, `profileRemoved: true`), and the firewall rules were removed (`rulesRemoved: true`).
+
+Earlier runs on this branch failed before the app launched, and the drive was fixed. [Run 51481752350](https://github.com/streamentry/windows-foundry/actions/runs/51481752350) (commit 8c1fc5d) could not create the account with `net user`: the drive reported exit -1 and "The user name could not be found." The account is now created with the LocalAccounts cmdlets. [Run 51482580398](https://github.com/streamentry/windows-foundry/actions/runs/51482580398) (commit a9abe56) passed every step, before the journal check was added; run 51483155630 is the first run with that check.
+
+Limits, to state with this result: the published exe, unsigned and copied rather than installed. The account did not install the package, and its first launch is a cold start for that account's profile, not a fresh install. One GitHub runner, x64, 96 dpi, with an administrator session that created the account. The block covers this executable's own connections; the drive does not watch sockets. Not covered: the signed or Store-signed package, an installed package run as a standard user, ARM64, a release candidate with its telemetry endpoint allowed, an unreachable update endpoint (the source has no update check) and real OneDrive folders.
+
+Local checks on this PC, 2026-12-24: `foundry validate` passes (19 apps); `tools/tests` 46 OK; `foundry check file-organizer` exits 0 (155 core and 59 Windows tests pass). Both drives parse with 0 errors. Run unelevated in Windows PowerShell 5.1, both modes refuse before any change, write `result: failed` to their summary, and leave no account and no firewall rule.
+
 ## Disk full on a 64 MB NTFS volume (2026-12-23)
 Release checklist item 2.3, the disk-full half. New drive `tests/ui/disk-full.ps1` attaches a 64 MB fixed virtual disk on a free drive letter, formats it NTFS and fills it with zeros in shrinking chunks until a write is refused. It is a positive control: a 64 KB write must be refused, or the run fails. The invoice task then runs through the app's window on that volume, in three launches:
 1. Full volume: read and confirm 12 synthetic text invoices, File invoices, Save handoff, then Undo batches.
