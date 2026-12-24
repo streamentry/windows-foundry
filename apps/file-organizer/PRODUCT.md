@@ -663,6 +663,35 @@ Limits, to state with this result: the published exe, unsigned and copied rather
 
 Local checks on this PC, 2026-12-24: `foundry validate` passes (19 apps); `tools/tests` 46 OK; `foundry check file-organizer` exits 0 (155 core and 59 Windows tests pass). Both drives parse with 0 errors. Run unelevated in Windows PowerShell 5.1, both modes refuse before any change, write `result: failed` to their summary, and leave no account and no firewall rule.
 
+## Networking blocked, standard user, installed x64 test package (2026-12-25)
+
+Release checklist item 3 (ROADMAP, offline release checks: "a standard user account under the block", on the installed package). `tests/ui/networking-blocked-installed-standard-user.ps1` is the drive that `msix-package.yml` runs through `tools/msix-smoke.ps1 -Drive`, between the first launch and the in-place update. It calls `tests/ui/networking-blocked.ps1 -StandardUser -AppUserModelId`, which runs the flow and checks of the 2026-12-22 installed-package drive, with every launch made by a temporary local account that is not an administrator. Run it from a branch with:
+
+```powershell
+gh workflow run msix-package.yml --ref <branch> -f slug=file-organizer -f version=0.1.0 -f flavor=test -f drive=apps/file-organizer/tests/ui/networking-blocked-installed-standard-user.ps1
+```
+
+What the installed standard-user variant adds. It uses the same account helpers as the 2026-12-24 outbound run (`tools/uitest/FoundryAccount.psm1`):
+- The account `FoStd<8 hex>` is not an administrator and has a random password, kept in memory. The package installed for the administrator is registered for the account from its installed folder, dependencies first (the Windows App Runtime framework, then the app). Nothing is copied.
+- A worker process runs as the account and stays logged on for the whole drive. The control request, every activation and the removal of the registration are sent to it as jobs, because the registration and the activation work only while the account's logon session is open.
+- The control runs curl.exe as the account, inside the worker: `https://github.com` is reached (exit 0), stopped by a block rule for curl's path (exit 7), and reached again once the rule is removed (exit 0).
+- The block rule names the installed executable under `C:\Program Files\WindowsApps\`. Each launch is activated in the worker's session and the process owner is checked to be the account.
+- After filing, the move journal must be in the account's own `%LOCALAPPDATA%`. The drive also records whether it is in the package's `LocalCache` (`runAs.journalInPackageLocalCache`).
+
+Result: passed in [run 51668738996](https://github.com/streamentry/windows-foundry/actions/runs/51668738996) (commit 47ebe33, `msix-package.yml`, test-flavor x64 package, Windows Server 2025 runner, 96 dpi). The drive exited 0 (`PASS installed drive networking-blocked-installed-standard-user.ps1: exit=0`). The smoke test also passed the signatures, install, launch, the in-place update from 0.1.0.0 to 0.1.1.0 and uninstall. The optional WACK test "Blocked executables" failed again, as in earlier runs; it is not analysed here. The ARM64 package built in the same run and was not installed. From the drive's `networking-blocked.json` (artifact `msix-test-file-organizer-0.1.0-win-x64`):
+- Control as the account: exits 0, 7 and 0. The rule names the installed executable.
+- The app process ran as the account (`processUser`). The activation method was `Invoke-CommandInDesktopPackage`: `IApplicationActivationManager` failed with 0x80070520 in the worker, as in the 2026-12-24 run. The app's first launch took 2.2 s (`startupMs` 2172).
+- Profile: it did not exist before the worker started and existed after it (`profileBeforeWorkerStart: false`, `profileAfterWorkerStart: true`). The worker's logon creates it, so this is not a cold start of the account's profile.
+- Journal: after filing it was in the package's `LocalCache` for the account, under `C:\Users\FoStd...\AppData\Local\Packages\WindowsFoundry.LocalTest.FileOrganizer_kg29vda0cvs3c\LocalCache\Local\WindowsFoundry\file-organizer\move-journal\` (`journalInPackageLocalCache: true`). Both undo steps worked from it.
+- Four launches under the block: the first filed 6 invoices and saved both CSV files; the second undid the filing; the third moved the files and undid the move; the fourth found nothing to restore. Every file was back at its original path with its original SHA-256, and the handoff CSV named all 6 suppliers (`suppliersInHandoff: 6`).
+- Cleanup: the app was removed for the account (`removedForAccount`). The Windows App Runtime framework stayed registered for the account (`keptForAccount`, "package ... is in use"). The account and its profile were removed (`accountRemoved`, `profileRemoved`: both true), and the firewall rules were removed (`rulesRemoved: true`).
+
+Decision on the kept framework (item 3.1, 2026-12-25): no check is added in this run. The registration is per-user state of an account that is removed with its profile on a runner that is destroyed after the job, and the only check possible after the profile is gone would query a deleted account's SID, which cannot be tested without another CI iteration. The kept framework is therefore recorded, not verified gone. A real check would query the account's registrations before the profile is removed, after the framework can be removed. That stays open.
+
+Limits, to state with this result: the test-flavor package, signed with a temporary local certificate, not the signed or Store package; one GitHub runner, x64, 96 dpi; the block covers this executable only, and the drive does not watch sockets (outbound-traffic runs cover that); the profile was created by the worker's logon, not a cold start; the Windows App Runtime framework was kept, not verified gone. Not covered: the signed or Store-signed package, ARM64 (built, not run), an unreachable update endpoint (the source has no update check) and real OneDrive folders.
+
+Local checks on this PC, 2026-12-25: `foundry validate` passes (20 apps); `tools/tests` 48 OK; `foundry affected --base origin/main` lists `file-organizer`; `foundry check file-organizer` exits 0 (build 0 warnings and 0 errors; 155 core and 59 Windows tests pass). The drive parses with 0 errors under Windows PowerShell 5.1. Run without an elevated session (`networking-blocked.ps1` with the same arguments, in Windows PowerShell 5.1), it stops before any change: exit 1, `result: failed` in its summary, no firewall rule and no `FoStd` account left on this PC.
+
 ## Disk full on a 64 MB NTFS volume (2026-12-23)
 Release checklist item 2.3, the disk-full half. New drive `tests/ui/disk-full.ps1` attaches a 64 MB fixed virtual disk on a free drive letter, formats it NTFS and fills it with zeros in shrinking chunks until a write is refused. It is a positive control: a 64 KB write must be refused, or the run fails. The invoice task then runs through the app's window on that volume, in three launches:
 1. Full volume: read and confirm 12 synthetic text invoices, File invoices, Save handoff, then Undo batches.

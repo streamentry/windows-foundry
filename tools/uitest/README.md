@@ -25,7 +25,7 @@ Give every control an `AutomationProperties.AutomationId` and an accessible name
 
 ## Module: `FoundryAccount.psm1`
 
-For drives that must run an app as an ordinary user: `apps/file-organizer/tests/ui/networking-blocked.ps1 -StandardUser`, `outbound-traffic.ps1 -StandardUser` (published exe, or with `-AppUserModelId` the installed package) and `outbound-traffic-installed-standard-user.ps1`. Every function except `Get-FoundryProcessUser` needs an elevated session. Run it on PowerShell 7 (`pwsh`): creating the password uses `RandomNumberGenerator.GetInt32`, which Windows PowerShell 5.1 does not have.
+For drives that must run an app as an ordinary user: `apps/file-organizer/tests/ui/networking-blocked.ps1 -StandardUser` (published exe, or with `-AppUserModelId` the installed package, which `networking-blocked-installed-standard-user.ps1` calls), `outbound-traffic.ps1 -StandardUser` (published exe, or with `-AppUserModelId` the installed package) and `outbound-traffic-installed-standard-user.ps1`. Every function except `Get-FoundryProcessUser` needs an elevated session. Run it on PowerShell 7 (`pwsh`): creating the password uses `RandomNumberGenerator.GetInt32`, which Windows PowerShell 5.1 does not have.
 
 | Function | Purpose |
 | --- | --- |
