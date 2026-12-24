@@ -13,19 +13,26 @@ names every invoice's supplier. The rule is removed afterwards and the removal i
 
 Positive control, first: the same firewall mechanism must stop a separate program. curl.exe must reach https://github.com,
 must fail while a block rule for its path exists, and must reach it again once that rule is removed. If not, the run fails
-instead of reporting that the app worked offline. With -StandardUser the control request is made by the standard account.
+instead of reporting that the app worked offline. With -StandardUser the control request is made by the standard account
+(inside its worker when -AppUserModelId is given).
 
 -StandardUser (item 3.1, standard user under the block): the four launches run as a temporary local account that is not an
-administrator. The account is created for this run with a random password that is kept in memory and never printed. The
-published exe is copied to a folder that account can run from, and the sandbox is one it can modify. Every launch is checked
-to belong to that account, and the app writes to that account's own %LOCALAPPDATA% and TEMP. The account's profile does not
-exist before the first launch, which creates it. The account, the copy and the sandbox are removed afterwards; the copy and
-the sandbox are kept when the run fails. Only the published exe is run this way, not an installed package.
+administrator. The account is created for this run with a random password that is kept in memory and never printed. Every
+launch is checked to belong to that account, and the app writes to that account's own %LOCALAPPDATA% and TEMP. The account,
+its profile and what it was given are removed afterwards; the sandbox is kept when the run fails. Two forms:
+  - published exe (no -AppUserModelId): the exe is copied to a folder that account can run from, and the sandbox is one it
+    can modify. The account's profile does not exist before the first launch, which creates it (a cold start).
+  - installed package (-AppUserModelId): the package installed for the administrator is registered for the account from its
+    installed folder, dependencies first, before the first launch. Every launch is activated in the account's own logon
+    session through a worker process that stays logged on for the whole run, so the app has its package identity. The
+    worker's logon creates the profile, so the first launch is not a cold start (runAs.profileAfterWorkerStart shows it).
+    The registration is removed afterwards; a framework that stays in use is recorded in runAs.keptForAccount.
 
 Limits (state them with any result): the rule blocks outbound connections of this executable only; this drive does not
 watch sockets (outbound-traffic.ps1 does, on an unpackaged exe); it runs on one x64 GitHub runner, and the installed-package
-mode uses a test-flavor package signed by a temporary certificate; the unreachable-update-endpoint variant, the signed
-package, ARM64 and a real OneDrive folder are not covered.
+mode uses a test-flavor package signed by a temporary certificate; the installed-package standard-user mode is not a cold
+start of the profile; the unreachable-update-endpoint variant, the signed package, ARM64 and a real OneDrive folder are not
+covered.
 
 Needs an elevated session, because it adds firewall rules and, with -StandardUser, creates the account. The exe is the app of
 an installed MSIX package when -AppUserModelId is given (tools/msix-smoke.ps1 passes it), or the published exe otherwise.
@@ -47,7 +54,6 @@ Import-Module (Join-Path $repo 'tools\uitest\FoundryAccount.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
-if ($StandardUser -and $AppUserModelId) { throw '-StandardUser runs the published exe, so it cannot be combined with -AppUserModelId.' }
 
 $tag = [Guid]::NewGuid().ToString('N').Substring(0, 8)
 $sha = [Security.Cryptography.SHA256]::Create()
@@ -67,6 +73,8 @@ $userProfile = ''
 $userLocalAppData = ''
 $programDataRoot = ''
 $appDir = ''
+$session = $null
+$registration = $null
 $result = 'failed'
 $failure = $null
 $app = $null
@@ -97,7 +105,15 @@ function Wait-Until([scriptblock]$condition, [string]$what, [int]$timeoutMs = 60
 function Confirm-Dialog($app) { Invoke-FoundryButton $app 'PrimaryButton' }
 
 function Open-App {
-  if ($StandardUser) {
+  if ($StandardUser -and $AppUserModelId) {
+    # The installed app is activated in the account's own logon session (its worker), so it has that account's package identity.
+    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId -TimeoutSeconds 120 -Activate {
+      $runAs['activation'] = Invoke-FoundryPackageActivation -AppUserModelId $AppUserModelId -Exe $Exe -Session $session
+    }
+    $processUser = Get-FoundryProcessUser -ProcessId $app.Process.Id
+    $runAs['processUser'] = $processUser
+    if ($processUser -ne $standardName) { Stop-FoundryApp $app; throw "The app runs as '$processUser', not as $standardName" }
+  } elseif ($StandardUser) {
     # The temporary account's own profile folders, so the app writes there and not into the runner's.
     $userTemp = Join-Path $userLocalAppData 'Temp'
     $userRoaming = Join-Path $userProfile 'AppData\Roaming'
@@ -127,8 +143,21 @@ function Test-Placement {
 
 function Invoke-Curl([int]$maxSeconds) {
   <# Exit code of one HTTPS request to github.com made by curl.exe; 0 means it was reached. In standard-user mode the
-     request is made by the temporary account. Writes nothing to the pipeline. #>
+     request is made by the temporary account: inside its worker when the installed package is driven (the worker keeps the
+     account's logon session open), otherwise by Start-Process -Credential. Writes nothing to the pipeline. #>
   $curlArgs = @('--silent', '--output', 'NUL', '--max-time', [string]$maxSeconds, 'https://github.com/')
+  if ($session) {
+    $answerPath = Join-Path $session.Sandbox.Results ('curl-' + [Guid]::NewGuid().ToString('N').Substring(0, 8) + '.json')
+    $jobText = @'
+$ErrorActionPreference = 'Continue'
+& '__CURL__' --silent --output NUL --max-time __SECONDS__ https://github.com/
+[pscustomobject]@{ exitCode = $LASTEXITCODE; user = $env:USERNAME } | ConvertTo-Json | Set-Content -LiteralPath '__RESULT__' -Encoding utf8
+'@
+    $jobText = $jobText.Replace('__CURL__', $script:Curl).Replace('__SECONDS__', [string]$maxSeconds).Replace('__RESULT__', $answerPath)
+    $job = Invoke-FoundryAccountJob -Session $session -Name 'curl' -Text $jobText -TimeoutSeconds ($maxSeconds + 120)
+    if (-not $job.ok) { throw "The control request as $standardName failed: $($job.error)" }
+    return (Get-Content -Raw -LiteralPath $answerPath | ConvertFrom-Json).exitCode
+  }
   if ($credential) {
     return (Start-Process -FilePath $script:Curl -ArgumentList $curlArgs -Credential $credential -WorkingDirectory $appDir -WindowStyle Hidden -Wait -PassThru).ExitCode
   }
@@ -147,14 +176,25 @@ try {
     $userProfile = $account.Profile
     $userLocalAppData = $account.LocalAppData
     $runAs['account'] = $standardName
-    $runAs['profileBeforeFirstLaunch'] = [bool](Test-Path -LiteralPath $userProfile)
-    # The app copy and the sandbox live in ProgramData: the account reads the copy and modifies the sandbox.
-    $workspace = New-FoundryAccountWorkspace -Exe $Exe -Tag $tag -Account $standardName -Prefix 'FoundryNetworking'
-    $programDataRoot = $workspace.Root
-    $appDir = $workspace.AppDir
-    $Exe = $workspace.Exe
-    $runAs['exeCopy'] = $Exe
-    $sandbox = $workspace.Work
+    if ($AppUserModelId) {
+      # The installed app runs from its own folder, which the account can read, so only the sandbox is made. The worker keeps
+      # the account's logon session open for the whole run, and its logon creates the account's profile.
+      $runAs['profileBeforeWorkerStart'] = [bool](Test-Path -LiteralPath $userProfile)
+      $workspace = New-FoundryAccountSandbox -Tag $tag -Account $standardName -Prefix 'FoundryNetworking'
+      $programDataRoot = $workspace.Root
+      $sandbox = $workspace.Work
+      $session = Start-FoundryAccountSession -Account $account -Sandbox $workspace
+      $runAs['profileAfterWorkerStart'] = [bool](Test-Path -LiteralPath $userProfile)
+    } else {
+      $runAs['profileBeforeFirstLaunch'] = [bool](Test-Path -LiteralPath $userProfile)
+      # The app copy and the sandbox live in ProgramData: the account reads the copy and modifies the sandbox.
+      $workspace = New-FoundryAccountWorkspace -Exe $Exe -Tag $tag -Account $standardName -Prefix 'FoundryNetworking'
+      $programDataRoot = $workspace.Root
+      $appDir = $workspace.AppDir
+      $Exe = $workspace.Exe
+      $runAs['exeCopy'] = $Exe
+      $sandbox = $workspace.Work
+    }
   } else {
     # Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
     $sandbox = Join-Path $env:USERPROFILE "invoice-networking-$tag"
@@ -204,6 +244,14 @@ try {
   $firewall['appRuleProgram'] = $programs[0]
   Write-Step 'app-blocked' @{ exe = $Exe }
 
+  if ($session) {
+    # The installed package is registered for the account before its first launch: its dependencies first, then the app.
+    $registration = Register-FoundryPackageForAccount -AppUserModelId $AppUserModelId -Session $session
+    $runAs['registeredForAccount'] = $registration.Registered
+    if (-not $registration.Ok) { throw "Registering the package for $standardName failed: $($registration.Error)" }
+    Write-Step 'registered-for-account' @{ packages = @($registration.Registered).Count }
+  }
+
   # 2. Launch 1: read, confirm and file the invoices, then save both CSV files.
   $app = Open-App
   Write-Step 'launched' @{ startupMs = $app.StartupMs; processUser = $runAs['processUser'] }
@@ -234,6 +282,11 @@ try {
   $journalAfterFiling = Get-Journal
   if (-not $journalAfterFiling) { throw 'No move journal after filing, so Undo batches could not undo it' }
   $runAs['journalAfterFiling'] = $journalAfterFiling
+  if ($StandardUser -and $AppUserModelId) {
+    # Recorded, not asserted: it shows whether the installed app kept its journal in the package's LocalCache.
+    $packageLocalCache = Join-Path $userLocalAppData ('Packages\' + $AppUserModelId.Split('!')[0] + '\LocalCache')
+    $runAs['journalInPackageLocalCache'] = $journalAfterFiling.StartsWith($packageLocalCache, [StringComparison]::OrdinalIgnoreCase)
+  }
   Write-Step 'journal-kept' @{ path = $journalAfterFiling }
 
   # 3. Launch 2: undo the invoice filing.
@@ -296,6 +349,25 @@ try {
   if ($left.Count) {
     $result = 'failed'
     $failure = @($failure, "Firewall rule still present after the run: $($left.DisplayName -join ', ')" | Where-Object { $_ }) -join '; '
+  }
+  if ($registration) {
+    # The package leaves the account before the account is removed, while its worker still holds the logon session (see
+    # outbound-traffic.ps1). A failure here fails the run: the runner would keep a registration for a removed account.
+    try {
+      $unregistered = Unregister-FoundryPackageForAccount -Registration $registration -Session $session
+      $runAs['removedForAccount'] = $unregistered.Removed
+      $runAs['keptForAccount'] = $unregistered.Kept
+      if (-not $unregistered.Ok) { throw $unregistered.Error }
+    } catch {
+      $result = 'failed'
+      $failure = @($failure, "Removing the package from the account failed: $_" | Where-Object { $_ }) -join '; '
+    }
+  }
+  if ($session) {
+    try { Stop-FoundryAccountSession -Session $session } catch {
+      $result = 'failed'
+      $failure = @($failure, "Stopping the account's worker failed: $_" | Where-Object { $_ }) -join '; '
+    }
   }
   if ($account) {
     $removed = Remove-FoundryStandardAccount -Account $account
