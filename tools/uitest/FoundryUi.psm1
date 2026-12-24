@@ -25,9 +25,11 @@ function Start-FoundryApp {
      so it runs with its package identity, and its process is the one whose executable path is -Exe.
      With -Credential the app runs as that local user (Start-Process -Credential). The app inherits the caller's
      environment, so put the user's TEMP, LOCALAPPDATA and similar values in -Environment, and make -WorkingDirectory a
-     folder that user can read. #>
+     folder that user can read.
+     With -AppUserModelId and -Activate, the scriptblock performs the activation instead of the default shell call (for
+     example, in another user's logon session, see FoundryAccount.psm1); the process and window are still found here. #>
   param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @(), [hashtable]$Environment = @{}, [int]$TimeoutSeconds = 30, [string]$AppUserModelId = '',
-    [pscredential]$Credential, [string]$WorkingDirectory = '')
+    [pscredential]$Credential, [string]$WorkingDirectory = '', [scriptblock]$Activate = $null)
   if (-not (Test-Path $Exe)) { throw "App executable not found: $Exe" }
   $saved = @{}
   foreach ($k in $Environment.Keys) { $saved[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $Environment[$k]) }
@@ -38,7 +40,7 @@ function Start-FoundryApp {
       if ($Credential) { throw '-Credential cannot be combined with -AppUserModelId.' }
       $name = [IO.Path]::GetFileNameWithoutExtension($Exe)
       $before = @(Get-Process -Name $name -ErrorAction SilentlyContinue | ForEach-Object Id)
-      Start-Process "shell:AppsFolder\$AppUserModelId"
+      if ($Activate) { & $Activate } else { Start-Process "shell:AppsFolder\$AppUserModelId" }
       $process = $null
       while (-not $process -and $clock.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
         Start-Sleep -Milliseconds 100

@@ -6,7 +6,7 @@ Shared PowerShell for driving Windows Foundry apps through UI Automation. Use it
 
 | Function | Purpose |
 | --- | --- |
-| `Start-FoundryApp -Exe <path> [-AppUserModelId <PackageFamilyName>!App] [-Credential <pscredential> -WorkingDirectory <folder>]` | Start the app, wait for its window, return `{ Process, Window, StartupMs }`. With `-AppUserModelId`, an installed MSIX app is started through its activation, so it runs with its package identity. With `-Credential`, the app runs as that local user; it inherits the caller's environment, so pass that user's TEMP and LOCALAPPDATA in `-Environment` |
+| `Start-FoundryApp -Exe <path> [-AppUserModelId <PackageFamilyName>!App] [-Credential <pscredential> -WorkingDirectory <folder>] [-Activate <scriptblock>]` | Start the app, wait for its window, return `{ Process, Window, StartupMs }`. With `-AppUserModelId`, an installed MSIX app is started through its activation, so it runs with its package identity. With `-AppUserModelId` and `-Activate <scriptblock>`, the scriptblock performs the activation instead of the shell call (for example in a standard account's worker session, see `FoundryAccount.psm1`); the process and window are still found here. With `-Credential` alone, the app runs as that local user; it inherits the caller's environment, so pass that user's TEMP and LOCALAPPDATA in `-Environment` |
 | `Maximize-FoundryWindow $app` | Maximize the window. On GitHub's runner a new window is 754 px wide, where the command bar moves commands into its overflow menu |
 | `Find-FoundryElement $app <AutomationId>` | Wait for a control by AutomationId (`-ByName` for Name) |
 | `Set-FoundryValue` / `Get-FoundryValue` | Value pattern set and get (falls back to Name) |
@@ -25,18 +25,25 @@ Give every control an `AutomationProperties.AutomationId` and an accessible name
 
 ## Module: `FoundryAccount.psm1`
 
-For drives that must run an app as an ordinary user: `apps/file-organizer/tests/ui/networking-blocked.ps1 -StandardUser` and `outbound-traffic.ps1 -StandardUser`. Every function except `Get-FoundryProcessUser` needs an elevated session. Run it on PowerShell 7 (`pwsh`): creating the password uses `RandomNumberGenerator.GetInt32`, which Windows PowerShell 5.1 does not have.
+For drives that must run an app as an ordinary user: `apps/file-organizer/tests/ui/networking-blocked.ps1 -StandardUser`, `outbound-traffic.ps1 -StandardUser` (published exe, or with `-AppUserModelId` the installed package) and `outbound-traffic-installed-standard-user.ps1`. Every function except `Get-FoundryProcessUser` needs an elevated session. Run it on PowerShell 7 (`pwsh`): creating the password uses `RandomNumberGenerator.GetInt32`, which Windows PowerShell 5.1 does not have.
 
 | Function | Purpose |
 | --- | --- |
 | `Assert-FoundryElevated [-Reason <text>]` | Throws unless the session is an administrator |
 | `New-FoundryStandardAccount -Tag <8 lowercase hex>` | Creates `FoStd<Tag>`, which is not an administrator, with a random password that is kept in memory and never printed. Returns `Name`, `Credential`, `Profile` and `LocalAppData`; the profile folder appears at the account's first logon |
 | `New-FoundryAccountWorkspace -Exe <path> -Tag <tag> -Account <name> [-Prefix <text>]` | Makes `%ProgramData%\<Prefix>-<Tag>` with `app`, a copy of the exe's folder that the account can read, and `work`, which it can modify. Returns `Root`, `AppDir`, `Exe` (the copy) and `Work` |
+| `New-FoundryAccountSandbox -Tag <tag> -Account <name> [-Prefix <text>]` | Makes `%ProgramData%\<Prefix>-<Tag>` with `work`, `results` and `control` (each the account can modify; `control\jobs` holds the jobs). Nothing is copied, for a package installed for the administrator. Returns `Root`, `Work`, `Results` and `Control` |
+| `Start-FoundryAccountSession -Account <object> -Sandbox <object>` | Starts a worker process as the account (`-Credential`) that stays logged on until `Stop-FoundryAccountSession`. Returns `Account`, `Sandbox`, `Process` and `Sequence` |
+| `Invoke-FoundryAccountJob -Session <object> -Name <text> -Text <script> [-TimeoutSeconds 600]` | Runs a script in the worker, in order, and returns its status `{ ok, error }`. Do not use `exit` in a job: it would end the worker |
+| `Stop-FoundryAccountSession -Session <object>` | Asks the worker to finish, waits up to 20 s and stops it if needed |
+| `Register-FoundryPackageForAccount -AppUserModelId <PackageFamilyName>!App -Session <object>` | Registers the administrator's installed package and its dependencies, dependencies first, for the account from their installed folders (`Add-AppxPackage -DisableDevelopmentMode -Register`). Returns `Ok`, `Registered` (the full names this call registered) and `Error`; packages the account already had are left alone |
+| `Unregister-FoundryPackageForAccount -Registration <object> -Session <object>` | Removes, for the account, what `Register-FoundryPackageForAccount` registered, the app first. Returns `Ok`, `Removed` and `Error` |
+| `Invoke-FoundryPackageActivation -AppUserModelId <PackageFamilyName>!App -Session <object>` | Starts the package's app through the shell in the account's worker session; pass it to `Start-FoundryApp -Activate` |
 | `Grant-FoundryAccountFolder -Path <folder> -Account <name> -Access Read\|Modify` | Grants the rights on a folder and everything under it (`icacls`) |
 | `Get-FoundryProcessUser -ProcessId <id>` | The account name that owns a process |
 | `Remove-FoundryStandardAccount -Account <object>` | Removes the account and its profile folder; returns `accountRemoved` and `profileRemoved` |
 
-To start the app as that account, pass `-Credential` and `-WorkingDirectory` to `Start-FoundryApp`.
+An installed app is started for a standard account with `Start-FoundryApp -AppUserModelId <pfn>!App -Activate { Invoke-FoundryPackageActivation -AppUserModelId <pfn>!App -Session $session }`, after `Start-FoundryAccountSession` and `Register-FoundryPackageForAccount`. Every step for the account runs as a job in that one worker, which stays logged on: a short `-Credential` process ends its logon session, and removing a package then failed with "a user was logged off" (MSIX run 51638037185). A published exe is started with `Start-FoundryApp -Credential -WorkingDirectory`.
 
 ## Capture: `capture.ps1`
 

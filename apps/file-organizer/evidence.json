@@ -267,6 +267,14 @@
       "date": "2026-12-24",
       "source": "PRODUCT.md#release-candidate-outbound-traffic-with-a-test-endpoint-2026-12-24",
       "public": false
+    },
+    {
+      "id": "outbound-traffic-installed-standard-user",
+      "result": "Installed x64 test package, run through a temporary standard account: the app ran with its package identity and opened no app socket through the invoice flow (run 51646838766, commit 4e45950). The published exe as a standard account (run 51649307190) and networking blocked as a standard user (run 51648717937) pass on the same head.",
+      "caveat": "Test-flavor package signed with a temporary local certificate, not the signed or Store package. The account's worker was refused shell and COM activation, so Invoke-CommandInDesktopPackage started the app. Journal location not recorded. Framework registration kept, not verified gone. ARM64 built, not run.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#outbound-traffic-as-a-standard-user-installed-x64-test-package-2026-12-24",
+      "public": false
     }
   ]
 }
