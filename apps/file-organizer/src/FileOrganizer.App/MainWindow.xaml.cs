@@ -99,12 +99,13 @@ public sealed partial class MainWindow : Window
     private const double ConfirmFormMinWidth = 440, ResultsMinWidth = 160;
 
     // A client area narrower than CompactWidth or shorter than CompactHeight uses compact margins and spacing: 12 px page
-    // margins and column spacing (from 24 and 16), 6 px rows (from 8) and 4 px between fields (from 6). The gates name
-    // outer window sizes, and the client area is smaller by the window frame: at a 720 px window the client height is
-    // under 720 px (a threshold of 720 switched the 720 px gate to the compact layout), so the thresholds are client
-    // sizes. With the regular 24 px margins el-GR's Confirm and Skip (418 px) did not fit the form at 640 px. At 720 x 688
-    // (a window maximized on a 1366 x 768 screen) the title, the five values and the Total box show in every language
-    // tested (long-labels-small-windows.ps1).
+    // margins and column spacing (from 24 and 16), 6 px rows (from 8) and 4 px between fields (from 6). The thresholds are
+    // client sizes, which are smaller than the window sizes the gates name: a 720 px window and a 683 px window are both
+    // under 700 px of client height, so both use the compact layout, and so does 640 x 720 (narrower than 660 px). With the regular 24 px
+    // margins el-GR's Confirm and Skip (418 px) did not fit the form at 640 px. At 720 x 688 (a window maximized on a
+    // 1366 x 768 screen) the title, the five values and the Total box show in every language tested
+    // (long-labels-small-windows.ps1). The regular layout applies to taller windows and is gated at 1024 x 800
+    // (layout-gates.ps1).
     private const double CompactWidth = 660, CompactHeight = 700;
     private static readonly Thickness RegularMargin = new(24), CompactMargin = new(12);
 
