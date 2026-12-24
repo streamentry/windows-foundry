@@ -811,6 +811,42 @@ Not covered, so item 3.2 stays open: the signed or Store-signed package, an inst
 
 Local checks on this PC, 2026-12-24: `foundry validate` passes (20 apps); `tools/tests` 46 OK; `foundry affected --base origin/main` lists all 20 apps, because the change touches the shared UI module in `tools/uitest`; the three drive scripts and the module parse with 0 errors under Windows PowerShell 5.1. Run unelevated, both standard-user drives refuse before any change, write `result: failed` to their summary and exit 1, and leave no account behind. `foundry check file-organizer` exits 0 on this PC: the build has 0 warnings and 0 errors, and 155 core and 59 Windows tests pass. The Windows run took 10 min 53 s. It is long because the OCR ground-truth tests in `OcrGroundTruthTests.cs` take about 35 s per case; they have been in the suite since 2026-12-15.
 
+## Release candidate, outbound traffic with a test endpoint (2026-12-24)
+
+Release checklist item 3, the release candidate with its telemetry endpoint allowed. The owner decided on 2026-12-24 that a test-endpoint control counts as the "never uploaded" gate, and that the real telemetry endpoint and key stay out of test runs (AGENTS.md). `tests/ui/outbound-release-candidate.ps1` is the drive, and `tests/ui/TelemetryCapture.psm1` holds its helpers. Run it from a branch with:
+
+```powershell
+gh workflow run ui-capture.yml --ref <branch> -f slug=file-organizer -f drive=apps/file-organizer/tests/ui/outbound-release-candidate.ps1
+```
+
+What it does, in order:
+1. It creates a 32-byte key for the run and a self-signed certificate for 127.0.0.1, and opens a TLS listener on a free loopback port. The certificate is added to the machine's trusted roots with `certutil` and removed at the end. The drive refuses to run outside GitHub Actions and without an elevated session.
+2. It publishes the x64 Native AOT exe (version 0.0.2) with the telemetry values set as `FoundryTelemetry*` environment variables, never as command-line properties: the loopback endpoint, the generated key, the key id `rc-test`, environment `production` and distribution `direct`. The owner's endpoint and key are not read.
+3. It runs `outbound-traffic.ps1` against that exe with 127.0.0.1 allowed: the same invoice flow as the published-exe drive (read, confirm, file, export, undo, move, undo, idle, in four launches). The watcher records every socket the app owns.
+4. It checks that every socket the app owns goes to the test port, that every request is `POST /v1/ingest`, and that every envelope opens with the run's key (AES-256-GCM in the factory format of `libs/Foundry.Telemetry`, additional data `telemetry:v1:rc-test:POST:/v1/ingest`). Every batch must match the allowlist: the app and environment, identifier-only metadata, the five lifecycle events only, their numeric properties only, UUID ids, and no fixture text, file name, user name or computer name. At least one batch must carry `session_start` or `first_open`.
+
+The decryptor and the batch rules are self-tested first: against `libs/Foundry.Telemetry.Tests/vector.json` (the library's own known answer), a tampered envelope, a wrong key, and 17 invalid batches (an unknown event, a file name in a property, a text number, a path, another app id, fixture text as a value, and others). The self-test passed 23 checks in Windows PowerShell 5.1 on this PC and in PowerShell 7 on the runner.
+
+Results, GitHub's Windows Server 2025 runner, `ui-capture.yml`, 96 dpi. The default 0.0.1 build is captured as before; the telemetry build is 0.0.2.
+- [Run 51599019936](https://github.com/streamentry/windows-foundry/actions/runs/51599019936), commit 3bc6ba6: passed. The drive exited 0 in 61.5 s. 5 requests, 5 batches, 10 events. App sockets 4, all to the test endpoint, 0 unexpected, mean poll 13.4 ms. The certificate was added and removed.
+- [Run 51599709518](https://github.com/streamentry/windows-foundry/actions/runs/51599709518), commit 676d6e5: passed with the same checks. The drive exited 0 in 72 s. 3 requests, 3 batches, 10 events: `first_open` 1, `session_start` 5, `session_end` 4, one install id. App sockets 4, all to the test endpoint, 0 unexpected, mean poll 13.2 ms.
+
+The number of requests differs between the two runs because the app batches events by the timing of each flush; the event totals agree. The second run prints the event names and counts (names only, no values) in the uploaded drive log.
+
+Earlier attempt, not counted: [run 51593703279](https://github.com/streamentry/windows-foundry/actions/runs/51593703279) stopped after the self-test passed and before the build started, and was cancelled after about 28 minutes. Its job log has no error text, and the cause is not confirmed. That version created the certificate with `New-SelfSignedCertificate` in PowerShell 7 and added it to the current user's roots with `X509Store.Add`; a security prompt on the runner's desktop is one possible cause, not a confirmed one. The version above creates the certificate in a Windows PowerShell 5.1 child process, trusts it with `certutil`, time-limits each child process, and prints a line for each stage.
+
+Limits, to state with this result:
+- The endpoint is a loopback test endpoint on the runner, not the owner's service. The check shows what the app sends to that endpoint, in the shape the service accepts. It does not exercise the production endpoint, its DNS name or its certificate.
+- The ingest key is embedded in every shipped exe and can be extracted (telemetry.md), so the evidence is the payload the app sends, not the secrecy of the key.
+- The build is the published x64 Native AOT exe, not the Store-signed MSIX package, so the `microsoft_store` distribution value is not exercised.
+- Sockets are attributed to the app's own process only, a connection between two polls can be missed, and DNS lookups are not attributed.
+- The allowlist used by the check mirrors `TelemetryPolicy` and the batch shape in `TelemetryClient` as of 2026-12-24. A library change must update the check.
+- The machine trust for the test certificate exists only during the run. The drive reports whether it removed it.
+
+Not covered, so item 3 stays open: a standard user on the installed package, and ARM64. The Store text in `store/listing.json` does not say "never uploaded"; the owner decides whether it may.
+
+Local checks on this PC, 2026-12-24: `foundry validate` passes (20 apps); `foundry affected --base origin/main` lists `file-organizer`; the self-test passes 23 checks in Windows PowerShell 5.1; both new files parse with 0 errors and are ASCII only. `foundry check` was not run on this PC because no app code changed; the file-organizer build shard of Foundry CI runs on the PR.
+
 ## Running batch state (2026-12-23)
 
 Release checklist item 4 asks for every state the Move flow shows, captured from the real build. This run adds the last one, the running state, with the same drive, [tests/ui/batch-states.ps1](../../apps/file-organizer/tests/ui/batch-states.ps1). The four earlier states are unchanged.
@@ -861,7 +897,7 @@ Store: submitted with the first 17 apps on 2026-12-23 (PR #88). Submitted 2026-1
 
 Submitted listing check (2026-12-23, `store/listing.json`), for owner review. Proposed fixes, not applied: [store/listing-fixes-draft.md](store/listing-fixes-draft.md).
 - 'Never deletes or overwrites a file': the app deletes only its own temporary CSV after a failed export. The claims table in the listing draft says 'invoices', not 'files'.
-- 'Your documents are read on your PC and are never uploaded', 'no ads' and 'no account': the release-candidate outbound check and the packaged-dependency check are still open.
+- 'Your documents are read on your PC and are never uploaded', 'no ads' and 'no account': the release-candidate outbound check (passed on 2026-12-24, see its section) and the packaged-dependency check are still open.
 - 'Free': price is 'free' in `listing.json`. AGENTS.md lets agents choose free unless the app's docs say otherwise, and this app's docs describe a paid hypothesis that is untested. The owner should confirm the price.
 - The public site phrase 'Offline invoice organizer for Windows' (`site/src/data/apps.ts`) is still live on main.
 - The Store package display name comes from `displayName` ('File Organizer') in `app.foundry.json`, while the tracker lists 'Invoice Inbox'. Check that they match.
@@ -877,7 +913,7 @@ Checks on origin/main 1ea55db (text reads and searches, not runtime tests; recor
 - `DocumentText.MaxPages` is 5. PDF pages and scanned images each get two Windows OCR passes. `MainWindow.xaml.cs` proposes a value only when both passes agree (`Agree`) and shows every OCR value for confirmation (`Prefill`). This supports "up to 5 pages" and the "For PDFs and scans" line (`pdf-page-limit-and-two-pass-ocr`).
 - The restored NuGet closure of `FileOrganizer.App` has 17 packages, all Microsoft platform, build or .NET packages (`store-packaged-dependencies`). A text search of `src/`, `shared/`, `libs/` and `Directory.Packages.props` finds no advertising, analytics or sign-in code. This supports "no ads and no account" for the source and the dependency list. The published binaries and the MSIX contents were not inspected.
 
-Still open: "never uploaded". The release-candidate outbound check, with the telemetry endpoint allowed, has not run. AGENTS.md forbids a test run with the real telemetry key, so the check needs a test endpoint. Owner decision, 2026-12-24: a test-endpoint control counts as the "never uploaded" gate. Until it passes, the Store description says the documents are read on the PC and does not say they are never uploaded.
+Still open for the Store text: "never uploaded". The release-candidate outbound check, with the telemetry endpoint allowed, passed on 2026-12-24 against a loopback test endpoint, which the owner decision of the same day allows (see the release-candidate section above). `store/listing.json` does not say "never uploaded", and the owner decides whether the sentence may be added.
 
 Owner decisions still open: the package display name ("File Organizer" in `app.foundry.json`; "Invoice Inbox" in the tracker and Partner Center); the public site phrase "Offline invoice organizer for Windows"; the privacy declaration categories.
 

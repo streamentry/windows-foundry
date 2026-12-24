@@ -259,6 +259,14 @@
       "date": "2026-12-24",
       "source": "PRODUCT.md#confirm-form-in-short-and-narrow-windows-2026-12-24",
       "public": false
+    },
+    {
+      "id": "release-candidate-outbound-test-endpoint",
+      "result": "Release candidate (published x64 exe, telemetry values production and direct, loopback test endpoint, key generated per run) passed the invoice flow: every app socket went to the test endpoint, and every captured batch decrypted and matched the allowlist (runs 51599019936 and 51599709518; 10 lifecycle events each).",
+      "caveat": "Loopback test endpoint on GitHub's Windows runner; the owner's endpoint and key were never used. Not the Store-signed MSIX package, not an installed package, not run as a standard user, not ARM64; the production endpoint is not exercised. Item 3 stays open.",
+      "date": "2026-12-24",
+      "source": "PRODUCT.md#release-candidate-outbound-traffic-with-a-test-endpoint-2026-12-24",
+      "public": false
     }
   ]
 }
