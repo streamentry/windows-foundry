@@ -67,4 +67,4 @@ What the pages do that looks like a fault:
 2. Record the submission in the [tracker](../STORE_RELEASE_TRACKER.md), commit and push.
 3. Certification takes a few hours, up to 3 business days, then the app publishes by itself. The dashboard says "Waiting to be released" until then.
 4. If it fails, read the certification report, fix the cause in the repo, and go back to step 3 with a higher version when the package changed.
-5. When the listing is live, open its public page, record the URL in the tracker and update the site ([website](website.md)).
+5. When the listing is live, open its public page and change its tracker row to the **Live** wording; the site reads that row ([website](website.md)). Update the status line in its PRODUCT.md. Open public pages one at a time: opening about 25 at once got this PC blocked with HTTP 403 for a while.

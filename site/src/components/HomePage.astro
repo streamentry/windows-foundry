@@ -1,8 +1,9 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import '../data/manifests';
+import { releases } from '../data/releases';
 import { factsCheckedOn, href, repoUrl, siteName } from '../data/site';
-import { content, localeAbsolute, localeHref, strings, type Locale } from '../i18n';
+import { content, localeAbsolute, localeHref, releasedCount, strings, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -43,8 +44,8 @@ const factsNote = s.rich('home.factsNote', {
     <h1 id="hero-heading" set:html={s.rich('home.h1')} />
     <p class="lede">{s.t('home.lede')}</p>
     <dl class="ledger" id="status" aria-label={s.t('home.ledgerLabel')}>
-      <div><dt>{s.t('home.ledgerDev')}</dt><dd>{s.number(apps.length)}</dd></div>
-      <div><dt>{s.t('home.ledgerReleased')}</dt><dd>{s.number(0)}</dd></div>
+      <div><dt>{s.t('home.ledgerDev')}</dt><dd>{s.number(apps.length - releasedCount)}</dd></div>
+      <div><dt>{s.t('home.ledgerReleased')}</dt><dd>{s.number(releasedCount)}</dd></div>
       <div><dt>{s.t('home.ledgerMeasured')}</dt><dd>{s.number(measured)}</dd></div>
       <div><dt>{s.t('home.ledgerStats')}</dt><dd><a href={localeHref(locale, '/privacy/')}>{s.t('home.ledgerStatsValue')}</a></dd></div>
     </dl>
@@ -80,7 +81,7 @@ const factsNote = s.rich('home.factsNote', {
                   <p>{a.tagline}</p>
                   {a.evidence && <p class="app-evidence">{a.evidence.result}</p>}
                 </div>
-                <span class="status-tag">{s.t('home.statusBeta')}</span>
+                <span class="status-tag">{s.t(releases.has(a.id) ? 'home.statusReleased' : 'home.statusBeta')}</span>
               </li>
             ))}
           </ul>

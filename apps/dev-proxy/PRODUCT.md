@@ -1,6 +1,6 @@
 # API Regression Capsule
 
-Status: prototype; no signed installer or release approval. Contract-drift checking and secret-free HAR capsules are implemented and measured below against `git diff`; Mockoon has not been run.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. Contract-drift checking and secret-free HAR capsules are implemented and measured below against `git diff`; Mockoon has not been run.
 
 ## Core job and incumbents
 Turn one approved API response into a portable, secret-free regression check, and tell a developer whether a new response breaks the contract, without drowning them in value changes. Incumbents:

@@ -1,6 +1,6 @@
 # Bilingual Dictation
 
-Status: prototype; no production release. One synthetic comparison against a port of Handy's custom-word rule on the same whisper output (below); no real-speaker, timing or Vietnamese result, so no competitive advantage is claimed.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. One synthetic comparison against a port of Handy's custom-word rule on the same whisper output (below); no real-speaker, timing or Vietnamese result, so no competitive advantage is claimed.
 
 ## Implemented slice
 Explicit local WAV-file transcription through an independently installed, user-trusted whisper.cpp whisper-cli.exe and local GGML model. User selects executable, model, WAV, language (auto/en/vi) and optional vocabulary prompt. Fixed argument list, no shell, no automatic downloads or cloud fallback, bounded output and cancellation/timeout. Temporary plaintext transcript is read and removed on a best-effort basis; cleanup failure is surfaced. No microphone, global hotkey, automatic insertion, bundled model, verified EN/VI code-switch accuracy or external executable sandbox.

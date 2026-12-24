@@ -1,5 +1,5 @@
 // en-US source for the FAQ. Translations are keyed `faq.<id>.q` and `faq.<id>.a`;
-// {count} is filled with the number of listed apps. Keep ids stable.
+// {count} is filled with the number of listed apps and {released} with how many are in the Microsoft Store. Keep ids stable.
 // Imported by Node scripts with type stripping: keep this file free of imports.
 
 export interface Faq {
@@ -12,17 +12,17 @@ export const faq: readonly Faq[] = [
   {
     id: 'download',
     q: 'Can I download these Windows apps today?',
-    a: `Not yet. All {count} apps are in beta and none has a public release, signed installer or Microsoft Store listing. Each app page will link to a download only once a signed build has passed its install, update and rollback tests.`,
+    a: `Yes: {released} of the {count} apps are free in the Microsoft Store, and each of their pages links to its listing. An app without a Store link has no public download yet.`,
   },
   {
     id: 'offline',
     q: 'Do the apps work offline?',
-    a: 'They are designed to. Every app listed here does its core job on your PC with no account and needs no cloud service to do it; the only thing sent is anonymous usage statistics, which wait on your PC until there is a connection. The formal disconnected test (fresh install with radios off, restart and recovery) is part of each release check and has not been run on a release build yet. Bilingual Dictation needs a speech engine and model that you install yourself; it never downloads one on its own.',
+    a: 'They are designed to. Every app listed here does its core job on your PC with no account and needs no cloud service to do it; the only thing sent is anonymous usage statistics, which wait on your PC until there is a connection. The formal disconnected test (fresh install with radios off, restart and recovery) has not been completed for every app, so treat this as the design, not a verified result. Bilingual Dictation needs a speech engine and model that you install yourself; it never downloads one on its own.',
   },
   {
     id: 'data',
     q: 'Do the apps collect data or show ads?',
-    a: 'They show no ads and need no account, and what you open is meant to stay on your PC unless you copy or export it yourself. They do send anonymous usage statistics (app opens, session length) to our own server: not linked to you, not used for tracking, never including your files or text, and turned off with one switch in Settings. The privacy policy lists exactly what is sent. An outbound-traffic audit of each build is a release requirement and has not been done yet, so treat this as the design, not a verified result.',
+    a: 'They show no ads and need no account, and what you open is meant to stay on your PC unless you copy or export it yourself. They do send anonymous usage statistics (app opens, session length) to our own server: not linked to you, not used for tracking, never including your files or text, and turned off with one switch in Settings. The privacy policy lists exactly what is sent. An outbound-traffic audit has not been completed for every app, so treat this as the design, not a verified result.',
   },
   {
     id: 'windows',
@@ -31,8 +31,8 @@ export const faq: readonly Faq[] = [
   },
   {
     id: 'release',
-    q: 'How is an app judged good enough to release?',
-    a: 'An app must beat the best free and paid alternatives at its core job on the same task and machine: at least 30% less median task time, or an important result the alternatives cannot reach with reasonable effort. Until that is measured, any advantage is called a hypothesis. Safety, recovery, accessibility and export are never behind a paywall.',
+    q: 'Are these apps better than the alternatives?',
+    a: 'That is the goal, not yet a proven fact. Each app is meant to beat the best free and paid alternatives at its core job on the same task and machine: at least 30% less median task time, or an important result the alternatives cannot reach with reasonable effort. The first Store versions came out before those comparisons were finished, so until one is measured, any advantage is a hypothesis. Safety, recovery, accessibility and export are never behind a paywall.',
   },
   {
     id: 'source',

@@ -1,6 +1,6 @@
 # Port Lens
 
-Status: prototype; no signed installer or release approval.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met.
 
 Display a snapshot of Windows TCP and UDP endpoints with PID and best-effort process name; filter by port, address or process.
 

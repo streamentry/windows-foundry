@@ -1,6 +1,6 @@
 # Marketplace Delivery Converter
 
-Status: prototype. There is no signed installer and no release approval. Competitor runs (Caesium, NConvert, XnConvert) were recorded on an earlier build and have not been repeated on this one; see [Competitor comparison](#competitor-comparison-recorded-on-an-earlier-build-2026-12-16).
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. Competitor runs (Caesium, NConvert, XnConvert) were recorded on an earlier build and have not been repeated on this one; see [Competitor comparison](#competitor-comparison-recorded-on-an-earlier-build-2026-12-16).
 
 ## Implemented slice (2026-12-15): verified delivery against a saved contract
 

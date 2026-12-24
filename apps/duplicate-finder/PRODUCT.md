@@ -1,6 +1,6 @@
 # Photo Rescue
 
-Status: prototype. Not signed, not released. Compared with Czkawka CLI 12.0.2 only through that tool's recorded results on the same synthetic fixtures (see "Czkawka comparison"); no real-user evidence.
+Status: released in the Microsoft Store 2026-12-24 (see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)); not every release gate is met. Compared with Czkawka CLI 12.0.2 only through that tool's recorded results on the same synthetic fixtures (see "Czkawka comparison"); no real-user evidence.
 
 ## Job
 Families copying phones and cameras onto a PC end up with a folder of new imports and an archive organised by year. Generic duplicate finders ask "what can I delete?". This app answers a different question: **what in this import is not yet in my archive, and can I copy exactly that without losing a separate original?** It never deletes, moves or overwrites. The import folder is only ever read.
