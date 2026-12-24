@@ -1,0 +1,144 @@
+# Measures how to find and stop the program that listens on a port, and what the often suggested commands do
+# wrong. Source of the public guide /windows/guides/find-kill-process-using-port/ and of PRODUCT.md.
+# Stored as .txt so no build or test runs it: it stops processes and adds a local user. Run it in Windows
+# PowerShell 5.1, as administrator, on a throwaway machine only (rename to .ps1 first).
+$ErrorActionPreference = 'Continue'
+$root = 'C:\killport'; New-Item -ItemType Directory $root -Force | Out-Null
+$cmd = "$env:SystemRoot\System32\cmd.exe"; $ps5 = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"; $pwsh = (Get-Command pwsh).Source
+Set-Content "$root\server.js" "require('net').createServer(s=>{s.on('error',()=>{});if(process.argv[4]=='close')s.end()}).listen(+process.argv[2],process.argv[3]||'0.0.0.0')" -Encoding Ascii
+Set-Content "$root\client.js" "require('net').connect(+process.argv[2],'127.0.0.1').on('error',()=>{});setInterval(()=>{},1e3)" -Encoding Ascii
+Set-Content "$root\udp.js" "require('dgram').createSocket('udp4').bind(+process.argv[2])" -Encoding Ascii
+Set-Content "$root\watcher.js" "const{spawn}=require('child_process');const go=()=>spawn(process.execPath,[__dirname+'/server.js',process.argv[2]]).on('exit',()=>setTimeout(go,300));go()" -Encoding Ascii
+function Node([string]$a) { $p = Start-Process node -ArgumentList $a -WorkingDirectory $root -WindowStyle Hidden -PassThru; Start-Sleep -Milliseconds 1500; $p }
+function Show($label, $out, $n = 8) { "  > $label"; ($out | Out-String -Width 200) -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First $n | ForEach-Object { "      $_" } }
+function InCmd($c) { Set-Content "$root\run.cmd" "@$($c -replace '%', '%%')" -Encoding Ascii; Show "cmd: $c" (& $cmd /d /c "$root\run.cmd 2>&1") }
+function InPs($c) { foreach ($s in $ps5, $pwsh) { Show "$(Split-Path $s -Leaf): $c" (& $s -NoProfile -NonInteractive -EncodedCommand ([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("`$ProgressPreference='SilentlyContinue';$c"))) 2>&1 | Where-Object { "$_" -notmatch 'CLIXML|<Objs' }) } }
+function Alive($name, $p) { $p.Refresh(); "  $name (PID $($p.Id)) alive: $(-not $p.HasExited)" }
+function Try-Bind([int]$port) { $s = [Net.Sockets.Socket]::new('InterNetwork', 'Stream', 'Tcp'); try { $s.Bind([Net.IPEndPoint]::new([Net.IPAddress]::Any, $port)); $s.Listen(1); "  bind to ${port}: OK" } catch { "  bind to ${port}: $($_.Exception.GetBaseException().ErrorCode)" } finally { $s.Dispose() } }
+function Listener([int]$port) { (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1).OwningProcess }
+
+"OS: $((Get-CimInstance Win32_OperatingSystem).Caption) $([Environment]::OSVersion.Version) $env:PROCESSOR_ARCHITECTURE; PS $($PSVersionTable.PSVersion); $(& $pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'); node $(node.exe --version)"
+
+'=== 1 find: server on 3830, its client, and another server on 38301'
+$srv = Node 'server.js 3830'; $cli = Node 'client.js 3830'; $other = Node 'server.js 38301'
+"  server $($srv.Id), client $($cli.Id), other server $($other.Id)"
+for ($i = 0; $i -lt 40 -and -not (Get-NetTCPConnection -LocalPort 3830 -State Established -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 250 }
+InCmd 'netstat -ano | findstr :3830'
+InCmd 'netstat -ano | findstr ":3830 "'
+InCmd 'netstat -ano | findstr /c:":3830 "'
+InCmd 'netstat -ano | findstr LISTENING | findstr /c:":3830 "'
+InPs 'netstat -ano | findstr LISTENING | findstr /c:":3830 "'
+InPs 'Get-NetTCPConnection -LocalPort 3830 -State Listen | Format-Table LocalAddress, OwningProcess'
+InPs 'Get-Process -Id (Get-NetTCPConnection -LocalPort 3830 -State Listen).OwningProcess | Format-Table Id, ProcessName, Path'
+InPs 'Get-NetTCPConnection -LocalPort 3999 -State Listen'
+InCmd "tasklist /fi `"PID eq $($srv.Id)`""
+InPs "tasklist /fi `"PID eq $($srv.Id)`""
+InPs "Get-CimInstance Win32_Process -Filter 'ProcessId = $($srv.Id)' | Format-List ParentProcessId, CommandLine"
+
+'=== 2 stop: without and with /f'
+InCmd "taskkill /pid $($srv.Id)"; Start-Sleep 1; Alive 'server' $srv
+InCmd "taskkill /pid $($srv.Id) /f"; Try-Bind 3830; Start-Sleep 1; Alive 'server' $srv; Alive 'client' $cli
+InCmd 'netstat -ano | findstr /c:":3830 "'
+
+'=== 3 the often suggested loop'
+$srv = Node 'server.js 3830'; $cli2 = Node 'client.js 3830'
+"  server $($srv.Id), client $($cli2.Id), other server $($other.Id)"
+InCmd "for /f `"tokens=5`" %a in ('netstat -aon ^| findstr :3830') do taskkill /f /pid %a"
+Start-Sleep 1; Alive 'server' $srv; Alive 'client' $cli2; Alive 'other server on 38301' $other
+
+'=== 4 PowerShell stop, server that closed a connection first'
+$srv = Node 'server.js 3840 0.0.0.0 close'; $c = [Net.Sockets.TcpClient]::new('127.0.0.1', 3840); Start-Sleep -Milliseconds 300; $c.Close(); Start-Sleep -Milliseconds 300
+InCmd 'netstat -ano | findstr /c:":3840 "'
+InPs '(Get-NetTCPConnection -LocalPort 3840).OwningProcess -join ","'
+Show 'Stop-Process without -State Listen' (& $ps5 -NoProfile -Command 'Stop-Process -Id (Get-NetTCPConnection -LocalPort 3840).OwningProcess -Force' 2>&1)
+Start-Sleep 1; Alive 'server' $srv; Try-Bind 3840
+foreach ($s in $ps5, $pwsh) {
+  $srv = Node 'server.js 3841 0.0.0.0 close'; $c = [Net.Sockets.TcpClient]::new('127.0.0.1', 3841); Start-Sleep -Milliseconds 300; $c.Close()
+  Show "$(Split-Path $s -Leaf) Stop-Process with -State Listen" (& $s -NoProfile -Command 'Stop-Process -Id (Get-NetTCPConnection -LocalPort 3841 -State Listen).OwningProcess' 2>&1)
+  Start-Sleep 1; Alive 'server' $srv; Try-Bind 3841
+}
+
+'=== 5 a watcher that starts the server again'
+$w = Node 'watcher.js 3850'; $a = Listener 3850; "  watcher $($w.Id), server $a"
+InCmd "taskkill /pid $a /f"; Start-Sleep 2; "  listener now: $(Listener 3850)"
+InPs "(Get-CimInstance Win32_Process -Filter 'ProcessId = $(Listener 3850)').ParentProcessId"
+InCmd "taskkill /pid $($w.Id) /f"; Start-Sleep 2; "  after stopping only the watcher, listener: $(Listener 3850)"
+$w = Node 'watcher.js 3851'; "  watcher $($w.Id), server $(Listener 3851)"
+InCmd "taskkill /pid $($w.Id) /t /f"; Start-Sleep 2; "  after /t, listener: '$(Listener 3851)'"; Try-Bind 3851
+
+'=== 6 Git Bash'
+$bash = 'C:\Program Files\Git\bin\bash.exe'
+if (Test-Path $bash) {
+  $srv = Node 'server.js 3860'
+  Show 'bash: netstat' (& $bash -c 'netstat -ano | findstr LISTENING | findstr :3860' 2>&1)
+  Show 'bash: netstat | grep' (& $bash -c 'netstat -ano | grep LISTENING | grep ":3860 "' 2>&1)
+  Show 'bash: tasklist //fi' (& $bash -c "tasklist //fi 'PID eq $($srv.Id)'" 2>&1)
+  Set-Content "$root\t.sh" "tasklist //fi `"PID eq $($srv.Id)`"" -Encoding Ascii -NoNewline; Show 'bash: tasklist //fi, double quotes' (& $bash 'C:/killport/t.sh' 2>&1)
+  Show 'bash: taskkill /pid N /f' (& $bash -c "taskkill /pid $($srv.Id) /f" 2>&1); Alive 'server' $srv
+  Show 'bash: kill -9 N' (& $bash -c "kill -9 $($srv.Id)" 2>&1); Start-Sleep 1; Alive 'server' $srv
+  Show 'bash: taskkill //pid N //f' (& $bash -c "taskkill //pid $($srv.Id) //f" 2>&1); Start-Sleep 1; Alive 'server' $srv
+}
+
+'=== 10 a program in the same terminal, a listener on both address families, no listener at all'
+$srv = Start-Process node -ArgumentList 'server.js 3900' -WorkingDirectory $root -NoNewWindow -PassThru; Start-Sleep 2
+InCmd "taskkill /pid $($srv.Id)"; Start-Sleep 1; Alive 'server' $srv
+InCmd "taskkill /pid $($srv.Id) /f"; Start-Sleep 1; Alive 'server' $srv
+foreach ($s in $ps5, $pwsh) {
+  $srv = Node 'server.js 3901 ::'; InCmd 'netstat -ano | findstr LISTENING | findstr /c:":3901 "'
+  Show "$(Split-Path $s -Leaf) listeners" (& $s -NoProfile -Command 'Get-NetTCPConnection -LocalPort 3901 -State Listen | Format-Table LocalAddress, OwningProcess')
+  Show "$(Split-Path $s -Leaf) stop" (& $s -NoProfile -Command 'Stop-Process -Id (Get-NetTCPConnection -LocalPort 3901 -State Listen).OwningProcess' 2>&1); Start-Sleep 1; Alive 'server' $srv; Try-Bind 3901
+  $a = Node 'server.js 3902 127.0.0.1'; $b = Node 'server.js 3902 ::1'
+  Show "$(Split-Path $s -Leaf) stop, two programs on one port" (& $s -NoProfile -Command 'Stop-Process -Id (Get-NetTCPConnection -LocalPort 3902 -State Listen).OwningProcess' 2>&1); Start-Sleep 1; Alive 'IPv4 server' $a; Alive 'IPv6 server' $b
+  Show "$(Split-Path $s -Leaf) stop, nothing listens" (& $s -NoProfile -Command 'Stop-Process -Id (Get-NetTCPConnection -LocalPort 3999 -State Listen -ErrorAction SilentlyContinue).OwningProcess' 2>&1) 3
+}
+
+foreach ($s in $ps5, $pwsh) {
+  $srv = Node 'server.js 3903'; Show "$(Split-Path $s -Leaf) Stop-Process -Id N" (& $s -NoProfile -Command "Stop-Process -Id $($srv.Id)" 2>&1); Start-Sleep 1; Alive 'server' $srv
+  $srv = Node 'server.js 3904'; Show "$(Split-Path $s -Leaf) taskkill" (& $s -NoProfile -Command "taskkill /pid $($srv.Id) /f" 2>&1); Start-Sleep 1; Alive 'server' $srv
+}
+
+'=== 7 Windows itself: PID 4 and a service'
+$l = [Net.HttpListener]::new(); $l.Prefixes.Add('http://+:3870/'); $l.Start(); "  this script is PID $PID"
+InCmd 'netstat -ano | findstr LISTENING | findstr /c:":3870 "'
+InCmd 'tasklist /fi "PID eq 4"'
+InCmd 'taskkill /pid 4 /f'
+Show 'netsh http show servicestate view=requestq' (netsh http show servicestate view=requestq | Select-String '3870|ID:|image') 12
+$l.Stop()
+$svc = Listener 135; InCmd "tasklist /svc /fi `"PID eq $svc`""
+
+'=== 8 UDP and IPv6'
+$u = Node 'udp.js 3880'; "  udp $($u.Id)"
+InCmd 'netstat -ano -p udp | findstr /c:":3880 "'
+InPs '(Get-NetUDPEndpoint -LocalPort 3880).OwningProcess'
+$v6 = Node 'server.js 3881 ::1'; InCmd 'netstat -ano | findstr LISTENING | findstr /c:":3881 "'
+
+'=== 9 not an administrator, and the program belongs to someone else'
+$srv = Node 'server.js 3890'; "  server $($srv.Id)"
+$pw = 'P' + [guid]::NewGuid().ToString('N').Substring(0, 12) + '!a'
+New-LocalUser probe -Password (ConvertTo-SecureString $pw -AsPlainText -Force) | Out-Null; Add-LocalGroupMember -SID S-1-5-32-545 -Member probe
+icacls $root /grant 'probe:(OI)(CI)M' | Out-Null
+Set-Content "$root\user.cmd" @"
+@echo off
+whoami
+netstat -ano | findstr LISTENING | findstr /c:":3890 "
+tasklist /fi "PID eq $($srv.Id)"
+taskkill /pid $($srv.Id) /f
+echo --- own program
+start "" /b node C:\killport\server.js 3891
+ping -n 3 127.0.0.1 >nul
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr LISTENING ^| findstr /c:":3891 "') do taskkill /pid %%a /f
+netstat -ano | findstr /c:":3891 "
+echo --- end own program
+netstat -anob | findstr /n "^" | findstr "^[1-3]:"
+"$ps5" -NoProfile -Command "Get-NetTCPConnection -LocalPort 3890 -State Listen | Format-Table LocalPort, OwningProcess; Get-Process -Id $($srv.Id) | Format-Table Id, ProcessName, Path; Stop-Process -Id $($srv.Id) -Force"
+"@ -Encoding Ascii
+try {
+  $p = Start-Process $cmd -ArgumentList '/d /c C:\killport\user.cmd > C:\killport\user.txt 2>&1' -Credential ([pscredential]::new('probe', (ConvertTo-SecureString $pw -AsPlainText -Force))) -WorkingDirectory $root -LoadUserProfile -PassThru
+  if (-not $p.WaitForExit(40000)) { '  timed out' }
+  Show 'as a standard user' (Get-Content "$root\user.txt") 40
+} catch { "  could not run as a standard user: $_" }
+Alive 'server' $srv
+InCmd 'netstat -anob | findstr /n "^" | findstr "^[1-6]:"'
+Remove-LocalUser probe
+Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
+exit 0
