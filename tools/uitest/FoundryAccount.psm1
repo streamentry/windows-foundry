@@ -112,8 +112,14 @@ function Invoke-FoundryAccountCommand {
   param([Parameter(Mandatory)]$Account, [Parameter(Mandatory)][string]$Command, [Parameter(Mandatory)][string]$WorkingDirectory,
     [int]$TimeoutSeconds = 600)
   $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($Command))
-  $process = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile', '-NonInteractive', '-EncodedCommand', $encoded) `
-    -Credential $Account.Credential -WorkingDirectory $WorkingDirectory -WindowStyle Hidden -PassThru
+  # No -WindowStyle here: with -Credential it failed with "The parameter is incorrect" on GitHub's runner (run 51633337454),
+  # while the published-exe launch in Start-FoundryApp, which passes no window style, works.
+  try {
+    $process = Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -NonInteractive -EncodedCommand $encoded" `
+      -Credential $Account.Credential -WorkingDirectory $WorkingDirectory -PassThru
+  } catch {
+    throw "Could not start powershell.exe as $($Account.Name) ($($_.Exception.GetType().FullName), HResult $($_.Exception.HResult)): $($_.Exception.Message)"
+  }
   if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
     Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
     throw "The command did not finish as $($Account.Name) within $TimeoutSeconds s."
