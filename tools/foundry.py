@@ -279,7 +279,7 @@ def affected(root, paths):
             selected.update(slug for slug,deps in owners.items() if ("libs",parts[1]) in deps)
         elif parts[0]=="native":
             selected.update(slug for slug,m in apps.items() if m["nativeCrates"])
-        elif parts[0] in {"docs","site"} or str(p) in ROOT_POLICY:
+        elif parts[0] in {"docs","site","ideas"} or str(p) in ROOT_POLICY:
             continue
         else:
             selected.update(apps)

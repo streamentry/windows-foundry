@@ -38,6 +38,28 @@ class FoundryTests(unittest.TestCase):
         self.assertEqual([],f.affected(self.root,["docs/QUALITY.md"]))
         self.assertEqual([],f.affected(self.root,["site/src/pages/index.astro"]))
 
+    def test_ideas_only_change_selects_no_apps(self):
+        f.new_app(self.root,"second-app","Second App")
+        ideas=["ideas/WORKLOG.md","ideas/registry.json","ideas/top-250.csv"]
+        self.assertEqual([],f.affected(self.root,ideas))
+        self.assertEqual([],f.affected(f.ROOT,ideas))
+        self.assertEqual(["second-app"],f.affected(self.root,["ideas/registry.json","apps/second-app/a.cs"]))
+        self.assertEqual(["reference-counter","second-app"],f.affected(self.root,["ideas-notes/a.md"]))
+
+    def test_code_and_tooling_changes_keep_their_fanout(self):
+        f.new_app(self.root,"second-app","Second App")
+        (self.root/"native"/"demo-core").mkdir(parents=True)
+        (self.root/"native"/"demo-core"/"Cargo.toml").write_text('[package]\nname = "demo-core"\n',encoding="utf-8")
+        p=self.root/"apps"/"second-app"/"app.foundry.json"
+        m=json.loads(p.read_text(encoding="utf-8"));m["nativeCrates"]=["demo-core"];p.write_text(json.dumps(m),encoding="utf-8")
+        both=["reference-counter","second-app"]
+        self.assertEqual(["second-app"],f.affected(self.root,["apps/second-app/a.cs"]))
+        self.assertEqual(both,f.affected(self.root,["libs/Foundry.Storage/AppPaths.cs"]))
+        self.assertEqual(["second-app"],f.affected(self.root,["native/demo-core/src/lib.rs"]))
+        self.assertEqual(both,f.affected(self.root,["tools/foundry.py"]))
+        self.assertEqual(both,f.affected(self.root,["tools/tests/test_foundry.py"]))
+        self.assertEqual(both,f.affected(self.root,[".github/workflows/ci-affected.yml"]))
+
     def test_agent_guides_listed_and_linked(self):
         (self.root/"docs"/"agents").mkdir(parents=True)
         (self.root/"docs"/"agents"/"a.md").write_text("[core](../../AGENTS.md)\n",encoding="utf-8")
