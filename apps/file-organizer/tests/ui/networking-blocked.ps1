@@ -13,23 +13,32 @@ names every invoice's supplier. The rule is removed afterwards and the removal i
 
 Positive control, first: the same firewall mechanism must stop a separate program. curl.exe must reach https://github.com,
 must fail while a block rule for its path exists, and must reach it again once that rule is removed. If not, the run fails
-instead of reporting that the app worked offline.
+instead of reporting that the app worked offline. With -StandardUser the control request is made by the standard account.
+
+-StandardUser (item 3.1, standard user under the block): the four launches run as a temporary local account that is not an
+administrator. The account is created for this run with a random password that is kept in memory and never printed. The
+published exe is copied to a folder that account can run from, and the sandbox is one it can modify. Every launch is checked
+to belong to that account, and the app writes to that account's own %LOCALAPPDATA% and TEMP. The account's profile does not
+exist before the first launch, which creates it. The account, the copy and the sandbox are removed afterwards; the copy and
+the sandbox are kept when the run fails. Only the published exe is run this way, not an installed package.
 
 Limits (state them with any result): the rule blocks outbound connections of this executable only; this drive does not
-watch sockets (outbound-traffic.ps1 does, on an unpackaged exe); it runs on one x64 GitHub runner with a test-flavor
-package signed by a temporary certificate; the standard-user and unreachable-update-endpoint variants are not covered.
+watch sockets (outbound-traffic.ps1 does, on an unpackaged exe); it runs on one x64 GitHub runner, and the installed-package
+mode uses a test-flavor package signed by a temporary certificate; the unreachable-update-endpoint variant, the signed
+package, ARM64 and a real OneDrive folder are not covered.
 
-Needs an elevated session, because it adds firewall rules. The exe is the app of an installed MSIX package when
--AppUserModelId is given (tools/msix-smoke.ps1 passes it), or the published exe otherwise.
+Needs an elevated session, because it adds firewall rules and, with -StandardUser, creates the account. The exe is the app of
+an installed MSIX package when -AppUserModelId is given (tools/msix-smoke.ps1 passes it), or the published exe otherwise.
 
-Usage: powershell -File networking-blocked.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-Invoices 6] [-Out <folder>]
+Usage: powershell -File networking-blocked.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-StandardUser] [-Invoices 6] [-Out <folder>]
 Exit code 0 means every check passed; the summary is written to <Out>\networking-blocked.json.
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
   [string]$AppUserModelId = '',
   [int]$Invoices = 6,
-  [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-networking-blocked-ui')
+  [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) 'invoice-networking-blocked-ui'),
+  [switch]$StandardUser
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
@@ -37,33 +46,33 @@ Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
+if ($StandardUser -and $AppUserModelId) { throw '-StandardUser runs the published exe, so it cannot be combined with -AppUserModelId.' }
 
 $tag = [Guid]::NewGuid().ToString('N').Substring(0, 8)
-# Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
-$sandbox = Join-Path $env:USERPROFILE "invoice-networking-$tag"
-$inbox = Join-Path $sandbox 'inbox'
-New-Item -ItemType Directory -Force -Path $inbox | Out-Null
-$inbox = (Get-Item $inbox).FullName
 $sha = [Security.Cryptography.SHA256]::Create()
-function Get-Hash([string]$path) { [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($path))) }
-
-# Synthetic invoices with every field labeled (so each one can be confirmed as pre-filled), plus plain notes for the move.
+$log = [Collections.Generic.List[object]]::new()
+$firewall = [ordered]@{}
+$runAs = [ordered]@{ standardUser = [bool]$StandardUser }
 $expected = @{}
 $suppliers = [ordered]@{}
-for ($i = 1; $i -le $Invoices; $i++) {
-  $name = 'invoice-{0:D3}.txt' -f $i
-  $supplier = "Networking Check Supplier $i"
-  [IO.File]::WriteAllText((Join-Path $inbox $name), "Supplier: $supplier`nInvoice ID: NC-$i`nDate: 2026-11-$('{0:D2}' -f $i)`nCurrency: EUR`nTotal: $($i * 10).25`n")
-  $suppliers[$name] = $supplier
-}
-for ($i = 1; $i -le 20; $i++) { [IO.File]::WriteAllText((Join-Path $inbox ('note-{0:D3}.md' -f $i)), "Synthetic note $i`n$([Guid]::NewGuid())") }
-foreach ($f in Get-ChildItem -LiteralPath $inbox -File) { $expected[$f.Name] = Get-Hash $f.FullName }
+$journalRoots = @()
+$journalName = ''
+$sandbox = ''
+$inbox = ''
+$credential = $null
+$standardName = ''
+$userProfile = ''
+$userLocalAppData = ''
+$programDataRoot = ''
+$appDir = ''
+$result = 'failed'
+$failure = $null
+$app = $null
+$appRule = $null
+$controlRule = $null
 
-$journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId)
-$journalName = Get-InvoiceJournalName -Inbox $inbox
-function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
+function Get-Hash([string]$path) { [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($path))) }
 
-$log = [Collections.Generic.List[object]]::new()
 function Write-Step([string]$step, $data = @{}) {
   $entry = [ordered]@{ step = $step; at = (Get-Date).ToString('o') }
   foreach ($k in $data.Keys) { $entry[$k] = $data[$k] }
@@ -72,6 +81,8 @@ function Write-Step([string]$step, $data = @{}) {
 }
 
 function Get-Files([string]$filter) { @(Get-ChildItem -LiteralPath $inbox -Recurse -File -Filter $filter) }
+
+function Get-Journal { Find-InvoiceJournal -Roots $journalRoots -Name $journalName }
 
 function Wait-Until([scriptblock]$condition, [string]$what, [int]$timeoutMs = 60000) {
   $clock = [Diagnostics.Stopwatch]::StartNew()
@@ -84,7 +95,18 @@ function Wait-Until([scriptblock]$condition, [string]$what, [int]$timeoutMs = 60
 function Confirm-Dialog($app) { Invoke-FoundryButton $app 'PrimaryButton' }
 
 function Open-App {
-  $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  if ($StandardUser) {
+    # The temporary account's own profile folders, so the app writes there and not into the runner's.
+    $userTemp = Join-Path $userLocalAppData 'Temp'
+    $userRoaming = Join-Path $userProfile 'AppData\Roaming'
+    $environment = @{ USERPROFILE = $userProfile; LOCALAPPDATA = $userLocalAppData; APPDATA = $userRoaming; TEMP = $userTemp; TMP = $userTemp }
+    $app = Start-FoundryApp -Exe $Exe -Credential $credential -WorkingDirectory $appDir -Environment $environment -TimeoutSeconds 120
+    $owner = Invoke-CimMethod -InputObject (Get-CimInstance -ClassName Win32_Process -Filter "ProcessId = $($app.Process.Id)") -MethodName GetOwner
+    $runAs['processUser'] = $owner.User
+    if ($owner.User -ne $standardName) { Stop-FoundryApp $app; throw "The app runs as '$($owner.User)', not as $standardName" }
+  } else {
+    $app = Start-FoundryApp -Exe $Exe -AppUserModelId $AppUserModelId
+  }
   Maximize-FoundryWindow $app
   Set-FoundryValue $app 'Folder' $inbox
   $app
@@ -102,22 +124,71 @@ function Test-Placement {
 }
 
 function Invoke-Curl([int]$maxSeconds) {
-  <# Exit code of one HTTPS request to github.com made by curl.exe; 0 means it was reached. Writes nothing to the pipeline. #>
-  & $script:Curl --silent --output NUL --max-time $maxSeconds 'https://github.com/'
+  <# Exit code of one HTTPS request to github.com made by curl.exe; 0 means it was reached. In standard-user mode the
+     request is made by the temporary account. Writes nothing to the pipeline. #>
+  $curlArgs = @('--silent', '--output', 'NUL', '--max-time', [string]$maxSeconds, 'https://github.com/')
+  if ($credential) {
+    return (Start-Process -FilePath $script:Curl -ArgumentList $curlArgs -Credential $credential -WorkingDirectory $appDir -WindowStyle Hidden -Wait -PassThru).ExitCode
+  }
+  & $script:Curl @curlArgs
   $LASTEXITCODE
 }
 
-$result = 'failed'
-$failure = $null
-$app = $null
-$appRule = $null
-$controlRule = $null
-$firewall = [ordered]@{}
 try {
   $principal = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
   if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     throw 'This drive adds Windows Firewall rules, so it must run in an elevated (administrator) PowerShell.'
   }
+
+  if ($StandardUser) {
+    # A temporary local account that is not an administrator. The password is random, kept in memory only, and never printed.
+    $standardName = "FoStd$tag"
+    $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'.ToCharArray()
+    $password = -join (1..24 | ForEach-Object { $chars[[Security.Cryptography.RandomNumberGenerator]::GetInt32($chars.Length)] })
+    if (-not (Get-Command New-LocalUser -ErrorAction SilentlyContinue)) { Import-Module Microsoft.PowerShell.LocalAccounts -UseWindowsPowerShell }
+    $secure = ConvertTo-SecureString $password -AsPlainText -Force
+    $password = $null
+    New-LocalUser -Name $standardName -Password $secure -PasswordNeverExpires -AccountNeverExpires -Description 'Foundry networking drive, temporary' | Out-Null
+    $credential = [pscredential]::new(".\$standardName", $secure)
+    $admins = @(Get-LocalGroupMember -SID 'S-1-5-32-544' | Where-Object { $_.Name -like "*\$standardName" })
+    if ($admins.Count) { throw "$standardName is an administrator" }
+    $userProfile = Join-Path $env:SystemDrive "Users\$standardName"
+    $userLocalAppData = Join-Path $userProfile 'AppData\Local'
+    $runAs['account'] = $standardName
+    $runAs['profileBeforeFirstLaunch'] = [bool](Test-Path -LiteralPath $userProfile)
+    # The app copy and the sandbox live in ProgramData: the account reads the copy and modifies the sandbox.
+    $programDataRoot = Join-Path $env:ProgramData "FoundryNetworking-$tag"
+    $appDir = Join-Path $programDataRoot 'app'
+    New-Item -ItemType Directory -Force -Path $appDir | Out-Null
+    Copy-Item -Path (Join-Path (Split-Path $Exe -Parent) '*') -Destination $appDir -Recurse -Force
+    $Exe = Join-Path $appDir (Split-Path $Exe -Leaf)
+    icacls $appDir /grant "${standardName}:(OI)(CI)RX" /T | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "icacls could not give $standardName read and execute on $appDir" }
+    $runAs['exeCopy'] = $Exe
+    $sandbox = Join-Path $programDataRoot 'work'
+    New-Item -ItemType Directory -Force -Path $sandbox | Out-Null
+    icacls $sandbox /grant "${standardName}:(OI)(CI)M" /T | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "icacls could not give $standardName modify on $sandbox" }
+  } else {
+    # Not under %TEMP% or %LOCALAPPDATA%: writes there by an MSIX-installed app are redirected into its package.
+    $sandbox = Join-Path $env:USERPROFILE "invoice-networking-$tag"
+  }
+  $inbox = Join-Path $sandbox 'inbox'
+  New-Item -ItemType Directory -Force -Path $inbox | Out-Null
+  $inbox = (Get-Item $inbox).FullName
+
+  # Synthetic invoices with every field labeled (so each one can be confirmed as pre-filled), plus plain notes for the move.
+  for ($i = 1; $i -le $Invoices; $i++) {
+    $name = 'invoice-{0:D3}.txt' -f $i
+    $supplier = "Networking Check Supplier $i"
+    [IO.File]::WriteAllText((Join-Path $inbox $name), "Supplier: $supplier`nInvoice ID: NC-$i`nDate: 2026-11-$('{0:D2}' -f $i)`nCurrency: EUR`nTotal: $($i * 10).25`n")
+    $suppliers[$name] = $supplier
+  }
+  for ($i = 1; $i -le 20; $i++) { [IO.File]::WriteAllText((Join-Path $inbox ('note-{0:D3}.md' -f $i)), "Synthetic note $i`n$([Guid]::NewGuid())") }
+  foreach ($f in Get-ChildItem -LiteralPath $inbox -File) { $expected[$f.Name] = Get-Hash $f.FullName }
+
+  $journalRoots = @(Get-InvoiceJournalRoots -AppUserModelId $AppUserModelId -UserLocalAppData $userLocalAppData)
+  $journalName = Get-InvoiceJournalName -Inbox $inbox
   if (Get-Journal) { throw 'A journal already exists for the temporary inbox' }
 
   # 0. Positive control: a block rule must stop a separate program's connections, and stop doing so only while it exists.
@@ -136,7 +207,7 @@ try {
   $firewall['controlBaselineExit'] = $baseline
   $firewall['controlBlockedExit'] = $blocked
   $firewall['controlRestoredExit'] = $restored
-  Write-Step 'control' @{ baselineExit = $baseline; blockedExit = $blocked; restoredExit = $restored }
+  Write-Step 'control' @{ baselineExit = $baseline; blockedExit = $blocked; restoredExit = $restored; asStandardUser = [bool]$StandardUser }
 
   # 1. Block the app's own outbound connections before its first launch.
   $appRule = New-NetFirewallRule -DisplayName "Foundry networking gate $tag (file-organizer)" -Direction Outbound -Program $Exe -Action Block -Profile Any
@@ -149,7 +220,7 @@ try {
 
   # 2. Launch 1: read, confirm and file the invoices, then save both CSV files.
   $app = Open-App
-  Write-Step 'launched' @{ startupMs = $app.StartupMs }
+  Write-Step 'launched' @{ startupMs = $app.StartupMs; processUser = $runAs['processUser'] }
   Invoke-FoundryButton $app 'Invoices'
   Wait-FoundryEnabled $app 'Invoices'
   for ($i = 0; $i -lt $Invoices; $i++) {
@@ -173,6 +244,11 @@ try {
   Wait-FoundryEnabled $app 'Recovery'
   Write-Step 'csv-saved'
   Close-FoundryApp $app
+  # The move journal that lets the filing be undone must be in this run's own %LOCALAPPDATA% and must survive the close.
+  $journalAfterFiling = Get-Journal
+  if (-not $journalAfterFiling) { throw 'No move journal after filing, so Undo batches could not undo it' }
+  $runAs['journalAfterFiling'] = $journalAfterFiling
+  Write-Step 'journal-kept' @{ path = $journalAfterFiling }
 
   # 3. Launch 2: undo the invoice filing.
   $app = Open-App
@@ -235,15 +311,23 @@ try {
     $result = 'failed'
     $failure = @($failure, "Firewall rule still present after the run: $($left.DisplayName -join ', ')" | Where-Object { $_ }) -join '; '
   }
+  if ($StandardUser -and $standardName) {
+    Remove-LocalUser -Name $standardName -ErrorAction SilentlyContinue
+    $runAs['accountRemoved'] = -not (Get-LocalUser -Name $standardName -ErrorAction SilentlyContinue)
+    Get-CimInstance -ClassName Win32_UserProfile -ErrorAction SilentlyContinue | Where-Object { $_.LocalPath -eq $userProfile } | Remove-CimInstance -ErrorAction SilentlyContinue
+    $runAs['profileRemoved'] = -not (Test-Path -LiteralPath $userProfile)
+  }
   $summary = [ordered]@{
     result = $result; failure = $failure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices
-    firewall = $firewall; journal = (Get-Journal)
+    runAs = $runAs; firewall = $firewall
+    journal = $(if ($journalRoots.Count -and $journalName) { Get-Journal } else { $null })
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'networking-blocked.json')
   if ($result -eq 'passed') {
     foreach ($root in $journalRoots) { Remove-Item -LiteralPath (Join-Path $root $journalName) -Recurse -Force -ErrorAction SilentlyContinue }
-    Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue
+    if ($programDataRoot) { Remove-Item -LiteralPath $programDataRoot -Recurse -Force -ErrorAction SilentlyContinue }
+    if (-not $StandardUser -and $sandbox) { Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue }
   } else {
     Write-Host "Kept for inspection: $sandbox (journal folder $journalName)"
   }

@@ -6,9 +6,10 @@
 Set-StrictMode -Version Latest
 
 function Get-InvoiceJournalRoots {
-  <# The folders the app may keep its move journal in. #>
-  param([string]$AppUserModelId = '')
-  $localAppData = [Environment]::GetFolderPath('LocalApplicationData')
+  <# The folders the app may keep its move journal in. -UserLocalAppData names another local user's %LOCALAPPDATA%
+     (a drive that runs the app as a standard user). #>
+  param([string]$AppUserModelId = '', [string]$UserLocalAppData = '')
+  $localAppData = if ($UserLocalAppData) { $UserLocalAppData } else { [Environment]::GetFolderPath('LocalApplicationData') }
   $roots = @(Join-Path $localAppData 'WindowsFoundry\file-organizer\move-journal')
   if ($AppUserModelId) {
     $packageFamilyName = $AppUserModelId.Split('!')[0]
