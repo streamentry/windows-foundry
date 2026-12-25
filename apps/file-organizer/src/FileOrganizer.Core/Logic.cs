@@ -18,9 +18,10 @@ public static class Organizer
     };
     internal const FileAttributes Excluded = FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System;
     // Cloud files whose content is not on this PC (OneDrive Files On-Demand and other cloud sync providers) report
-    // Offline, RECALL_ON_OPEN (0x40000) or RECALL_ON_DATA_ACCESS (0x400000). Windows usually hides their reparse point
-    // from ordinary apps, so Excluded alone does not catch them. Reading one downloads it, or fails without a connection,
-    // so the app never reads, hashes or moves such a file. .NET has no names for the two recall flags.
+    // Offline, RECALL_ON_OPEN (0x40000) or RECALL_ON_DATA_ACCESS (0x400000). Reading one downloads it, or fails without a
+    // connection, so the app never reads, hashes or moves such a file. .NET has no names for the two recall flags. A real
+    // Cloud Files placeholder reports RECALL_ON_DATA_ACCESS to this app's process; it does not report Offline or its
+    // reparse point to it, so the recall flags are the check that applies (CloudFilesPlaceholderTests, 2026-12-26).
     internal const FileAttributes NotLocal = FileAttributes.Offline | (FileAttributes)0x00040000 | (FileAttributes)0x00400000;
     public static bool IsNotLocal(FileAttributes attributes) => (attributes & NotLocal) != 0;
     internal static readonly StringComparison PathComparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;

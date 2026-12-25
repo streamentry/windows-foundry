@@ -339,6 +339,14 @@
       "date": "2026-12-25",
       "source": "PRODUCT.md#arm64-installed-outbound-traffic-2026-12-25",
       "public": false
+    },
+    {
+      "id": "cloud-placeholders-seen-by-the-app",
+      "result": "A real Cloud Files placeholder reports RECALL_ON_DATA_ACCESS to the app's own process. Preview leaves it out; filing and reconciliation skip it; a move refuses it and undo leaves it in place. No check sent a content request to the sync root (21 cloud and placeholder tests, 3 of 3 local runs).",
+      "caveat": "Cloud Files API placeholders made by a test sync root on one developer PC, not the OneDrive client or a OneDrive account; the test sync root answers no content or population requests; not yet run on CI or ARM64. The app's process sees fewer attributes than the process that owns the sync root, so those attributes are not evidence for the app's view.",
+      "date": "2026-12-26",
+      "source": "PRODUCT.md#real-cloud-placeholders-seen-by-the-app-2026-12-26",
+      "public": false
     }
   ]
 }
