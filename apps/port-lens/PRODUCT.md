@@ -107,9 +107,11 @@ Run with `tests/PortLens.Tests/Fixtures/measure-port-10013.ps1.txt`, as administ
 - Adding an administered exclusion inside a range that is already reserved fails with "The process cannot access the file because it is being used by another process."
 - `netsh interface ipv4 set dynamicport tcp start=49152 num=16384` is accepted.
 
-**Two defects this shows in 1.0.0, fixed in source on 2026-12-24 but not in a released version:**
+**Two defects this shows in 1.0.0, fixed in source on 2026-12-24 but not in a released version (1.0.1 is prepared, not submitted):**
 1. A port in an administered exclusion is reported as Reserved with 10013, but the bind succeeds. Scenario 8 of the seeded fixture expected the wrong verdict. Now only ranges without an asterisk give Reserved; an administered one is a note under Limits and the other checks decide.
 2. For PID 4 (HTTP.sys) the summary predicts 10048; the measured error is 10013. The verdict InUse was right and stays; the text now names 10013 for TCP. UDP rows of PID 4 are not measured and keep the old text.
+
+Checked in the running app on 2026-12-25 with `tests/ui/verdicts.ps1`: the installed 1.0.1 test package (x64, Windows Server 2025) gave the verdict that a real bind confirmed for an administered exclusion, an HTTP.sys port, an ordinary listener and a free port ([run](https://github.com/streamentry/windows-foundry/actions/runs/51726306806)). ARM64 is built, not run.
 
 Not tested: Docker Desktop, WSL, UDP, IPv6, a home PC, and whether an exclusion or the dynamic range survives a restart.
 
