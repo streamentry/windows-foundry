@@ -307,6 +307,14 @@
       "date": "2026-12-25",
       "source": "PRODUCT.md#windows-app-certification-kit-test-package-2026-12-25",
       "public": false
+    },
+    {
+      "id": "arm64-installed-kill-mid-batch",
+      "result": "kill-mid-batch.ps1 passed on the installed ARM64 test package on GitHub's windows-11-arm runner (Windows 11 build 26200). Move killed at 600 of 1,500 files, 600 recovered; undo killed at 281, 281 recovered, then finished; a new batch of 1,500 filed and undone. Every file at one path with its original SHA-256 (run 51761658827, commit cb52b51).",
+      "caveat": "A GitHub-hosted ARM64 virtual machine, not a physical ARM64 device. Signed with a temporary CI test certificate, not the Store-signed package. Only kill-mid-batch ran on ARM64; the kill during invoice filing, the networking-blocked and the outbound drives did not, and no socket was captured on ARM64.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#arm64-installed-kill-drive-2026-12-25",
+      "public": false
     }
   ]
 }

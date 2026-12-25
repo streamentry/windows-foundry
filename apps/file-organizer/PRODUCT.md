@@ -1088,3 +1088,29 @@ Earlier failure, fixed in the same PR: [run 51732146880](https://github.com/stre
 Limits: a GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 device. The smoke test checks signatures, install, launch and responsiveness after 2 s. It runs no UI drive, so the kill, networking and outbound drives have not run on ARM64, and no socket was captured on ARM64. The package is signed with the temporary CI test certificate, not with the Store's certificate.
 
 Store: no app code changed. The store flavor does not run the smoke job, and the store package build is unchanged. `tools/store_packages.py` now reports READY only when both smoke tests reach uninstall.
+
+## ARM64 installed kill drive (2026-12-25)
+The `drive` input of `msix-package.yml` now reaches the `smoke-arm64` job too, so `tools/msix-smoke.ps1 -Drive` runs a drive script against the installed ARM64 test package between its first launch and the in-place update ([PR #120](https://github.com/streamentry/windows-foundry/pull/120)). The first drive is `tests/ui/kill-mid-batch.ps1` (release checklist 2.2), the same drive the x64 installed package runs.
+
+Result, file-organizer 0.1.0, test flavor, [run 51761658827](https://github.com/streamentry/windows-foundry/actions/runs/51761658827) (commit cb52b51, `workflow_dispatch` on branch `idea-loop/2026-12-25-invoice-inbox-arm64-kill`). The `smoke-arm64` job passed. Its smoke report (`msix-smoke.json` in artifact `msix-smoke-arm64-file-organizer-0.1.0`) records Microsoft Windows 11 Enterprise 10.0.26200 and arch ARM64, and:
+- both packages' signatures are valid;
+- install: status Ok;
+- launch 0.1.0.0 responsive after 2 s;
+- `installed drive kill-mid-batch.ps1`: exit 0;
+- update in place, 0.1.0.0 to 0.1.1.0;
+- launch 0.1.1.0 responsive after 2 s;
+- uninstall: no longer registered for this user.
+
+The drive's summary (`drive/kill-mid-batch.json`, same artifact) reports `passed` for 1,500 invoices in a synthetic inbox:
+- the move was killed after 600 files had been filed, and recovery offered "Interrupted batch: 600 recoverable; 0 need manual review.";
+- the undo was killed with 281 files filed and 1,219 at their original paths, and recovery offered "Interrupted batch: 281 recoverable; 0 need manual review.";
+- the undo then finished, with all 1,500 at their original paths;
+- a new batch filed all 1,500 ("Batch: 1,500 recoverable; 0 need manual review.") and its undo restored all 1,500.
+
+After every step each file was at exactly one of its two paths with its original SHA-256; the drive fails the run otherwise. The journal was in the package's `LocalCache`, as in the earlier installed-package runs.
+
+The same run's x64 installed package passed the same drive: its smoke report is `pass` and its drive summary is `passed` for 1,500 files (artifact `msix-test-file-organizer-0.1.0-win-x64`, Windows Server 2025 build 10.0.26100, AMD64).
+
+Limits, to state with this result: a GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 device. The package is signed with the temporary CI test certificate, not with the Store's certificate. The drive ran on the installed first version before the in-place update, so the update itself was not interrupted. Only `kill-mid-batch.ps1` has run on ARM64: the kill during invoice filing (`kill-mid-filing.ps1`) and the networking-blocked and outbound drives have not, and no socket was captured on ARM64.
+
+Store: no app code changed, and the store flavor is unchanged. Checklist 2.2 stays open for the kill during invoice filing on ARM64 and for the Store-signed package.
