@@ -28,7 +28,7 @@ on:
         options: [test, store]
         default: test
       drive:
-        description: Optional drive scripts under apps/<slug>/tests/ui, comma-separated, run against the installed x64 test package (test flavor only)
+        description: Optional drive scripts under apps/<slug>/tests/ui, comma-separated, run against the installed x64 and ARM64 test packages (test flavor only)
         type: string
         required: false
         default: ''
@@ -253,8 +253,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
   smoke-arm64:
-    # Installs, launches, updates and uninstalls the ARM64 test package on a native ARM64 runner. The package job builds
-    # and signs the packages; this job holds no private key. Store flavor runs skip it.
+    # Installs, launches, updates and uninstalls the ARM64 test package on a native ARM64 runner, and runs the drive
+    # scripts of the x64 job (input drive) against the installed first version. The package job builds and signs the
+    # packages; this job holds no private key. Store flavor runs skip it.
     needs: package
     if: ${{ (inputs.flavor || 'test') == 'test' }}
     runs-on: windows-11-arm
@@ -262,6 +263,7 @@ jobs:
     env:
       SLUG: ${{ inputs.slug || 'reference-counter' }}
       VERSION: ${{ inputs.version || '0.1.0' }}
+      DRIVE: ${{ inputs.drive }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -277,6 +279,16 @@ jobs:
           $smoke = Join-Path $PWD 'smoke'
           $identity = (Get-Content -Raw (Join-Path $smoke 'identity.txt')).Trim()
           if (-not $identity) { throw 'The package identity is missing from the smoke inputs.' }
+          # Drive scripts as in the x64 job: each must be a .ps1 file inside apps/<slug>/tests/ui.
+          $drives = @()
+          foreach ($driveItem in @($env:DRIVE -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+            $driveFolder = (Resolve-Path "apps/$env:SLUG/tests/ui").Path
+            $driveFull = (Resolve-Path $driveItem).Path
+            if ($driveFull -notlike '*.ps1' -or -not $driveFull.StartsWith($driveFolder + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+              throw "Drive scripts must be .ps1 files inside apps/$env:SLUG/tests/ui: $driveItem"
+            }
+            $drives += $driveFull
+          }
           $trusted = $null
           $smokeExit = 1
           try {
@@ -293,7 +305,7 @@ jobs:
             }
             $global:LASTEXITCODE = 0
             & .\tools\msix-smoke.ps1 -Package (Join-Path $smoke 'base.msix') -Update (Join-Path $smoke 'update.msix') `
-              -IdentityName $identity -Report (Join-Path $smoke 'msix-smoke.json')
+              -IdentityName $identity -Report (Join-Path $smoke 'msix-smoke.json') -Drive $drives -DriveOut (Join-Path $smoke 'drive')
             $smokeExit = $LASTEXITCODE
           }
           finally {
@@ -312,6 +324,8 @@ jobs:
         if: always()
         with:
           name: msix-smoke-arm64-${{ env.SLUG }}-${{ env.VERSION }}
-          path: smoke/msix-smoke.json
+          path: |
+            smoke/msix-smoke.json
+            smoke/drive/**
           if-no-files-found: ignore
           retention-days: 14
