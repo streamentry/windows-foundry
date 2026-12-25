@@ -61,6 +61,7 @@ What the pages do that looks like a fault:
 - Keywords are not kept (seen 2026-12-24): the page shows them but saves an empty list, with typed input too. They are optional. Reload the listing to see what was saved.
 - After a refusal the button says "Resubmit for certification" and Pricing shows "Read only", so `pc.submit()` throws. Check the overview by eye: every other section Complete, both packages Validated, then press the button.
 - To replace packages in a refused submission, upload the higher version. The old files say they "will be removed after you save this page".
+- Uploading a new screenshot to the first image slot replaced the old one (seen 2026-12-25). Look at the page before saving.
 - The warning that `runFullTrust` requires approval is expected.
 - A page can hang just after Submit. Reload the overview and read the status before pressing anything again.
 - Pages need about 10 seconds to load. Work in several tabs so the waits overlap (9 tabs at most in the built-in browser).

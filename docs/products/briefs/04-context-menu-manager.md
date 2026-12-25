@@ -1,6 +1,6 @@
 # 4. Explorer Doctor
 
-State: per-file right-click timing with per-user block/restore implemented; seeded test 6/6 found, 0 false alarms (apps/context-menu-manager/PRODUCT.md, 2026-12-16). ShellExView compared on features; no timed user tasks. Reviewed 2026-12-12. Original product identity: context-menu-manager.
+State: per-file right-click timing of each add-on by itself implemented, without turning add-ons off (the Store refused that permission); seeded test 7/7 found, 0 false alarms (apps/context-menu-manager/PRODUCT.md, 2026-12-25). ShellExView compared on features; no timed user tasks. Reviewed 2026-12-12. Original product identity: context-menu-manager.
 
 ## Target customer
 IT support and users with slow right-click menus
