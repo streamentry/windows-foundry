@@ -433,6 +433,32 @@ Found here and fixed on 2026-12-21 (see [Confirm form opens at its title](#confi
 
 Not covered: 150% and 200% scale (the runner's display is fixed at 96 dpi; changing it needs a sign-out or an undocumented API), the other three high contrast themes, Narrator speech, the overflow menu in a narrow window, and a Windows 11 PC (the local desktop was locked during this run).
 
+## High contrast schemes (2026-12-25)
+
+`tests/ui/themes.ps1` now checks all four Windows high contrast schemes, not only High Contrast Black: High Contrast Black, High Contrast White, High Contrast #1 and High Contrast #2. In each scheme the checks are the ones from 2026-12-21: the window is drawn only in system colors (blend and filled-area rules), every control has an accessible name, and the confirm form shows its title and all five fields with focus in the form. Light (median luminance 1.0) and Dark (0.0) are unchanged.
+
+A scheme must be the one asked for. Before the window checks, the drive compares the window and window text system colors with the `Window` and `WindowText` values in that scheme's own theme file (`%WINDIR%\Resources\Ease of Access Themes\hcblack.theme`, `hcwhite.theme`, `hc1.theme`, `hc2.theme`), so a silent fallback to Black fails.
+
+How the scheme is set took three runs on GitHub's Windows runner (`ui-capture.yml`, published x64 exe):
+- [51700371596](https://github.com/streamentry/windows-foundry/actions/runs/51700371596) (commit e8c5df8, failed): High Contrast Black applied. White, #1 and #2 kept Black's colors, so the scheme name passed in `lpszDefaultScheme` was ignored.
+- [51701060167](https://github.com/streamentry/windows-foundry/actions/runs/51701060167) (commit c91e8bb, failed): the drive cleared the recorded `High Contrast Scheme` value before each scheme. Windows recorded "High Contrast Black" again and kept Black's colors.
+- [51701658932](https://github.com/streamentry/windows-foundry/actions/runs/51701658932) (commit 32d8fde, passed: "PASS: light, dark and high contrast in 6 modes (all four schemes)"): Windows also re-applies `Previous High Contrast Scheme MUI Value` when high contrast turns on. The drive now turns high contrast off, writes both values, then turns it on. It tries both values cleared first (the state of a new profile, which applied Black), then both set to the scheme's name (which applied White, #1 and #2). Both values are restored afterwards; they were empty on the runner before the run.
+
+Result of run 51701658932 (`themes.json` in the artifact `ui-capture-file-organizer`; Windows NT 10.0.26100.0, the windows-2025 runner image, AMD64, 96 dpi, en-US):
+
+| Scheme | Colors after activation (window / window text) | Attempt that applied | Off-palette pixels | Filled off-palette areas |
+| --- | --- | --- | --- | --- |
+| High Contrast Black | #202020 / #FFFFFF, matches `hcblack.theme` | cleared | 0.014% | under 0.001% |
+| High Contrast White | #FFFAEF / #3D3D3D, matches `hcwhite.theme` | name | 0.02% | under 0.001% |
+| High Contrast #1 | #2D3236 / #FFFFFF, matches `hc1.theme` | name | 0% | under 0.001% |
+| High Contrast #2 | #000000 / #FFFFFF, matches `hc2.theme` | name | 0.01% | under 0.001% |
+
+The limit is still 0.5% of pixels and no filled off-palette area. The remaining off-palette pixels are the same greens as in the 2026-12-21 Black run, which were the app icon in the title bar there. Every mode had 0 unnamed controls, the title and all five fields on screen, and focus on Confirm.
+
+Finding for owner review, not changed here: in the High Contrast Black, White and #1 captures the page background is black, while the controls take the scheme's own Window color. In High Contrast White the window shows dark text on cream panels over a black page (`themes/highcontrast-white.png` in the artifact). The text is readable, and the drive does not judge the page background. The app sets no page color (its XAML and code have no fixed colors), so the black comes from the framework's default page background. Whether the page should take the scheme's own background is a design decision for [DESIGN.md](DESIGN.md).
+
+Not covered: Narrator speech order; 150% and 200% scale (the runner's display is fixed at 96 dpi); window sizes other than the 1040 × 736 capture under each scheme; a Windows 11 PC. The drive changes a per-user high contrast setting, so it was not run on this PC (it refuses to run outside GitHub Actions without `-AllowSystemChanges`). Locally, the edited script parsed with 0 errors under Windows PowerShell 5.1, its refusal path exits 1 and changes nothing, and its read-only helpers parsed the four theme files (Window and WindowText as expected) and read this PC's values (both empty).
+
 ## Confirm form opens at its title (2026-12-21)
 
 Problem: with invoices read, the confirm form opened scrolled down at 720 px window height, so the invoice's title and the help text were cut off. Cause: focus goes to the first empty field or, when every value is pre-filled, to Confirm and next. Confirm sat at the bottom of the scrolling panel, below the help text and five fields; the panel is 417 px tall at 720 px, too short for all of it, so focusing Confirm scrolled the title away.
