@@ -274,10 +274,18 @@ jobs:
           try {
             $trusted = Import-Certificate -FilePath (Join-Path $smoke 'trust.cer') -CertStoreLocation Cert:\LocalMachine\TrustedPeople
             if (-not $trusted) { throw 'Could not trust the temporary MSIX test certificate.' }
-            Add-AppxPackage -Path (Join-Path $smoke 'runtime.msix')
+            # The image can carry a newer Windows App Runtime than the package needs (windows-11-arm had 2.7.2.0 on
+            # 2025-12-25), and Add-AppxPackage then refuses the older copy with 0x80073D06. A runtime at or above the
+            # package's version satisfies its dependency, so this pre-install is best effort and the app install below
+            # runs without a dependency path. If no runtime is installed, the install step fails.
+            try {
+              Add-AppxPackage -Path (Join-Path $smoke 'runtime.msix')
+            } catch {
+              Write-Output "Runtime pre-install not used: $($_.Exception.Message)"
+            }
             $global:LASTEXITCODE = 0
             & .\tools\msix-smoke.ps1 -Package (Join-Path $smoke 'base.msix') -Update (Join-Path $smoke 'update.msix') `
-              -IdentityName $identity -Report (Join-Path $smoke 'msix-smoke.json') -Dependency (Join-Path $smoke 'runtime.msix')
+              -IdentityName $identity -Report (Join-Path $smoke 'msix-smoke.json')
             $smokeExit = $LASTEXITCODE
           }
           finally {
