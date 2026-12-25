@@ -283,6 +283,14 @@
       "date": "2026-12-24",
       "source": "PRODUCT.md#outbound-traffic-as-a-standard-user-installed-x64-test-package-2026-12-24",
       "public": false
+    },
+    {
+      "id": "high-contrast-schemes",
+      "result": "All four Windows high contrast schemes apply and pass the checks on GitHub's Windows runner: each window and window text color matches its own theme file, the window uses only system colors (0% to 0.02% off-palette pixels), every control is named, and the confirm form shows its title and five fields (run 51701658932).",
+      "caveat": "Windows NT 10.0.26100.0 image (windows-2025), 96 dpi, en-US, one window size, synthetic invoices, unpackaged x64 Native AOT exe without telemetry values. Page background black in the captures (framework default). Narrator and 150%/200% scale not covered; no Windows 11 PC run.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#high-contrast-schemes-2026-12-25",
+      "public": false
     }
   ]
 }
