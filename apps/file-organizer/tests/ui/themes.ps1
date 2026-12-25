@@ -229,24 +229,31 @@ function Get-SchemeColors([string]$themeFile) {
 }
 
 $hcKey = 'HKCU:\Control Panel\Accessibility\HighContrast'
-function Get-HighContrastSchemeValue {
-  <# The scheme Windows records for the user ('High Contrast Scheme'). Windows uses the recorded scheme when high
-     contrast turns on, and only an empty record lets the scheme named in lpszDefaultScheme apply. Null when absent. #>
-  $item = Get-ItemProperty -Path $hcKey -Name 'High Contrast Scheme' -ErrorAction SilentlyContinue
-  if ($null -eq $item) { return $null }
-  [string]$item.'High Contrast Scheme'
+$hcValueNames = 'High Contrast Scheme', 'Previous High Contrast Scheme MUI Value'
+function Get-HighContrastValues {
+  <# The per-user values Windows keeps for the high contrast scheme: the current scheme, and the previous scheme that
+     Windows applies when high contrast turns on again. Each is null when the value is absent. #>
+  $item = Get-ItemProperty -Path $hcKey -ErrorAction SilentlyContinue
+  $values = [ordered]@{}
+  foreach ($name in $hcValueNames) {
+    $values[$name] = if ($null -ne $item -and $null -ne $item.PSObject.Properties[$name]) { [string]$item.$name } else { $null }
+  }
+  $values
 }
-function Set-HighContrastSchemeValue($value) {
+function Set-HighContrastValues($values) {
+  <# Writes each value; a null value removes it. #>
   if (-not (Test-Path -Path $hcKey)) { New-Item -Path $hcKey -Force | Out-Null }
-  if ($null -eq $value) { Remove-ItemProperty -Path $hcKey -Name 'High Contrast Scheme' -ErrorAction SilentlyContinue }
-  else { Set-ItemProperty -Path $hcKey -Name 'High Contrast Scheme' -Value $value }
+  foreach ($name in $hcValueNames) {
+    if ($null -eq $values[$name]) { Remove-ItemProperty -Path $hcKey -Name $name -ErrorAction SilentlyContinue }
+    else { Set-ItemProperty -Path $hcKey -Name $name -Value $values[$name] }
+  }
 }
 
 $results = [Collections.Generic.List[object]]::new()
 $failures = [Collections.Generic.List[string]]::new()
 $themeBefore = $null; $themeChanged = $false
 $hcBefore = [InvoiceThemes.Native]::IsHighContrast()
-$schemeBefore = Get-HighContrastSchemeValue
+$schemeBefore = Get-HighContrastValues
 try {
   foreach ($spec in $modes) {
     $mode = $spec.Name
@@ -256,18 +263,19 @@ try {
     if ($spec.Kind -eq 'HighContrast') {
       # The scheme must be the one asked for: its window and window text colors are the ones its theme file lists.
       $want = Get-SchemeColors $spec.Theme
-      $themePath = Join-Path $env:WINDIR "Resources\Ease of Access Themes\$($spec.Theme)"
-      # Windows uses the scheme recorded for the user when high contrast turns on. Clearing the record lets the scheme
-      # named in lpszDefaultScheme apply; if Windows does not resolve the name, the theme file's path is recorded instead.
+      # When high contrast turns on, Windows applies the scheme it has recorded for the user (the current one, and the
+      # previous one). The first attempt records nothing, as on a new profile, so the scheme named in lpszDefaultScheme
+      # applies; the second records the name in both values. The values are written with high contrast off, so Windows
+      # cannot overwrite them while it turns off.
       $attempts = @(
-        @{ Method = 'name'; Recorded = ''; Scheme = $spec.Scheme }
-        @{ Method = 'file'; Recorded = $themePath; Scheme = $themePath }
+        @{ Method = 'clean'; Values = @{ 'High Contrast Scheme' = ''; 'Previous High Contrast Scheme MUI Value' = '' }; Scheme = $spec.Scheme }
+        @{ Method = 'named'; Values = @{ 'High Contrast Scheme' = $spec.Scheme; 'Previous High Contrast Scheme MUI Value' = $spec.Scheme }; Scheme = $spec.Scheme }
       )
       $method = $null
       foreach ($attempt in $attempts) {
-        Set-HighContrastSchemeValue $attempt.Recorded
         [InvoiceThemes.Native]::SetHighContrast($false, $null)
         Start-Sleep -Seconds 1
+        Set-HighContrastValues $attempt.Values
         [InvoiceThemes.Native]::SetHighContrast($true, $attempt.Scheme)
         Start-Sleep -Seconds 3
         if (-not [InvoiceThemes.Native]::IsHighContrast()) { throw "${mode}: high contrast did not turn on" }
@@ -277,7 +285,7 @@ try {
       $gotText = Get-SysColorRgb 8     # COLOR_WINDOWTEXT
       $schemeApplied = ($gotWindow -eq $want.Window) -and ($gotText -eq $want.WindowText)
       $schemeMethod = $method
-      $schemeRecorded = Get-HighContrastSchemeValue
+      $schemeRecorded = Get-HighContrastValues
       if (-not $schemeApplied) { $failures.Add(('{0}: the scheme did not apply; window and window text are #{1:X6} and #{2:X6}, its theme file {3} lists #{4:X6} and #{5:X6}' -f $mode, $gotWindow, $gotText, $spec.Theme, $want.Window, $want.WindowText)) }
     } else {
       $before = Set-FoundryAppTheme $spec.Kind
@@ -320,7 +328,7 @@ try {
     } finally { Stop-FoundryApp $app }
   }
 } finally {
-  try { Set-HighContrastSchemeValue $schemeBefore } catch { $failures.Add("the recorded high contrast scheme could not be restored: $($_.Exception.Message)") }
+  try { Set-HighContrastValues $schemeBefore } catch { $failures.Add("the high contrast scheme values could not be restored: $($_.Exception.Message)") }
   if ([InvoiceThemes.Native]::IsHighContrast() -ne $hcBefore) { [InvoiceThemes.Native]::SetHighContrast($hcBefore, $null) }
   if ($themeChanged) { Restore-FoundryAppTheme $themeBefore }
   $memoryChanged = $false
