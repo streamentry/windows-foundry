@@ -5,8 +5,12 @@ Launches the published Invoice Inbox exe with four invoices read (list filled, c
   - Light and Dark: sets the per-user app theme, then checks that the window follows it (median luminance of the
     window image above 0.75 in Light, below 0.25 in Dark). A window that forces a theme or paints a fixed background
     fails here.
-  - HighContrast: turns on Windows high contrast (SystemParametersInfo SPI_SETHIGHCONTRAST, a per-user setting, no
-    admin), reads the system colors it set, and checks that the window is drawn only in those colors: a pixel counts
+  - HighContrast, once for each of Windows' four high contrast schemes (High Contrast Black, High Contrast White,
+    High Contrast #1 and High Contrast #2): turns on high contrast with that scheme (SystemParametersInfo
+    SPI_SETHIGHCONTRAST, a per-user setting, no admin). It first checks that the scheme applied: the window and window
+    text system colors must equal the Window and WindowText values in that scheme's theme file under
+    %WINDIR%\Resources\Ease of Access Themes. Then it reads the system colors it set, and checks that the window is
+    drawn only in those colors: a pixel counts
     as on-palette when it is within a small distance of a system color or of a blend of two (anti-aliased text).
     Fixed colors in XAML or code (an accent green, a gray hint) show up as off-palette pixels. Fails when more than
     -MaxOffPalette of the window's pixels are off-palette, or are in filled areas (a 3x3 block of one color) whose
@@ -189,23 +193,68 @@ function Get-Palette {
   [int[]]@($set)
 }
 
+# The four Windows high contrast schemes, by the display names Windows uses. Each theme file in
+# %WINDIR%\Resources\Ease of Access Themes lists the system colors its scheme applies.
+$highContrastSchemes = @(
+  @{ Name = 'High Contrast Black'; Theme = 'hcblack.theme'; Image = 'highcontrast.png' }
+  @{ Name = 'High Contrast White'; Theme = 'hcwhite.theme'; Image = 'highcontrast-white.png' }
+  @{ Name = 'High Contrast #1'; Theme = 'hc1.theme'; Image = 'highcontrast-1.png' }
+  @{ Name = 'High Contrast #2'; Theme = 'hc2.theme'; Image = 'highcontrast-2.png' }
+)
+# Light and Dark, then each high contrast scheme. Kind selects the check; Name is the label in the summary.
+$modes = @(@{ Name = 'Light'; Kind = 'Light'; Image = 'light.png' }, @{ Name = 'Dark'; Kind = 'Dark'; Image = 'dark.png' })
+foreach ($s in $highContrastSchemes) { $modes += @{ Name = $s.Name; Kind = 'HighContrast'; Scheme = $s.Name; Theme = $s.Theme; Image = $s.Image } }
+
+function Get-SysColorRgb([int]$index) {
+  <# A system color as 0xRRGGBB; GetSysColor returns 0x00BBGGRR. #>
+  $bgr = [InvoiceThemes.Native]::GetSysColor($index)
+  [int]((($bgr -band 0xFF) -shl 16) -bor ($bgr -band 0xFF00) -bor (($bgr -shr 16) -band 0xFF))
+}
+
+function Get-SchemeColors([string]$themeFile) {
+  <# Window and WindowText of a high contrast theme file, as 0xRRGGBB. The file lists them in its
+     [Control Panel\Colors] section as "R G B" decimal values. #>
+  $path = Join-Path $env:WINDIR "Resources\Ease of Access Themes\$themeFile"
+  if (-not [IO.File]::Exists($path)) { throw "High contrast theme file not found: $path" }
+  $found = @{}
+  $inColors = $false
+  foreach ($line in [IO.File]::ReadAllLines($path)) {
+    if ($line -match '^\[') { $inColors = ($line -eq '[Control Panel\Colors]'); continue }
+    if ($inColors -and $line -match '^(Window|WindowText)=(\d+) (\d+) (\d+)\s*$') {
+      $found[$Matches[1]] = ([int]$Matches[2] -shl 16) -bor ([int]$Matches[3] -shl 8) -bor [int]$Matches[4]
+    }
+  }
+  if (-not $found.ContainsKey('Window') -or -not $found.ContainsKey('WindowText')) { throw "No Window and WindowText colors in $path" }
+  [pscustomobject]@{ Window = [int]$found['Window']; WindowText = [int]$found['WindowText'] }
+}
+
 $results = [Collections.Generic.List[object]]::new()
 $failures = [Collections.Generic.List[string]]::new()
 $themeBefore = $null; $themeChanged = $false
 $hcBefore = [InvoiceThemes.Native]::IsHighContrast()
 try {
-  foreach ($mode in 'Light', 'Dark', 'HighContrast') {
-    if ($mode -eq 'HighContrast') {
-      [InvoiceThemes.Native]::SetHighContrast($true, 'High Contrast Black')
+  foreach ($spec in $modes) {
+    $mode = $spec.Name
+    $schemeApplied = $null
+    if ($spec.Kind -eq 'HighContrast') {
+      [InvoiceThemes.Native]::SetHighContrast($false, $null)
+      Start-Sleep -Seconds 1
+      [InvoiceThemes.Native]::SetHighContrast($true, $spec.Scheme)
       Start-Sleep -Seconds 3
-      if (-not [InvoiceThemes.Native]::IsHighContrast()) { throw 'High contrast did not turn on' }
+      if (-not [InvoiceThemes.Native]::IsHighContrast()) { throw "${mode}: high contrast did not turn on" }
+      # The scheme must be the one asked for: its window and window text colors are the ones its theme file lists.
+      $want = Get-SchemeColors $spec.Theme
+      $gotWindow = Get-SysColorRgb 5   # COLOR_WINDOW
+      $gotText = Get-SysColorRgb 8     # COLOR_WINDOWTEXT
+      $schemeApplied = ($gotWindow -eq $want.Window) -and ($gotText -eq $want.WindowText)
+      if (-not $schemeApplied) { $failures.Add(('{0}: the scheme did not apply; window and window text are #{1:X6} and #{2:X6}, its theme file {3} lists #{4:X6} and #{5:X6}' -f $mode, $gotWindow, $gotText, $spec.Theme, $want.Window, $want.WindowText)) }
     } else {
-      $before = Set-FoundryAppTheme $mode
+      $before = Set-FoundryAppTheme $spec.Kind
       if (-not $themeChanged) { $themeBefore = $before; $themeChanged = $true }
     }
     $app = Open-Invoices $mode
     try {
-      $shot = Save-FoundryWindowImage $app (Join-Path $Out "$($mode.ToLower()).png")
+      $shot = Save-FoundryWindowImage $app (Join-Path $Out $spec.Image)
       $unnamed = @(Get-FoundryAccessibilityIssues $app)
       # The confirm form must open at its title, with focus still in the form (first empty field or Confirm).
       $panel = (Find-FoundryElement $app 'ConfirmScroll').Current.BoundingRectangle
@@ -215,25 +264,25 @@ try {
       $titleShown = & $inPanel $title
       # Every value to confirm must be fully visible with the title, so nobody confirms a total they cannot see.
       $hiddenFields = @('SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox' | Where-Object { -not (& $inPanel (Find-FoundryElement $app $_).Current) })
-      $entry = [ordered]@{ mode = $mode; image = (Split-Path $shot.Path -Leaf); width = $shot.Width; height = $shot.Height; dpi = $shot.Dpi; unnamed = $unnamed.Count; titleShown = $titleShown; hiddenFields = ($hiddenFields -join ' '); focus = $focus.AutomationId }
+      $entry = [ordered]@{ mode = $mode; schemeApplied = $schemeApplied; image = (Split-Path $shot.Path -Leaf); width = $shot.Width; height = $shot.Height; dpi = $shot.Dpi; unnamed = $unnamed.Count; titleShown = $titleShown; hiddenFields = ($hiddenFields -join ' '); focus = $focus.AutomationId }
       if (-not $titleShown) { $failures.Add("${mode}: the confirm form's title is not on screen (title $($title.BoundingRectangle), panel $panel)") }
       if ($hiddenFields.Count) { $failures.Add("${mode}: form fields not fully on screen with the title: $($hiddenFields -join ', ') (panel $panel)") }
       if ($focus.AutomationId -notin 'SupplierBox', 'IdBox', 'DateBox', 'CurrencyBox', 'TotalBox', 'ConfirmButton') { $failures.Add("${mode}: focus is on '$($focus.AutomationId)', not in the confirm form") }
       if ($unnamed.Count) { $failures.Add("${mode}: $($unnamed.Count) control(s) without an accessible name: $(($unnamed | ForEach-Object { "$($_.Type) $($_.AutomationId)" }) -join ', ')") }
-      if ($mode -eq 'HighContrast') {
+      if ($spec.Kind -eq 'HighContrast') {
         $palette = Get-Palette
         $r = [InvoiceThemes.Native]::OffPalette((Read-Pixels $shot.Path), $palette, 24.0)
         $entry.palette = ($palette | ForEach-Object { '#{0:X6}' -f $_ }) -join ' '
         $entry.offPalette = [math]::Round($r[0], 5); $entry.topOffPalette = $r[1]
         $f = [InvoiceThemes.Native]::FilledOffPalette((Read-Pixels $shot.Path), $shot.Width, $palette, 8.0)
         $entry.filledOffPalette = [math]::Round($f[0], 5); $entry.topFilledOffPalette = $f[1]
-        if ($f[0] -gt $MaxOffPalette) { $failures.Add("HighContrast: $([math]::Round($f[0] * 100, 2))% of pixels are filled areas in colours that are not high contrast colours (limit $($MaxOffPalette * 100)%): $($f[1])") }
-        if ($r[0] -gt $MaxOffPalette) { $failures.Add("HighContrast: $([math]::Round($r[0] * 100, 2))% of pixels are not high contrast colours (limit $($MaxOffPalette * 100)%): $($r[1])") }
+        if ($f[0] -gt $MaxOffPalette) { $failures.Add("${mode}: $([math]::Round($f[0] * 100, 2))% of pixels are filled areas in colours that are not high contrast colours (limit $($MaxOffPalette * 100)%): $($f[1])") }
+        if ($r[0] -gt $MaxOffPalette) { $failures.Add("${mode}: $([math]::Round($r[0] * 100, 2))% of pixels are not high contrast colours (limit $($MaxOffPalette * 100)%): $($r[1])") }
       } else {
         $lum = [InvoiceThemes.Native]::MedianLuminance((Read-Pixels $shot.Path))
         $entry.medianLuminance = [math]::Round($lum, 3)
-        if ($mode -eq 'Light' -and $lum -lt 0.75) { $failures.Add("Light: median luminance $([math]::Round($lum, 3)); the window does not follow the light theme") }
-        if ($mode -eq 'Dark' -and $lum -gt 0.25) { $failures.Add("Dark: median luminance $([math]::Round($lum, 3)); the window does not follow the dark theme") }
+        if ($spec.Kind -eq 'Light' -and $lum -lt 0.75) { $failures.Add("Light: median luminance $([math]::Round($lum, 3)); the window does not follow the light theme") }
+        if ($spec.Kind -eq 'Dark' -and $lum -gt 0.25) { $failures.Add("Dark: median luminance $([math]::Round($lum, 3)); the window does not follow the dark theme") }
       }
       $results.Add($entry)
       Write-Host (($entry.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ', ')
@@ -253,4 +302,4 @@ try {
   os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o')
 } | ConvertTo-Json -Depth 5 | Set-Content -Path (Join-Path $Out 'themes.json') -Encoding utf8
 if ($failures.Count) { $failures | ForEach-Object { Write-Host "FAIL $_" }; exit 1 }
-Write-Host "PASS: light, dark and high contrast ($($results.Count) modes)"
+Write-Host "PASS: light, dark and high contrast in $($results.Count) modes (all four schemes)"
