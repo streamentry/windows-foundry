@@ -58,23 +58,12 @@ class MsixTests(unittest.TestCase):
                       visual.find("uap:DefaultTile", NS).get("Wide310x150Logo"), doc.find("m:Properties/m:Logo", NS).text}
         self.assertEqual({"Assets\\" + n for n in x.ASSETS}, referenced)
 
-    def test_only_listed_apps_write_the_real_registry(self):
-        def stage(slug):
-            app = self.root / "apps" / slug
-            if not app.exists():
-                shutil.copytree(self.root / "apps" / self.manifest["slug"], app)
-            x.stage(self.root, {**self.manifest, "slug": slug}, "test", "0.1.0", self.root / ("stage-" + slug))
-            return (self.root / ("stage-" + slug) / "Package.appxmanifest").read_text(encoding="utf-8")
-        plain, real = stage(self.manifest["slug"]), stage("context-menu-manager")
-        self.assertNotIn("unvirtualizedResources", plain)
-        self.assertNotIn("RegistryWriteVirtualization", plain)
-        self.assertIn('<rescap:Capability Name="unvirtualizedResources" />', real)
-        self.assertIn("<desktop6:RegistryWriteVirtualization>disabled<", real)
-        # Windows 11 opts out for this one key only; every other write stays private to the package.
-        self.assertEqual([r"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked"],
-                         re.findall("<virtualization:ExcludedKey>(.*?)</virtualization:ExcludedKey>", real))
-        ET.fromstring(real)
-        self.assertEqual({"context-menu-manager"}, set(x.REAL_REGISTRY_APPS))
+    def test_packages_ask_for_no_restricted_capability_but_full_trust(self):
+        # Microsoft refused unvirtualizedResources twice (Explorer Doctor, 2026-12-24): docs/agents/store-submission.md.
+        x.stage(self.root, self.manifest, "test", "0.1.0", self.root / "stage-plain")
+        text = (self.root / "stage-plain" / "Package.appxmanifest").read_text(encoding="utf-8")
+        self.assertEqual(["runFullTrust"], re.findall('<rescap:Capability Name="(.*?)"', text))
+        self.assertNotIn("RegistryWriteVirtualization", text)
 
     def test_store_flavor_fails_closed_without_status_identity_or_artwork(self):
         with self.assertRaisesRegex(ValueError, "beta or ready"):

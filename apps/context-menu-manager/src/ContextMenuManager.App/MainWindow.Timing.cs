@@ -5,22 +5,9 @@ using Microsoft.Win32;
 
 namespace ContextMenuManager.App;
 
-/// <summary>"Find what slows its menu": time the menu in a helper process, block each candidate in turn, restore.</summary>
+/// <summary>"Find what slows its menu": time the menu in a helper process, then each add-on alone in one of its own. Nothing is changed.</summary>
 public sealed partial class MainWindow
 {
-    private HandlerEffect? slowest;
-
-    /// <summary>Removes this app's own entries from the per-user Blocked list; values it did not create are never touched.</summary>
-    private static int RemoveOwnBlocks(string marker)
-    {
-        using var key = Registry.CurrentUser.OpenSubKey(MenuDiagnosis.BlockedKey, writable: true);
-        if (key is null) return 0;
-        var values = key.GetValueNames().ToDictionary(n => n, n => key.GetValue(n) as string, StringComparer.OrdinalIgnoreCase);
-        var own = MenuDiagnosis.OwnEntries(values, marker);
-        foreach (string name in own) key.DeleteValue(name, throwOnMissingValue: false);
-        return own.Count;
-    }
-
     private static HashSet<string> AlreadyBlocked()
     {
         var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -67,16 +54,20 @@ public sealed partial class MainWindow
         return (MenuDiagnosis.Candidates(registered, AlreadyBlocked()), classes);
     }
 
-    private static async Task<double> TimeMenuOnce(string file, CancellationToken token)
+    private static async Task<double> TimeOnce(string file, HandlerCandidate? handler = null)
     {
         string helper = Environment.ProcessPath ?? throw new IOException("The timing helper did not start.");
         var start = new ProcessStartInfo(helper) { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
         start.ArgumentList.Add(Program.TimeMenuArgument);
         start.ArgumentList.Add(file);
         start.ArgumentList.Add(MenuDiagnosis.Repeats.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        if (handler is not null)
+        {
+            start.ArgumentList.Add(handler.Clsid);
+            start.ArgumentList.Add(handler.Class);
+        }
         using var process = Process.Start(start) ?? throw new IOException("The timing helper did not start.");
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-        timeout.CancelAfter(TimeSpan.FromSeconds(60));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         try
         {
             var output = process.StandardOutput.ReadToEndAsync(timeout.Token);
@@ -88,16 +79,21 @@ public sealed partial class MainWindow
         catch (OperationCanceledException)
         {
             try { process.Kill(entireProcessTree: true); } catch (InvalidOperationException) { }
-            if (token.IsCancellationRequested) throw;
-            throw new TimeoutException("Building the menu took over a minute; an add-on may be hanging.");
+            throw new TimeoutException("did not finish within a minute");
         }
+    }
+
+    private static async Task<HandlerTiming> TimeHandler(string file, HandlerCandidate handler)
+    {
+        try { return MenuDiagnosis.Timed(handler, await TimeOnce(file, handler)); }
+        catch (TimeoutException ex) { return MenuDiagnosis.NotTimed(handler, ex.Message, hanging: true); }
+        catch (Exception ex) when (ex is IOException or FormatException or ArgumentException) { return MenuDiagnosis.NotTimed(handler, ex.Message, hanging: false); }
     }
 
     private async void TimeMenuClicked(object sender, RoutedEventArgs e)
     {
         string file = FileToTime.Text.Trim().Trim('"');
-        TimeMenu.IsEnabled = TurnOff.IsEnabled = TurnOn.IsEnabled = false;
-        slowest = null;
+        TimeMenu.IsEnabled = false;
         Output.Text = "";
         try
         {
@@ -106,49 +102,51 @@ public sealed partial class MainWindow
             Status.Text = "Finding the add-ons Windows loads for this file...";
             var (candidates, classes) = await Task.Run(() => FindCandidates(file));
             Status.Text = "Timing the menu as Explorer builds it...";
-            double baseline = await TimeMenuOnce(file, CancellationToken.None);
-            var effects = new List<HandlerEffect>();
-            int done = 0;
+            string whole;
+            try { whole = $"{await TimeOnce(file):F0} ms (median of {MenuDiagnosis.Repeats - 1} warm builds)"; }
+            catch (TimeoutException) { whole = "over a minute; an add-on may be hanging"; }
+            var timings = new List<HandlerTiming>();
             foreach (var candidate in candidates)
             {
-                Status.Text = $"Timing without add-on {++done} of {candidates.Count}: {candidate.Name}";
-                using (var key = Registry.CurrentUser.CreateSubKey(MenuDiagnosis.BlockedKey, writable: true))
-                    key.SetValue(candidate.Clsid, MenuDiagnosis.TestMarker);
-                try { effects.Add(MenuDiagnosis.Effect(candidate, baseline, await TimeMenuOnce(file, CancellationToken.None))); }
-                finally { RemoveOwnBlocks(MenuDiagnosis.TestMarker); }
+                Status.Text = $"Timing add-on {timings.Count + 1} of {candidates.Count}: {candidate.Name}";
+                timings.Add(await TimeHandler(file, candidate));
             }
-            double after = await TimeMenuOnce(file, CancellationToken.None);
-            var slow = effects.Where(x => x.Slow).OrderByDescending(x => x.AddedMs).ToArray();
-            slowest = slow.FirstOrDefault();
+            var slow = timings.Where(x => x.Slow).OrderByDescending(x => x.Ms ?? double.MaxValue).ToArray();
             var lines = new List<string>
             {
-                $"Right-click menu for {Path.GetFileName(file)}: {baseline:F0} ms (median of {MenuDiagnosis.Repeats - 1} warm builds; {after:F0} ms again at the end).",
-                $"{candidates.Count} legacy add-ons apply (classes: {string.Join(", ", classes)}). Each was turned off for one timing and turned back on.",
+                $"Right-click menu for {Path.GetFileName(file)}: {whole}.",
+                $"{candidates.Count} legacy add-ons apply (classes: {string.Join(", ", classes)}). Each was loaded and timed by itself.",
                 "",
             };
             lines.Add(slow.Length == 0
-                ? $"No single add-on adds {MenuDiagnosis.SlowThresholdMs:F0} ms or more."
+                ? $"No single add-on takes {MenuDiagnosis.SlowThresholdMs:F0} ms or more."
                 : $"{slow.Length} add-on{(slow.Length == 1 ? "" : "s")} slow this menu:");
-            foreach (var x in slow) lines.Add($"  Adds about {x.AddedMs:F0} ms: {x.Handler.Name}  {x.Handler.Clsid}  ({Describe(x.Handler.Clsid)}; registered for {x.Handler.Class})");
-            var rest = effects.Except(slow).OrderByDescending(x => x.AddedMs).ToArray();
+            foreach (var x in slow) lines.Add($"  {(x.Ms is { } ms ? $"Adds about {ms:F0} ms" : "Hangs")}: {x.Handler.Name}  {x.Handler.Clsid}  ({Describe(x.Handler.Clsid)}; registered for {x.Handler.Class}{(x.Problem is null ? "" : "; " + x.Problem)})");
+            if (slow.Length > 0) lines.Add("To speed up the menu, update or uninstall the program an add-on belongs to, or turn off its menu item in that program's own settings.");
+            var rest = timings.Where(x => !x.Slow && x.Ms is not null).OrderByDescending(x => x.Ms).ToArray();
             if (rest.Length > 0)
             {
                 lines.Add("");
                 lines.Add($"Not slow (under {MenuDiagnosis.SlowThresholdMs:F0} ms each):");
-                foreach (var x in rest) lines.Add($"  {x.AddedMs:F0} ms  {x.Handler.Name}  ({Describe(x.Handler.Clsid)})");
+                foreach (var x in rest) lines.Add($"  {x.Ms:F0} ms  {x.Handler.Name}  ({Describe(x.Handler.Clsid)})");
+            }
+            var untimed = timings.Where(x => !x.Slow && x.Ms is null).ToArray();
+            if (untimed.Length > 0)
+            {
+                lines.Add("");
+                lines.Add("Could not be timed:");
+                foreach (var x in untimed) lines.Add($"  {x.Handler.Name}  ({Describe(x.Handler.Clsid)}): {x.Problem}");
             }
             lines.Add("");
             lines.Add("Not timed: modern (packaged) menu items and Explorer's own items. Times come from a helper process, not Explorer itself; the first right-click after sign-in is slower.");
             Output.Text = string.Join("\n", lines);
-            Status.Text = slowest is null ? "No slow add-on found. Nothing was left changed." : $"Slowest: {slowest.Handler.Name}, about {slowest.AddedMs:F0} ms. Nothing was left changed.";
-            TurnOff.IsEnabled = slowest is not null;
+            Status.Text = (slow.Length == 0 ? "No slow add-on found." : slow[0].Ms is { } most ? $"Slowest: {slow[0].Handler.Name}, about {most:F0} ms." : $"{slow[0].Handler.Name} did not finish within a minute.") + " No setting was changed.";
         }
-        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or System.Security.SecurityException or FormatException or TimeoutException or System.ComponentModel.Win32Exception)
+        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or System.Security.SecurityException or FormatException or System.ComponentModel.Win32Exception)
         {
-            int restored = RemoveOwnBlocks(MenuDiagnosis.TestMarker);
-            Status.Text = ex.Message + (restored > 0 ? $" Restored {restored} add-on(s) turned off for timing." : "");
+            Status.Text = ex.Message;
         }
-        finally { TimeMenu.IsEnabled = TurnOn.IsEnabled = true; }
+        finally { TimeMenu.IsEnabled = true; }
     }
 
     /// <summary>The handler's file and publisher from its registration, without loading it.</summary>
@@ -167,27 +165,9 @@ public sealed partial class MainWindow
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or ArgumentException) { return "file unknown"; }
     }
 
-    private void TurnOffClicked(object sender, RoutedEventArgs e)
+    private void OpenAppsClicked(object sender, RoutedEventArgs e)
     {
-        if (slowest is null) return;
-        try
-        {
-            using var key = Registry.CurrentUser.CreateSubKey(MenuDiagnosis.BlockedKey, writable: true);
-            if (key.GetValue(slowest.Handler.Clsid) is not null) { Status.Text = "That add-on is already turned off."; return; }
-            key.SetValue(slowest.Handler.Clsid, MenuDiagnosis.OffMarker);
-            Status.Text = $"Turned off {slowest.Handler.Name} for your account only. Windows that are already open may keep it until Explorer restarts. Use \"Turn back on\" to undo, also before you uninstall Explorer Doctor.";
-            TurnOff.IsEnabled = false;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { Status.Text = ex.Message; }
-    }
-
-    private void TurnOnClicked(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            int restored = RemoveOwnBlocks(MenuDiagnosis.OffMarker);
-            Status.Text = restored == 0 ? "No add-ons were turned off by Explorer Doctor." : $"Turned {restored} add-on(s) back on.";
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) { Status.Text = ex.Message; }
+        try { using var opened = Process.Start(new ProcessStartInfo("ms-settings:appsfeatures") { UseShellExecute = true }); }
+        catch (System.ComponentModel.Win32Exception ex) { Status.Text = ex.Message; }
     }
 }

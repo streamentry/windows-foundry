@@ -115,32 +115,7 @@ def stage_assets(flavor, app_folder, dest):
         (dest / name).write_bytes(path.read_bytes())
 
 
-# Windows keeps a packaged app's HKCU\\Software writes in a private copy that other programs cannot see. These apps exist
-# to change a setting File Explorer reads, so their packages opt out. The capability is restricted: add an app only when
-# its feature is broken without it, with a drive that checks the registry from outside the app. Name only the keys the
-# app writes: Windows 11 opts out for those keys alone, and older Windows, which ignores the key list, for all of HKCU.
-# Microsoft refused the capability when the package opted out everywhere (Explorer Doctor, 2026-12-24).
-REAL_REGISTRY_APPS = {
-    "context-menu-manager": (r"Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked",),
-}
-
-
-def registry_property(keys):
-    if not keys:
-        return ""
-    excluded = "".join("        <virtualization:ExcludedKey>HKEY_CURRENT_USER\\" + html.escape(k)
-                       + "</virtualization:ExcludedKey>\n" for k in keys)
-    return ("    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>\n"
-            "    <virtualization:RegistryWriteVirtualization>\n      <virtualization:ExcludedKeys>\n" + excluded
-            + "      </virtualization:ExcludedKeys>\n    </virtualization:RegistryWriteVirtualization>\n")
-
-
-def render_manifest(template, identity, version, description, real_registry=()):
-    template = template.replace(
-        "__REGISTRY_PROPERTY__",
-        registry_property(real_registry),
-    ).replace("__REGISTRY_CAPABILITY__",
-              '    <rescap:Capability Name="unvirtualizedResources" />\n' if real_registry else "")
+def render_manifest(template, identity, version, description):
     values = {
         "__IDENTITY_NAME__": identity["identityName"],
         "__PUBLISHER__": identity["publisher"],
@@ -165,8 +140,7 @@ def stage(root, manifest, flavor, version, stage_dir):
     identity = test_identity(manifest) if flavor == "test" else store_identity(app_folder, manifest)
     template = (root / "templates" / "msix" / "Package.appxmanifest.tpl").read_text(encoding="utf-8")
     stage_dir.mkdir(parents=True, exist_ok=True)
-    text = render_manifest(template, identity, version, manifest["displayName"],
-                           REAL_REGISTRY_APPS.get(manifest["slug"], ()))
+    text = render_manifest(template, identity, version, manifest["displayName"])
     (stage_dir / "Package.appxmanifest").write_text(text, encoding="utf-8")
     stage_assets(flavor, app_folder, stage_dir / "Assets")
     return identity

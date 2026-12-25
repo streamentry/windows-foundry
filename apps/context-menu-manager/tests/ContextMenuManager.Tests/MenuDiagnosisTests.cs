@@ -1,4 +1,4 @@
-﻿using ContextMenuManager.Core;
+using ContextMenuManager.Core;
 using Xunit;
 
 namespace ContextMenuManager.Tests;
@@ -48,26 +48,15 @@ public class MenuDiagnosisTests
     }
 
     [Fact]
-    public void SlowMeansBlockingSavesAtLeastTheThreshold()
+    public void SlowMeansAtLeastTheThresholdOrNeverFinishing()
     {
         var h = new HandlerCandidate("*", "A", "{6F1B4C2A-3D5E-4B7A-9C11-57A1E0F0D001}");
-        Assert.True(MenuDiagnosis.Effect(h, 1010, 300).Slow);
-        Assert.False(MenuDiagnosis.Effect(h, 1010, 950).Slow);
-        Assert.Equal(0, MenuDiagnosis.Effect(h, 50, 60).AddedMs); // noise never counts as negative cost
-    }
-
-    [Fact]
-    public void OnlyThisAppsOwnBlockedEntriesAreRemoved()
-    {
-        var values = new Dictionary<string, string?>
-        {
-            ["{A}"] = MenuDiagnosis.TestMarker,
-            ["{B}"] = "Set by an administrator",
-            ["{C}"] = MenuDiagnosis.OffMarker,
-            ["{D}"] = null,
-        };
-        Assert.Equal(["{A}"], MenuDiagnosis.OwnEntries(values, MenuDiagnosis.TestMarker));
-        Assert.Equal(["{C}"], MenuDiagnosis.OwnEntries(values, MenuDiagnosis.OffMarker));
+        Assert.True(MenuDiagnosis.Timed(h, 100).Slow);
+        Assert.False(MenuDiagnosis.Timed(h, 99.9).Slow);
+        Assert.True(MenuDiagnosis.NotTimed(h, "did not finish", hanging: true).Slow);
+        var broken = MenuDiagnosis.NotTimed(h, "could not be loaded", hanging: false);
+        Assert.False(broken.Slow); // never reported as fast either
+        Assert.Null(broken.Ms);
     }
 
     [Fact]

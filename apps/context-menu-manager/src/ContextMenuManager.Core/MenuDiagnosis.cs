@@ -5,20 +5,18 @@ namespace ContextMenuManager.Core;
 /// <summary>A legacy context-menu handler that Windows would load for the file being diagnosed.</summary>
 public sealed record HandlerCandidate(string Class, string Name, string Clsid);
 
-/// <summary>How much faster the menu became with one handler blocked.</summary>
-public sealed record HandlerEffect(HandlerCandidate Handler, double MenuMsWithout, double AddedMs, bool Slow);
+/// <summary>How long one handler takes by itself. <see cref="Ms"/> is null when it could not be timed; <see cref="Problem"/> says why.</summary>
+public sealed record HandlerTiming(HandlerCandidate Handler, double? Ms, string? Problem, bool Slow);
 
 /// <summary>
-/// Finds which legacy handlers slow a file's right-click menu: time the menu as Explorer builds it, then
-/// time it again with each handler on the per-user "Blocked" list, one at a time, and restore.
-/// Every temporary block carries <see cref="TestMarker"/> so only this app's own entries are ever removed.
+/// Finds which legacy handlers slow a file's right-click menu: time the menu as Explorer builds it, then load each
+/// handler alone in a helper process and time the same calls Explorer makes to it. No setting is changed.
 /// </summary>
 public static partial class MenuDiagnosis
 {
+    /// <summary>Where Windows keeps handlers that are turned off. Read only: those are never loaded, so they are not timed.</summary>
     public const string BlockedKey = @"Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked";
-    public const string TestMarker = "Explorer Doctor timing test (temporary)";
-    public const string OffMarker = "Explorer Doctor: turned off by user";
-    /// <summary>A handler counts as slow when blocking it saves at least this much (warm timings vary by ~10-30 ms).</summary>
+    /// <summary>A handler counts as slow when it takes at least this long by itself.</summary>
     public const double SlowThresholdMs = 100;
     public const int Repeats = 6;
 
@@ -58,15 +56,10 @@ public static partial class MenuDiagnosis
             .DistinctBy(h => h.Clsid)
             .ToArray();
 
-    public static HandlerEffect Effect(HandlerCandidate handler, double baselineMs, double withoutMs)
-    {
-        double added = Math.Max(0, baselineMs - withoutMs);
-        return new(handler, withoutMs, added, added >= SlowThresholdMs);
-    }
+    public static HandlerTiming Timed(HandlerCandidate handler, double ms) => new(handler, ms, null, ms >= SlowThresholdMs);
 
-    /// <summary>Values in the Blocked key that this app created with <paramref name="marker"/>; nothing else is touched.</summary>
-    public static IReadOnlyList<string> OwnEntries(IReadOnlyDictionary<string, string?> blockedValues, string marker) =>
-        blockedValues.Where(v => v.Value == marker).Select(v => v.Key).ToArray();
+    /// <summary>A handler that could not be timed. One that never finished is slow; one that failed to load is not.</summary>
+    public static HandlerTiming NotTimed(HandlerCandidate handler, string problem, bool hanging) => new(handler, null, problem, hanging);
 
     /// <summary>Parses the timing helper's output: one invariant-culture millisecond value per line.</summary>
     public static IReadOnlyList<double> ParseTimings(string output)

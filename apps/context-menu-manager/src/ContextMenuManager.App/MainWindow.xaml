@@ -23,8 +23,7 @@
             <TextBox x:Name="FileToTime" Header="File whose right-click menu is slow (full path)" MaxLength="400" />
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button x:Name="TimeMenu" Click="TimeMenuClicked" AutomationProperties.Name="Find what slows its menu">Find what slows its menu</Button>
-                <Button x:Name="TurnOff" IsEnabled="False" Click="TurnOffClicked" AutomationProperties.Name="Turn off the slowest add-on for me">Turn off the slowest add-on for me</Button>
-                <Button x:Name="TurnOn" Click="TurnOnClicked" AutomationProperties.Name="Turn back on add-ons I turned off">Turn back on add-ons I turned off</Button>
+                <Button x:Name="OpenApps" Click="OpenAppsClicked" AutomationProperties.Name="Open installed apps">Open installed apps</Button>
             </StackPanel>
         </StackPanel>
         <Grid Grid.Row="2" ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
