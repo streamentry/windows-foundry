@@ -13,6 +13,7 @@
     "Copies a plain-text report when you ask",
     "Never ends a process or changes your firewall"
   ],
+  "releaseNotes": "Two corrected answers. A port that an administrator set aside is no longer called reserved, because programs can still open it. For a port held by the web service built into Windows, the app now names the error you will see: 10013.",
   "keywords": [
     "port in use",
     "netstat",
