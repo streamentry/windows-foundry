@@ -38,7 +38,9 @@ Needs an elevated session, because it adds firewall rules and, with -StandardUse
 an installed MSIX package when -AppUserModelId is given (tools/msix-smoke.ps1 passes it), or the published exe otherwise.
 
 Usage: powershell -File networking-blocked.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-StandardUser] [-Invoices 6] [-Out <folder>]
-Exit code 0 means every check passed; the summary is written to <Out>\networking-blocked.json.
+Exit code 0 means every check passed; the summary is written to <Out>\networking-blocked.json, or to
+<Out>\networking-blocked-standard-user.json with -StandardUser, so the two modes can share one output folder (a smoke run
+with both drives overwrote one summary with the other before this).
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
@@ -380,7 +382,8 @@ try {
     journal = $(if ($journalRoots.Count -and $journalName) { Get-Journal } else { $null })
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
-  $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'networking-blocked.json')
+  $summaryName = $(if ($StandardUser) { 'networking-blocked-standard-user.json' } else { 'networking-blocked.json' })
+  $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out $summaryName)
   if ($result -eq 'passed') {
     foreach ($root in $journalRoots) { Remove-Item -LiteralPath (Join-Path $root $journalName) -Recurse -Force -ErrorAction SilentlyContinue }
     if ($programDataRoot) { Remove-Item -LiteralPath $programDataRoot -Recurse -Force -ErrorAction SilentlyContinue }
