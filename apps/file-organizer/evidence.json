@@ -331,6 +331,14 @@
       "date": "2026-12-25",
       "source": "PRODUCT.md#arm64-installed-networking-blocked-2026-12-25",
       "public": false
+    },
+    {
+      "id": "arm64-installed-outbound-traffic",
+      "result": "outbound-traffic.ps1 (administrator) and outbound-traffic-installed-standard-user.ps1 passed on the installed ARM64 test package (windows-11-arm runner, Windows 11 build 26200): no app socket, 0 unexpected. The standard-user app ran as the account. The installed x64 package passed both in the same run (51820467471, commit 20d8bfe).",
+      "caveat": "A GitHub-hosted ARM64 virtual machine, not a physical ARM64 device. Signed with a temporary CI test certificate, not the Store-signed package. The test flavor has no telemetry endpoint, so this shows that a build without telemetry opens no socket, not what a telemetry-enabled build sends. The Windows App Runtime framework registered for the account stayed registered and was not verified gone.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#arm64-installed-outbound-traffic-2026-12-25",
+      "public": false
     }
   ]
 }

@@ -5,7 +5,7 @@ outbound-traffic.ps1, which this file calls with -StandardUser in its own PowerS
 ui-capture.yml passes a drive only -Exe, so this file is the drive it can call.
 
 Usage: powershell -File outbound-traffic-standard-user.ps1 -Exe <FileOrganizer.App.exe> [-Invoices 6] [-Pdfs 2] [-Scans 2] [-Out <folder>]
-Needs an elevated session. The summary is written to <Out>\outbound-traffic.json. The default <Out> is
+Needs an elevated session. The summary is written to <Out>\outbound-traffic-standard-user.json. The default <Out> is
 ui-capture\file-organizer\drive under the current folder, which ui-capture.yml uploads with the other capture files.
 #>
 param(

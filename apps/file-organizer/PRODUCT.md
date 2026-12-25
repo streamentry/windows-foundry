@@ -1160,3 +1160,35 @@ The fix made in this run: the admin and standard-user drives both wrote `network
 Limits, to state with this result: a GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 device. The package is signed with the temporary CI test certificate, not the Store-signed package. The drive does not watch sockets, so there is no ARM64 socket result; the outbound drive has not run on ARM64.
 
 Store: no app code change for the listing, and the Store version is unchanged. Checklist item 3 stays open for the signed package and for the outbound drive on ARM64.
+
+## ARM64 installed outbound traffic (2026-12-25)
+Checklist item 3.2 on ARM64: `tests/ui/outbound-traffic.ps1` (every launch by the administrator) and `tests/ui/outbound-traffic-installed-standard-user.ps1` (every launch by a temporary standard account, through the account's worker). Both run through `tools/msix-smoke.ps1 -Drive` in `msix-package.yml`, between the installed first version's first launch and the in-place update. The flow is the one in the 2026-12-23 section (read, OCR pre-fill of the first PDF's total, confirm, file, handoff CSV, undo, move, undo, idle), with the socket watcher and a positive control first.
+
+Before this run, both outbound drives wrote `outbound-traffic.json`, so a smoke run with both kept only the second summary. Commit 20d8bfe makes the standard-user mode write `outbound-traffic-standard-user.json`, as `networking-blocked.ps1` does since eeb6b20. The admin mode and `outbound-release-candidate.ps1` are unchanged. No app code changed.
+
+Run [51820467471](https://github.com/streamentry/windows-foundry/actions/runs/51820467471) (`msix-package.yml`, head 20d8bfe, test flavor, version 0.1.0, both drives): all three jobs passed (`package (win-x64)`, `package (win-arm64)`, `smoke-arm64`). Both smoke reports passed: signatures, install, launch, responsive, both installed drives, update in place to 0.1.1.0, launch, responsive, uninstall. Both summaries are kept in both packages. Foundry CI on [PR #122](https://github.com/streamentry/windows-foundry/pull/122) (run 51820437937) passed `Foundry required` on 20d8bfe.
+
+Results, from `outbound-traffic.json` and `outbound-traffic-standard-user.json` in the run's artifacts:
+
+| Package | Drive | Result | App sockets | Unexpected | Control sockets seen | Polls (mean poll) |
+| --- | --- | --- | --- | --- | --- | --- |
+| ARM64, Windows 11 build 26200 | administrator | passed | 0 | 0 | 2 | 1,660 (15.9 ms) |
+| ARM64 | standard user | passed | 0 | 0 | 2 | 2,788 (15.9 ms) |
+| x64, Windows Server 2025 build 26100 | administrator | passed | 0 | 0 | 3 | 1,455 (13.3 ms) |
+| x64 | standard user | passed | 0 | 0 | 2 | 3,228 (13.2 ms) |
+
+Details:
+- OCR: the first PDF's total was pre-filled as 219.00, the expected value, on both ARM64 drives, so Windows OCR works on the ARM64 runner. Six invoices were confirmed and filed, the handoff CSV was saved, and filing, the move and both undo batches passed on each drive.
+- Standard user on ARM64: the app ran as the account (`processUser`). The profile did not exist before the worker's logon (`profileBeforeFirstLaunch` false). `IApplicationActivationManager` was refused (0x80070520, no logon session), so `Invoke-CommandInDesktopPackage` started the app, as on x64. Startup took 858 ms as the administrator and 1,718 ms as a standard user on ARM64, and 826 ms and 3,957 ms on x64. The account and its profile were removed, and the app's registration for the account was removed.
+- Kept framework: the Windows App Runtime framework registered for the account stayed registered. Removing it failed with 0x80073D19 ("a user was logged off") on both packages, the same open point as in the networking sections. It is not verified gone.
+- The outbound summary does not record the journal folder, so this run does not show where the journal was. The networking summary did ([ARM64 installed networking blocked](#arm64-installed-networking-blocked-2026-12-25)).
+
+Limits, to state with this result:
+- The test flavor, signed with a temporary CI certificate trusted only during the run. It is not the signed or Store package.
+- A GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 PC. The standard account exists for one run, and its worker has no interactive logon session, so the shell's activation route is refused there.
+- The test package has no telemetry endpoint, so no socket is expected. The watcher counts only sockets owned by the app's own process ids; child processes and DNS lookups are not counted, and a connection between two polls can be missed.
+- This shows that a test-flavor build opens no socket on ARM64. It does not show what a telemetry-enabled build sends; the release-candidate check ([PRODUCT.md](#release-candidate-outbound-traffic-with-a-test-endpoint-2026-12-24)) covers that on x64.
+
+Not covered, so item 3 stays open: the signed package, a physical ARM64 PC, and real OneDrive folders.
+
+Local checks on this PC, 2026-12-26: `foundry validate` passes (20 apps); `tools/tests` 49 OK; `foundry check file-organizer` exits 0 (build 0 warnings, 0 errors; 155 core and 59 Windows tests pass; the Windows run took about 6 minutes); `foundry affected --base origin/main` lists `file-organizer`. The three changed drives parse with 0 errors under Windows PowerShell 5.1. No drive ran on this PC.
