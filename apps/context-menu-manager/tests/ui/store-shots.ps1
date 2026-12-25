@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '..\..\..\..\tools\uitest\StoreShots.psm1') -Force
 Invoke-StoreShots -Exe $Exe -Slug 'context-menu-manager' -Script {
   param($app, $sample)
-  Invoke-FoundryButton $app Refresh
-  Wait-FoundryText $app Output '\S' -TimeoutMs 60000 | Out-Null; Start-Sleep 1
+  Set-FoundryValue $app FileToTime 'C:\Windows\win.ini'
+  Invoke-FoundryButton $app TimeMenu
+  Wait-FoundryText $app Status 'No setting was changed' -TimeoutMs 120000 | Out-Null; Start-Sleep 1
 }
