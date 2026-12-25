@@ -122,7 +122,15 @@ jobs:
             # The Windows App Runtime framework that the Store would install with the app. Microsoft signs it.
             $runtime = @(Get-ChildItem $base -Recurse -Filter 'Microsoft.WindowsAppRuntime.*.msix' -File | Where-Object FullName -match '[\\/]Dependencies[\\/]x64[\\/]')
             if ($runtime.Count -ne 1) { throw "Expected one x64 Windows App Runtime package in the build output, got $($runtime.Count)." }
-            Add-AppxPackage -Path $runtime[0].FullName
+            $dependency = $runtime[0].FullName
+            try { Add-AppxPackage -Path $dependency }
+            catch {
+              # The runner image can already have a newer servicing release (seen 2026-12-25: 2.7.2 over 2.7.0). Windows
+              # then uses that one for the app, as it does on a customer's PC.
+              if ("$_" -notmatch '0x80073D06') { throw }
+              Write-Output 'A newer Windows App Runtime is already installed; testing with that one.'
+              $dependency = ''
+            }
             foreach ($package in @($basePackages[0], $updatePackages[0])) {
               & .\tools\msix-test-cert.ps1 -Action Sign -Package $package.FullName
             }
@@ -154,7 +162,7 @@ jobs:
               $drives += $driveFull
             }
             & .\tools\msix-smoke.ps1 -Package $basePackages[0].FullName -Update $updatePackages[0].FullName `
-              -IdentityName $identity -Report $report -Dependency $runtime[0].FullName -Drive $drives -DriveOut (Join-Path $base 'drive')
+              -IdentityName $identity -Report $report -Dependency $dependency -Drive $drives -DriveOut (Join-Path $base 'drive')
           }
           finally {
             if ($thumbprint) {

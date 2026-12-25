@@ -57,7 +57,7 @@ try {
       "$($names[$i]) $($delays[$i]) -> $said"
     }
     Write-Output "$($line -join '; ') ($seconds s)"
-    if ($report -match 'Could not be timed') { Write-Output $report }
+    if ($report -match 'WfFixture. .*could not be loaded') { Write-Output $report; throw 'A test add-on did not load, so nothing was measured.' }
   }
   Write-Output "slow found: $found; missed: $missed; false alarms: $falseAlarms; correctly not flagged: $quiet; largest error: $worst ms"
   Set-FoundryValue $app Query ([guid]::NewGuid().ToString('N'))
