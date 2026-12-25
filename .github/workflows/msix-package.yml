@@ -1,8 +1,9 @@
 name: MSIX package
 # Builds Native AOT MSIX packages per architecture. The test flavor uses a local sideload identity and is never
-# uploadable; CI signs it temporarily and smoke-tests x64 install, launch, update and uninstall. ARM64 remains
-# build-only. The store flavor fails closed unless the app has status beta/ready, 'msix' packaging, a Partner Center
-# identity and original artwork. Nothing is submitted here; Microsoft signs Store packages after certification.
+# uploadable; CI signs it temporarily and smoke-tests install, launch, update and uninstall on x64 (package job, on
+# windows-2025) and on ARM64 (job smoke-arm64, on a native windows-11-arm runner). The store flavor fails closed unless
+# the app has status beta/ready, 'msix' packaging, a Partner Center identity and original artwork. Nothing is submitted
+# here; Microsoft signs Store packages after certification.
 on:
   pull_request:
     paths:
@@ -83,8 +84,8 @@ jobs:
           }
           python tools/foundry.py msix $env:SLUG --rid $env:RID --version $env:VERSION --flavor $env:FLAVOR
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build x64 update package for lifecycle smoke
-        if: env.FLAVOR == 'test' && matrix.rid == 'win-x64'
+      - name: Build update package for lifecycle smoke
+        if: env.FLAVOR == 'test'
         shell: pwsh
         run: |
           $parts = $env:VERSION.Split('.')
@@ -163,6 +164,64 @@ jobs:
             }
             Remove-Item $certificatePath -Force -ErrorAction SilentlyContinue
           }
+      - name: Sign ARM64 test packages and stage the installed smoke inputs
+        if: env.FLAVOR == 'test' && matrix.rid == 'win-arm64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # The smoke test runs on a native ARM64 runner (job smoke-arm64). This step only signs the packages and stages
+          # them with the public test certificate and the ARM64 Windows App Runtime. The private key stays in this job.
+          $certificatePath = Join-Path $env:USERPROFILE 'WindowsFoundryLocalTest.cer'
+          $thumbprint = $null
+          try {
+            & .\tools\msix-test-cert.ps1 -Action Create
+            if (-not (Test-Path $certificatePath)) { throw "Test certificate was not exported: $certificatePath" }
+            $thumbprint = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($certificatePath).Thumbprint
+            # The signing check needs the certificate trusted first, as in the x64 step below.
+            $trusted = Import-Certificate -FilePath $certificatePath -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+            if (-not $trusted) { throw 'Could not trust the temporary MSIX test certificate.' }
+
+            $base = Join-Path $PWD "artifacts/$env:SLUG/$env:VERSION/msix-test/win-arm64"
+            $update = Join-Path $PWD "artifacts/$env:SLUG/$env:UPDATE_VERSION/msix-test/win-arm64"
+            $basePackages = @(Get-ChildItem $base -Recurse -Filter '*.msix' -File | Where-Object FullName -notmatch '[\\/]Dependencies[\\/]')
+            $updatePackages = @(Get-ChildItem $update -Recurse -Filter '*.msix' -File | Where-Object FullName -notmatch '[\\/]Dependencies[\\/]')
+            if ($basePackages.Count -ne 1 -or $updatePackages.Count -ne 1) {
+              throw "Expected one package per version; got $($basePackages.Count) and $($updatePackages.Count)."
+            }
+            # The Windows App Runtime framework that the Store would install with the app. Microsoft signs it.
+            $runtime = @(Get-ChildItem $base -Recurse -Filter 'Microsoft.WindowsAppRuntime.*.msix' -File | Where-Object FullName -match '[\\/]Dependencies[\\/]arm64[\\/]')
+            if ($runtime.Count -ne 1) {
+              $found = @(Get-ChildItem $base -Recurse -Filter '*.msix' -File | ForEach-Object { $_.FullName.Substring($base.Length) })
+              throw "Expected one arm64 Windows App Runtime package in the build output, got $($runtime.Count). Found: $($found -join ', ')"
+            }
+            foreach ($package in @($basePackages[0], $updatePackages[0])) {
+              & .\tools\msix-test-cert.ps1 -Action Sign -Package $package.FullName
+            }
+            [xml]$manifest = Get-Content -Raw (Join-Path $base 'stage/Package.appxmanifest')
+            $identity = $manifest.SelectSingleNode("//*[local-name()='Identity']").GetAttribute('Name')
+            if (-not $identity) { throw "Could not read the package identity from $base." }
+            $smoke = Join-Path $PWD 'artifacts/smoke-arm64'
+            New-Item -ItemType Directory -Force -Path $smoke | Out-Null
+            Copy-Item $basePackages[0].FullName (Join-Path $smoke 'base.msix')
+            Copy-Item $updatePackages[0].FullName (Join-Path $smoke 'update.msix')
+            Copy-Item $runtime[0].FullName (Join-Path $smoke 'runtime.msix')
+            Copy-Item $certificatePath (Join-Path $smoke 'trust.cer')
+            [IO.File]::WriteAllText((Join-Path $smoke 'identity.txt'), $identity)
+          }
+          finally {
+            if ($thumbprint) {
+              Remove-Item "Cert:\LocalMachine\TrustedPeople\$thumbprint" -Force -ErrorAction SilentlyContinue
+              Remove-Item "Cert:\CurrentUser\My\$thumbprint" -Force -ErrorAction SilentlyContinue
+            }
+            Remove-Item $certificatePath -Force -ErrorAction SilentlyContinue
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: env.FLAVOR == 'test' && matrix.rid == 'win-arm64'
+        with:
+          name: arm64-smoke-${{ env.SLUG }}-${{ env.VERSION }}
+          path: artifacts/smoke-arm64/*
+          if-no-files-found: error
+          retention-days: 14
       - name: Record final package hashes
         shell: pwsh
         run: |
@@ -183,5 +242,60 @@ jobs:
             artifacts/**/wack-report.xml
             artifacts/**/drive/**
             artifacts/SHA256SUMS.txt
+          if-no-files-found: ignore
+          retention-days: 14
+  smoke-arm64:
+    # Installs, launches, updates and uninstalls the ARM64 test package on a native ARM64 runner. The package job builds
+    # and signs the packages; this job holds no private key. Store flavor runs skip it.
+    needs: package
+    if: ${{ (inputs.flavor || 'test') == 'test' }}
+    runs-on: windows-11-arm
+    timeout-minutes: 45
+    env:
+      SLUG: ${{ inputs.slug || 'reference-counter' }}
+      VERSION: ${{ inputs.version || '0.1.0' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: arm64-smoke-${{ env.SLUG }}-${{ env.VERSION }}
+          path: smoke
+      - name: Install, launch, update, launch and uninstall the ARM64 package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $smoke = Join-Path $PWD 'smoke'
+          $identity = (Get-Content -Raw (Join-Path $smoke 'identity.txt')).Trim()
+          if (-not $identity) { throw 'The package identity is missing from the smoke inputs.' }
+          $trusted = $null
+          $smokeExit = 1
+          try {
+            $trusted = Import-Certificate -FilePath (Join-Path $smoke 'trust.cer') -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+            if (-not $trusted) { throw 'Could not trust the temporary MSIX test certificate.' }
+            Add-AppxPackage -Path (Join-Path $smoke 'runtime.msix')
+            $global:LASTEXITCODE = 0
+            & .\tools\msix-smoke.ps1 -Package (Join-Path $smoke 'base.msix') -Update (Join-Path $smoke 'update.msix') `
+              -IdentityName $identity -Report (Join-Path $smoke 'msix-smoke.json') -Dependency (Join-Path $smoke 'runtime.msix')
+            $smokeExit = $LASTEXITCODE
+          }
+          finally {
+            if ($trusted) { Remove-Item "Cert:\LocalMachine\TrustedPeople\$($trusted.Thumbprint)" -Force -ErrorAction SilentlyContinue }
+          }
+          if ($smokeExit -ne 0) { throw "msix-smoke.ps1 failed with exit code $smokeExit." }
+      - name: Record the ARM64 smoke result
+        if: always()
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD 'smoke/msix-smoke.json'
+          $result = 'no report'
+          if (Test-Path $report) { $result = (Get-Content -Raw $report | ConvertFrom-Json).result }
+          "### ARM64 install, launch, update and uninstall (test package): $result" | Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: msix-smoke-arm64-${{ env.SLUG }}-${{ env.VERSION }}
+          path: smoke/msix-smoke.json
           if-no-files-found: ignore
           retention-days: 14
