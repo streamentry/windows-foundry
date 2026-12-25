@@ -10,7 +10,7 @@ namespace FileOrganizer.Tests;
 /// moved, because reading it downloads it or fails offline. Windows usually hides the placeholder's reparse point from
 /// ordinary apps, so these files are recognised by the Offline and recall attributes.
 /// The tests set the Offline attribute on real NTFS files; the two recall attributes cannot be set by an app, so they
-/// are covered by the attribute check alone. A real OneDrive placeholder has not been tested.
+/// are covered by the attribute check alone. Real Cloud Files placeholders are in CloudFilesPlaceholderTests.
 /// </summary>
 public sealed class CloudPlaceholderTests : IDisposable
 {
@@ -54,6 +54,21 @@ public sealed class CloudPlaceholderTests : IDisposable
     [InlineData(FileAttributes.Archive | Pinned, false)] // "Always keep on this device": content is local
     public void RecognisesFilesWhoseContentIsNotOnThisPc(FileAttributes attributes, bool notLocal) =>
         Assert.Equal(notLocal, Organizer.IsNotLocal(attributes));
+
+    [Fact]
+    public void HiddenFileInTheFilingPlanIsSkippedNotReportedAsGone()
+    {
+        // Not a cloud file: the file exists and is hidden, so the plan must say it was skipped, not that it is gone.
+        string path = Path.Combine(Inbox, "scan.pdf");
+        File.WriteAllText(path, "invoice");
+        File.SetAttributes(path, FileAttributes.Hidden);
+        var invoice = new ConfirmedInvoice("scan.pdf", new string('0', 64), "Contoso Ltd", "INV-7", "2026-03-04", "EUR", "10.00", false);
+
+        var plan = InvoiceFiling.Plan(Inbox, [invoice]);
+        Assert.Equal(ReviewText.Format("DocSkippedSpecial"), plan.Problems["scan.pdf"]);
+        Assert.True(Assert.Single(plan.Moves.Items).Conflict);
+        Assert.True(File.Exists(path));
+    }
 
     [Fact]
     public void OnlineOnlyFileIsLeftOutOfThePreview()

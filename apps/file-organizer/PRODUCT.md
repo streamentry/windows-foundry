@@ -305,7 +305,29 @@ Now one check (`Organizer.IsNotLocal`) is used by the preview, the move journal 
 
 Evidence: new `CloudPlaceholderTests` (13 tests: 8 attribute cases, 5 behaviour cases on real NTFS with the Offline attribute set) pass locally on Windows 11 x64, .NET 10, standard user. Without the fix, 4 of the 5 behaviour tests fail (the reconciliation one already passed). The full Windows test project passed 48 of 49 in the first run; the one failure was a wrong assertion in the new reconciliation test (it counted the fixture's other file), since corrected.
 
-Not covered: a real OneDrive or other cloud-provider placeholder (the recall attributes cannot be set by an app, so they are tested at the attribute check only), the installed app's UI for these cases, and disk full. Release checklist item 2.3 stays open for a real OneDrive placeholder check and disk full.
+Not covered in this section: a real OneDrive or other cloud-provider placeholder. Real Cloud Files placeholders, seen from the app's process, are tested from 2026-12-26 (next section); the OneDrive client itself, the installed app's UI for these cases and disk full remain open under release checklist 2.3.
+
+## Real cloud placeholders seen by the app (2026-12-26)
+Checklist 2.3 asked for a real placeholder, not an attribute set by hand. This run used the Windows Cloud Files API (the mechanism OneDrive uses; no OneDrive account, no OneDrive client) to create one in a test sync root, and checked the app from its own process. New tests: `tests/FileOrganizer.WindowsTests/CloudFilesPlaceholderTests.cs` (7 tests; `CloudPlaceholderTests` gains one hidden-file test). Local run on a Windows 11 build 26300 developer PC, 3 of 3 runs of the 21 cloud and placeholder tests, about 1 s each. Not run on CI yet.
+
+How the test works:
+- A test sync root is registered in a temporary folder with population disabled on the root (`CF_REGISTER_FLAG_DISABLE_ON_DEMAND_POPULATION_ON_ROOT`; without it a listing inside the root waited for the provider, which does not answer population requests). Online-only placeholders are created in it.
+- Every request for a placeholder's content (FETCH_DATA) is counted and never answered, so a read stalls. A check that reads a placeholder therefore fails by its one-minute timeout, and the count shows it.
+- The app's checks run in the test-only child process `FileOrganizer.KillHarness` (`view` commands), not in the process that owns the sync root. The owner process sees more attributes than an ordinary app does (see below).
+- A control test counts a read made by another process, so a count of zero means something.
+
+Results, seen by the app's own process (.NET 10):
+- A real placeholder reports RECALL_ON_DATA_ACCESS and ARCHIVE. It does not report Offline or its reparse point. `Organizer.IsNotLocal` is true, so the recall flags are the check that applies to real placeholders. This confirms the 2026-12-19 fix for the app's process.
+- Preview lists the local files and leaves the placeholders out. Filing and reconciliation skip a placeholder with "Skipped linked, hidden, system or offline file." and do not read it. A move refuses a file that became a placeholder after Preview. Undo leaves a moved file that became a placeholder in place and reports it as needs review. In every check no content request reached the sync root.
+- Fix found on the way: a hidden, system or linked file in the filing plan was reported as "The file is no longer in the folder." (its existence check ran after the excluded-attribute check). `InvoiceFiling.Plan` now reports it as skipped. Test `HiddenFileInTheFilingPlanIsSkippedNotReportedAsGone` failed before the fix and passes after it. Only missing files and folders are now "no longer in the folder".
+- Mutation check (temporary edits, restored and rebuilt afterwards): with the not-local check removed from Preview, the preview test fails; with it removed from the filing plan, the filing test stalls on a read and fails by timeout.
+
+Attributes depend on the process (read this before quoting an attribute):
+- The process that owns a sync root sees Offline, the reparse point (tag 0x9000101A) and sparse as well as the recall flag. The app's runtime does not.
+- PowerShell 5.1 (.NET Framework) shows the reparse point and Offline to other processes, so PowerShell output is not evidence of what the app sees.
+- The OneDrive folder on this PC (`%OneDrive%`) is a cloud reparse point (tag 0x9000701A) in PowerShell, which shows `ReadOnly, Directory, Archive, ReparsePoint`. The app's runtime reads the same folder as `ReadOnly, Directory, Archive` (raw 0x31), and `Organizer.Preview` on the folder returned without an error. Its entry in the parent listing does show the reparse point. A temporary probe made this check (no file was read; its file names were listed in memory and not printed or stored); the probe was removed. This is not a test of OneDrive files: no OneDrive file was previewed, moved or read.
+
+Not covered, so checklist 2.3 stays open for them: the OneDrive client itself (its folder population and its own online-only files, which needs an owner check: make one file online-only in a OneDrive folder and run Preview on that folder); a Store-signed package; ARM64 and CI (not run there yet); a physical PC.
 
 ## Process kill at each journal boundary (2026-12-19)
 New `ProcessKillTests` (10 tests, in `FileOrganizer.WindowsTests`) replace simulated exceptions with a real kill. A test-only child process, `tests/FileOrganizer.KillHarness` (never shipped), runs the real move journal on a real NTFS folder with three files and pauses at every journal boundary. The test terminates it from outside at the chosen boundary (`Process.Kill`, which calls TerminateProcess, so no `finally` block or flush runs in the child). Recovery then runs in the test process, which is a different process, as after a restart.

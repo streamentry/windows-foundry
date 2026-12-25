@@ -117,8 +117,10 @@ public static partial class InvoiceFiling
             string source = Path.Combine(root, invoice.File);
             var info = new FileInfo(source);
             string? reason = null;
-            if (!info.Exists || (info.Attributes & (Organizer.Excluded | FileAttributes.Directory)) != 0) reason = ReviewText.Format("FilingGone");
-            else if (Organizer.IsNotLocal(info.Attributes)) reason = ReviewText.Format("DocSkippedSpecial");
+            // A file that exists but is hidden, system, linked or not on this PC is skipped with its own reason; only a
+            // missing file is reported as gone.
+            if (!info.Exists || (info.Attributes & FileAttributes.Directory) != 0) reason = ReviewText.Format("FilingGone");
+            else if ((info.Attributes & (Organizer.Excluded | Organizer.NotLocal)) != 0) reason = ReviewText.Format("DocSkippedSpecial");
             else if (!Hash(source).Equals(invoice.Sha256, StringComparison.OrdinalIgnoreCase)) reason = ReviewText.Format("FilingChanged");
             else if (taken.TryGetValue(Path.ChangeExtension(destination, null), out var others))
                 reason = ReviewText.Format("FilingSameName", string.Join(", ", others.Where(o => o != invoice.File)));
