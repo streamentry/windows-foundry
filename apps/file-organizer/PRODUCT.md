@@ -433,6 +433,32 @@ Found here and fixed on 2026-12-21 (see [Confirm form opens at its title](#confi
 
 Not covered: 150% and 200% scale (the runner's display is fixed at 96 dpi; changing it needs a sign-out or an undocumented API), the other three high contrast themes, Narrator speech, the overflow menu in a narrow window, and a Windows 11 PC (the local desktop was locked during this run).
 
+## High contrast schemes (2026-12-25)
+
+`tests/ui/themes.ps1` now checks all four Windows high contrast schemes, not only High Contrast Black: High Contrast Black, High Contrast White, High Contrast #1 and High Contrast #2. In each scheme the checks are the ones from 2026-12-21: the window is drawn only in system colors (blend and filled-area rules), every control has an accessible name, and the confirm form shows its title and all five fields with focus in the form. Light (median luminance 1.0) and Dark (0.0) are unchanged.
+
+A scheme must be the one asked for. Before the window checks, the drive compares the window and window text system colors with the `Window` and `WindowText` values in that scheme's own theme file (`%WINDIR%\Resources\Ease of Access Themes\hcblack.theme`, `hcwhite.theme`, `hc1.theme`, `hc2.theme`), so a silent fallback to Black fails.
+
+How the scheme is set took three runs on GitHub's Windows runner (`ui-capture.yml`, published x64 exe):
+- [51700371596](https://github.com/streamentry/windows-foundry/actions/runs/51700371596) (commit e8c5df8, failed): High Contrast Black applied. White, #1 and #2 kept Black's colors, so the scheme name passed in `lpszDefaultScheme` was ignored.
+- [51701060167](https://github.com/streamentry/windows-foundry/actions/runs/51701060167) (commit c91e8bb, failed): the drive cleared the recorded `High Contrast Scheme` value before each scheme. Windows recorded "High Contrast Black" again and kept Black's colors.
+- [51701658932](https://github.com/streamentry/windows-foundry/actions/runs/51701658932) (commit 32d8fde, passed: "PASS: light, dark and high contrast in 6 modes (all four schemes)"): The drive now turns high contrast off, writes both values, then turns it on. It tries both values cleared first, then both set to the scheme's name. In this run the cleared attempt applied High Contrast Black, the first scheme, and failed for the later ones, which the named attempt then applied (White, #1 and #2). Both values are restored afterwards; they were empty on the runner before the run. How Windows reads the two values is inferred from these runs and is not documented by Microsoft: it appears to read both when high contrast turns on, and to use the name in `lpszDefaultScheme` only while the values are empty and no scheme was applied earlier in the session.
+
+Result of run 51701658932 (`themes.json` in the artifact `ui-capture-file-organizer`; Windows NT 10.0.26100.0, the windows-2025 runner image, AMD64, 96 dpi, en-US):
+
+| Scheme | Colors after activation (window / window text) | Attempt that applied | Off-palette pixels | Filled off-palette areas |
+| --- | --- | --- | --- | --- |
+| High Contrast Black | #202020 / #FFFFFF, matches `hcblack.theme` | cleared | 0.014% | under 0.001% |
+| High Contrast White | #FFFAEF / #3D3D3D, matches `hcwhite.theme` | name | 0.02% | under 0.001% |
+| High Contrast #1 | #2D3236 / #FFFFFF, matches `hc1.theme` | name | 0% | under 0.001% |
+| High Contrast #2 | #000000 / #FFFFFF, matches `hc2.theme` | name | 0.01% | under 0.001% |
+
+The limit is still 0.5% of pixels and no filled off-palette area. The remaining off-palette pixels are the same greens as in the 2026-12-21 Black run, which were the app icon in the title bar there. Every mode had 0 unnamed controls, the title and all five fields on screen, and focus on Confirm.
+
+Finding for owner review, not changed here: in the High Contrast Black, White and #1 captures the page background is black, while the controls take the scheme's own Window color. In High Contrast White the window shows dark text on cream panels over a black page (`themes/highcontrast-white.png` in the artifact). The text is readable, and the drive does not judge the page background. The app sets no page color (its XAML and code have no fixed colors), so the black comes from the framework's default page background. Whether the page should take the scheme's own background is a design decision for [DESIGN.md](DESIGN.md).
+
+Not covered: Narrator speech order; 150% and 200% scale (the runner's display is fixed at 96 dpi); window sizes other than the 1040 × 736 capture under each scheme; a Windows 11 PC. The drive changes a per-user high contrast setting, so it was not run on this PC (it refuses to run outside GitHub Actions without `-AllowSystemChanges`). Locally, the edited script parsed with 0 errors under Windows PowerShell 5.1, its refusal path exits 1 and changes nothing, and its read-only helpers parsed the four theme files (Window and WindowText as expected) and read this PC's values (both empty).
+
 ## Confirm form opens at its title (2026-12-21)
 
 Problem: with invoices read, the confirm form opened scrolled down at 720 px window height, so the invoice's title and the help text were cut off. Cause: focus goes to the first empty field or, when every value is pre-filled, to Confirm and next. Confirm sat at the bottom of the scrolling panel, below the help text and five fields; the panel is 417 px tall at 720 px, too short for all of it, so focusing Confirm scrolled the title away.
@@ -662,6 +688,35 @@ Earlier runs on this branch failed before the app launched, and the drive was fi
 Limits, to state with this result: the published exe, unsigned and copied rather than installed. The account did not install the package, and its first launch is a cold start for that account's profile, not a fresh install. One GitHub runner, x64, 96 dpi, with an administrator session that created the account. The block covers this executable's own connections; the drive does not watch sockets. Not covered: the signed or Store-signed package, an installed package run as a standard user, ARM64, a release candidate with its telemetry endpoint allowed, an unreachable update endpoint (the source has no update check) and real OneDrive folders.
 
 Local checks on this PC, 2026-12-24: `foundry validate` passes (19 apps); `tools/tests` 46 OK; `foundry check file-organizer` exits 0 (155 core and 59 Windows tests pass). Both drives parse with 0 errors. Run unelevated in Windows PowerShell 5.1, both modes refuse before any change, write `result: failed` to their summary, and leave no account and no firewall rule.
+
+## Networking blocked, standard user, installed x64 test package (2026-12-25)
+
+Release checklist item 3 (ROADMAP, offline release checks: "a standard user account under the block", on the installed package). `tests/ui/networking-blocked-installed-standard-user.ps1` is the drive that `msix-package.yml` runs through `tools/msix-smoke.ps1 -Drive`, between the first launch and the in-place update. It calls `tests/ui/networking-blocked.ps1 -StandardUser -AppUserModelId`, which runs the flow and checks of the 2026-12-22 installed-package drive, with every launch made by a temporary local account that is not an administrator. Run it from a branch with:
+
+```powershell
+gh workflow run msix-package.yml --ref <branch> -f slug=file-organizer -f version=0.1.0 -f flavor=test -f drive=apps/file-organizer/tests/ui/networking-blocked-installed-standard-user.ps1
+```
+
+What the installed standard-user variant adds. It uses the same account helpers as the 2026-12-24 outbound run (`tools/uitest/FoundryAccount.psm1`):
+- The account `FoStd<8 hex>` is not an administrator and has a random password, kept in memory. The package installed for the administrator is registered for the account from its installed folder, dependencies first (the Windows App Runtime framework, then the app). Nothing is copied.
+- A worker process runs as the account and stays logged on for the whole drive. The control request, every activation and the removal of the registration are sent to it as jobs, because the registration and the activation work only while the account's logon session is open.
+- The control runs curl.exe as the account, inside the worker: `https://github.com` is reached (exit 0), stopped by a block rule for curl's path (exit 7), and reached again once the rule is removed (exit 0).
+- The block rule names the installed executable under `C:\Program Files\WindowsApps\`. Each launch is activated in the worker's session and the process owner is checked to be the account.
+- After filing, the move journal must be in the account's own `%LOCALAPPDATA%`. The drive also records whether it is in the package's `LocalCache` (`runAs.journalInPackageLocalCache`).
+
+Result: passed in [run 51668738996](https://github.com/streamentry/windows-foundry/actions/runs/51668738996) (commit 47ebe33, `msix-package.yml`, test-flavor x64 package, Windows Server 2025 runner, 96 dpi). The drive exited 0 (`PASS installed drive networking-blocked-installed-standard-user.ps1: exit=0`). The smoke test also passed the signatures, install, launch, the in-place update from 0.1.0.0 to 0.1.1.0 and uninstall. The optional WACK test "Blocked executables" failed again, as in earlier runs; it is not analysed here. The ARM64 package built in the same run and was not installed. From the drive's `networking-blocked.json` (artifact `msix-test-file-organizer-0.1.0-win-x64`):
+- Control as the account: exits 0, 7 and 0. The rule names the installed executable.
+- The app process ran as the account (`processUser`). The activation method was `Invoke-CommandInDesktopPackage`: `IApplicationActivationManager` failed with 0x80070520 in the worker, as in the 2026-12-24 run. The app's first launch took 2.2 s (`startupMs` 2172).
+- Profile: it did not exist before the worker started and existed after it (`profileBeforeWorkerStart: false`, `profileAfterWorkerStart: true`). The worker's logon creates it, so this is not a cold start of the account's profile.
+- Journal: after filing it was in the package's `LocalCache` for the account, under `C:\Users\FoStd...\AppData\Local\Packages\WindowsFoundry.LocalTest.FileOrganizer_kg29vda0cvs3c\LocalCache\Local\WindowsFoundry\file-organizer\move-journal\` (`journalInPackageLocalCache: true`). Both undo steps worked from it.
+- Four launches under the block: the first filed 6 invoices and saved both CSV files; the second undid the filing; the third moved the files and undid the move; the fourth found nothing to restore. Every file was back at its original path with its original SHA-256, and the handoff CSV named all 6 suppliers (`suppliersInHandoff: 6`).
+- Cleanup: the app was removed for the account (`removedForAccount`). The Windows App Runtime framework stayed registered for the account (`keptForAccount`, "package ... is in use"). The account and its profile were removed (`accountRemoved`, `profileRemoved`: both true), and the firewall rules were removed (`rulesRemoved: true`).
+
+Decision on the kept framework (item 3.1, 2026-12-25): no check is added in this run. The registration is per-user state of an account that is removed with its profile on a runner that is destroyed after the job, and the only check possible after the profile is gone would query a deleted account's SID, which cannot be tested without another CI iteration. The kept framework is therefore recorded, not verified gone. A real check would query the account's registrations before the profile is removed, after the framework can be removed. That stays open.
+
+Limits, to state with this result: the test-flavor package, signed with a temporary local certificate, not the signed or Store package; one GitHub runner, x64, 96 dpi; the block covers this executable only, and the drive does not watch sockets (outbound-traffic runs cover that); the profile was created by the worker's logon, not a cold start; the Windows App Runtime framework was kept, not verified gone. Not covered: the signed or Store-signed package, ARM64 (built, not run), an unreachable update endpoint (the source has no update check) and real OneDrive folders.
+
+Local checks on this PC, 2026-12-25: `foundry validate` passes (20 apps); `tools/tests` 48 OK; `foundry affected --base origin/main` lists `file-organizer`; `foundry check file-organizer` exits 0 (build 0 warnings and 0 errors; 155 core and 59 Windows tests pass). The drive parses with 0 errors under Windows PowerShell 5.1. Run without an elevated session (`networking-blocked.ps1` with the same arguments, in Windows PowerShell 5.1), it stops before any change: exit 1, `result: failed` in its summary, no firewall rule and no `FoStd` account left on this PC.
 
 ## Disk full on a 64 MB NTFS volume (2026-12-23)
 Release checklist item 2.3, the disk-full half. New drive `tests/ui/disk-full.ps1` attaches a 64 MB fixed virtual disk on a free drive letter, formats it NTFS and fills it with zeros in shrinking chunks until a write is refused. It is a positive control: a 64 KB write must be refused, or the run fails. The invoice task then runs through the app's window on that volume, in three launches:

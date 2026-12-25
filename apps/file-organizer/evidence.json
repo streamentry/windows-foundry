@@ -269,11 +269,27 @@
       "public": false
     },
     {
+      "id": "networking-blocked-installed-standard-user",
+      "result": "Installed x64 test package, every launch made by a temporary standard account with the installed executable blocked by a firewall rule: 6 invoices filed, filing and move undone, every file restored with its original SHA-256, handoff CSV naming all 6 suppliers. The control as the account exited 0, 7 and 0 (run 51668738996, commit 47ebe33).",
+      "caveat": "Test-flavor package signed with a temporary local certificate, not the signed or Store package. One x64 runner at 96 dpi. The worker's logon created the profile before the first launch, so this is not a cold start. The Windows App Runtime framework stayed registered for the account and was not verified gone. ARM64 built, not run. The drive does not watch sockets.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#networking-blocked-standard-user-installed-x64-test-package-2026-12-25",
+      "public": false
+    },
+    {
       "id": "outbound-traffic-installed-standard-user",
       "result": "Installed x64 test package, run through a temporary standard account: the app ran with its package identity and opened no app socket through the invoice flow (run 51646838766, commit 4e45950). The published exe as a standard account (run 51649307190) and networking blocked as a standard user (run 51648717937) pass on the same head.",
       "caveat": "Test-flavor package signed with a temporary local certificate, not the signed or Store package. The account's worker was refused shell and COM activation, so Invoke-CommandInDesktopPackage started the app. Journal location not recorded. Framework registration kept, not verified gone. ARM64 built, not run.",
       "date": "2026-12-24",
       "source": "PRODUCT.md#outbound-traffic-as-a-standard-user-installed-x64-test-package-2026-12-24",
+      "public": false
+    },
+    {
+      "id": "high-contrast-schemes",
+      "result": "All four Windows high contrast schemes apply and pass the checks on GitHub's Windows runner: each window and window text color matches its own theme file, the window uses only system colors (0% to 0.02% off-palette pixels), every control is named, and the confirm form shows its title and five fields (run 51701658932).",
+      "caveat": "Windows NT 10.0.26100.0 image (windows-2025), 96 dpi, en-US, one window size, synthetic invoices, unpackaged x64 Native AOT exe without telemetry values. Page background black in the captures (framework default). Narrator and 150%/200% scale not covered; no Windows 11 PC run.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#high-contrast-schemes-2026-12-25",
       "public": false
     }
   ]
