@@ -1057,3 +1057,13 @@ Trade-off for owner review: compact spacing gives 12 px page margins and column 
 Local, this PC (final head 50f30d7): `foundry validate` passes (20 apps); `tools/tests` 48 OK; `foundry check file-organizer`: build 0 warnings and 0 errors, 155 core and 59 Windows tests pass, exit 0.
 
 Store: the submitted build (In certification since 2026-12-24, see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)) predates this layout change. The listing text is unchanged, and the Store screenshots were not recaptured. Partner Center was not checked this run.
+
+## Windows App Certification Kit, test package (2026-12-25)
+Run [51668738996](https://github.com/streamentry/windows-foundry/actions/runs/51668738996) (`msix-package.yml`, test flavor, x64, commit 47ebe33) ran the Windows App Certification Kit (`tools/wack.ps1`) on the test package. Its `wack-report.xml` has 24 tests and the overall result is **PASS**. One optional test failed, "Blocked executables". Optional tests do not change the overall result. The 2026-12-22 installed-package run also had an optional "General metadata correctness" failure; this run did not.
+
+"Blocked executables" reports four messages:
+- `Microsoft.WindowsAppRuntime.Bootstrap.dll` refers to `shell32.dll!ShellExecuteExW`. That file belongs to the Windows App SDK runtime the package depends on, not to app code.
+- `FileOrganizer.App.exe` refers to `csI`, `cMD` and `MSBuild`. A case-insensitive scan of the exe's bytes (ASCII and UTF-16) finds these only inside longer text: `csI` and `cMD` inside binary data, `cmd` inside .NET globalization tables (encoding and culture names), and `MSBuild` inside CsWinRT generator text ("... MSBuild property is not being set ..."). The scan is a substring check, not a review of call sites.
+- A recursive search finds no `cmd`, `csi` or `MSBuild` in `apps/file-organizer/src`. The only mention in the app's compiled inputs is an XML doc comment in `libs/Foundry.Telemetry/FoundryTelemetry.cs`, and comments are not compiled into the exe.
+
+Not fixed. The test is informational for the test flavor. Not verified: whether the Store's certification runs this test, and how it would weigh the messages. Owner decision: whether to change anything before a resubmission.

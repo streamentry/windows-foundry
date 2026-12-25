@@ -612,3 +612,7 @@ Entry format:
 - Store: unchanged (`file-organizer` in certification per the tracker; not re-checked this run).
 - Owner action needed: none new; the owner list in the 08:11 entry stands.
 - Next run: the kept-framework check from the 08:11 entry (the 04:11 decision), unless the owner has answered the page-background question first.
+
+## 2026-12-25 12:12 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list --state open` showed no open idea-loop PR (only #116, `release/store-first-submissions`, another session's Explorer Doctor work, not touched); the newest entry was DONE (2026-12-25 08:45). No entry was IN PROGRESS. Fetched origin over HTTPS (origin/main 0ef32d3; the `origin` remote still uses SSH). Worked in worktree `C:\Users\vieth\Documents\rlm\wf-loop-1225i`, branch `idea-loop/2026-12-25-invoice-inbox-arm64-smoke`. The main checkout (branch `site/i18n-batch1`) has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) ARM64 installed run (checklist 2.2, 3, 6): an ARM64 smoke job on a `windows-11-arm` runner. Focus app; extension of existing work, no registry record. PR #118 (branch above).

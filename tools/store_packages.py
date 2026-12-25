@@ -3,7 +3,8 @@
     python tools/store_packages.py <slug> --test-run <run id> --store-run <run id> --out <folder outside the repo>
 
 Both runs are `msix-package.yml` runs of the same commit: the test flavor proves install, launch, update, uninstall and
-the Windows App Certification Kit on x64; the store flavor produces the files to upload. Every check fails closed.
+the Windows App Certification Kit on x64, and install, launch, update and uninstall on ARM64; the store flavor produces
+the files to upload. Every check fails closed.
 Writes <slug>-x64.msixupload and <slug>-arm64.msixupload. Needs the GitHub CLI, signed in.
 """
 import argparse
@@ -37,8 +38,9 @@ def check_log(log):
     problems = re.findall(r"FAIL  .*", log)
     if "WACK overall result: PASS" not in log:
         problems.append("no WACK overall PASS")
-    if not re.search(r"PASS  uninstall", log):
-        problems.append("the smoke test did not reach uninstall")
+    # One smoke test runs for x64 and one for ARM64 (job smoke-arm64); both must reach uninstall.
+    if len(re.findall(r"PASS  uninstall", log)) < 2:
+        problems.append("the smoke test did not reach uninstall on both x64 and ARM64")
     return problems
 
 
