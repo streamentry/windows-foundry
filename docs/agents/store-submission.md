@@ -32,7 +32,7 @@ python tools/store_packages.py <slug> --test-run <id> --store-run <id> --out <fo
 - One run takes about 10 minutes and only a few run at once: 34 runs took about 35 minutes. Start the next app's forms meanwhile.
 - `store_packages.py` prints READY only when both runs passed, the smoke test reached uninstall, the certification kit passed, and each package is this app's, intact, complete and under 10 MB.
 - 10 MB is the limit of the browser upload tools, not of the Store. Packages are about 4 to 6 MB because they use Microsoft's shared Windows App Runtime.
-- ARM64 is only built, never run, in CI. Say so when you report.
+- The test flavor's ARM64 package is installed, launched, updated and uninstalled in CI on a `windows-11-arm` runner (job `smoke-arm64`; a virtual machine, with no UI drive). The store flavor's ARM64 package is only built, never run. Say so when you report.
 
 ## 4. Fill in the submission
 

@@ -1059,11 +1059,32 @@ Local, this PC (final head 50f30d7): `foundry validate` passes (20 apps); `tools
 Store: the submitted build (In certification since 2026-12-24, see the [tracker](../../docs/STORE_RELEASE_TRACKER.md)) predates this layout change. The listing text is unchanged, and the Store screenshots were not recaptured. Partner Center was not checked this run.
 
 ## Windows App Certification Kit, test package (2026-12-25)
-Run [51668738996](https://github.com/streamentry/windows-foundry/actions/runs/51668738996) (`msix-package.yml`, test flavor, x64, commit 47ebe33) ran the Windows App Certification Kit (`tools/wack.ps1`) on the test package. Its `wack-report.xml` has 24 tests and the overall result is **PASS**. One optional test failed, "Blocked executables". Optional tests do not change the overall result. The 2026-12-22 installed-package run also had an optional "General metadata correctness" failure; this run did not.
+Run [51668738996](https://github.com/streamentry/windows-foundry/actions/runs/51668738996) (`msix-package.yml`, test flavor, x64, commit 47ebe33) ran the Windows App Certification Kit (`tools/wack.ps1`) on the test package. Its `wack-report.xml` has 24 tests and the overall result is **PASS**. One optional test failed, "Blocked executables". Optional tests do not change the overall result. The same test failed again on the latest file-organizer test package, run [51733031553](https://github.com/streamentry/windows-foundry/actions/runs/51733031553) (commit ff3b4ec), with overall PASS and the same framework message; its app-exe messages name a different byte sequence, `CDb`, in place of `cMD`. The 2026-12-22 installed-package run also had an optional "General metadata correctness" failure; neither 2026-12-25 run showed it.
 
 "Blocked executables" reports four messages:
 - `Microsoft.WindowsAppRuntime.Bootstrap.dll` refers to `shell32.dll!ShellExecuteExW`. That file belongs to the Windows App SDK runtime the package depends on, not to app code.
-- `FileOrganizer.App.exe` refers to `csI`, `cMD` and `MSBuild`. A case-insensitive scan of the exe's bytes (ASCII and UTF-16) finds these only inside longer text: `csI` and `cMD` inside binary data, `cmd` inside .NET globalization tables (encoding and culture names), and `MSBuild` inside CsWinRT generator text ("... MSBuild property is not being set ..."). The scan is a substring check, not a review of call sites.
+- `FileOrganizer.App.exe` refers to `csI`, `cMD` (run 51668738996) or `CDb` (run 51733031553), and `MSBuild`. A case-insensitive scan of the exe's bytes (ASCII and UTF-16) finds these only inside longer data: `csI` in an encoding-name table (`csisolatin1`) and in binary data, `cMD` and `CDb` inside x64 code and binary data, `cmd` inside .NET globalization tables, and `MSBuild` inside CsWinRT generator text ("... MSBuild property is not being set ..."). The hit set changes between builds, which fits incidental byte matches. The scan is a substring check, not a review of call sites.
 - A recursive search finds no `cmd`, `csi` or `MSBuild` in `apps/file-organizer/src`. The only mention in the app's compiled inputs is an XML doc comment in `libs/Foundry.Telemetry/FoundryTelemetry.cs`, and comments are not compiled into the exe.
 
 Not fixed. The test is informational for the test flavor. Not verified: whether the Store's certification runs this test, and how it would weigh the messages. Owner decision: whether to change anything before a resubmission.
+
+## ARM64 installed smoke test (2026-12-25)
+Before this change the ARM64 test package was built in CI and never installed or launched. `msix-package.yml` now builds and signs the ARM64 update package in every test-flavor run. Job `smoke-arm64` runs on a `windows-11-arm` runner and calls `tools/msix-smoke.ps1`: it installs the base package, launches it, updates it to the next patch version, launches it again and uninstalls it. The package job keeps the signing key; the smoke job receives the packages, the public test certificate and the identity name only.
+
+Result, file-organizer 0.1.0, test flavor, [run 51733031553](https://github.com/streamentry/windows-foundry/actions/runs/51733031553) (commit ff3b4ec): `smoke-arm64` passed. The report (`msix-smoke.json`) records Microsoft Windows 11 Enterprise 10.0.26200 and arch ARM64, and:
+- both packages' signatures are valid;
+- install: status Ok;
+- launch 0.1.0.0: "Invoice Inbox" (pid 4868), responding after 2 s;
+- update in place, 0.1.0.0 to 0.1.1.0;
+- launch 0.1.1.0 (pid 2112), responding after 2 s;
+- uninstall: no longer registered for this user.
+
+The same run's x64 row passed `foundry check` (155 core and 59 Windows tests), the Windows App Certification Kit overall result, and its own install, launch, update and uninstall. The ARM64 row passed the same `foundry check`. Foundry CI passed on the same commit (run [51733038607](https://github.com/streamentry/windows-foundry/actions/runs/51733038607)).
+
+Reference-counter on pull request #118, [run 51733038525](https://github.com/streamentry/windows-foundry/actions/runs/51733038525) (same commit): its ARM64 smoke test passed as well.
+
+Earlier failure, fixed in the same PR: [run 51732146880](https://github.com/streamentry/windows-foundry/actions/runs/51732146880) (commit 2a976f3) reached the install step on the ARM64 runner and stopped there. `Add-AppxPackage` refused the Windows App Runtime package that the job pre-installed (`0x80073D06`): the image already had 2.7.2.0, which is newer than the 2.7.0.0 copy. The pre-install is now best effort (commit eeb76c7). The app installs against the runtime that is present, and if none is present the install step fails.
+
+Limits: a GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 device. The smoke test checks signatures, install, launch and responsiveness after 2 s. It runs no UI drive, so the kill, networking and outbound drives have not run on ARM64, and no socket was captured on ARM64. The package is signed with the temporary CI test certificate, not with the Store's certificate.
+
+Store: no app code changed. The store flavor does not run the smoke job, and the store package build is unchanged. `tools/store_packages.py` now reports READY only when both smoke tests reach uninstall.
