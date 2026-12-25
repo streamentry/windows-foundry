@@ -1114,3 +1114,49 @@ The same run's x64 installed package passed the same drive: its smoke report is 
 Limits, to state with this result: a GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 device. The package is signed with the temporary CI test certificate, not with the Store's certificate. The drive ran on the installed first version before the in-place update, so the update itself was not interrupted. Only `kill-mid-batch.ps1` has run on ARM64: the kill during invoice filing (`kill-mid-filing.ps1`) and the networking-blocked and outbound drives have not, and no socket was captured on ARM64.
 
 Store: no app code changed, and the store flavor is unchanged. Checklist 2.2 stays open for the kill during invoice filing on ARM64 and for the Store-signed package.
+
+## ARM64 installed kill during invoice filing (2026-12-25)
+`tests/ui/kill-mid-filing.ps1` (release checklist 2.2, the filing path: renaming into `Filed\YYYY-MM` through the same journal) runs against the installed test package on both architectures, through `msix-package.yml` with `drive=apps/file-organizer/tests/ui/kill-mid-filing.ps1`. This run used `main` at 5941b3f, which carries no app code change since [PR #120](https://github.com/streamentry/windows-foundry/pull/120).
+
+Result, file-organizer 0.1.0, test flavor, [run 51790488818](https://github.com/streamentry/windows-foundry/actions/runs/51790488818), `workflow_dispatch` on `main`: all three jobs passed. The ARM64 smoke report (`msix-smoke.json`, artifact `msix-smoke-arm64-file-organizer-0.1.0`) records Microsoft Windows 11 Enterprise 10.0.26200 and arch ARM64, and every step is ok:
+- both packages' signatures are valid; install: status Ok;
+- launch 0.1.0.0, responsive after 2 s;
+- `installed drive kill-mid-filing.ps1`: exit 0;
+- update in place, 0.1.0.0 to 0.1.1.0; launch 0.1.1.0, responsive after 2 s;
+- uninstall: no longer registered for this user.
+
+The drive summary (`drive/kill-mid-filing.json`) reports `passed` with no failure for 250 invoices in a synthetic inbox, and `supplierMemoryChanged: false`:
+- filing was killed with 101 invoices filed and 149 at their original names; recovery offered "Interrupted batch: 101 recoverable; 0 need manual review.";
+- the undo was killed with 41 filed and 209 at their original names; recovery offered "Interrupted batch: 41 recoverable; 0 need manual review.";
+- the undo then finished, with all 250 at their original names;
+- filing all 250 again was offered as "Batch: 250 recoverable; 0 need manual review.", and its undo restored all 250.
+
+The x64 installed package in the same run passed the same drive: its smoke report is `pass` and its drive summary is `passed` for 250 invoices (artifact `msix-test-file-organizer-0.1.0-win-x64`, Windows Server 2025 build 10.0.26100, AMD64). Its kills fell at 102 and 44 filed, and recovery offered 102 and 44 with 0 for review.
+
+After every step each invoice was at exactly one of its two paths with its original SHA-256; the drive fails the run otherwise. The journal was in the package's `LocalCache` on both architectures (the summary's `journal` path).
+
+Limits, to state with this result: a GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 device. The package is signed with the temporary CI test certificate, not with the Store's certificate. The drive ran on the installed first version before the in-place update, so the update itself was not interrupted. Power loss and disk write caching are not covered.
+
+Store: no app code changed for this result, and the store flavor is unchanged. The kill during invoice filing now passes on the installed ARM64 test package (a virtual machine); checklist 2.2 stays open for the Store-signed package.
+
+## ARM64 installed networking blocked (2026-12-25)
+Checklist item 3 on the installed package, on ARM64: `tests/ui/networking-blocked.ps1` (every launch by the administrator) and `tests/ui/networking-blocked-installed-standard-user.ps1` (every launch by a temporary standard account, through the account's worker). Both run through `tools/msix-smoke.ps1 -Drive` in `msix-package.yml`, between the installed first version's first launch and the in-place update. The app's executable is blocked by a firewall rule before its first launch, and a `curl.exe` control proves the block first.
+
+Runs (test flavor, file-organizer 0.1.0, installed, then updated in place to 0.1.1.0):
+- [Run 51790681530](https://github.com/streamentry/windows-foundry/actions/runs/51790681530), head e6812f8: both drives exited 0 on both packages and both smoke reports passed. The admin and standard-user drives both wrote `networking-blocked.json`, so the second summary replaced the first. The kept summary is the standard-user one.
+- [Run 51792513185](https://github.com/streamentry/windows-foundry/actions/runs/51792513185), head eeb6b20: the verification run after the fix below. Both smoke reports passed, both drives exited 0, and both summaries are kept, as `networking-blocked.json` (admin) and `networking-blocked-standard-user.json` (standard user). The product code is the same as `origin/main` 5941b3f; only the test drive changed.
+
+Results, from the verification run's summaries:
+- ARM64 (Windows 11 build 26200, arch ARM64), admin drive: passed. Control exits 0, 7 and 0, so the block stopped `curl.exe` and the restore let it through again; 6 of 6 suppliers in the handoff CSV; the rule removed.
+- ARM64, standard user: passed. The control, made as the account, exits 0, 7 and 0; the app ran as the account; its profile did not exist before the worker's logon and was removed afterwards with the account; the journal was in the account's package `LocalCache`; 6 of 6 suppliers; the rules and the account removed.
+- x64 (Windows Server 2025 build 10.0.26100), admin drive and standard-user drive: both passed with the same checks and numbers.
+
+Standard-user activation: `IApplicationActivationManager` was refused for the account (0x80070520, no logon session), so `Invoke-CommandInDesktopPackage` started the app, as on x64 ([networking, installed x64](#networking-blocked-standard-user-installed-x64-test-package-2026-12-25)).
+
+Kept framework: the Windows App Runtime package registered for the account stayed "in use" when the account was removed. On ARM64 that is the x86 build, 2.7.2.0. The summary records it under `keptForAccount`; it is not verified gone, the same open point as on x64.
+
+The fix made in this run: the admin and standard-user drives both wrote `networking-blocked.json`, so a smoke run with both lost the admin summary. In standard-user mode the drive now writes `networking-blocked-standard-user.json`. Checked unelevated: it refuses with exit 1 before any change and writes that name. The outbound drives have the same pattern (`outbound-traffic.json` in both modes); they are not run together yet, so no change was made to them.
+
+Limits, to state with this result: a GitHub-hosted `windows-11-arm` runner is a virtual machine, not a physical ARM64 device. The package is signed with the temporary CI test certificate, not the Store-signed package. The drive does not watch sockets, so there is no ARM64 socket result; the outbound drive has not run on ARM64.
+
+Store: no app code change for the listing, and the Store version is unchanged. Checklist item 3 stays open for the signed package and for the outbound drive on ARM64.

@@ -315,6 +315,22 @@
       "date": "2026-12-25",
       "source": "PRODUCT.md#arm64-installed-kill-drive-2026-12-25",
       "public": false
+    },
+    {
+      "id": "arm64-installed-kill-mid-filing",
+      "result": "kill-mid-filing.ps1 passed on the installed ARM64 test package on GitHub's windows-11-arm runner (Windows 11 build 26200): filing killed at 101 of 250 invoices, all 101 recovered; undo killed at 41, all 41 recovered; undo finished; filing of 250 again, undone. Every invoice at one of its two paths, original SHA-256. The installed x64 package passed in the same run (51790488818, commit 5941b3f).",
+      "caveat": "A GitHub-hosted ARM64 virtual machine, not a physical ARM64 device. Signed with a temporary CI test certificate, not the Store-signed package. The drive ran on the installed first version before the in-place update, so the update was not interrupted. Power loss and disk write caching are not covered.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#arm64-installed-kill-during-invoice-filing-2026-12-25",
+      "public": false
+    },
+    {
+      "id": "arm64-installed-networking-blocked",
+      "result": "networking-blocked.ps1 (administrator) and networking-blocked-installed-standard-user.ps1 passed on the installed ARM64 test package on GitHub's windows-11-arm runner: control 0, 7, 0; 6 of 6 suppliers in the handoff CSV; every file back at its original SHA-256. The installed x64 package passed both (run 51792513185, commit eeb6b20).",
+      "caveat": "A GitHub-hosted ARM64 virtual machine, not a physical device. Signed with a temporary CI test certificate, not the Store-signed package. The drive does not watch sockets, so there is no ARM64 socket result. The Windows App Runtime framework registered for the account stayed registered and was not verified gone.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#arm64-installed-networking-blocked-2026-12-25",
+      "public": false
     }
   ]
 }
