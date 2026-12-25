@@ -125,7 +125,7 @@ Evidence IDs are in [evidence.json](../../evidence.json). Every result there is 
 | Faster than Explorer or the named organizers; saves a percentage of time | Do not use | No timed comparison has been run (checklist 1). The keystroke count (72 against 267) is one synthetic inbox, not a timed study. | Checklist 1 benchmark. |
 | Accurate extraction; a percentage of correct values | Do not use | The ≥99% auto-proposal gate was withdrawn after the GitHub runner's OCR misread values (PRODUCT.md, negative results). | None while withdrawn. |
 | Trusted or used by bookkeepers; testimonials | Do not use | No bookkeeper sessions have been run (brief 05). | Checklist 1. |
-| Works on ARM64 | Held | ARM64 is built in CI, never installed or launched (checklist 2). | Checklist 2. |
+| Works on ARM64 | Held | The ARM64 test package installs, launches, updates and uninstalls on a GitHub windows-11-arm runner (virtual machine, smoke only, 2026-12-25). The drives, networking, a physical ARM64 PC and the Store package have not run (checklist 2 and 3). | Checklist 2, 3 and 6. |
 | Localized into 31 languages | Do not use | 31 unreviewed AI drafts (checklist 5). | Launch-locale review. |
 | Screen-reader ready; accessible to everyone | Do not use | Narrator and 150% and 200% scale are not tested (checklist 4). | Checklist 4. |
 | You can clear what it remembers at any time | Do not use | No in-app view or clear for the supplier memory (PRODUCT.md, supplier memory, "Not verified"). | Build the control first. |
