@@ -3,16 +3,14 @@
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
-  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
-  xmlns:virtualization="http://schemas.microsoft.com/appx/manifest/virtualization/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap desktop6 virtualization rescap">
+  IgnorableNamespaces="uap rescap">
   <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" />
   <Properties>
     <DisplayName>__DISPLAY_NAME__</DisplayName>
     <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-__REGISTRY_PROPERTY__  </Properties>
+  </Properties>
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
@@ -35,5 +33,5 @@ __REGISTRY_PROPERTY__  </Properties>
     <!-- Anonymous usage statistics to our own server (docs/agents/telemetry.md). Foundation capabilities come first. -->
     <Capability Name="internetClient" />
     <rescap:Capability Name="runFullTrust" />
-__REGISTRY_CAPABILITY__  </Capabilities>
+  </Capabilities>
 </Package>

@@ -1,4 +1,4 @@
-﻿param([ValidateSet('install', 'remove', 'set')][string]$Action, [string]$Dll, [string]$DelaysMs)
+param([ValidateSet('install', 'remove', 'set')][string]$Action, [string]$Dll, [string]$DelaysMs)
 # Per-user test fixture for Explorer Doctor: four handlers for the made-up ".wfslowtest" type.
 # install: registers them (HKCU only). set: sets each handler's delay. remove: deletes every key this script made.
 $ErrorActionPreference = 'Stop'
@@ -23,7 +23,5 @@ switch ($Action) {
   'remove' {
     foreach ($g in $ids) { if (Test-Path "$C\CLSID\$g") { Remove-Item "$C\CLSID\$g" -Recurse } }
     foreach ($k in "$C\wfslowtest_file", "$C\.wfslowtest", 'HKCU:\Software\WindowsFoundryFixture') { if (Test-Path $k) { Remove-Item $k -Recurse } }
-    $B = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked'
-    foreach ($g in $ids) { if ((Get-ItemProperty $B -ErrorAction SilentlyContinue).$g) { Remove-ItemProperty $B $g } }
   }
 }

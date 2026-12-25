@@ -228,17 +228,17 @@ const catalog: readonly Omit<AppEntry, 'evidence'>[] = [
     phrase: 'Find what slows the right-click menu on Windows',
     category: 'developer',
     hue: ['#0A6666', '#62D3CF'],
-    tagline: 'Time the add-ons in your classic right-click menu, and turn off the slowest one.',
+    tagline: 'Time the add-ons in your classic right-click menu, and see which program each one belongs to.',
     summary:
-      'Explorer Doctor times the classic right-click menu for a file you choose, with each add-on and without it, and lists what each one adds with its file and publisher. You can turn off the slowest add-on for your account and turn it back on later.',
+      'Explorer Doctor times the classic right-click menu for a file you choose, then each add-on by itself, and lists how long each one takes with its file and publisher. Then you know which program to update, change or uninstall.',
     audience: 'Power users and IT staff tracing a cluttered or slow Explorer menu.',
     today: [
-      'Times the menu with repeated measurements, loading add-ons in a separate process, and reports each add-on that adds at least 100 ms.',
-      'While timing, briefly turns add-ons off one at a time in your user registry settings, then restores them.',
-      'Turns off the slowest add-on for your account when you ask, with Turn back on to undo it; no administrator rights needed. Turn it back on before you uninstall the app: Windows keeps the setting.',
+      'Times the menu with repeated measurements, loading add-ons in a separate process, and reports each add-on that takes at least 100 ms.',
+      'Shows the file and publisher of each add-on, and opens the Installed apps page in Windows Settings.',
+      'Only measures: it does not turn add-ons off for you. No administrator rights needed.',
       'Lists registered menu entries with search. Folders, drives and new-style Windows 11 menu items are not measured.',
     ],
-    never: ['Runs a menu command', 'Changes add-on settings made by someone else', 'Claims an entry caused a problem from its presence alone'],
+    never: ['Runs a menu command', 'Changes a Windows setting', 'Claims an entry caused a problem from its presence alone'],
     schemaCategory: 'UtilitiesApplication',
   },
   {
