@@ -291,6 +291,22 @@
       "date": "2026-12-25",
       "source": "PRODUCT.md#high-contrast-schemes-2026-12-25",
       "public": false
+    },
+    {
+      "id": "arm64-installed-smoke",
+      "result": "Test-flavor ARM64 package installed, launched and responsive after 2 s, updated in place from 0.1.0.0 to 0.1.1.0, relaunched and uninstalled on GitHub's windows-11-arm runner (Windows 11 build 26200, arch ARM64). Signatures valid; every step ok (run 51733031553, commit ff3b4ec). The reference-counter canary passed the same smoke test on its pull request (run 51733038525).",
+      "caveat": "A GitHub-hosted ARM64 virtual machine, not a physical ARM64 device. Signed with a temporary CI test certificate, not the Store-signed package. Smoke only: responsiveness after 2 s, with no UI drive, no kill, networking or outbound drive and no socket capture on ARM64.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#arm64-installed-smoke-test-2026-12-25",
+      "public": false
+    },
+    {
+      "id": "windows-app-certification-kit-test-package",
+      "result": "Windows App Certification Kit on the x64 test package: overall PASS on run 51733031553 (commit ff3b4ec); 24 tests. One optional test, Blocked executables, is flagged in both 2026-12-25 runs (51668738996 and 51733031553); its messages are substring hits in binary and runtime data.",
+      "caveat": "Test package signed with a temporary CI certificate, not Store-signed. Optional tests do not change the overall result. The flagged messages were not traced to call sites. The store package is not run through the kit in CI, and Partner Center's certification result is not known.",
+      "date": "2026-12-25",
+      "source": "PRODUCT.md#windows-app-certification-kit-test-package-2026-12-25",
+      "public": false
     }
   ]
 }

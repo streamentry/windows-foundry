@@ -36,7 +36,7 @@ The owner selected a Company developer account on 2026-12-18. It can submit apps
 
 - `test` flavor: identity `WindowsFoundry.LocalTest.<Pascal>`, publisher `CN=Windows Foundry Local Test` (sign with `tools/msix-test-cert.ps1`; smoke-test with `tools/msix-smoke.ps1`), generated grey placeholder logos and `SideloadOnly` mode. This identity is not uploadable to the Store. `--jit` (test only) skips Native AOT where the MSVC linker is absent.
 - `store` flavor: requires app status `beta`/`ready`, `msix` in the manifest packaging list, `apps/<slug>/store/identity.json` (`identityName`, `publisher`, `publisherDisplayName`, `storeProductId`, copied from Partner Center) and original PNGs in `apps/<slug>/store/assets` at the sizes listed in `tools/foundry_msix.py`. Native AOT and `StoreUpload` mode are enforced. Any missing input fails closed.
-- `.github/workflows/msix-package.yml` builds Native AOT packages for win-x64 and win-arm64 on `windows-2025` and uploads them with SHA-256 sums (14-day retention, not distribution).
+- `.github/workflows/msix-package.yml` builds Native AOT packages for win-x64 and win-arm64 on `windows-2025` and uploads them with SHA-256 sums (14-day retention, not distribution). The test flavor also installs, launches, updates and uninstalls the x64 package on `windows-2025` and the ARM64 package on a `windows-11-arm` runner (job `smoke-arm64`, 2026-12-25); those runners are virtual machines, not physical devices.
 
 Evidence 2026-12-15 (developer PC, Windows 11 Pro 26200, x64, .NET SDK 10.0.405):
 - `foundry.py validate` passes for 19 apps. Tool unit tests: 14 pass, including 5 new MSIX tests.
