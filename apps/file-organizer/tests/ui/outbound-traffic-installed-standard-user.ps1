@@ -7,7 +7,8 @@ tools/msix-smoke.ps1 -Drive calls this file with -Exe <installed exe>, -AppUserM
 <folder>; the msix-package.yml workflow's drive input runs it.
 
 Usage: pwsh -File outbound-traffic-installed-standard-user.ps1 -Exe <installed exe> -AppUserModelId <PackageFamilyName>!App [-Out <folder>]
-Needs an elevated session. The summary is written to <Out>\outbound-traffic.json.
+Needs an elevated session. The summary is written to <Out>\outbound-traffic-standard-user.json, so this drive and the
+administrator's drive can share one output folder.
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,

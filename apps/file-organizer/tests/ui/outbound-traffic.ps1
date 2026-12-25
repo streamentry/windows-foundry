@@ -52,7 +52,9 @@ elevated session. Two forms:
     is removed afterwards. outbound-traffic-installed-standard-user.ps1 calls this form.
 
 Usage: powershell -File outbound-traffic.ps1 -Exe <FileOrganizer.App.exe> [-AppUserModelId <PackageFamilyName>!App] [-StandardUser] [-Invoices 6] [-Pdfs 2] [-Scans 2] [-AllowRemote 203.0.113.7] [-Out <folder>]
-Exit code 0 means every check passed; the summary is written to <Out>\outbound-traffic.json.
+Exit code 0 means every check passed; the summary is written to <Out>\outbound-traffic.json, or to
+<Out>\outbound-traffic-standard-user.json with -StandardUser, so the two modes can share one output folder (a smoke run
+with both drives overwrote one summary with the other before this).
 #>
 param(
   [Parameter(Mandatory)][string]$Exe,
@@ -464,7 +466,8 @@ try {
     sockets = @([InvoiceTraffic.Watcher]::Seen() | Where-Object { $_.Pid -ne $PID } | ForEach-Object { $_.ToString() })
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
-  $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out 'outbound-traffic.json')
+  $summaryName = $(if ($StandardUser) { 'outbound-traffic-standard-user.json' } else { 'outbound-traffic.json' })
+  $summary | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $Out $summaryName)
   if ($result -eq 'passed') {
     if ($sandbox) { Remove-Item -LiteralPath $sandbox -Recurse -Force -ErrorAction SilentlyContinue }
   } else {
