@@ -347,6 +347,14 @@
       "date": "2026-12-26",
       "source": "PRODUCT.md#real-cloud-placeholders-seen-by-the-app-2026-12-26",
       "public": false
+    },
+    {
+      "id": "outbound-traffic-shared-watcher",
+      "result": "The outbound drive uses the shared socket watcher and passes on GitHub's runner: published x64 as administrator (0 app sockets), published x64 as a standard user (0 app sockets), a release candidate with a loopback test endpoint (4 app sockets, all to the test endpoint), and the installed x64 and ARM64 test packages as administrator and as a standard user (0 app sockets, 0 unexpected).",
+      "caveat": "A refactor of the test watcher, checked by re-running the same drives; it adds no product behaviour. The watcher still cannot see a connection that opens and closes between polls, child processes or DNS lookups. Test-flavor and test-endpoint runs only; no real telemetry key.",
+      "date": "2026-12-26",
+      "source": "PRODUCT.md#shared-socket-watcher-2026-12-26",
+      "public": false
     }
   ]
 }
