@@ -134,6 +134,11 @@ Marketplace Delivery Converter slice (2026-12-15): saved delivery contracts, Pad
 - [ ] Benchmark plan in the brief (fixture, incumbents, scoring, thresholds), then the run. Stop if the gate fails.
 - [ ] Only after a pass: the core job with regression tests on synthetic fixtures; Codex art (missing, because Codex was unavailable on 2026-12-24); accessibility, localization, telemetry review and Store work.
 
+## Product — Document Change Evidence (rank 2, `local-ai-workbench`)
+
+- [x] Upload claim: the silent build opened no socket during a comparison (run 51903036029), and the release candidate sent only allowlisted batches to a test endpoint with no document text in any batch (run 51903294741), 2026-12-26 ([PRODUCT.md](../apps/local-ai-workbench/PRODUCT.md#outbound-traffic-and-the-never-uploaded-claim-2026-12-26)). Not verified: ARM64, the installed package, a standard user, the Store-signed package, real documents.
+- [ ] Owner decisions: the privacy declaration for the random install identifier in each usage batch, and whether the test-endpoint release-candidate check counts as the gate for the upload wording.
+
 ## Microsoft Store release path
 
 - [x] Inventory 19 executable projects: 18 prototype products and one internal canary. Eighteen apps have package logo files under `store/assets`; `theme-schedule` remains HOLD without Store art. No app has a Partner Center identity or app-specific Store manifest, and no product manifest selects MSIX yet.
