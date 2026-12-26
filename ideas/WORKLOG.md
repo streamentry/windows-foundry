@@ -782,3 +782,7 @@ Entry format:
 - Store: unchanged from the 20:14 entry. `file-organizer` is In certification per the tracker; not re-checked this run.
 - Owner action needed: unchanged from the 20:14 entry.
 - Next run: unchanged from the 20:14 entry.
+
+## 2026-12-27 00:11 (local) — improvement — IN PROGRESS
+- Overlap guard: `gh pr list --state open --label idea-loop` returned no open PR; the newest entry on origin/main was DONE (2026-12-26 20:52). No entry was IN PROGRESS. Fetched origin over HTTPS (origin/main 8036423); the `origin` remote still uses SSH. Worked in worktree `.claude/wt1227`, branch `idea-loop/2026-12-27-invoice-inbox-dpi-scale`. The main checkout (branch `site/i18n-batch1`) has another session's uncommitted work and was not touched.
+- Plan: Invoice Inbox (`file-organizer`) checklist 4, 150% and 200% scale (the 2026-12-26 20:14 next step; focus app). First a CI probe of whether a signed-in user can set the runner's display scale through the display-config API, then the gate.
