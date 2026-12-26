@@ -11,6 +11,22 @@
       "date": "2026-12-16",
       "source": "PRODUCT.md#measured-100-synthetic-contract-pairs-2026-12-16",
       "public": true
+    },
+    {
+      "id": "outbound-silent-build",
+      "result": "The published x64 build without telemetry values opened no socket while it compared two pasted contract versions, stayed idle 5 seconds and closed (run 51903036029, 2026-12-26). The watcher's loopback control was seen.",
+      "caveat": "One GitHub Windows runner (a virtual machine); x64 only; pasted plain text; one launch. The watcher polls every 5 ms (mean 14.4 ms), so a connection shorter than one poll can be missed. Not verified: ARM64, the installed package, a standard user, the Store-signed package.",
+      "date": "2026-12-26",
+      "source": "PRODUCT.md#outbound-traffic-and-the-never-uploaded-claim-2026-12-26",
+      "public": false
+    },
+    {
+      "id": "outbound-release-candidate",
+      "result": "With telemetry values for a loopback test endpoint, the app sent 2 batches (4 lifecycle events) to that endpoint only. Every batch decrypts with the run's key and passes the allowlist, and no document text, party or law word, or user or computer name appears in any batch (run 51903294741, 2026-12-26).",
+      "caveat": "A test endpoint with a key generated for the run, not the owner's endpoint; one launch and one comparison flow; x64 only. Each batch carries a random install identifier, and the Store privacy declaration for it is an owner decision. Two session_start and one session_end for one launch, not investigated.",
+      "date": "2026-12-26",
+      "source": "PRODUCT.md#outbound-traffic-and-the-never-uploaded-claim-2026-12-26",
+      "public": false
     }
   ]
 }

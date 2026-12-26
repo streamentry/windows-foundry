@@ -485,7 +485,7 @@ function Invoke-TelemetrySelfTest {
   Add-TelemetryTestTypes
   $failures = New-Object System.Collections.Generic.List[string]
   $checks = 0
-  $vector = Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\..\..\..\libs\Foundry.Telemetry.Tests\vector.json') -Raw | ConvertFrom-Json
+  $vector = Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\..\libs\Foundry.Telemetry.Tests\vector.json') -Raw | ConvertFrom-Json
   $vectorKey = ConvertFrom-Base64Url ([string]$vector.key)
 
   # The library's known answer: the envelope must open to the vector's plaintext.

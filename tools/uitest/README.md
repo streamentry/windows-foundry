@@ -45,6 +45,24 @@ For drives that must run an app as an ordinary user: `apps/file-organizer/tests/
 
 An installed app is started for a standard account with `Start-FoundryApp -AppUserModelId <pfn>!App -Activate { Invoke-FoundryPackageActivation -AppUserModelId <pfn>!App -Session $session }`, after `Start-FoundryAccountSession` and `Register-FoundryPackageForAccount`. Every step for the account runs as a job in that one worker, which stays logged on: a short `-Credential` process ends its logon session, and removing a package then failed with "a user was logged off" (MSIX run 51638037185). A published exe is started with `Start-FoundryApp -Credential -WorkingDirectory`.
 
+## Module: `FoundryNetwork.psm1` (socket watch)
+
+Records every TCP connection and UDP endpoint owned by the watched processes, by polling the IP Helper owner-PID tables on its own thread (no admin rights). The outbound-traffic drives use it.
+
+| Function | What it does |
+| --- | --- |
+| `Start-FoundrySocketWatch [-IntervalMs 5]` | Starts the poller (call once per drive) |
+| `Watch-FoundryProcess -Id <pid>` | Attributes this process's sockets from now on; watch a process as soon as it starts |
+| `Get-FoundrySockets [-ProcessId <pid>]` | Sockets recorded for one process (0 or none: all). Each has `Protocol`, `Pid`, `Local`, `Remote`, `RemoteAddress` (null for UDP), `State`, `FirstSeen`; `ToString()` gives `TCP pid N local -> remote STATE` |
+| `Get-FoundryWatchStats` | Poll count, mean poll interval in ms, and any watcher error |
+| `Stop-FoundrySocketWatch` | Stops the poller; throws if it failed, so a failed watch is never reported as "no traffic" |
+
+Limits to state with any result: a connection that opens and closes within one poll can be missed (the mean poll interval is recorded in each summary); only watched processes are attributed; DNS lookups run in the Windows DNS Client service; child processes are not watched. The module does not block the network.
+
+## Module: `TelemetryCapture.psm1` (release-candidate telemetry)
+
+For the release-candidate drives (`outbound-release-candidate.ps1` of an app). `Start-TelemetryCapture` and `Stop-TelemetryCapture` run a loopback HTTPS capture; `New-TelemetryTestCertificate` and `Set-TelemetryTestTrust` trust a test certificate for the current user only while a drive runs; `Open-IngestEnvelope` decrypts the factory wire format with the run's key; `Test-IngestBatch -ExpectedApp <appId> -Canaries <text>` checks the allowlist (lifecycle events, numeric properties, identifier text, no canary text). `Invoke-TelemetrySelfTest` runs the decryptor against `libs/Foundry.Telemetry.Tests/vector.json` and invalid batches on any PC. It runs on GitHub's Windows runner only, because it trusts a certificate.
+
 ## Capture: `capture.ps1`
 
 `pwsh tools/uitest/capture.ps1 -Exe <app.exe> -Out <folder> [-Drive <script.ps1>] [-FailOnAccessibility]`

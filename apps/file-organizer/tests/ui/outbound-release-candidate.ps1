@@ -27,7 +27,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
-Import-Module (Join-Path $PSScriptRoot 'TelemetryCapture.psm1') -Force
+Import-Module (Join-Path $repo 'tools\uitest\TelemetryCapture.psm1') -Force
 Invoke-TelemetrySelfTest
 if ($SelfTest) { exit 0 }
 if ($env:GITHUB_ACTIONS -ne 'true') {
