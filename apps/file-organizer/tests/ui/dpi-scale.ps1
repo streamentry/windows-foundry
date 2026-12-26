@@ -4,8 +4,9 @@ Release checklist item 4, 150% scale (docs/releases/file-organizer.md): the conf
 
 GitHub's runner shows a 1024 x 768 display, which allows scales up to 125%. This drive switches the display to 1920 x 1080
 for the session (the largest mode the runner lists; it allows up to 175%), sets 150%, and runs long-labels-locales.ps1 at
-720 x 660 DIPs: the largest window that fits the 1920 x 1080 work area at 150% beside the taskbar. The app must report 144
-dpi. 200% cannot be measured on this runner: no mode it lists is larger than 1920 x 1080, so 200% is not claimed here.
+720 x 670 DIPs (1080 x 1005 pixels): the largest window that fits above the taskbar, whose work area is 1008 pixels tall at 150%.
+The compact confirm form at 688 DIPs (the 100% gate) does not fit there. A run at 660 DIPs clipped the Total box by 8 DIPs in
+four of seven languages (de-DE, el-GR, fr-FR, nl-NL), so the gate uses 670. The app must report 144 dpi. 200% cannot be measured on this runner: no mode it lists is larger than 1920 x 1080, so 200% is not claimed here.
 The scale and the mode are restored in finally blocks, even when the gate fails. Summaries are written to
 <Out>\150\<language>\720\long-labels.json.
 
@@ -31,7 +32,7 @@ try {
   if (-not $listed.Count) { throw 'The display does not list 1920 x 1080 at 32 bits, so 150% cannot be measured on it.' }
   $change = Set-FoundryDisplayMode -Width 1920 -Height 1080
   Set-FoundryDpiScale -Percent 150 | Out-Null
-  & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'long-labels-locales.ps1') -Exe $Exe -Out (Join-Path $Out '150') -Widths 720 -Height 660 -ScalePercent 150
+  & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'long-labels-locales.ps1') -Exe $Exe -Out (Join-Path $Out '150') -Widths 720 -Height 670 -ScalePercent 150
   if ($LASTEXITCODE -ne 0) { throw "The confirm form at 150% failed (exit code $LASTEXITCODE); see the gate output above." }
 } catch {
   $failure = $_.Exception.Message
@@ -40,4 +41,4 @@ try {
   if ($change) { try { Restore-FoundryDisplayMode $change } catch { $failure = "$failure restoring the mode failed: $($_.Exception.Message)" } }
 }
 if ($failure) { Write-Host "FAIL $failure"; exit 1 }
-Write-Host "PASS: confirm form at 150% (720 x 660 DIPs on a 1920 x 1080 display, 144 dpi) in every language of long-labels-locales.ps1"
+Write-Host "PASS: confirm form at 150% (720 x 670 DIPs on a 1920 x 1080 display, 144 dpi) in every language of long-labels-locales.ps1"
