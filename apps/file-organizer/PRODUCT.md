@@ -1230,3 +1230,20 @@ Verified on GitHub's Windows runner, branch `idea-loop/2026-12-26-invoice-inbox-
 Local (this PC, 2026-12-26): `foundry validate` passes (20 apps); `tools/tests` 49 OK; `foundry affected --base origin/main` lists all 20 apps (the shared module changed); the three changed scripts and the module parse with 0 errors under Windows PowerShell 5.1. `foundry check file-organizer` was not run here: no app code changed, and the x64 and ARM64 package jobs above ran it (155 core and 67 Windows tests pass).
 
 Not covered, so checklist item 3 stays open as before: the signed package, a physical ARM64 PC and a real OneDrive folder.
+
+## Right-to-left and CJK layout (2026-12-26)
+
+Checklist item 5 asks for right-to-left and CJK layout checked in the real UI. The app ships two right-to-left locales (ar-SA, he-IL) and four CJK locales (ja-JP, ko-KR, zh-CN, zh-TW). `tests/ui/layout-rtl-cjk.ps1` checks all six on GitHub's Windows runner:
+- the confirm form, through `long-labels.ps1`, with four invoices read, at 720 x 720 and 683 x 720 (the release-gate widths) and at 1024 x 800 (the regular layout);
+- the main window at 1024 x 800 with nothing read: every on-screen interactive control has an accessible name and lies inside the window. Its PNG is saved for review.
+
+Found by the first run and fixed in the checks, not in the app. The first run ([51953174551](https://github.com/streamentry/windows-foundry/actions/runs/51953174551), commit e8146ee) failed the six right-to-left confirm-form runs (ar-SA and he-IL at three widths each). Right-to-left, the pinned row (Confirm and Skip) starts at the form's right edge, so Confirm reaches that edge by design. The left-to-right checks read that as a button cut off by the edge. The saved screenshots show every label whole inside its button, with the row aligned to the fields. `long-labels.ps1` now mirrors the two edge checks and the pixel band for right-to-left languages (ar, he, fa, ur). Left-to-right languages run the same checks as before (commit d555e15).
+
+Verified on GitHub's Windows runner (`ui-capture.yml`, published x64 exe, 96 dpi):
+- [51954068141](https://github.com/streamentry/windows-foundry/actions/runs/51954068141) (d555e15): `layout-rtl-cjk.ps1` passed, 24 of 24 runs (six languages, each with three confirm forms and one main window), no unnamed control and no control outside the window. Exit 0 in 85 s.
+- [51954606643](https://github.com/streamentry/windows-foundry/actions/runs/51954606643) (63889f8): `layout-gates.ps1`, which now runs this drive as its last gate, passed with 58 PASS lines and no FAIL. The gates are the seven-language confirm forms at 720 and 683 px, the small windows, the regular 1024 x 800 layout, narrow-window, this drive and keyboard-only. The left-to-right gates ran against the edited shared `long-labels.ps1`. Exit 0 in 262 s.
+- Local, this PC (2026-12-26): `foundry check file-organizer`: build 0 warnings and 0 errors; 155 core and 67 Windows tests pass. `foundry validate` passes (20 apps). `foundry affected --base origin/main` lists `file-organizer`. The drives parse with 0 errors under Windows PowerShell 5.1.
+
+What the screenshots show. The agent read the PNGs of run 51953174551, which has the same app build as the passing runs. In ar-SA and he-IL the layout mirrors the left-to-right one: the form is on the left with its title and fields aligned to its right edge, the results list is on the right, and Confirm and Skip sit at the right end of the pinned row. Every label is whole inside its button. In ko-KR the help text scrolls under the pinned row, as the design allows, and both buttons are whole. This is the agent's reading of the images, not a human review.
+
+Not verified: a person's review of the translations (checklist item 5 stays open); the launch-locale choice; physical right-to-left or CJK machines; the installed package in these locales; 150% and 200% scale (the runner is fixed at 96 dpi); fonts other than the runner's. The drive checks geometry and names, not wording. Persian and Urdu are not shipped, so the mirror rule covers them but no run tests them.
