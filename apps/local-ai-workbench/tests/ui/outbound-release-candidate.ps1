@@ -101,7 +101,10 @@ try {
 
   $driveSummary = Join-Path $driveOut 'outbound-traffic.json'
   if (Test-Path -LiteralPath $driveSummary) {
-    $sockets = @((Get-Content -LiteralPath $driveSummary -Raw | ConvertFrom-Json).appSockets | Where-Object { $_ })
+    $driveReport = Get-Content -LiteralPath $driveSummary -Raw | ConvertFrom-Json
+    $sockets = @($driveReport.appSockets | Where-Object { $_ })
+    $report['watcherPolls'] = $driveReport.watcher.Polls
+    $report['watcherMeanPollMs'] = $driveReport.watcher.MeanPollMs
     $toEndpoint = @($sockets | Where-Object { $_ -match ('-> 127\.0\.0\.1:{0} ' -f $port) }).Count
     $report['appSockets'] = $sockets.Count
     $report['appSocketsToTestEndpoint'] = $toEndpoint
@@ -178,5 +181,6 @@ $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $Out 'ou
 Write-Host "Release-candidate outbound check: $result. Requests: $($received.Count). Batches: $batches. Events: $($eventNames.Count)."
 Write-Host ('Event names (count): ' + (@($eventNames | Group-Object | ForEach-Object { "$($_.Name) $($_.Count)" }) -join ', ') + '. Install ids: ' + $installIds.Count + '.')
 Write-Host "App sockets: $($report['appSockets']); to the test endpoint: $($report['appSocketsToTestEndpoint'])."
+Write-Host "Watcher: $($report['watcherPolls']) polls, mean poll interval $($report['watcherMeanPollMs']) ms."
 foreach ($problem in $problems) { Write-Host "  problem: $problem" }
 if ($result -ne 'passed') { exit 1 }

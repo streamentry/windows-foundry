@@ -104,6 +104,7 @@ try {
 
 Stop-FoundrySocketWatch
 $summary['watcher'] = Get-FoundryWatchStats
+Write-Host "Watcher: $($summary['watcher'].Polls) polls, mean poll interval $($summary['watcher'].MeanPollMs) ms."
 $appSockets = @(Get-FoundrySockets -ProcessId $process.Id)
 $unexpected = @($appSockets | Where-Object { -not ($AllowRemote.Count -gt 0 -and $_.RemoteAddress -and ($_.RemoteAddress -in $AllowRemote)) })
 $summary['appSocketCount'] = $appSockets.Count
