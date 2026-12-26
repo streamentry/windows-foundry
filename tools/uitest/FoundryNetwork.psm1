@@ -130,6 +130,12 @@ function Stop-FoundrySocketWatch {
   if ([FoundryNet.SocketWatcher]::Error) { throw "The socket watcher failed: $([FoundryNet.SocketWatcher]::Error)" }
 }
 
+function Unwatch-FoundryProcess {
+  <# Stops attributing sockets to this process id from now on. Sockets already recorded are kept. #>
+  param([Parameter(Mandatory)][int]$Id)
+  [void][FoundryNet.SocketWatcher]::Pids.TryRemove($Id, [ref]$null)
+}
+
 function Get-FoundrySockets {
   <# Returns the sockets recorded for one process id (every process when -ProcessId is 0). Each has Protocol, Pid, Local,
      Remote, RemoteAddress (null for UDP), State and FirstSeen; ToString() gives "TCP pid N local -> remote STATE". #>
@@ -147,4 +153,4 @@ function Get-FoundryWatchStats {
   }
 }
 
-Export-ModuleMember -Function Start-FoundrySocketWatch, Watch-FoundryProcess, Stop-FoundrySocketWatch, Get-FoundrySockets, Get-FoundryWatchStats
+Export-ModuleMember -Function Start-FoundrySocketWatch, Watch-FoundryProcess, Unwatch-FoundryProcess, Stop-FoundrySocketWatch, Get-FoundrySockets, Get-FoundryWatchStats

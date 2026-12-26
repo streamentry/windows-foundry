@@ -4,7 +4,7 @@ Release checklist item 3.2 (docs/releases/file-organizer.md): watch the real app
 Drives the published Invoice Inbox exe, or with -AppUserModelId the app of an installed MSIX package, through UI Automation on a synthetic inbox and records every TCP connection
 and UDP endpoint owned by the app's process while it runs. The watcher reads the Windows IP Helper tables
 (GetExtendedTcpTable / GetExtendedUdpTable, IPv4 and IPv6) in a loop on its own thread, sleeping 5 ms between reads,
-and records the measured mean interval; it needs no admin rights.
+and records the measured mean interval; it needs no admin rights. The watcher is the shared tools/uitest/FoundryNetwork.psm1.
 
 Flow, every step through the app's window:
   1. Launch; read the invoices (Invoices). The inbox holds text invoices plus synthetic PDF and scanned invoices
@@ -72,110 +72,9 @@ Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
 Import-Module (Join-Path $repo 'tools\uitest\FoundryAccount.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceJournal.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'InvoiceFixtures.psm1') -Force
+Import-Module (Join-Path $repo 'tools\uitest\FoundryNetwork.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
-
-Add-Type -TypeDefinition @'
-using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Net;
-using System.Runtime.InteropServices;
-using System.Threading;
-
-namespace InvoiceTraffic {
-  public sealed class Socket {
-    public string Protocol; public int Pid; public string Local; public string Remote; public string State; public DateTime FirstSeen;
-    public string RemoteAddress;
-    public override string ToString() { return Protocol + " pid " + Pid + " " + Local + " -> " + Remote + " " + State; }
-  }
-
-  /// <summary>Polls the IP Helper owner-PID tables and records every socket owned by a watched process id.</summary>
-  public static class Watcher {
-    [DllImport("iphlpapi.dll")] static extern uint GetExtendedTcpTable(IntPtr table, ref int size, bool sort, int af, int tableClass, uint reserved);
-    [DllImport("iphlpapi.dll")] static extern uint GetExtendedUdpTable(IntPtr table, ref int size, bool sort, int af, int tableClass, uint reserved);
-    const int AF_INET = 2, AF_INET6 = 23, TCP_TABLE_OWNER_PID_ALL = 5, UDP_TABLE_OWNER_PID = 1;
-    static readonly string[] States = { "", "CLOSED", "LISTEN", "SYN_SENT", "SYN_RCVD", "ESTABLISHED", "FIN_WAIT1", "FIN_WAIT2", "CLOSE_WAIT", "CLOSING", "LAST_ACK", "TIME_WAIT", "DELETE_TCB" };
-
-    public static readonly ConcurrentDictionary<int, byte> Pids = new ConcurrentDictionary<int, byte>();
-    static readonly ConcurrentDictionary<string, Socket> seen = new ConcurrentDictionary<string, Socket>();
-    static volatile bool running;
-    static Thread thread;
-    public static long Polls;
-    public static readonly System.Diagnostics.Stopwatch Clock = new System.Diagnostics.Stopwatch();
-    public static string Error;
-
-    public static void Start(int intervalMs) {
-      running = true;
-      Clock.Start();
-      thread = new Thread(() => {
-        while (running) {
-          try { Poll(); Interlocked.Increment(ref Polls); }
-          catch (Exception e) { Error = e.ToString(); running = false; }
-          Thread.Sleep(intervalMs);
-        }
-      }) { IsBackground = true, Priority = ThreadPriority.AboveNormal };
-      thread.Start();
-    }
-    public static void Stop() { running = false; if (thread != null) thread.Join(2000); Clock.Stop(); }
-    public static double MeanPollMs { get { return Polls == 0 ? 0 : Clock.Elapsed.TotalMilliseconds / Polls; } }
-    public static Socket[] Seen() { return new List<Socket>(seen.Values).ToArray(); }
-
-    static byte[] Read(bool tcp, int af) {
-      int size = 0;
-      for (int attempt = 0; attempt < 8; attempt++) {
-        IntPtr buffer = size == 0 ? IntPtr.Zero : Marshal.AllocHGlobal(size);
-        try {
-          uint rc = tcp ? GetExtendedTcpTable(buffer, ref size, false, af, TCP_TABLE_OWNER_PID_ALL, 0)
-                        : GetExtendedUdpTable(buffer, ref size, false, af, UDP_TABLE_OWNER_PID, 0);
-          if (rc == 0 && buffer != IntPtr.Zero) { var bytes = new byte[size]; Marshal.Copy(buffer, bytes, 0, size); return bytes; }
-          if (rc != 122) throw new InvalidOperationException((tcp ? "GetExtendedTcpTable" : "GetExtendedUdpTable") + " failed: " + rc);
-          size += 4096; // ERROR_INSUFFICIENT_BUFFER: the table grew; retry with the size reported plus headroom.
-        } finally { if (buffer != IntPtr.Zero) Marshal.FreeHGlobal(buffer); }
-      }
-      throw new InvalidOperationException("Socket table kept growing");
-    }
-
-    static int Port(byte[] b, int at) { return (b[at] << 8) | b[at + 1]; }
-    static string V4(byte[] b, int at) { return new IPAddress(BitConverter.ToUInt32(b, at)).ToString(); }
-    static string V6(byte[] b, int at, uint scope) {
-      var raw = new byte[16]; Array.Copy(b, at, raw, 0, 16);
-      return new IPAddress(raw, scope).ToString();
-    }
-
-    static void Add(string protocol, int pid, string localAddress, int localPort, string remoteAddress, int remotePort, string state) {
-      if (!Pids.ContainsKey(pid)) return;
-      bool v6 = localAddress.Contains(":");
-      string local = (v6 ? "[" + localAddress + "]" : localAddress) + ":" + localPort;
-      string remote = remoteAddress == null ? "*" : (v6 ? "[" + remoteAddress + "]" : remoteAddress) + ":" + remotePort;
-      string key = protocol + "|" + pid + "|" + local + "|" + remote;
-      seen.GetOrAdd(key, _ => new Socket { Protocol = protocol, Pid = pid, Local = local, Remote = remote, RemoteAddress = remoteAddress, State = state, FirstSeen = DateTime.UtcNow });
-    }
-
-    static void Poll() {
-      // MIB_TCPROW_OWNER_PID: state, local addr, local port, remote addr, remote port, pid (6 DWORDs).
-      var t4 = Read(true, AF_INET); int n = BitConverter.ToInt32(t4, 0);
-      for (int i = 0; i < n; i++) {
-        int r = 4 + i * 24;
-        Add("TCP", BitConverter.ToInt32(t4, r + 20), V4(t4, r + 4), Port(t4, r + 8), V4(t4, r + 12), Port(t4, r + 16), States[Math.Min(BitConverter.ToInt32(t4, r), 12)]);
-      }
-      // MIB_TCP6ROW_OWNER_PID: local addr[16], scope, port, remote addr[16], scope, port, state, pid (56 bytes).
-      var t6 = Read(true, AF_INET6); n = BitConverter.ToInt32(t6, 0);
-      for (int i = 0; i < n; i++) {
-        int r = 4 + i * 56;
-        Add("TCP", BitConverter.ToInt32(t6, r + 52), V6(t6, r, BitConverter.ToUInt32(t6, r + 16)), Port(t6, r + 20),
-            V6(t6, r + 24, BitConverter.ToUInt32(t6, r + 40)), Port(t6, r + 44), States[Math.Min(BitConverter.ToInt32(t6, r + 48), 12)]);
-      }
-      // MIB_UDPROW_OWNER_PID: local addr, local port, pid (12 bytes).
-      var u4 = Read(false, AF_INET); n = BitConverter.ToInt32(u4, 0);
-      for (int i = 0; i < n; i++) { int r = 4 + i * 12; Add("UDP", BitConverter.ToInt32(u4, r + 8), V4(u4, r), Port(u4, r + 4), null, 0, ""); }
-      // MIB_UDP6ROW_OWNER_PID: local addr[16], scope, port, pid (28 bytes).
-      var u6 = Read(false, AF_INET6); n = BitConverter.ToInt32(u6, 0);
-      for (int i = 0; i < n; i++) { int r = 4 + i * 28; Add("UDP", BitConverter.ToInt32(u6, r + 24), V6(u6, r, BitConverter.ToUInt32(u6, r + 16)), Port(u6, r + 20), null, 0, ""); }
-    }
-  }
-}
-'@
 
 $sha = [Security.Cryptography.SHA256]::Create()
 function Get-Hash([string]$path) { [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($path))) }
@@ -193,7 +92,7 @@ $runAs = [ordered]@{ standardUser = [bool]$StandardUser }
 
 $log = [Collections.Generic.List[object]]::new()
 function Write-Step([string]$step, [hashtable]$data = @{}) {
-  $entry = [ordered]@{ step = $step; at = (Get-Date).ToString('o'); socketsSoFar = @([InvoiceTraffic.Watcher]::Seen()).Count }
+  $entry = [ordered]@{ step = $step; at = (Get-Date).ToString('o'); socketsSoFar = @(Get-FoundrySockets).Count }
   foreach ($k in $data.Keys) { $entry[$k] = $data[$k] }
   $log.Add($entry)
   Write-Host ("{0}: {1}" -f $step, (($entry.GetEnumerator() | Where-Object Key -ne 'at' | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ', '))
@@ -224,7 +123,7 @@ function Open-App {
   }
   # GitHub's runner opens a 754 px window, where the overflow menu hides Recovery, Scan and Move. Maximize it, as the other drives do.
   Maximize-FoundryWindow $app
-  [InvoiceTraffic.Watcher]::Pids[$app.Process.Id] = 0
+  Watch-FoundryProcess -Id $app.Process.Id
   Set-FoundryValue $app 'Folder' $inbox
   $app
 }
@@ -271,7 +170,7 @@ $result = 'failed'
 $failure = $null
 $app = $null
 $control = $null
-[InvoiceTraffic.Watcher]::Start(5)
+Start-FoundrySocketWatch -IntervalMs 5
 try {
   if ($StandardUser) {
     Assert-FoundryElevated -Reason 'This drive creates a standard user account, so it'
@@ -330,7 +229,7 @@ try {
   if ($existingJournal) { throw "A journal already exists for the temporary inbox: $existingJournal" }
 
   # 0. Positive control: the watcher must see a short loopback connection in this process.
-  [InvoiceTraffic.Watcher]::Pids[$PID] = 0
+  Watch-FoundryProcess -Id $PID
   $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
   $listener.Start()
   $client = [Net.Sockets.TcpClient]::new()
@@ -338,9 +237,9 @@ try {
   $accepted = $listener.AcceptTcpClient()
   Start-Sleep -Milliseconds 200
   $accepted.Close(); $client.Close(); $listener.Stop()
-  [void][InvoiceTraffic.Watcher]::Pids.TryRemove($PID, [ref]$null)
-  $control = @([InvoiceTraffic.Watcher]::Seen() | Where-Object { $_.Pid -eq $PID -and $_.Protocol -eq 'TCP' -and $_.State -eq 'ESTABLISHED' }).Count
-  if ([InvoiceTraffic.Watcher]::Error) { throw "Watcher failed: $([InvoiceTraffic.Watcher]::Error)" }
+  Unwatch-FoundryProcess -Id $PID
+  $control = @(Get-FoundrySockets -ProcessId $PID | Where-Object { $_.Protocol -eq 'TCP' -and $_.State -eq 'ESTABLISHED' }).Count
+  if ((Get-FoundryWatchStats).Error) { throw "Watcher failed: $((Get-FoundryWatchStats).Error)" }
   if ($control -lt 2) { throw "Positive control failed: the watcher saw $control of the 2 ends of a 200 ms loopback connection" }
   Write-Step 'positive-control' @{ seen = $control }
 
@@ -417,10 +316,10 @@ try {
 
   Test-Placement
   Start-Sleep -Milliseconds 100
-  if ([InvoiceTraffic.Watcher]::Error) { throw "Watcher failed: $([InvoiceTraffic.Watcher]::Error)" }
-  $appSockets = @([InvoiceTraffic.Watcher]::Seen() | Where-Object { $_.Pid -ne $PID })
+  if ((Get-FoundryWatchStats).Error) { throw "Watcher failed: $((Get-FoundryWatchStats).Error)" }
+  $appSockets = @(Get-FoundrySockets | Where-Object { $_.Pid -ne $PID })
   $unexpected = @($appSockets | Where-Object { -not $_.RemoteAddress -or $_.RemoteAddress -notin $AllowRemote })
-  Write-Step 'traffic' @{ appSockets = $appSockets.Count; unexpected = $unexpected.Count; meanPollMs = [Math]::Round([InvoiceTraffic.Watcher]::MeanPollMs, 1) }
+  Write-Step 'traffic' @{ appSockets = $appSockets.Count; unexpected = $unexpected.Count; meanPollMs = [Math]::Round([FoundryNet.SocketWatcher]::MeanPollMs, 1) }
   if ($unexpected.Count) { throw "The app opened $($unexpected.Count) unexpected socket(s): $($unexpected -join '; ')" }
   $result = 'passed'
 } catch {
@@ -428,7 +327,11 @@ try {
   Write-Host "FAILED: $failure"
 } finally {
   if ($app -and -not $app.Process.HasExited) { Stop-Process -Id $app.Process.Id -Force }
-  [InvoiceTraffic.Watcher]::Stop()
+  try { Stop-FoundrySocketWatch } catch {
+    $result = 'failed'
+    $cleanupFailure = $(if ($cleanupFailure) { "$cleanupFailure; the socket watcher failed: $_" } else { "the socket watcher failed: $_" })
+    Write-Host "FAILED: $cleanupFailure"
+  }
   # The journal is read before the standard account's profile is removed with the account.
   $journal = if ($journalRoots.Count -and $journalName) { Get-Journal } else { $null }
   if ($result -eq 'passed' -and $journal) { Remove-Item -LiteralPath $journal -Recurse -Force -ErrorAction SilentlyContinue }
@@ -461,9 +364,9 @@ try {
   $summary = [ordered]@{
     result = $result; failure = $failure; cleanupFailure = $cleanupFailure; exe = $Exe; appUserModelId = $AppUserModelId; invoices = $Invoices; pdfs = $Pdfs; scans = $Scans; allowRemote = $AllowRemote
     runAs = $runAs
-    sleepBetweenPollsMs = 5; polls = [InvoiceTraffic.Watcher]::Polls; meanPollMs = [Math]::Round([InvoiceTraffic.Watcher]::MeanPollMs, 1)
+    sleepBetweenPollsMs = 5; polls = [FoundryNet.SocketWatcher]::Polls; meanPollMs = [Math]::Round([FoundryNet.SocketWatcher]::MeanPollMs, 1)
     positiveControl = $control
-    sockets = @([InvoiceTraffic.Watcher]::Seen() | Where-Object { $_.Pid -ne $PID } | ForEach-Object { $_.ToString() })
+    sockets = @(Get-FoundrySockets | Where-Object { $_.Pid -ne $PID } | ForEach-Object { $_.ToString() })
     os = [Environment]::OSVersion.VersionString; arch = $env:PROCESSOR_ARCHITECTURE; ranAt = (Get-Date).ToString('o'); steps = $log
   }
   $summaryName = $(if ($StandardUser) { 'outbound-traffic-standard-user.json' } else { 'outbound-traffic.json' })
