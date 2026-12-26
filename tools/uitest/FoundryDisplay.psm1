@@ -65,6 +65,65 @@ public static int SetDpiScaleRel(int scaleRel) {
   return DisplayConfigSetDeviceInfo(packet);
 }
 
+// Display modes. A DEVMODE is 220 bytes; these offsets are dmSize, dmFields, dmBitsPerPel, dmPelsWidth, dmPelsHeight
+// and dmDisplayFrequency.
+const int EnumCurrentSettings = -1, CdsTest = 0x00000002;
+const int DmBitsPerPel = 0x00040000, DmPelsWidth = 0x00080000, DmPelsHeight = 0x00100000, DmDisplayFrequency = 0x00400000;
+const int DevModeSize = 220, OffDmSize = 68, OffFields = 72, OffBitsPerPel = 168, OffPelsWidth = 172, OffPelsHeight = 176, OffDisplayFrequency = 184;
+
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettingsW(string deviceName, int modeNum, byte[] devMode);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int ChangeDisplaySettingsExW(string deviceName, byte[] devMode, IntPtr hwnd, uint flags, IntPtr lParam);
+
+static byte[] BlankDevMode() {
+  byte[] d = new byte[DevModeSize];
+  BitConverter.GetBytes((short)DevModeSize).CopyTo(d, OffDmSize);
+  return d;
+}
+
+// Width, height, bits per pixel and frequency of a DEVMODE.
+public static int[] ModeOf(byte[] d) {
+  return new int[] { BitConverter.ToInt32(d, OffPelsWidth), BitConverter.ToInt32(d, OffPelsHeight), BitConverter.ToInt32(d, OffBitsPerPel), BitConverter.ToInt32(d, OffDisplayFrequency) };
+}
+
+// The current DEVMODE of the primary display. Keep it to restore the mode with RestoreMode.
+public static byte[] SaveCurrentMode() {
+  byte[] d = BlankDevMode();
+  if (!EnumDisplaySettingsW(null, EnumCurrentSettings, d)) throw new InvalidOperationException("EnumDisplaySettings failed for the current mode");
+  return d;
+}
+
+// Every mode the primary display lists, each as { width, height, bits per pixel, frequency }.
+public static int[][] Modes() {
+  var list = new System.Collections.Generic.List<int[]>();
+  for (int i = 0; i < 1000; i++) {
+    byte[] d = BlankDevMode();
+    if (!EnumDisplaySettingsW(null, i, d)) break;
+    list.Add(ModeOf(d));
+  }
+  return list.ToArray();
+}
+
+// Changes the primary display to width x height at 32 bits per pixel, for this session only (nothing is written to the
+// registry). Returns the status; 0 means success. With test set, the display only checks that it accepts the mode.
+public static int ChangeMode(int width, int height, bool test) {
+  for (int i = 0; i < 1000; i++) {
+    byte[] d = BlankDevMode();
+    if (!EnumDisplaySettingsW(null, i, d)) break;
+    int[] m = ModeOf(d);
+    if (m[0] != width || m[1] != height || m[2] != 32) continue;
+    BitConverter.GetBytes(DmPelsWidth | DmPelsHeight | DmBitsPerPel | DmDisplayFrequency).CopyTo(d, OffFields);
+    return ChangeDisplaySettingsExW(null, d, IntPtr.Zero, test ? (uint)CdsTest : 0u, IntPtr.Zero);
+  }
+  return -1;   // not a listed mode
+}
+
+// Puts back a DEVMODE from SaveCurrentMode. Returns the status; 0 means success.
+public static int RestoreMode(byte[] saved) {
+  byte[] d = (byte[])saved.Clone();
+  BitConverter.GetBytes(DmPelsWidth | DmPelsHeight | DmBitsPerPel | DmDisplayFrequency).CopyTo(d, OffFields);
+  return ChangeDisplaySettingsExW(null, d, IntPtr.Zero, 0u, IntPtr.Zero);
+}
+
 // The primary work area in physical pixels: left, top, right, bottom.
 public static int[] WorkArea() {
   WorkRect r;
@@ -116,4 +175,30 @@ function Set-FoundryDpiScale {
   $before.Percent
 }
 
-Export-ModuleMember -Function Get-FoundryDpiScale, Set-FoundryDpiScale
+function Get-FoundryDisplayModes {
+  <# Every display mode the primary display lists, with its width, height, bits per pixel and frequency. #>
+  foreach ($m in [FoundryUi.Display]::Modes()) {
+    [pscustomobject]@{ Width = $m[0]; Height = $m[1]; BitsPerPixel = $m[2]; Frequency = $m[3] }
+  }
+}
+
+function Set-FoundryDisplayMode {
+  <# Changes the primary display to Width x Height at 32 bits per pixel for this session only. Returns an object whose
+     Saved property restores the previous mode with Restore-FoundryDisplayMode. Throws when the display refuses it. #>
+  param([Parameter(Mandatory)][int]$Width, [Parameter(Mandatory)][int]$Height)
+  $saved = [FoundryUi.Display]::SaveCurrentMode()
+  $status = [FoundryUi.Display]::ChangeMode($Width, $Height, $false)
+  if ($status -ne 0) { throw "ChangeDisplaySettingsEx returned $status for ${Width}x$Height." }
+  $now = [FoundryUi.Display]::ModeOf([FoundryUi.Display]::SaveCurrentMode())
+  if ($now[0] -ne $Width -or $now[1] -ne $Height) { throw "The display reports $($now[0])x$($now[1]) after the change to ${Width}x$Height." }
+  [pscustomobject]@{ Saved = $saved; Previous = ([FoundryUi.Display]::ModeOf($saved)) -join 'x' }
+}
+
+function Restore-FoundryDisplayMode {
+  <# Restores the mode that Set-FoundryDisplayMode returned. Throws when the display refuses it. #>
+  param([Parameter(Mandatory)]$Change)
+  $status = [FoundryUi.Display]::RestoreMode($Change.Saved)
+  if ($status -ne 0) { throw "ChangeDisplaySettingsEx returned $status when restoring the mode." }
+}
+
+Export-ModuleMember -Function Get-FoundryDpiScale, Set-FoundryDpiScale, Get-FoundryDisplayModes, Set-FoundryDisplayMode, Restore-FoundryDisplayMode
