@@ -366,7 +366,7 @@
     },
     {
       "id": "dpi-150-confirm-form",
-      "result": "In the published x64 app on GitHub's runner, the confirm form passes the release geometry, pixel and name checks in all seven gate languages at 150% scale: 720 x 670 DIPs on a 1920 x 1080 display, with the app reporting 144 dpi (7 of 7 languages, run 51983077534). The runner's display allows 175% at most, so 200% was not measured.",
+      "result": "In the published x64 app on GitHub's runner, the confirm form passes the release geometry, pixel and name checks in all seven gate languages at 150% scale: 720 x 670 DIPs on a 1920 x 1080 display, with the app reporting 144 dpi (7 of 7 languages, run 51983077534). The runner's largest listed mode (1920 x 1080) allows 175% at most, so 200% was not measured.",
       "caveat": "Measured on GitHub's runner only, with a virtual display and no physical monitor. At 150% the taskbar leaves 672 DIPs, so the 688 DIP compact size is not run at 150%; at 660 DIPs four of seven languages clip the Total box (run 51982572258). Not measured at 175% or 200%, in light, dark or high contrast at 150%, or with Narrator.",
       "date": "2026-12-27",
       "source": "PRODUCT.md#150-scale-on-the-runner-2026-12-27",

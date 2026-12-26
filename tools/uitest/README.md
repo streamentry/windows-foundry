@@ -72,7 +72,7 @@ Changes the primary display for the rest of the drive. Use it only on a machine 
 | `Set-FoundryDisplayMode -Width <w> -Height <h>` | Changes the mode for this session only (nothing is written to the registry). Returns an object for `Restore-FoundryDisplayMode` |
 | `Restore-FoundryDisplayMode -Change <object>` | Puts back the mode that `Set-FoundryDisplayMode` replaced |
 
-The scale range depends on the mode. On the runner's 1024 x 768 display Windows offers 100% and 125%; on 1920 x 1080 it offers up to 175%, and no mode the runner lists allows 200%. Read `Get-FoundryDpiScale` before you set a scale.
+The scale range depends on the mode. On the runner's 1024 x 768 mode Windows offers up to 125%; on 1920 x 1080 up to 175%. The runner lists no mode larger than 1920 x 1080, so 200% is not reachable there. Read `Get-FoundryDpiScale` before you set a scale.
 
 ## Module: `TelemetryCapture.psm1` (release-candidate telemetry)
 
