@@ -1247,3 +1247,27 @@ Verified on GitHub's Windows runner (`ui-capture.yml`, published x64 exe, 96 dpi
 What the screenshots show. The agent read the PNGs of run 51953174551, which has the same app build as the passing runs. In ar-SA and he-IL the layout mirrors the left-to-right one: the form is on the left with its title and fields aligned to its right edge, the results list is on the right, and Confirm and Skip sit at the right end of the pinned row. Every label is whole inside its button. In ko-KR the help text scrolls under the pinned row, as the design allows, and both buttons are whole. This is the agent's reading of the images, not a human review.
 
 Not verified: a person's review of the translations (checklist item 5 stays open); the launch-locale choice; physical right-to-left or CJK machines; the installed package in these locales; 150% and 200% scale (the runner is fixed at 96 dpi); fonts other than the runner's. The drive checks geometry and names, not wording. Persian and Urdu are not shipped, so the mirror rule covers them but no run tests them.
+
+## 150% scale on the runner (2026-12-27)
+
+Checklist item 4 asks for light, dark and high contrast at 100%, 150% and 200% scale. The runner's display was fixed at 96 dpi. This run asked whether a signed-in user can change the scale on it, through the display-config API that Settings uses (`tools/uitest/FoundryDisplay.psm1`; no administrator rights, no registry write).
+
+What the runner allows:
+- The first probe ([run 51981377248](https://github.com/streamentry/windows-foundry/actions/runs/51981377248), branch commit 867bb91) found the display at 1024 x 768 with a recommended scale of 100%, offering 100% and 125% only. Setting 150% was refused by the range check, so the app never launched.
+- The second probe ([run 51981920839](https://github.com/streamentry/windows-foundry/actions/runs/51981920839)) listed 13 modes at 32 bits per pixel. The largest is 1920 x 1080; there is no 2560 x 1440 or 4K mode. It switched to 1920 x 1080 for the session (a test change first, then the change, nothing written to the registry). The range was then 100% to 175%. It set 150% and read it back. The published app reported 144 dpi, and its window, resized to 720 DIPs wide, had every confirm-form control inside the window with no unnamed control. 200% was refused, because the range stops at 175%. The original mode (1024 x 768) and scale (100%) were restored.
+- So 200% cannot be measured on this runner: its displays allow 175% at most, and no mode it lists is larger. The read-only check on the owner's own PC (1920 x 1080 at 125%) gives the same range, up to 175%.
+
+The gate, `tests/ui/dpi-scale.ps1`:
+- switches the display to 1920 x 1080, sets 150%, runs `long-labels-locales.ps1 -ScalePercent 150` in the seven languages, and restores the scale and the mode in `finally` blocks;
+- at 720 x 660 DIPs ([run 51982572258](https://github.com/streamentry/windows-foundry/actions/runs/51982572258), commit 03d28c0), the Total box was clipped by 8 DIPs (visible 77 of 89 px) in de-DE, el-GR, fr-FR and nl-NL, and passed in en-US, hi-IN and qps-ploc. At 150% the runner's taskbar leaves a 1008 px work area (1920 x 1008), so the compact size of the 100% gate, 720 x 688 DIPs, does not fit above it;
+- at 720 x 670 DIPs (1080 x 1005 px, 2 px above the taskbar; [run 51983077534](https://github.com/streamentry/windows-foundry/actions/runs/51983077534), commit 841bf94), all seven languages pass. The app reports 144 dpi in each, the pinned row's pixel edge check reads 0.0 in de-DE, and the drive exits 0 in 34 s. Summaries: `<Out>\150\<language>\720\long-labels.json`.
+- The agent read the de-DE screenshot at 150%: every control is whole, the text is sharp, the Total box shows 1234.56 in full, and Confirm and Skip sit below the fields. This is the agent's reading of the image, not a human review.
+
+Shared gate changes: `long-labels.ps1` and `long-labels-locales.ps1` gain `-ScalePercent` (default 100). At 100% every threshold, margin and size keeps its value. The gate now also checks that the app reports 96 x scale / 100 dpi, so a run on a display at another scale fails with that message rather than testing the wrong size.
+
+Not verified, and still open in checklist item 4:
+- 200% scale. An owner check on a display that allows 200% is needed, for example a 2560 x 1440 display; its taskbar leaves about 672 DIPs there, so run it with `-Height 670`: `long-labels-locales.ps1 -Exe <FileOrganizer.App.exe> -Widths 720 -Height 670 -ScalePercent 200`.
+- 175%, the runner's largest scale: the window would be about 569 DIPs tall, where the fields scroll, so it is not gated.
+- The compact 720 x 688 size at 150% (it needs the taskbar hidden; not done).
+- Light, dark and high contrast at 150% (`themes.ps1` runs at 96 dpi only).
+- Narrator speech order (unchanged).

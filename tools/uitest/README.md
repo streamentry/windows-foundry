@@ -60,6 +60,20 @@ Records every TCP connection and UDP endpoint owned by the watched processes, by
 
 Limits to state with any result: a connection that opens and closes within one poll can be missed (the mean poll interval is recorded in each summary); only watched processes are attributed; DNS lookups run in the Windows DNS Client service; child processes are not watched. The module does not block the network.
 
+## Module: `FoundryDisplay.psm1` (DPI scale and display mode)
+
+Changes the primary display for the rest of the drive. Use it only on a machine where that is acceptable: GitHub's runner, or your own PC for a short run. Restore the scale and the mode in a `finally` block; `file-organizer`'s `dpi-scale.ps1` does.
+
+| Function | What it does |
+| --- | --- |
+| `Get-FoundryDpiScale` | The primary display's scale as `Percent`, with its `Recommended` scale and the relative values the API reports (`MinRel`, `CurRel`, `MaxRel`) |
+| `Set-FoundryDpiScale -Percent <100 to 500>` | Sets the scale and waits until the API reports it. Returns the previous percentage. Throws when the display's range does not allow it |
+| `Get-FoundryDisplayModes` | Every mode the primary display lists, with `Width`, `Height`, `BitsPerPixel` and `Frequency` |
+| `Set-FoundryDisplayMode -Width <w> -Height <h>` | Changes the mode for this session only (nothing is written to the registry). Returns an object for `Restore-FoundryDisplayMode` |
+| `Restore-FoundryDisplayMode -Change <object>` | Puts back the mode that `Set-FoundryDisplayMode` replaced |
+
+The scale range depends on the mode. On the runner's 1024 x 768 display Windows offers 100% and 125%; on 1920 x 1080 it offers up to 175%, and no mode the runner lists allows 200%. Read `Get-FoundryDpiScale` before you set a scale.
+
 ## Module: `TelemetryCapture.psm1` (release-candidate telemetry)
 
 For the release-candidate drives (`outbound-release-candidate.ps1` of an app). `Start-TelemetryCapture` and `Stop-TelemetryCapture` run a loopback HTTPS capture; `New-TelemetryTestCertificate` and `Set-TelemetryTestTrust` trust a test certificate for the current user only while a drive runs; `Open-IngestEnvelope` decrypts the factory wire format with the run's key; `Test-IngestBatch -ExpectedApp <appId> -Canaries <text>` checks the allowlist (lifecycle events, numeric properties, identifier text, no canary text). `Invoke-TelemetrySelfTest` runs the decryptor against `libs/Foundry.Telemetry.Tests/vector.json` and invalid batches on any PC. It runs on GitHub's Windows runner only, because it trusts a certificate.
