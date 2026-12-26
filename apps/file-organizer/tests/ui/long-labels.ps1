@@ -19,6 +19,8 @@ height with the tallest one, and checks that Confirm and Skip end well inside th
 window's PNG pixels, mapped from the window's visible frame: the pinned row must not show ink at the form's right edge.
 A window PNG is saved for review; whether a label wraps or fits inside its button is still judged from that PNG by eye.
 It does not change any Windows setting, so it runs on any desktop of the GitHub runner or a local session.
+In a right-to-left language (ar, he, fa, ur) the form's start edge is its right edge: the pinned row and the title start
+there, so the edge checks and the pixel band are mirrored to the left edge. Left-to-right languages are checked as before.
 
 Usage: pwsh -File long-labels.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-Language de-DE] [-Width 720] [-Height 720]
 Exit code 0 means every check passed; the summary is written to <Out>\long-labels.json.
@@ -31,6 +33,7 @@ param(
   [int]$Height = 720
 )
 $ErrorActionPreference = 'Stop'
+$rtl = $Language -match '^(ar|he|fa|ur)(-|$)'   # right-to-left: the form's start edge is its right edge
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
@@ -124,7 +127,7 @@ try {
   # so it neither pushes the fields below the panel nor runs past the form column.
   $titleHeight = $geo['ConfirmTitle'].bottom - $geo['ConfirmTitle'].top
   if ($titleHeight -gt 40) { $failures.Add("${Language} at ${Width} px: the title is $titleHeight px tall (one line is about 30 px), so a long file name wraps and pushes the fields down") }
-  if ($geo['ConfirmTitle'].right -gt $panel.Right + 1) { $failures.Add("${Language} at ${Width} px: the title runs past the form column") }
+  if ($rtl) { if ($geo['ConfirmTitle'].left -lt $panel.Left - 1) { $failures.Add("${Language} at ${Width} px: the title runs past the form column") } } elseif ($geo['ConfirmTitle'].right -gt $panel.Right + 1) { $failures.Add("${Language} at ${Width} px: the title runs past the form column") }
   $titleName = [string](Find-FoundryElement $app 'ConfirmTitle').Current.Name
   if ($titleName -cne $longName) { $failures.Add("${Language} at ${Width} px: the title's accessible name is not the full file name (it is '$titleName')") }
 
@@ -151,7 +154,8 @@ try {
   }
   foreach ($id in 'ConfirmButton', 'SkipButton') {
     # A button cut off by the window's layout reports a rectangle that ends at the form's edge.
-    if ((& $rect $id).BoundingRectangle.Right -gt $panel.Right - 2) { $failures.Add("${Language} at ${Width} px: $id reaches the form column's right edge, so its label may be cut off") }
+    # Right-to-left, the pinned row starts at the form's right edge, so Confirm reaches the right edge by design; a cut-off button overruns the left edge instead.
+    if ($rtl) { if ((& $rect $id).BoundingRectangle.Left -lt $panel.Left + 2) { $failures.Add("${Language} at ${Width} px: $id reaches the form column's left edge, so its label may be cut off") } } elseif ((& $rect $id).BoundingRectangle.Right -gt $panel.Right - 2) { $failures.Add("${Language} at ${Width} px: $id reaches the form column's right edge, so its label may be cut off") }
   }
 
   # Pixels. The PNG starts at the window's visible frame (DWM), so UI Automation screen coordinates map to it by that
@@ -173,8 +177,8 @@ try {
       $rowTop = [int]($confirm.Top - $oy) + 3; $rowBottom = [int]($confirm.Bottom - $oy) - 3
       $paper = Get-PixelMean $bmp 8 16 $rowTop $rowBottom
       $colRight = [int]($panel.Right - $ox)
-      $edgeInk = Get-PixelMaxDelta $bmp ($colRight - 6) ($colRight - 1) $rowTop $rowBottom $paper
-      if ($edgeInk -gt 40) { $failures.Add("${Language} at ${Width} px: the pinned row runs into the form's right edge (a pixel differs from the background by $([math]::Round($edgeInk)) of 255)") }
+      $edgeInk = if ($rtl) { Get-PixelMaxDelta $bmp ([int]($panel.Left - $ox)) ([int]($panel.Left - $ox) + 5) $rowTop $rowBottom $paper } else { Get-PixelMaxDelta $bmp ($colRight - 6) ($colRight - 1) $rowTop $rowBottom $paper }
+      if ($edgeInk -gt 40) { $failures.Add("${Language} at ${Width} px: the pinned row runs into the form's $(if ($rtl) { 'left' } else { 'right' }) edge (a pixel differs from the background by $([math]::Round($edgeInk)) of 255)") }
     }
   } finally { $bmp.Dispose() }
 

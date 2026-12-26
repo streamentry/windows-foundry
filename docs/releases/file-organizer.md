@@ -23,7 +23,7 @@ Rank 1 of the [250 Store-ready priority](../agents/product-selection.md#first-pr
 
 ## 5. Localization
 - [x] UI resources for 31 locales with key, placeholder and direction tests ([PRODUCT.md](../../apps/file-organizer/PRODUCT.md#draft-locales-31-languages-2026-12-19--unreviewed-ai-drafts)). These are unreviewed AI drafts.
-- [ ] Choose the launch locales (en-US plus the markets with search demand); human-review those and check RTL, CJK and long text in the real UI. Ship other drafts only once reviewed ([localization](../agents/localization.md)).
+- [ ] Choose the launch locales (en-US plus the markets with search demand); human-review those and check RTL, CJK and long text in the real UI. Ship other drafts only once reviewed ([localization](../agents/localization.md)). Layout checked, not reviewed: the confirm form and main window in ar-SA, he-IL, ja-JP, ko-KR, zh-CN and zh-TW pass `tests/ui/layout-rtl-cjk.ps1`, which the layout gates run (run [51954606643](https://github.com/streamentry/windows-foundry/actions/runs/51954606643), 2026-12-26, [PRODUCT.md](../../apps/file-organizer/PRODUCT.md#right-to-left-and-cjk-layout-2026-12-26)). The translations and the launch-locale choice still need a person.
 
 ## 6. Store package and listing
 - [ ] Owner confirms Company Partner Center vetting and Apps & Games access ([STORE_ACCOUNT_SETUP](../STORE_ACCOUNT_SETUP.md)). The account exists and can submit (owner, 2026-12-23). The tracker read vetting as Pending on 2026-12-23.

@@ -355,6 +355,14 @@
       "date": "2026-12-26",
       "source": "PRODUCT.md#shared-socket-watcher-2026-12-26",
       "public": false
+    },
+    {
+      "id": "rtl-and-cjk-confirm-form-and-main-window",
+      "result": "In the published x64 app, the confirm form passes the release geometry, pixel and name checks in ar-SA, he-IL, ja-JP, ko-KR, zh-CN and zh-TW at 720, 683 and 1024 px (18 of 18 runs); the main window has every on-screen control named and inside the window (6 of 6). The layout gates pass with this drive in one CI job (run 51954606643).",
+      "caveat": "Geometry, accessible names and pixels on GitHub's Windows runner at 96 dpi. The screenshots were read by the agent, not a person; the translations are unreviewed AI drafts, so this shows layout, not translation quality. Not measured at 150% or 200% scale, on physical RTL or CJK machines, or in the installed package.",
+      "date": "2026-12-26",
+      "source": "PRODUCT.md#right-to-left-and-cjk-layout-2026-12-26",
+      "public": false
     }
   ]
 }
