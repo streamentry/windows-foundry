@@ -22,7 +22,9 @@ It does not change any Windows setting, so it runs on any desktop of the GitHub 
 In a right-to-left language (ar, he, fa, ur) the form's start edge is its right edge: the pinned row and the title start
 there, so the edge checks and the pixel band are mirrored to the left edge. Left-to-right languages are checked as before.
 
-Usage: pwsh -File long-labels.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-Language de-DE] [-Width 720] [-Height 720]
+Usage: pwsh -File long-labels.ps1 -Exe <FileOrganizer.App.exe> [-Out <folder>] [-Language de-DE] [-Width 720] [-Height 720] [-ScalePercent 100]
+-Width and -Height are DIPs. -ScalePercent (checklist 4, 150%) sets the display's DPI scale for the run and restores it; the
+window is resized to the same DIPs in physical pixels, and every pixel threshold scales with it. The display must allow the scale.
 Exit code 0 means every check passed; the summary is written to <Out>\long-labels.json.
 #>
 param(
@@ -30,12 +32,15 @@ param(
   [string]$Out = $(if ($env:GITHUB_WORKSPACE) { Join-Path $env:GITHUB_WORKSPACE 'ui-capture\file-organizer\long-labels' } else { Join-Path ([IO.Path]::GetTempPath()) 'invoice-long-labels-ui' }),
   [ValidatePattern('^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$')][string]$Language = 'de-DE',
   [int]$Width = 720,
-  [int]$Height = 720
+  [int]$Height = 720,
+  [ValidateRange(100, 300)][int]$ScalePercent = 100
 )
 $ErrorActionPreference = 'Stop'
 $rtl = $Language -match '^(ar|he|fa|ur)(-|$)'   # right-to-left: the form's start edge is its right edge
+$f = $ScalePercent / 100.0   # DIPs to physical pixels: every pixel threshold and margin below is its 100% value times $f
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Import-Module (Join-Path $repo 'tools\uitest\FoundryUi.psm1') -Force
+Import-Module (Join-Path $repo 'tools\uitest\FoundryDisplay.psm1') -Force
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path
 
@@ -80,16 +85,20 @@ function Get-PixelMaxDelta([Drawing.Bitmap]$Bitmap, [int]$X0, [int]$X1, [int]$Y0
 
 $failures = [Collections.Generic.List[string]]::new()
 $app = $null
+$previousScale = $null
 $stateRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'WindowsFoundry\file-organizer'
 $memory = Join-Path $stateRoot 'supplier-memory.tsv'
 $memoryBefore = if ([IO.File]::Exists($memory)) { [IO.File]::ReadAllBytes($memory) } else { $null }
 $memoryChanged = $false
 try {
+  if ($ScalePercent -ne 100) { $previousScale = Set-FoundryDpiScale -Percent $ScalePercent }
   $app = Start-FoundryApp -Exe $Exe -Environment @{ FOUNDRY_UI_LANGUAGE = $Language }
   Assert-FoundryForeground $app
   $wp = $app.Window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern)
   $wp.SetWindowVisualState([Windows.Automation.WindowVisualState]::Normal)
-  $app.Window.GetCurrentPattern([Windows.Automation.TransformPattern]::Pattern).Resize($Width, $Height)
+  $transform = $app.Window.GetCurrentPattern([Windows.Automation.TransformPattern]::Pattern)
+  if ($ScalePercent -ne 100) { $work = [FoundryUi.Display]::WorkArea(); $transform.Move($work[0], $work[1]) }   # top left of the work area
+  $transform.Resize([int][math]::Round($Width * $f), [int][math]::Round($Height * $f))
   Start-Sleep -Milliseconds 800
   Set-FoundryValue $app 'Folder' $inbox
   Invoke-FoundryButton $app 'Invoices'
@@ -98,6 +107,8 @@ try {
   Start-Sleep -Seconds 1   # let the list and form finish layout before the capture
 
   $shot = Save-FoundryWindowImage $app (Join-Path $Out "confirm-$($Language.ToLower())-$($Width).png")
+  $expectedDpi = [int](96 * $ScalePercent / 100)
+  if ($shot.Dpi -ne $expectedDpi) { $failures.Add("${Language} at ${Width} px: the app reports $($shot.Dpi) dpi, not $expectedDpi for a $ScalePercent% display") }
   $win = $app.Window.Current.BoundingRectangle
   $panel = (Find-FoundryElement $app 'ConfirmScroll').Current.BoundingRectangle
   $results = (Find-FoundryElement $app 'Results').Current.BoundingRectangle
@@ -121,12 +132,12 @@ try {
   if ($hidden.Count) { $failures.Add("${Language} at ${Width} px: not fully inside the field panel: $($hidden -join ', ') (panel $panel)") }
   # The results list keeps at least 150 px beside the form. ResultsMinWidth is 160 DIPs (MainWindow.xaml.cs); the measured
   # width is in physical pixels, and 150 leaves room for rounding and window borders. A narrower list is a layout regression.
-  if ($results.IsEmpty -or $results.Width -lt 150) { $failures.Add("${Language} at ${Width} px: the results list is $([math]::Round($results.Width)) px wide beside the form (at least 150 px)") }
+  if ($results.IsEmpty -or $results.Width -lt [math]::Round(150 * $f)) { $failures.Add("${Language} at ${Width} px: the results list is $([math]::Round($results.Width)) px wide beside the form (at least $([math]::Round(150 * $f)) px)") }
 
   # The title is one line: a long file name is trimmed at the end (the full name stays its accessible name and tooltip),
   # so it neither pushes the fields below the panel nor runs past the form column.
   $titleHeight = $geo['ConfirmTitle'].bottom - $geo['ConfirmTitle'].top
-  if ($titleHeight -gt 40) { $failures.Add("${Language} at ${Width} px: the title is $titleHeight px tall (one line is about 30 px), so a long file name wraps and pushes the fields down") }
+  if ($titleHeight -gt [math]::Round(40 * $f)) { $failures.Add("${Language} at ${Width} px: the title is $titleHeight px tall (one line is about 30 px), so a long file name wraps and pushes the fields down") }
   if ($rtl) { if ($geo['ConfirmTitle'].left -lt $panel.Left - 1) { $failures.Add("${Language} at ${Width} px: the title runs past the form column") } } elseif ($geo['ConfirmTitle'].right -gt $panel.Right + 1) { $failures.Add("${Language} at ${Width} px: the title runs past the form column") }
   $titleName = [string](Find-FoundryElement $app 'ConfirmTitle').Current.Name
   if ($titleName -cne $longName) { $failures.Add("${Language} at ${Width} px: the title's accessible name is not the full file name (it is '$titleName')") }
@@ -174,16 +185,18 @@ try {
     } else {
       $ox = $frame.Left; $oy = $frame.Top
       # The pinned row at the form column's right edge: a button cut off there leaves its label's ink in those columns.
-      $rowTop = [int]($confirm.Top - $oy) + 3; $rowBottom = [int]($confirm.Bottom - $oy) - 3
-      $paper = Get-PixelMean $bmp 8 16 $rowTop $rowBottom
+      $m3 = [int][math]::Round(3 * $f); $m5 = [int][math]::Round(5 * $f); $m6 = [int][math]::Round(6 * $f)
+      $m8 = [int][math]::Round(8 * $f); $m16 = [int][math]::Round(16 * $f)
+      $rowTop = [int]($confirm.Top - $oy) + $m3; $rowBottom = [int]($confirm.Bottom - $oy) - $m3
+      $paper = Get-PixelMean $bmp $m8 $m16 $rowTop $rowBottom
       $colRight = [int]($panel.Right - $ox)
-      $edgeInk = if ($rtl) { Get-PixelMaxDelta $bmp ([int]($panel.Left - $ox)) ([int]($panel.Left - $ox) + 5) $rowTop $rowBottom $paper } else { Get-PixelMaxDelta $bmp ($colRight - 6) ($colRight - 1) $rowTop $rowBottom $paper }
+      $edgeInk = if ($rtl) { Get-PixelMaxDelta $bmp ([int]($panel.Left - $ox)) ([int]($panel.Left - $ox) + $m5) $rowTop $rowBottom $paper } else { Get-PixelMaxDelta $bmp ($colRight - $m6) ($colRight - 1) $rowTop $rowBottom $paper }
       if ($edgeInk -gt 40) { $failures.Add("${Language} at ${Width} px: the pinned row runs into the form's $(if ($rtl) { 'left' } else { 'right' }) edge (a pixel differs from the background by $([math]::Round($edgeInk)) of 255)") }
     }
   } finally { $bmp.Dispose() }
 
   $summary = [ordered]@{
-    language = $Language; requestedWidth = $Width; windowWidth = [math]::Round($win.Width); windowHeight = [math]::Round($win.Height)
+    language = $Language; scalePercent = $ScalePercent; requestedWidth = $Width; windowWidth = [math]::Round($win.Width); windowHeight = [math]::Round($win.Height)
     dpi = $shot.Dpi; image = (Split-Path $shot.Path -Leaf); panel = [ordered]@{ top = [math]::Round($panel.Top); bottom = [math]::Round($panel.Bottom); height = [math]::Round($panel.Height) }
     controls = $geo; hiddenFields = @($hidden); unnamed = $unnamed.Count; title = [ordered]@{ height = $titleHeight; name = $titleName }
     results = [ordered]@{ width = [math]::Round($results.Width) }
@@ -191,6 +204,7 @@ try {
   }
 } finally {
   if ($app) { Stop-FoundryApp $app }
+  if ($null -ne $previousScale) { Set-FoundryDpiScale -Percent $previousScale | Out-Null }
   if ($null -eq $memoryBefore) { if ([IO.File]::Exists($memory)) { Remove-Item $memory; $memoryChanged = $true } }
   elseif (-not [Linq.Enumerable]::SequenceEqual([byte[]]$memoryBefore, [IO.File]::ReadAllBytes($memory))) { [IO.File]::WriteAllBytes($memory, $memoryBefore); $memoryChanged = $true }
   Remove-Item -Recurse -Force $sandbox -ErrorAction SilentlyContinue
