@@ -772,3 +772,13 @@ Entry format:
 - Store: `file-organizer` (Invoice Inbox) is In certification per the tracker (submitted 2026-12-24, submission 1152921505702806357). Not re-checked in Partner Center this run; no Store step taken and no listing change.
 - Owner action needed: (1) Partner Center: Invoice Inbox's certification result and vetting (the tracker says Pending on 2026-12-23); (2) review the translations in ar-SA, he-IL, ja-JP, ko-KR, zh-CN and zh-TW and choose the launch locales (checklist 5 stays open; the agent's reading of the screenshots is not a review); (3) decide whether the Store text may say invoices are never uploaded (carried forward from 16:12); (4) carried forward: whether the MSIX undo journal may live in the package's `LocalCache`, whether undo should remove the empty category folders it creates, whether the optional "Blocked executables" messages need work, whether the kept Windows App Runtime framework needs a check, and whether the high contrast page background should follow each scheme; (5) optional: switch the main checkout's `origin` to HTTPS and commit or discard its `site/i18n-batch1` work.
 - Next run: follow the owner's answer on the "never uploaded" wording if one is recorded. Otherwise checklist 4's 150% and 200% scale check, if the runner can set a DPI scale (it has been fixed at 96 dpi so far). If it cannot, record that and take the next item that needs neither a person nor a signed package.
+
+## 2026-12-26 20:52 (local) — correction — DONE (follow-up PR, merge state below)
+- The 20:14 entry, its PRODUCT.md section and the PR 127 description said `layout-gates.ps1` runs the new gate last. It runs it between narrow-window and keyboard-only (the gate order in the script). Corrected here in PRODUCT.md and in the PR 127 description. The 20:14 entry itself is unchanged, because this log is append-only. No code or test change.
+- Ideas considered: none; documentation correction only.
+- MAU reasoning: unchanged (docs/products/briefs/05-file-organizer.md).
+- Work: PRODUCT.md (one phrase) and this entry.
+- PR: the follow-up pull request from branch `idea-loop/2026-12-26-rtl-gate-order` (its link and merge state are in that PR); if this line is on main, the merge happened.
+- Store: unchanged from the 20:14 entry. `file-organizer` is In certification per the tracker; not re-checked this run.
+- Owner action needed: unchanged from the 20:14 entry.
+- Next run: unchanged from the 20:14 entry.
