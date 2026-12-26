@@ -53,6 +53,7 @@ Records every TCP connection and UDP endpoint owned by the watched processes, by
 | --- | --- |
 | `Start-FoundrySocketWatch [-IntervalMs 5]` | Starts the poller (call once per drive) |
 | `Watch-FoundryProcess -Id <pid>` | Attributes this process's sockets from now on; watch a process as soon as it starts |
+| `Unwatch-FoundryProcess -Id <pid>` | Stops attributing this process's sockets from now on; sockets already recorded are kept |
 | `Get-FoundrySockets [-ProcessId <pid>]` | Sockets recorded for one process (0 or none: all). Each has `Protocol`, `Pid`, `Local`, `Remote`, `RemoteAddress` (null for UDP), `State`, `FirstSeen`; `ToString()` gives `TCP pid N local -> remote STATE` |
 | `Get-FoundryWatchStats` | Poll count, mean poll interval in ms, and any watcher error |
 | `Stop-FoundrySocketWatch` | Stops the poller; throws if it failed, so a failed watch is never reported as "no traffic" |

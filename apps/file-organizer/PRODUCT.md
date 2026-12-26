@@ -1214,3 +1214,19 @@ Limits, to state with this result:
 Not covered, so item 3 stays open: the signed package, a physical ARM64 PC, and real OneDrive folders.
 
 Local checks on this PC, 2026-12-26: `foundry validate` passes (20 apps); `tools/tests` 49 OK; `foundry check file-organizer` exits 0 (build 0 warnings, 0 errors; 155 core and 59 Windows tests pass; the Windows run took about 6 minutes); `foundry affected --base origin/main` lists `file-organizer`. The three changed drives parse with 0 errors under Windows PowerShell 5.1. No drive ran on this PC.
+
+## Shared socket watcher (2026-12-26)
+
+The outbound drive (`tests/ui/outbound-traffic.ps1`) carried its own copy of the IP Helper socket watcher. It now imports `tools/uitest/FoundryNetwork.psm1`, the watcher that local-ai-workbench's drive uses, so there is one watcher to review. The module gains `Unwatch-FoundryProcess` (additive; existing callers are unchanged).
+
+Unchanged: the flow, the positive control, every check, the summary fields and the exit codes. One behaviour change: a watcher error found during teardown now fails the run (`Stop-FoundrySocketWatch` throws), where the copy only recorded it.
+
+Verified on GitHub's Windows runner, branch `idea-loop/2026-12-26-invoice-inbox-shared-watcher` (head `0990953`):
+- [ui-capture 51927084814](https://github.com/streamentry/windows-foundry/actions/runs/51927084814), published x64 exe, administrator drive (`outbound-traffic.ps1`): passed. The positive control saw both ends of its loopback connection; app sockets 0; unexpected 0.
+- [ui-capture 51927469591](https://github.com/streamentry/windows-foundry/actions/runs/51927469591), published x64 exe, standard user (`outbound-traffic-standard-user.ps1`): passed. The app ran as the temporary account; app sockets 0; unexpected 0.
+- [ui-capture 51927876805](https://github.com/streamentry/windows-foundry/actions/runs/51927876805), release candidate (`outbound-release-candidate.ps1`, telemetry values pointing at a loopback test endpoint): passed. 3 requests, 3 batches, 18 events; 4 app sockets, all to the test endpoint; unexpected 0.
+- [msix-package 51927162003](https://github.com/streamentry/windows-foundry/actions/runs/51927162003), test flavor, both installed drives (`outbound-traffic.ps1` and `outbound-traffic-installed-standard-user.ps1`): all jobs passed. The x64 package job runs the x64 smoke test with both drives (app sockets 0 and unexpected 0 in both; the standard-user app ran as the temporary account). The ARM64 smoke job runs the same two drives on the installed ARM64 package (app sockets 0 and unexpected 0 in both). The smoke step exits non-zero on any failed step, drive included.
+
+Local (this PC, 2026-12-26): `foundry validate` passes (20 apps); `tools/tests` 49 OK; `foundry affected --base origin/main` lists all 20 apps (the shared module changed); the three changed scripts and the module parse with 0 errors under Windows PowerShell 5.1. `foundry check file-organizer` was not run here: no app code changed, and the x64 and ARM64 package jobs above ran it (155 core and 67 Windows tests pass).
+
+Not covered, so checklist item 3 stays open as before: the signed package, a physical ARM64 PC and a real OneDrive folder.

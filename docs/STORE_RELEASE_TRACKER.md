@@ -11,6 +11,7 @@ Inventory checked 2026-12-24 from all 20 `apps/*/app.foundry.json` manifests (`t
 - Platform canary evidence (`reference-counter`, test flavor, not a Store package): CI run [50202959829](https://github.com/streamentry/windows-foundry/actions/runs/50202959829) at `4249131` built x64 and ARM64 MSIX packages, temporarily test-signed the x64 package, then installed, launched, updated to the next patch version, relaunched and uninstalled it on the GitHub Windows runner (smoke script fails the job on any failed step). ARM64 was built only, not installed. Store-flavor packaging, Partner Center identity and certification remain unverified.
 - `reference-counter` is internal and `theme-schedule` is on commercial HOLD. They remain visible in this tracker; neither is currently eligible for a public Store submission.
 - Follow the product-first release sequence in [the roadmap](ROADMAP.md): qualify the platform canary, then Invoice Inbox, then consider further products against their individual gates. Do not reserve names more than three months before a near-term submission.
+- Listing claims check (2026-12-26, read only): the repo's `store/listing.json` of all 15 live projects says their data is "never uploaded". Repo evidence of a no-upload check exists only for `local-ai-workbench` (a test-endpoint release-candidate check, 2026-12-26). The other 14 stay unverified until the owner decides the gate; see the 2026-12-26 16:12 work-log entry.
 
 ## App-by-app status
 
